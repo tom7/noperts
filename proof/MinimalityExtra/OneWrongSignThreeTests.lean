@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.OneWrongSignFourRows
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # One wrong sign for the type of the Septopert: three tests with four rows each
@@ -14,7 +15,7 @@ of two of the edges cancel, and shows that the sum is negative with the fourth i
 
 - `budget_negative`: the common algebraic step.
 - `three_pentagons_contradiction`, `two_pentagons_and_views_contradiction`, `two_pentagons_and_other_cut_contradiction`: the three weighted sums.
-- `locallyRupertByThreePentagonsAndACut`, `locallyRupertByTwoPentagonsACutAndAPiercingView`, `locallyRupertByTwoPentagonsAPiercingViewAndACut`: the statements.
+- `locallyRupertByThreePentagonsAndACut`, `locallyByTwoPentagonsCutAndPiercingView`, `locallyByTwoPentagonsPiercingViewAndCut`: the statements.
 -/
 
 @[expose] public section
@@ -227,11 +228,11 @@ theorem cut (faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0,
   have Q0 : 0 ≤ cutCoefficient q i j k := by
     refine div_nonneg (sub_nonneg.2 ?_) qki.le
     by_contra t
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 t) F
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 t) F
       hF (.inl Fk))
   have es : cutNumber q i j k * (1 - piercingNumber q i - piercingNumber q j) = piercingNumber q j - piercingNumber q i * cutCoefficient q i j k := by
     unfold cutNumber; rw [div_mul_cancel₀ _ αβ.ne']
-  have R := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q faces hq below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
+  have R := (twoCutsFromAltitudeBelowOne x q faces hq below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
       (piercingNumber q) (fun _ => rfl) H F hH hF (cutCoefficient q i j k) (.inl ⟨Fk, by unfold cutCoefficient; rw [div_mul_cancel₀ _ qki.ne']⟩) 0 (1 / cutNumber q i j k)
       (.inl (by rw [zero_mul]; exact (cpos k).le)) (div_nonneg zero_le_one s0.le)
       (.inr (by rw [one_div_mul_eq_div, le_div_iff₀ s0]; exact (by linear_combination es)))).2
@@ -269,7 +270,7 @@ theorem _root_.MinimalityExtra.locallyRupertByThreePentagonsAndACut : LocallyRup
   have C := (pentagonFromABaseVertexToACapVertex x q faces hq i j k hij hjk hik (below i j hij) (below j k hjk) F hF _ rfl FC m m1 mal mA).resolve_right hN
   have B := (pentagonFromABaseVertexToACapVertex x q faces hq j k i hjk hik.symm hij.symm (below j k hjk) (below k i hik.symm) M hM _ rfl MB
     n n1 nal nA).resolve_right hN
-  have O := (pentagonFromABaseVertexToACapVertexWithoutFactor x q faces hq k j i hjk.symm hij.symm hik.symm (below k j hjk.symm)
+  have O := (baseToCapPentagonNoFactor x q faces hq k j i hjk.symm hij.symm hik.symm (below k j hjk.symm)
     (below j i hij.symm) F hF _ rfl FO rowO).resolve_right hN
   have s0 := cutNumber_pos S hN hij hjk hik rowO
   obtain ⟨Q0, R⟩ := (cut faces hq below S hN hij hjk hik hF hM Fk s0.le).resolve_right s0.ne'
@@ -282,7 +283,7 @@ theorem _root_.MinimalityExtra.locallyRupertByThreePentagonsAndACut : LocallyRup
     (neg_nonneg.2 (S.acute hN i k hik)) (neg_nonneg.2 (S.acute hN j k hjk)) (real_inner_self_pos.2 (S.edge_ne k)) R
     (row_first S hij hjk hik C) (row_without_factor S hij hjk hik O) (row_second S hij hjk hik B) neg
 
-theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsACutAndAPiercingView : LocallyRupertByTwoPentagonsACutAndAPiercingView := by
+theorem _root_.MinimalityExtra.locallyByTwoPentagonsCutAndPiercingView : LocallyByTwoPentagonsCutAndPiercingView := by
   intro x q faces hq below i j k hij hjk hik F M hF hM Fk FO MB n shape
   obtain ⟨⟨n1, nal, nA⟩, rowO, T, neg⟩ := shape
   by_contra hN
@@ -291,13 +292,13 @@ theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsACutAndAPiercingView :
   have N := S.nums
   have B := (pentagonFromABaseVertexToACapVertex x q faces hq j k i hjk hik.symm hij.symm (below j k hjk) (below k i hik.symm) M hM _ rfl MB
     n n1 nal nA).resolve_right hN
-  have O := (pentagonFromABaseVertexToACapVertexWithoutFactor x q faces hq k j i hjk.symm hij.symm hik.symm (below k j hjk.symm)
+  have O := (baseToCapPentagonNoFactor x q faces hq k j i hjk.symm hij.symm hik.symm (below k j hjk.symm)
     (below j i hij.symm) F hF _ rfl FO rowO).resolve_right hN
   have s0 := cutNumber_pos S hN hij hjk hik rowO
   obtain ⟨Q0, R⟩ := (cut faces hq below S hN hij hjk hik hF hM Fk s0.le).resolve_right s0.ne'
   obtain ⟨cpos, csum⟩ : (∀ a, 0 < piercingNumber q a) ∧ piercingNumber q i + piercingNumber q j + piercingNumber q k ≤ 1 :=
     piercing S hN hij hjk hik
-  have V := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) (piercingNumber q) (nine_of_ten faces) hq
+  have V := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) (piercingNumber q) (nine_of_ten faces) hq
     (fun _ => rfl) (fun _ => rfl) below hN i k j hik hjk.symm hij _ rfl
   change ⟪P x i, piercingNumber q i • P x i + piercingNumber q k • P x k + (1 - piercingNumber q i - piercingNumber q k) • P x j⟫
     ≤ ⟪P x j, piercingNumber q i • P x i + piercingNumber q k • P x k + (1 - piercingNumber q i - piercingNumber q k) • P x j⟫ at V
@@ -319,7 +320,7 @@ theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsACutAndAPiercingView :
     (neg_nonneg.2 (S.acute hN i k hik)) (neg_nonneg.2 (S.acute hN j k hjk)) (real_inner_self_pos.2 (S.edge_ne k)) R
     rowV (row_without_factor S hij hjk hik O) (row_second S hij hjk hik B) neg
 
-theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsAPiercingViewAndACut : LocallyRupertByTwoPentagonsAPiercingViewAndACut := by
+theorem _root_.MinimalityExtra.locallyByTwoPentagonsPiercingViewAndCut : LocallyByTwoPentagonsPiercingViewAndCut := by
   intro x q faces hq below i j k hij hjk hik F M hF hM Fi FC MB m n shape
   obtain ⟨⟨m1, mal, mA⟩, ⟨n1, nal, nA⟩, neg⟩ := shape
   by_contra hN
@@ -334,7 +335,7 @@ theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsAPiercingViewAndACut :
   have ci := cpos i
   have cj := cpos j
   have ck := cpos k
-  have V := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) (piercingNumber q) (nine_of_ten faces) hq
+  have V := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) (piercingNumber q) (nine_of_ten faces) hq
     (fun _ => rfl) (fun _ => rfl) below hN k j i hjk.symm hij.symm hik.symm _ rfl
   change ⟪P x k, piercingNumber q k • P x k + piercingNumber q j • P x j + (1 - piercingNumber q k - piercingNumber q j) • P x i⟫
     ≤ ⟪P x i, piercingNumber q k • P x k + piercingNumber q j • P x j + (1 - piercingNumber q k - piercingNumber q j) • P x i⟫ at V
@@ -352,7 +353,7 @@ theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsAPiercingViewAndACut :
   have P0 : 0 ≤ cutCoefficient q k j i := by
     refine div_nonneg (sub_nonneg.2 ?_) qik.le
     by_contra t
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below i j k hij hjk hik (not_le.1 t) F
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below i j k hij hjk hik (not_le.1 t) F
       hF (.inl Fi))
   have c1 : 0 < 1 - piercingNumber q j := by linarith only [csum, ci, ck]
   have z0 : 0 < piercingNumber q j / (1 - piercingNumber q j) := div_pos cj c1
@@ -369,7 +370,7 @@ theorem _root_.MinimalityExtra.locallyRupertByTwoPentagonsAPiercingViewAndACut :
           = piercingNumber q j - piercingNumber q k * cutCoefficient q k j i := by
         unfold cutNumber; rw [div_mul_cancel₀ _ d.ne']
       exact .inr (by rw [h]; exact (by linear_combination es))
-  have R := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q faces hq below hN i j k hij hjk hik (P x) (fun _ => rfl)
+  have R := (twoCutsFromAltitudeBelowOne x q faces hq below hN i j k hij hjk hik (P x) (fun _ => rfl)
       (piercingNumber q) (fun _ => rfl) H F hH hF (cutCoefficient q k j i)
       (.inl ⟨Fi, by unfold cutCoefficient; rw [div_mul_cancel₀ _ qik.ne']⟩) 0 (1 / r)
       (.inl (by rw [zero_mul]; exact ci.le)) (div_nonneg zero_le_one r0.le) choice).2
@@ -393,16 +394,16 @@ example : ShapeConditionsForThreePentagonsAndACut
   simp [Fin.sum_univ_three]
   norm_num
 
-example : ShapeConditionsForTwoPentagonsACutAndAPiercingView
+example : TwoPentagonCutPiercingShape
     ![![5/14, 6/7, 5/7], ![100/107, 40/107, 100/107], ![100/101, 86/101, 20/101]] 0 1 2 (20/13) := by
-  unfold ShapeConditionsForTwoPentagonsACutAndAPiercingView PentagonRowConditions PentagonRowConditionWithoutFactor
+  unfold TwoPentagonCutPiercingShape PentagonRowConditions PentagonRowConditionWithoutFactor
     NegativeOnTheBudget cutNumber cutCoefficient piercingNumber
   simp [Fin.sum_univ_three]
   norm_num
 
-example : ShapeConditionsForTwoPentagonsAPiercingViewAndACut
+example : TwoPentagonPiercingCutShape
     ![![1/10, 19/20, 9/20], ![19/20, 9/20, 9/10], ![19/20, 17/20, 3/5]] 0 1 2 1 (5/4) := by
-  unfold ShapeConditionsForTwoPentagonsAPiercingViewAndACut PentagonRowConditions NegativeOnTheBudget cutNumber cutCoefficient
+  unfold TwoPentagonPiercingCutShape PentagonRowConditions NegativeOnTheBudget cutNumber cutCoefficient
     piercingNumber
   simp [Fin.sum_univ_three]
   norm_num

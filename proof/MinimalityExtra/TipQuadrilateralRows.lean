@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.AcuteBase
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 @[expose] public section
 
@@ -8,8 +9,8 @@ public import MinimalityExtra.AcuteBase
 # Rows from quadrilaterals next to the tip
 
 - `TipRows.strict`, `TipRows.closed`: the views `p 0 - a • p 1 - b • p 2` with `a, b ≥ 0` and a shadow with four corners, and their limits.
-- `quadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert`: the same for all labelings, with the products `n` computed from `q` (`TipRows.face_products`).
-- `locallyRupertForThreeQuadrilateralRowsAtTheTip`: three such rows and the two altitudes give a contradiction (`TipRows.three_rows`).
+- `quadrilateralRowsNextToTipOfNotLocally`: the same for all labelings, with the products `n` computed from `q` (`TipRows.face_products`).
+- `locallyForThreeQuadrilateralRowsAtTip`: three such rows and the two altitudes give a contradiction (`TipRows.three_rows`).
 -/
 
 open scoped RealInnerProductSpace
@@ -239,7 +240,7 @@ theorem face_products (H : Solid x q t f g) {n : Fin 3 → Fin 3 → ℝ} (nd : 
   exacts [H.ng0.trans (nd 0).symm, sub_eq_zero.1 V0.1, sub_eq_zero.1 V0.2, sub_eq_zero.1 V1.1, H.ng1.trans (nd 1).symm, sub_eq_zero.1 V1.2,
     sub_eq_zero.1 V2.1, sub_eq_zero.1 V2.2, H.ng2.trans (nd 2).symm]
 
-theorem _root_.MinimalityExtra.quadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert : QuadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.quadrilateralRowsNextToTipOfNotLocally : QuadrilateralRowsNextToTipOfNotLocally := by
   intro x q n h hq nd nq hN i j k hij hjk hik nji nki s t w s0 t0 c1 c2 hw
   obtain ⟨t', f, g, H⟩ := exists_solid h hq
   have V := face_products H nd nq
@@ -263,10 +264,10 @@ theorem _root_.MinimalityExtra.quadrilateralRowsNextToTheTipOfSolidThatIsNotLoca
     (by rw [show ⟪(g ∘ ![i, j, k]) 2, perm x i j k 0 - perm x i j k 6⟫ = n k i from V' 2 0]; exact nki) s0 t0 hw' (by rw [E1]; exact c1) (by rw [E2]; exact c2)
   exact ⟨R.1, R.2.2.1⟩
 
-theorem _root_.MinimalityExtra.locallyRupertForThreeQuadrilateralRowsAtTheTip : LocallyRupertForThreeQuadrilateralRowsAtTheTip := by
+theorem _root_.MinimalityExtra.locallyForThreeQuadrilateralRowsAtTip : LocallyForThreeQuadrilateralRowsAtTip := by
   intro x q n h hq B nd nq i j k hij hjk hik nji nki njk nik be dg z A Δ l hz hA hΔ hl hyp
   by_contra hN
-  have C := MinimalityExtra.quadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert x q n (nine_of_ten h) hq nd nq hN
+  have C := MinimalityExtra.quadrilateralRowsNextToTipOfNotLocally x q n (nine_of_ten h) hq nd nq hN
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten h) hq
   obtain ⟨m, hm⟩ := h {3, 4, 5} (by decide)
   have V := face_products H nd nq

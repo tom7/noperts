@@ -6,6 +6,7 @@ public import MinimalityExtra.SevenVertexTypes
 public import MinimalityExtra.LocallyRupert
 import MinimalityExtra.CoplanarIff
 import Minimality.Crossing
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A symmetric pentagonal bipyramid is locally Rupert
@@ -445,8 +446,8 @@ theorem isLocallyRupert_of_isometry (H : ∀ f ∈ bfs, Face x f) (hinj : Functi
       obtain ⟨i, -, rfl⟩ := mem_image.1 hw
       rw [hs]; exact mem_image_of_mem x (mem_univ _)
 
-theorem _root_.MinimalityExtra.symmetricBipyramidIsLocallyRupert :
-    MinimalityExtra.SymmetricBipyramidIsLocallyRupert := by
+theorem _root_.MinimalityExtra.symmetricBipyramidLocally :
+    MinimalityExtra.SymmetricBipyramidLocally := by
   rintro V g ⟨x, hinj, rfl, H⟩ hg ⟨v, hv, h⟩
   refine isLocallyRupert_of_isometry H hinj g (fun i => ?_) ?_
   · obtain ⟨j, -, hj⟩ := mem_image.1 (hg _ (mem_image_of_mem x (mem_univ i)))
@@ -454,11 +455,11 @@ theorem _root_.MinimalityExtra.symmetricBipyramidIsLocallyRupert :
   · obtain ⟨i, -, rfl⟩ := mem_image.1 hv
     exact ⟨i, h⟩
 
-theorem _root_.MinimalityExtra.symmetricSevenVertexNopertIsCappedOctahedron :
-    MinimalityExtra.SymmetricSevenVertexNopertIsCappedOctahedron := by
+theorem _root_.MinimalityExtra.symmSevenVertexNopertIsCappedOctahedron :
+    MinimalityExtra.SymmSevenVertexNopertIsCappedOctahedron := by
   intro V g hcard hsol hL hg hne
   rcases sevenVertexLocalNopertTypes V hcard hsol hL with h | h | h
-  exacts [absurd (symmetricTricappedTetrahedronIsLocallyRupert V g h hg hne) hL,
-    absurd (symmetricBipyramidIsLocallyRupert V g h hg hne) hL, h]
+  exacts [absurd (symmetricTricappedTetrahedronLocally V g h hg hne) hL,
+    absurd (symmetricBipyramidLocally V g h hg hne) hL, h]
 
 end MinimalityExtra.SymmetricBipyramid

@@ -7,7 +7,7 @@ public import MinimalityExtra.ClosingRotations
 /-!
 # Folded roofs
 
-Proof of `FoldedRoofIsLocallyRupert`.
+Proof of `FoldedRoofLocally`.
 
 - `outline_of`: outlines from the coordinates of the normals of their sides.
 - `outline_right`, `outline_left`, `cross_right`, `cross_left`: the views near the two directions of the ridge.
@@ -319,7 +319,7 @@ theorem mem_closure_ring (h : Dual p f g) (H : Shape s r R b d) :
 /-! ### The lever -/
 
 theorem locallyRupert (h : Dual p f g) (H : Shape s r R b d) : IsLocallyRupert (univ.image (X p f g s r R b d)) := by
-  refine leverAlongAnEdgeIsLocallyRupert _ (injective h H) fun n ne nQ => ⟨2, _, by decide, mem_closure_ring h H, 2, ?_⟩
+  refine leverAlongAnEdgeLocally _ (injective h H) fun n ne nQ => ⟨2, _, by decide, mem_closure_ring h H, 2, ?_⟩
   have hs : 0 < 1 - s := sub_pos.2 H.s1
   have s0 := H.s0
   have d0 := H.d0
@@ -396,7 +396,7 @@ theorem Dual.neg (h : Dual p f g) : Dual (-p) f g := fun α β γ => by
 end FoldedRoof
 
 open FoldedRoof in
-theorem foldedRoofIsLocallyRupert : FoldedRoofIsLocallyRupert := by
+theorem foldedRoofLocally : FoldedRoofLocally := by
   intro p f g s r R a b d h hs r0 r1 R0 R1 b0 d0 d1
   have h' := (dual h).shift a
   rw [abs_lt] at hs
@@ -414,6 +414,6 @@ theorem roof_isLocallyRupert {e f g : ℝ³} {r a b d : ℝ} (h : LinearIndepend
   have a1 := le_abs_self a
   have a2 := neg_abs_le a
   rw [k]
-  exact foldedRoofIsLocallyRupert e f g 0 r r a b d h (by simp) (by linarith) (by linarith) (by linarith) (by linarith) b0 d0 d1
+  exact foldedRoofLocally e f g 0 r r a b d h (by simp) (by linarith) (by linarith) (by linarith) (by linarith) b0 d0 d1
 
 end MinimalityExtra

@@ -3,6 +3,8 @@ module
 public import MinimalityExtra.LargeEntry
 public import MinimalityExtra.ViewFromVertex
 public import MinimalityExtra.CloseView
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Right angles at the tip, and exactly one coefficient that is not smaller than one
@@ -662,7 +664,7 @@ theorem pentagon (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h
   · rw [x2, x4, scale_inner hσ, scale_inner hσ]; exact p2
   · rw [x1, x4, x5, scale_inner hσ, scale_inner hσ, scale_inner hσ]; exact p3
 
-/-- **The view from `p k` to `A i`.** This is `viewFromAVertexIsLocallyRupert` at a corner of the triangle. -/
+/-- **The view from `p k` to `A i`.** This is `viewFromAVertexLocally` at a corner of the triangle. -/
 theorem vertex (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (q1 : q i k < 1) (g0 : 0 ≤ q i i + n i j * q i j + n i k * (q i k - 1))
     (hv : v = ∑ m, q i m • p m - p k) (p1 : 0 < ⟪p i, v⟫ ∨ 0 < ⟪p j, v⟫) (p2 : ⟪p i, v⟫ < ⟪∑ m, q j m • p m, v⟫) (p3 : ⟪∑ m, q j m • p m, v⟫ < ⟪∑ m, q i m • p m, v⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by
   obtain ⟨π, σ, x, t, f, g, ⟨rfl, rfl, rfl⟩, hσ, -, ⟨x0, x1, x2⟩, ⟨x3, x4, -⟩, -, ho, hM⟩ := frame hp S hij hjk hik
@@ -680,7 +682,7 @@ theorem vertex (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i
   · rw [d, x4, x0, ← smul_sub, scale_inner hσ, inner_sub_left]; linarith
   · rw [d, x4, x3, ← smul_sub, scale_inner hσ, inner_sub_left]; linarith
 
-/-- **The view close to an edge**, from `a • p k` to `p j`. This is `viewCloseToAnEdgeIsLocallyRupert`. -/
+/-- **The view close to an edge**, from `a • p k` to `p j`. This is `viewCloseToAnEdgeLocally`. -/
 theorem close (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (a0 : 0 < a) (a1 : a ≤ 1) (two : 1 < q j i + a * q j j + q j k) (one : a = 1 → 1 < q i j + q i k)
     (g0 : a * n i k < n i j) (hv : v = p j - a • p k) (p0 : ⟪p i, v⟫ ≤ 0) (p1 : ⟪∑ m, q j m • p m, v⟫ < ⟪p i, v⟫) (p2 : ⟪p k, v⟫ < ⟪p i, v⟫)
     (C : a < n k j ∨ q j i < 1 ∧ ⟪∑ m, q i m • p m, v⟫ < ⟪p i, v⟫ ∧ a * h k < h j) : IsLocallyRupert (tipAndTwoTriangles p q) := by
@@ -1003,7 +1005,7 @@ section Statements
 
 open MinimalityExtra.LargeCoordinates
 
-theorem _root_.MinimalityExtra.viewWithFiveCornersAtALargeCoefficientIsLocallyRupert : ViewWithFiveCornersAtALargeCoefficientIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewFiveCornersAtLargeCoefficientLocally : ViewFiveCornersAtLargeCoefficientLocally := by
   intro p q b c H i j k hp S hH hij hjk hik q1 v1 v2 A u p1 p2 p3
   exact pentagon hp (shape_of S) hH hij hjk hik q1 v1 v2 rfl p1 p2 p3
 
@@ -1027,9 +1029,9 @@ theorem larger_faces : HasFacesAroundTheTip larger ![![1, -(1 / 2), 1 / 2], ![1 
 theorem larger_top (l : Fin 3) : (![2 / 5, 2 / 5, 4 / 5] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![2 / 5, 2 / 5, 4 / 5] : Fin 3 → ℝ) m * larger l m = 1 := by
   fin_cases l <;> norm_num [larger, Fin.sum_univ_three]
 
-/-- An example for `viewWithFiveCornersAtALargeCoefficientIsLocallyRupert`: three perpendicular edges of the same length. -/
+/-- An example for `viewFiveCornersAtLargeCoefficientLocally`: three perpendicular edges of the same length. -/
 theorem larger_isLocallyRupert {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) : IsLocallyRupert (tipAndTwoTriangles p larger) := by
-  refine viewWithFiveCornersAtALargeCoefficientIsLocallyRupert p larger _ _ _ 0 1 2 hp larger_faces larger_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ (.inl ?_)
+  refine viewFiveCornersAtLargeCoefficientLocally p larger _ _ _ 0 1 2 hp larger_faces larger_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ (.inl ?_)
   · norm_num [larger]
   · norm_num [larger]
   · norm_num [larger]
@@ -1042,7 +1044,7 @@ noncomputable def equal : Fin 3 → Fin 3 → ℝ := ![![1 / 4, 3 / 4, 3 / 4], !
 
 theorem equal_faces : HasFacesAroundTheTip equal ![![1, -(1 / 8), 3 / 8], ![2 / 11, 1, 3 / 11], ![1 / 4, 1 / 4, 1]] ![1 / 3, 1 / 3, 1 / 4] := by faces equal
 
-/-- The matrix `equal` satisfies all conditions of `heightsForOneLargeCoefficientAtARightAngledTip` on the coefficients. -/
+/-- The matrix `equal` satisfies all conditions of `heightsForOneLargeCoeffAtRightAngledTip` on the coefficients. -/
 theorem equal_conditions : (∀ l, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) m * equal l m = 1) ∧ equal 2 0 = 1 ∧ (∀ l m, l ≠ m → l ≠ 2 ∨ m ≠ 0 → equal l m < 1) ∧ (∀ l m, l ≠ m → 1 ≤ equal l l + equal l m) := by
   refine ⟨fun l => ?_, by norm_num [equal], fun l m h h' => ?_, fun l m h => ?_⟩
   · fin_cases l <;> norm_num [equal, Fin.sum_univ_three]

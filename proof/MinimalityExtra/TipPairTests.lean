@@ -516,7 +516,7 @@ ratios of `c₁`, `c₂`, `c₃`, and `a = u = 1` is allowed.
 Why: The row of `I - σ J` against `K - T - λ J` and the row of `I - σ J - z K` against `T - K` add up to a bound of `J · J` by a small multiple of
   `K · K` and
 `J · K`. The mirror image bounds `K · K` in the same way. -/
-theorem sixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert :
+theorem sixVerticesAndLowTipTwoLargeInRowLocally :
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
     1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q →
     0 < c₁ → 0 < c₂ → 0 < c₃ →
@@ -558,7 +558,7 @@ theorem sixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert :
   and
 `z < (1 - v) / b + (u - 1) x / a`, so that the two views `I - y J` and `I - x J - z K` exist. If `P₀, Q₀ > 0` and
 `0 ≤ H₀ < P₀ / t + Q₀ / s`, then the solid is locally Rupert, for all lengths and angles. -/
-theorem sixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert :
+theorem sixTipLargeRowOpposingRowsLocally :
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ s t σ L r w x y z lam U W P₀ Q₀ H₀ : ℝ), LinearIndependent ℝ P →
     1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q →
     0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →

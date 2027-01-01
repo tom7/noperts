@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoWideAngles
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Outlines around a side of the pentagon of a bipyramid
@@ -12,7 +13,7 @@ Proofs of the statements in the section `OutlineOverASide` of `MinimalityExtra`.
 - `lines`: The view in the planes of the faces `BCP` and `EAP`. On the screen, `B`, `C` are on one side of the line `PQ`, and `E`, `A` are on the other side.
 - `switch`: Conditions for this view to have the outline `A P B Q`, around the side `AB`. `wide_of`: They imply that the angle at `A` is at least 180 degrees.
 - `turns`: The turns of the pentagon in this view. Those at `A`, `B`, `C`, `E` are to one side.
-- `single`: This outline and the pentagon satisfy the conditions of `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. `upper`, `both`: One of the two apexes gives such a view.
+- `single`: This outline and the pentagon satisfy the conditions of `TwoOutlinesWithOppositeTurnsLocally`. `upper`, `both`: One of the two apexes gives such a view.
 - `spokes`: The outlines `A B C Q` and `B P D Q`, in views near `BP` and `CQ`.
 -/
 
@@ -365,7 +366,7 @@ theorem single (F : Faces x U V) (G : Good x U V) (hA : Arm (x 2) (x 5) (x 6) (U
   have key : ∀ i, 0 ≤ PairOfOutlines.turn x (k := 1) ![2, 5, 3, 6] i w := all4 f0.ge g1 (by
     change 0 ≤ det3 (x 6 - x 3) (x 2 - x 6) w
     rw [f2, f0]; linarith) g3
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 1 2 x ![2, 5, 3, 6] ![2, 3, 4, 0, 1] v w inj4 inj5 O
+  refine twoOutlinesWithOppositeTurnsLocally 7 1 2 x ![2, 5, 3, 6] ![2, 3, 4, 0, 1] v w inj4 inj5 O
     (fun i => mul_nonneg (pos_of_mul_pos_right (pos i) σ0.le).le (key i)) w0 ?_ L
   refine near ![U 2, U 3, U 4, U 0, U 1, -V 2, -V 3, -V 4, -V 0, -V 1] w (x 5 - x 6) (fun i => ?_) fun w' h => ?_
   · have z : ∀ {t r : ℝ}, 0 ≤ t → 0 < r → 0 < t ∨ t = 0 ∧ 0 < r := fun h h' => h.lt_or_eq.imp id fun h => ⟨h.symm, h'⟩
@@ -525,7 +526,7 @@ theorem spokes (F : Faces x U V) (G : Good x U V) (h : 0 ≤ br (x 5) (x 6) (x 1
     (by change 0 ≤ det3 (x 6 - x 2) (x 0 - x 6) (x 2 - x 6)
         have : det3 (x 6 - x 2) (x 0 - x 6) (x 2 - x 6) = 0 := by simp only [det3, PiLp.sub_apply]; ring
         exact this.ge) w3.le
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 1 1 x ![0, 1, 2, 6] ![1, 5, 3, 6] v (x 2 - x 6) inj inj' O
+  refine twoOutlinesWithOppositeTurnsLocally 7 1 1 x ![0, 1, 2, 6] ![1, 5, 3, 6] v (x 2 - x 6) inj inj' O
     (fun i => mul_nonneg (pos_of_mul_pos_right (pos i) σ0.le).le (key i)) (by intro h; have := R.s3.uA; rw [h, inner_zero_right] at this; linarith) ?_ L
   -- the second view
   have g : ∀ n : ℝ³, ⟪n, x 6 - x 5⟫ = -⟪n, x 5 - x 6⟫ := fun n => by rw [← inner_neg_right, neg_sub]
@@ -594,7 +595,7 @@ theorem nonneg_sm {n y : ℝ³} {r : ℝ} (h : 0 < r) (h' : 0 ≤ ⟪n, y⟫) : 
 
 theorem O_neg (k i : Fin 7) : O (fun i => -x i) k i = -O x k i := by simp only [O, det3, PiLp.sub_apply, PiLp.neg_apply]; ring
 
-theorem _root_.MinimalityExtra.bipyramidWithViewsToBothApexesIsLocallyRupert : BipyramidWithViewsToBothApexesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithViewsToBothApexesLocally : BipyramidWithViewsToBothApexesLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h c0 c3 d2 d4 L
   refine normalize (H := fun x U V => 0 ≤ O x 1 2 * O x 1 3 ∧ (0 ≤ ⟪U 0, x 6 - x 2⟫ ∧ 0 ≤ ⟪U 3, x 6 - x 2⟫) ∧ 0 < ⟪V 2, x 5 - x 1⟫ ∧ 0 < ⟪V 4, x 5 - x 1⟫)
     (fun s0 t0 ⟨h, ⟨c0, c3⟩, d2, d4⟩ => ⟨h, ⟨nonneg_sm (s0 0) c0, nonneg_sm (s0 3) c3⟩, pos_sm (t0 2) d2, pos_sm (t0 4) d4⟩)
@@ -620,7 +621,7 @@ theorem seg_smul {W : Fin 5 → ℝ³} {X : ℝ³} {t : Fin 5 → ℝ} (t0 : ∀
   obtain ⟨T, hT, h⟩ := h
   exact ⟨T, hT, fun i => by rw [sm]; exact mul_nonpos_of_nonneg_of_nonpos (t0 i).le (h i)⟩
 
-theorem _root_.MinimalityExtra.bipyramidWithAnOutlineAroundASideIsLocallyRupert : BipyramidWithAnOutlineAroundASideIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithOutlineAroundSideLocally : BipyramidWithOutlineAroundSideLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 u h1 h2 h3 h4 h5 h6 h7 h8 L
   refine normalize (H := fun x U V => ∃ u, (⟪U 3, u⟫ = 0 ∧ ⟪U 1, u⟫ = 0 ∧ ⟪U 2, u⟫ < 0 ∧ ⟪V 2, u⟫ ≤ 0 ∧ 0 < ⟪V 3, u⟫ ∧ 0 < ⟪V 1, u⟫) ∧
       0 < det3 (x 4 - x 3) (x 0 - x 4) u * det3 (x 0 - x 4) (x 1 - x 0) u ∧ ∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪V i, x 5 - T⟫ ≤ 0)
@@ -658,7 +659,7 @@ theorem _root_.MinimalityExtra.OneBalancedVertex.Good.side_iff (G : Good x U V) 
   · intro h
     exact mul_nonneg (mul_nonneg R.o2.le h) R.o2.le
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoOutlinesAroundASideIsLocallyRupert : BipyramidWithTwoOutlinesAroundASideIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidTwoOutlinesAroundSideLocally : BipyramidTwoOutlinesAroundSideLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hw h1 h2 cU cV L
   refine normalize (H := fun x U V => 0 ≤ det3 (x 5 - x 6) (x 3 - x 4) (x 1 - x 6) * det3 (x 5 - x 6) (x 3 - x 4) (x 3 - x 6) ∧ (0 < ⟪U 3, x 1 - x 2⟫ ∧ 0 < ⟪V 3, x 1 - x 2⟫) ∧
       (∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪U i, x 6 - T⟫ ≤ 0) ∧ ∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪V i, x 5 - T⟫ ≤ 0)
@@ -672,7 +673,7 @@ theorem _root_.MinimalityExtra.bipyramidWithTwoOutlinesAroundASideIsLocallyRuper
 
 local macro "face" d:ident : tactic => `(tactic| (intro j; fin_cases j <;> simp [$d:ident, PiLp.inner_apply, Fin.sum_univ_three, -inner_self_eq_norm_sq_to_K] <;> norm_num))
 
-/-- The hypotheses of `BipyramidWithViewsToBothApexesIsLocallyRupert` hold for this solid. -/
+/-- The hypotheses of `BipyramidWithViewsToBothApexesLocally` hold for this solid. -/
 noncomputable def exS : Fin 7 → ℝ³ :=
   ![!₂[-1, -2, 1], !₂[2, -1, 2], !₂[1, 1, -2], !₂[-2, 2, -1], !₂[-2, 0, 0], !₂[0, 0, 2], !₂[0, 0, -2]]
 
@@ -687,10 +688,10 @@ theorem exS_faces : Faces exS exSU exSV := by
 
 theorem exS_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exS i)) := by
   have F := exS_faces
-  refine bipyramidWithViewsToBothApexesIsLocallyRupert exS exSU exSV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ ?_ ?_ L <;>
+  refine bipyramidWithViewsToBothApexesLocally exS exSU exSV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ ?_ ?_ L <;>
     simp [exS, exSU, exSV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
-/-- The hypotheses of `BipyramidWithAnOutlineAroundASideIsLocallyRupert` hold for this solid. -/
+/-- The hypotheses of `BipyramidWithOutlineAroundSideLocally` hold for this solid. -/
 noncomputable def exO : Fin 7 → ℝ³ :=
   ![!₂[-1, 2, 1], !₂[-2, 0, 2], !₂[-2, -1, 2], !₂[2, 0, -2], !₂[0, 2, 0], !₂[0, 0, 1], !₂[0, 0, -1]]
 
@@ -705,13 +706,13 @@ theorem exO_faces : Faces exO exOU exOV := by
 
 theorem exO_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exO i)) := by
   have F := exO_faces
-  refine bipyramidWithAnOutlineAroundASideIsLocallyRupert exO exOU exOV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 !₂[-2, 4, 1] ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine bipyramidWithOutlineAroundSideLocally exO exOU exOV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 !₂[-2, 4, 1] ?_ ?_ ?_ ?_ ?_ ?_ ?_
     ⟨exO 3, right_mem_segment ℝ _ _, fun i => ?_⟩ L
   on_goal 8 => fin_cases i
   all_goals simp [exO, exOU, exOV, det3, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
 
-/-- The hypotheses of `BipyramidWithTwoOutlinesAroundASideIsLocallyRupert` hold for this solid, and also those of `BipyramidWithTwoWideAnglesIsLocallyRupert`. -/
+/-- The hypotheses of `BipyramidTwoOutlinesAroundSideLocally` hold for this solid, and also those of `BipyramidWithTwoWideAnglesLocally`. -/
 noncomputable def exW : Fin 7 → ℝ³ :=
   ![!₂[2, 1, 0], !₂[2, 2, -1], !₂[-1, 2, -1], !₂[0, -2, 1], !₂[1, -1, 1], !₂[0, 0, 2], !₂[0, 0, -2]]
 
@@ -738,11 +739,11 @@ theorem exW_pointV : ∃ T ∈ segment ℝ (exW 2) (exW 3), ∀ i, ⟪exWV i, ex
 
 theorem exW_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exW i)) := by
   have F := exW_faces
-  refine bipyramidWithTwoOutlinesAroundASideIsLocallyRupert exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ exW_pointU exW_pointV L <;>
+  refine bipyramidTwoOutlinesAroundSideLocally exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ exW_pointU exW_pointV L <;>
     simp [exW, exWU, exWV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 /-- Here the outline around `4` does not occur. -/
 theorem exW_isLocallyRupert' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exW i)) := by
   have F := exW_faces
-  refine bipyramidWithTwoWideAnglesIsLocallyRupert exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ (fun h => exW_no4 h.2) L <;> simp [exW, det3] <;> norm_num
+  refine bipyramidWithTwoWideAnglesLocally exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ (fun h => exW_no4 h.2) L <;> simp [exW, det3] <;> norm_num
 
 end MinimalityExtra.OutlineOverASide

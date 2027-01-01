@@ -506,7 +506,7 @@ end SkewFamily
 theorem affineSeptopertFamilyIsRupertOrSymmetric : AffineSeptopertFamilyIsRupertOrSymmetric :=
   fun p _ _ hli hz hzx h1 hN => SkewFamily.symmetric_of_not_isRupert (by convert hli using 1; funext i; fin_cases i <;> rfl) hz hzx h1 hN
 
-theorem affineMapOfSeptopertFamilyIsRupertOrSymmetric : AffineMapOfSeptopertFamilyIsRupertOrSymmetric :=
+theorem affineImageOfFamilyRupertOrSymmetric : AffineImageOfFamilyRupertOrSymmetric :=
   fun e x z f hli hz hzx h1 hN => SkewFamily.symmetric_of_affine_map e x z f hli hz hzx h1 hN
 
 end MinimalityExtra

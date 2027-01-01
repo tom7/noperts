@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.BipyramidShortEdge
 public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.BipyramidWithTwoScalarTests
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: tests by the heights along the short edge
@@ -454,13 +455,13 @@ theorem twoViews (W : Core x U V a b m i d f J c k s1 R) {l : ℝ} (s10 : 0 < s1
 end ShortHeights
 
 open ShortHeights in
-theorem bipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert : BipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert := by
+theorem bipyramidHeightTestAtShortEdgeLocally : BipyramidHeightTestAtShortEdgeLocally := by
   intro x U V a b m i d f J c k s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es hR s10 n0 sR km Jc bJ K last fd test A
   have Wr : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact belowEdge (core (Wr.map A) es hR K last) s10 n0 sR km Jc bJ fd test
 
 open ShortHeights in
-theorem bipyramidWithTwoHeightTestsAndAViewAtAShortEdgeIsLocallyRupert : BipyramidWithTwoHeightTestsAndAViewAtAShortEdgeIsLocallyRupert := by
+theorem bipyTwoHeightTestsViewAtShortEdgeLocally : BipyTwoHeightTestsViewAtShortEdgeLocally := by
   intro x U V a b m i d f J c k H s0 s1 R l a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es hR s10 sR km Jc bJ K last fd ck l0 hl lR test A
   have Wr : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact twoViews (core (Wr.map A) es hR K last) s10 sR km Jc bJ fd e1 e2 ck l0 hl lR test

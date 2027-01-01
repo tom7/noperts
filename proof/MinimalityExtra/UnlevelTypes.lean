@@ -12,5 +12,5 @@ certificate in its own module.
 
 @[expose] public section
 
-theorem MinimalityExtra.twoUnlevelTypesAreLocallyRupert : MinimalityExtra.TwoUnlevelTypesAreLocallyRupert :=
+theorem MinimalityExtra.twoUnlevelTypesLocally : MinimalityExtra.TwoUnlevelTypesLocally :=
   ⟨Minimality.SignCert.T12.locallyRupert, Minimality.SignCert.T63.locallyRupert⟩

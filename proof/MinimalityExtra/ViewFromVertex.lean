@@ -1,16 +1,17 @@
 module
 
 public import MinimalityExtra.CloseView
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A view from a vertex to a point of a triangle
 
-Proofs of `ViewFromAVertexIsLocallyRupert` and `ViewOnTwoSegmentsForCoordinatesBelowOne`. Let `T = x 6` be the tip, `B l = x l` and `A l = x (3 + l)`. For the order `0`, `1`, `2` the view is the direction from `B 2` to a point of the triangle `B 1`, `A 0`, `A 1`.
+Proofs of `ViewFromAVertexLocally` and `ViewOnTwoSegmentsForCoordinatesBelowOne`. Let `T = x 6` be the tip, `B l = x l` and `A l = x (3 + l)`. For the order `0`, `1`, `2` the view is the direction from `B 2` to a point of the triangle `B 1`, `A 0`, `A 1`.
 
 - `rising_pentagon`: unimodality for the outline `T`, `B 0`, `A 1`, `A 0`, `B 1`, from the signs of the products of the normals with the view.
 - `inside_first`: a view for which all conditions are strict. Most of the signs follow from the position of the point in the triangle.
 - `triangle_first`: some of the products may be zero. The view is moved a little.
-- `viewFromAVertexIsLocallyRupert`, `viewOnTwoSegmentsForCoordinatesBelowOne`: the statements, for the six orders.
+- `viewFromAVertexLocally`, `viewOnTwoSegmentsForCoordinatesBelowOne`: the statements, for the six orders.
 - `exampleView`, `exampleSecond`: two solids with a negative product of a normal and an edge at the tip, one for each segment.
 -/
 
@@ -136,7 +137,7 @@ theorem side_normal (H : Solid x q t f g) (i : Fin 3) : IsOuterNormal x (![{0, 4
   fin_cases i
   exacts [H.g0, H.g1, H.g2]
 
-theorem _root_.MinimalityExtra.viewFromAVertexIsLocallyRupert : ViewFromAVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewFromAVertexLocally : ViewFromAVertexLocally := by
   intro x q hF hq i j k hij hjk hik a b c v ha hb hc s hv y g0 h0 g1 p1 p2 p3
   obtain ⟨h, hh⟩ := hF {3, 4, 5} (by decide)
   obtain ⟨t, f, g, H⟩ := exists_solid (nine hF) hq
@@ -177,9 +178,9 @@ theorem _root_.MinimalityExtra.viewOnTwoSegmentsForCoordinatesBelowOne : ViewOnT
   have m0 := sub_nonneg.2 l1
   rcases C with ⟨hv, h0⟩ | ⟨hv, g1⟩
   · have hv : v = (1 - l) • (![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k) + l • (![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k) + (0 : ℝ) • (![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k) := by rw [hv]; module
-    exact viewFromAVertexIsLocallyRupert x q hF hq i j k hij hjk hik (1 - l) l 0 v m0 l0 le_rfl (by ring) hv (by linarith [mul_le_of_le_one_left (N.pos i k).le l1, B i k hik]) g0 h0 (.inl rfl) (.inr (high _ _ _ m0 l0 le_rfl (by ring) hv)) p2 p3
+    exact viewFromAVertexLocally x q hF hq i j k hij hjk hik (1 - l) l 0 v m0 l0 le_rfl (by ring) hv (by linarith [mul_le_of_le_one_left (N.pos i k).le l1, B i k hik]) g0 h0 (.inl rfl) (.inr (high _ _ _ m0 l0 le_rfl (by ring) hv)) p2 p3
   · have hv' : v = (0 : ℝ) • (![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k) + (1 - l) • (![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k) + l • (![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k) := by rw [hv]; module
-    refine viewFromAVertexIsLocallyRupert x q hF hq i j k hij hjk hik 0 (1 - l) l v le_rfl m0 l0 (by ring) hv' ?_ g0 (fun n hn => ?_) (.inr g1) (.inr (high _ _ _ le_rfl m0 l0 (by ring) hv')) p2 p3
+    refine viewFromAVertexLocally x q hF hq i j k hij hjk hik 0 (1 - l) l v le_rfl m0 l0 (by ring) hv' ?_ g0 (fun n hn => ?_) (.inr g1) (.inr (high _ _ _ le_rfl m0 l0 (by ring) hv')) p2 p3
     · linarith [mul_le_mul_of_nonneg_left (le_max_left (q i k) (q j k)) m0, mul_le_mul_of_nonneg_left (le_max_right (q i k) (q j k)) l0, max_lt (B i k hik) (B j k hjk)]
     · have top : IsOuterNormal (perm x i j k) {3, 4, 5} n := top_perm hn i j k hij hjk hik
       have c1 : 0 < ⟪n, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ := by rw [inner_sub_right]; exact sub_pos.2 ((top 3 (by decide) 2).2 (by decide))
@@ -189,7 +190,7 @@ theorem _root_.MinimalityExtra.viewOnTwoSegmentsForCoordinatesBelowOne : ViewOnT
 
 /-! ## A solid with a view on the first segment -/
 
-/-- A solid for which a view between the ends of the first segment is needed. The lengths of the edges at the tip are 142500, 66000, 64500. The conditions of `TwoSignsForCoordinatesBelowOne`, `ViewCloseToAnEdgeForCoordinatesBelowOne` and `OppositeEdgesAtAnAcuteAngleAreLocallyRupert` fail for all six orders.`SixTestsForCoordinatesBelowOne` applies to it, with the order `0`, `1`, `2` and `r = 1 / 2`. -/
+/-- A solid for which a view between the ends of the first segment is needed. The lengths of the edges at the tip are 142500, 66000, 64500. The conditions of `TwoSignsForCoordinatesBelowOne`, `ViewCloseToAnEdgeForCoordinatesBelowOne` and `OppositeEdgesAtAcuteAngleLocally` fail for all six orders.`SixTestsForCoordinatesBelowOne` applies to it, with the order `0`, `1`, `2` and `r = 1 / 2`. -/
 noncomputable def exampleView : Fin 7 → ℝ³ := ![!₂[142500, 0, 0], !₂[0, 66000, 0], !₂[0, 0, 64500], !₂[12540, 60896, 59426], !₂[139080, 29304, 37668], !₂[142405, 35508, 29842], !₂[0, 0, 0]]
 
 /-- The coordinates of `exampleView`. -/

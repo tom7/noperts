@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.TricappedTieOfTwoFacesRemains
 public import MinimalityExtra.TouchingChords
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A tie of two faces: the case of three right angles, and the conclusion
@@ -10,7 +12,7 @@ The solid is a tetrahedron `x 0 … x 3` with three caps, such that the faces `0
 Let `w` be at right angles to `u` and `v`, let the triangle `124` have acute angles at `1` and `2`, and let the edge `03` not be at right angles to the edge `12`. Then the solid is locally Rupert.
 The motion is that of `TouchingChords.of_chords`, seen along a line parallel to both faces, with the corner `6` hidden.
 
-A solid that is left by `TricappedTieOfTwoFacesRemains` satisfies these hypotheses. The end of the file proves `TricappedWithTwoParallelFacesIsLocallyRupert`.
+A solid that is left by `TricappedTieOfTwoFacesRemains` satisfies these hypotheses. The end of the file proves `TricappedWithTwoParallelFacesLocally`.
 -/
 
 @[expose] public section
@@ -450,10 +452,10 @@ end Minimality.TieOfTwoFaces
 namespace MinimalityExtra
 
 open Minimality.TieOfTwoFaces in
-theorem tricappedWithTwoParallelFacesIsLocallyRupert : TricappedWithTwoParallelFacesIsLocallyRupert := by
+theorem tricappedWithTwoParallelFacesLocally : TricappedWithTwoParallelFacesLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 e e' cases
   rcases le_or_gt d₁ b₃₂ with h | h
-  · exact tricappedWithFaceParallelToABaseEdgeIsLocallyRupert x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS n1 n3 e (.inr h)
+  · exact tricappedFaceParallelToBaseEdgeLocally x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS n1 n3 e (.inr h)
   replace hS : Minimality.TricappedViews.Solid x := hS
   obtain ⟨d, b, T, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, rfl⟩ := Minimality.PathInTheBasePlane.tent_of_numbers hS n1 n2 n3
   rcases le_or_gt (b 3 2) 1 with h1 | h1

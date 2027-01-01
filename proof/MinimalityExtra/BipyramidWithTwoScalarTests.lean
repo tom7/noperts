@@ -3,6 +3,7 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithASecondPentagonView
 public import MinimalityExtra.BipyramidWithATranslatedView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: two tests with free multipliers
@@ -496,13 +497,13 @@ theorem solidPair (W : Ring x U V a b m i d f J c k) {δ l t Z μ ν lam : ℝ} 
 end ScalarTests
 
 open ScalarTests StoppedWall in
-theorem bipyramidWithTwoViewsInThePlaneOfAFaceIsLocallyRupert : BipyramidWithTwoViewsInThePlaneOfAFaceIsLocallyRupert := by
+theorem bipyramidTwoViewsInPlaneOfFaceLocally : BipyramidTwoViewsInPlaneOfFaceLocally := by
   intro y U V a b m i d f J c k H s0 s1 R G N l z α μ lam a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es hR hG hN s10 n0 v1 ck l0 lI lR l4 ds w4 w0 mz zb z4 z1 front α0 μ0 lam0 hT hY P0 P1 P2 main A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solidPlane (W.map A) e1 e2 es hR hG hN s10 n0 v1 ck l0 lI lR l4 ds w4 w0 mz zb z4 z1 front α0 μ0 lam0 hT hY P0 P1 P2 main
 
 open ScalarTests StoppedWall in
-theorem bipyramidWithTwoViewsOfOneQuadrilateralOutlineIsLocallyRupert : BipyramidWithTwoViewsOfOneQuadrilateralOutlineIsLocallyRupert := by
+theorem bipyramidTwoViewsOfOneQuadOutlineLocally : BipyramidTwoViewsOfOneQuadOutlineLocally := by
   intro y U V a b m i d f J c k H s0 s1 R G N δ l t Z μ ν lam a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es hR hG hN s10 n0 v1 ck l0 lI lR l4 ds Jc hδ gu vv tb Z0 tZ y1 y4 y9 y6 ab μ0 ν0 lam0 lν hY P0 PX main main' A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solidPair (W.map A) e1 e2 es hR hG hN s10 n0 v1 ck l0 lI lR l4 ds Jc hδ gu vv tb Z0 tZ y1 y4 y9 y6 ab μ0 ν0 lam0 lν hY P0 PX main main'

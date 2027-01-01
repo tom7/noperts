@@ -2,18 +2,19 @@ module
 
 public import MinimalityExtra.OutlineOverASide
 public import MinimalityExtra.TripleOfOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Outlines of a bipyramid with one apex
 
 Proofs of the statements in the section `OutlineWithOneApex` of `MinimalityExtra`. The notation is that of `OneBalancedVertex` and `OutlineOverASide`.
 
-- `signs`: All turns of an outline have the same sign. `finish`: `TwoOutlinesWithOppositeTurnsAreLocallyRupert` for any outline and the quadrilateral around the vertex `0`.
+- `signs`: All turns of an outline have the same sign. `finish`: `TwoOutlinesWithOppositeTurnsLocally` for any outline and the quadrilateral around the vertex `0`.
 - `face_turn`, `face_turn'`: The turn of a path at a corner next to an apex is given by the sign of a face.
 - `crossing`, `middle`: The signs of the faces at the side `CD` follow from those at `BC` and `DE`, if `B` and `E` are on different sides of the line `PQ` on the screen.
 - `strict`: The outlines `0 1 2 5` and `0 1 2 3 5`, if no face is seen from the side. `core`: The same if some faces are seen from the side.
 - `explicit`: The views from `0` to `5` and from `1` to `6`.
-- `twoOutlinesWithACommonViewAreLocallyRupert`: One view and two outlines.
+- `twoOutlinesWithCommonViewLocally`: One view and two outlines.
 - `normalize_to`: As `normalize`, for any conclusion.
 -/
 
@@ -72,7 +73,7 @@ theorem finish {k : ℕ} {r : Fin (k + 3) → Fin 7} (hr : Function.Injective r)
     (c : ∀ i, 0 ≤ turn (k := 1) x ![4, 5, 1, 6] i v) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
   have inj : Function.Injective (![4, 5, 1, 6] : Fin 4 → Fin 7) := by decide
   have R := G
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 k 1 x r ![4, 5, 1, 6] v (-w) hr inj O (fun j => ?_) (neg_ne_zero.2 w0) ?_ L
+  refine twoOutlinesWithOppositeTurnsLocally 7 k 1 x r ![4, 5, 1, 6] v (-w) hr inj O (fun j => ?_) (neg_ne_zero.2 w0) ?_ L
   · change 0 ≤ turn x r j v * turn x r j (-w)
     rw [turn_neg]
     exact mul_nonneg_of_nonpos_of_nonpos ((signs hr O i).2 neg j).le (neg_nonpos.2 (tw j))
@@ -307,7 +308,7 @@ theorem explicit (F : Faces x U V) (G : Good x U V) (o : 0 ≤ br (x 5) (x 6) (x
 
 /-! ### One view and two outlines -/
 
-theorem _root_.MinimalityExtra.twoOutlinesWithACommonViewAreLocallyRupert : TwoOutlinesWithACommonViewAreLocallyRupert := by
+theorem _root_.MinimalityExtra.twoOutlinesWithCommonViewLocally : TwoOutlinesWithCommonViewLocally := by
   intro n k l x r r' u z hr hr' b b' h h' A ne
   by_contra hL
   have h1 := TripleOfOutlines.product_nonneg (z := z) hr A hL h
@@ -355,7 +356,7 @@ theorem quad_view (F : Faces x U V) (G : Good x U V) (O : HasOutline x z ![4, 5,
   rw [inner_neg_right] at this
   linarith
 
-/-- The hypotheses of `BipyramidWithAnOutlineWithOneApexIsLocallyRupert`. -/
+/-- The hypotheses of `BipyramidWithOutlineWithOneApexLocally`. -/
 structure Hyp (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (z v T : ℝ³) : Prop where
   O : HasOutline x z ![4, 5, 1, 6]
   z0 : ⟪U 0, z⟫ < 0
@@ -387,7 +388,7 @@ theorem Hyp.neg {T : ℝ³} (H : Hyp x U V z v T) : Hyp (fun i => -x i) (fun i =
   · rw [nn]; exact H.w3'
   · rw [inner_neg_neg, det3_neg, show -T - -x 0 = -(T - x 0) by module, det3_neg, neg_mul_neg]; exact H.t
 
-theorem _root_.MinimalityExtra.bipyramidWithAnOutlineWithOneApexIsLocallyRupert : BipyramidWithAnOutlineWithOneApexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithOutlineWithOneApexLocally : BipyramidWithOutlineWithOneApexLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 r b t z v O z0 v1 v4 v0' c T hT w3 w1' w3' h L
   refine normalize (H := fun x U V => ∃ z v T, Hyp x U V z v T) (fun s0 t0 ⟨z, v, T, H⟩ => ⟨z, v, T, H.scale s0 t0⟩) (fun ⟨z, v, T, H⟩ => ⟨-z, -v, -T, H.neg⟩)
     (fun {x U V} F G ⟨z, v, T, H⟩ L => ?_) ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ ⟨z, v, T, O, z0, v1, v4, v0', c, hT, w3, w1', w3', h⟩ L
@@ -406,7 +407,7 @@ theorem _root_.MinimalityExtra.bipyramidWithAnOutlineWithOneApexIsLocallyRupert 
   by_contra! k
   linarith [mul_pos_of_neg_of_neg n k]
 
-theorem _root_.MinimalityExtra.bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert : BipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyViewsFromNeighborsToApexesLocally : BipyViewsFromNeighborsToApexesLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o t h h1 h3 k4 k L
   refine normalize (H := fun x U V => 0 ≤ O x 1 0 * O x 1 4 ∧ (0 ≤ ⟪V 1, x 5 - x 0⟫ ∧ 0 ≤ ⟪V 3, x 5 - x 0⟫) ∧ 0 < ⟪U 4, x 6 - x 1⟫ ∧
       (0 < ⟪U 2, x 6 - x 1⟫ ∨ (⟪U 2, x 6 - x 1⟫ = 0 ∧ 0 ≤ ⟪U 2, x 6 - x 4⟫) ∨ det3 (x 2 - x 1) (x 3 - x 2) (x 6 - x 1) * det3 (x 2 - x 1) (x 3 - x 2) (x 5 - x 0) ≤ 0))
@@ -428,7 +429,7 @@ theorem _root_.MinimalityExtra.bipyramidWithViewsFromNeighborsToTheApexesIsLocal
 
 local macro "face" d:ident : tactic => `(tactic| (intro j; fin_cases j <;> simp [$d:ident, PiLp.inner_apply, Fin.sum_univ_three, -inner_self_eq_norm_sq_to_K] <;> norm_num))
 
-/-- The hypotheses of `BipyramidWithAnOutlineWithOneApexIsLocallyRupert` hold for this solid. -/
+/-- The hypotheses of `BipyramidWithOutlineWithOneApexLocally` hold for this solid. -/
 noncomputable def exA : Fin 7 → ℝ³ := ![!₂[2, 2, 0], !₂[2, -2, 0], !₂[0, -2, 0], !₂[-1, 0, 0], !₂[-1, 1, 0], !₂[0, 0, 2], !₂[0, 0, -1]]
 /-- The outer normals of `exA` at the apex `5`. -/
 noncomputable def exAU : Fin 5 → ℝ³ := ![!₂[1, 0, 1], !₂[0, -1, 1], !₂[-2, -1, 1], !₂[-2, 0, 1], !₂[-1, 3, 2]]
@@ -442,14 +443,14 @@ theorem exA_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (uni
   have F := exA_faces
   have K : Cell (exAU 4) (exAU 0) (exAU 1) (exAU 2) (exAU 3) (exAV 4) (exAV 0) (exAV 1) (exAV 2) (exAV 3) !₂[-4, -4, -1] := by
     constructor <;> simp [exAU, exAV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-  refine bipyramidWithAnOutlineWithOneApexIsLocallyRupert exA exAU exAV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 !₂[-4, -4, -1] !₂[-3, 3, -4] (outline_of (F.cen0 K)) K.b
+  refine bipyramidWithOutlineWithOneApexLocally exA exAU exAV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 !₂[-4, -4, -1] !₂[-3, 3, -4] (outline_of (F.cen0 K)) K.b
     ?_ ?_ ?_ (fun i => ?_) !₂[1, -1, 1] ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩ ?_ ?_ ?_ (.inr ?_) L
   on_goal 4 => fin_cases i
   on_goal 8 => ext i; fin_cases i
   all_goals simp [exA, exAU, exAV, det3, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
 
-/-- The hypotheses of `BipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert` hold for this solid, with the last of the three conditions. -/
+/-- The hypotheses of `BipyViewsFromNeighborsToApexesLocally` hold for this solid, with the last of the three conditions. -/
 noncomputable def exB : Fin 7 → ℝ³ := ![!₂[1, -1, 0], !₂[2, 2, -2], !₂[1, 2, -1], !₂[-1, 0, 0], !₂[-1, -1, 0], !₂[0, 0, 2], !₂[0, 0, -2]]
 /-- The outer normals of `exB` at the apex `5`. -/
 noncomputable def exBU : Fin 5 → ℝ³ := ![!₂[2, 0, 1], !₂[1, 1, 1], !₂[-4, 5, 2], !₂[-2, 0, 1], !₂[0, -2, 1]]
@@ -464,10 +465,10 @@ theorem exB_hidden : ⟪exBU 2, exB 6 - exB 1⟫ < 0 := by simp [exB, exBU, PiLp
 
 theorem exB_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exB i)) := by
   have F := exB_faces
-  refine bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert exB exBU exBV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ ?_ (.inr (.inr ?_)) L <;>
+  refine bipyViewsFromNeighborsToApexesLocally exB exBU exBV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ ?_ (.inr (.inr ?_)) L <;>
     simp [exB, exBU, exBV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
-/-- An example for `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`. -/
+/-- An example for `BipyramidApexEdgeAtNarrowVertexLocally`. -/
 noncomputable def exC : Fin 7 → ℝ³ := ![!₂[2, 0, 0], !₂[1, -2, 1], !₂[-1, -1, 0], !₂[-1, 1, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[0, 0, -1]]
 /-- The outer normals of `exC` at the apex `5`. -/
 noncomputable def exCU : Fin 5 → ℝ³ := ![!₂[2, 1, 4], !₂[-2, -1, 3], !₂[-1, 0, 1], !₂[0, 1, 1], !₂[1, 2, 2]]

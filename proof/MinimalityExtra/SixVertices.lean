@@ -1,6 +1,8 @@
 module
 
 public import MinimalityExtra.LargeCycle
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Six vertices first: the common point of three planes
@@ -572,11 +574,11 @@ theorem top_lt (hb : ∀ l, 1 ≤ b l) (hg : ∀ l, 0 < g l ∧ g l ≤ 1) (l : 
 
 /-! ## The statements -/
 
-theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert : ThreeLargeCoefficientsInACycleIsLocallyRupert := by
+theorem _root_.MinimalityExtra.threeLargeCoefficientsInCycleLocally : ThreeLargeCoefficientsInCycleLocally := by
   intro p q b c H π hp S hH large small
   exact (cycle_every (π := π) hp (shape_of S) hH (fun l => by have := large l; rw [coef]; linarith) (fun l => by have := small l; rw [coef]; linarith)).self
 
-theorem _root_.MinimalityExtra.sixVerticesWithThreeLargeCoefficientsAreLocallyRupert : SixVerticesWithThreeLargeCoefficientsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.sixVerticesThreeLargeCoefficientsLocally : SixVerticesThreeLargeCoefficientsLocally := by
   intro P b g V hP hb hg A h1 h2 h3
   obtain ⟨c, c0, cs, h⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
   have b0 : ∀ l, 0 < b l := fun l => one_pos.trans_le (hb l)
@@ -597,7 +599,7 @@ theorem _root_.MinimalityExtra.tipsOfSixVertices : TipsOfSixVertices := by
   have hg := fun l => (h l).2
   exact ⟨fun ⟨q, n, d, hI, hA, F⟩ => (tips (sum_of_closed hb hg hcl) hI hA (shape_of F)).1, fun ⟨c0, cs⟩ => ⟨_, _, c, independent hP cs.ne, tipRows_vec cs.ne, faces hb hg hcl c0 cs⟩⟩
 
-theorem _root_.MinimalityExtra.anglesAtTheCommonPointOfThreePlanesAreAcute : AnglesAtTheCommonPointOfThreePlanesAreAcute := by
+theorem _root_.MinimalityExtra.anglesAtCommonPointOfThreePlanesAreAcute : AnglesAtCommonPointOfThreePlanesAreAcute := by
   intro P b g V hP h hcl small A h1 h2 h3 hN l m hlm
   obtain ⟨c, c0, cs, hc⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
   have F := faces (fun l => (h l).1) (fun l => (h l).2) hcl c0 cs
@@ -610,14 +612,14 @@ theorem _root_.MinimalityExtra.anglesAtTheCommonPointOfThreePlanesAreAcute : Ang
 
 /-! ## Examples -/
 
-/-- An example for `threeLargeCoefficientsInACycleIsLocallyRupert`: all lengths and all angles. -/
+/-- An example for `threeLargeCoefficientsInCycleLocally`: all lengths and all angles. -/
 theorem threeRows_all (hp : LinearIndependent ℝ p) : IsLocallyRupert (tipAndTwoTriangles p threeRows) := by
-  refine threeLargeCoefficientsInACycleIsLocallyRupert p threeRows _ _ _ 1 hp threeRows_faces threeRows_top (fun l => ?_) (fun l => ?_) <;> fin_cases l <;> norm_num [threeRows, Fin.sum_univ_three]
+  refine threeLargeCoefficientsInCycleLocally p threeRows _ _ _ 1 hp threeRows_faces threeRows_top (fun l => ?_) (fun l => ?_) <;> fin_cases l <;> norm_num [threeRows, Fin.sum_univ_three]
 
-/-- An example for `sixVerticesWithThreeLargeCoefficientsAreLocallyRupert`: six vertices and two tips, for all lengths and all angles. -/
+/-- An example for `sixVerticesThreeLargeCoefficientsLocally`: six vertices and two tips, for all lengths and all angles. -/
 theorem halfRows_all (hP : LinearIndependent ℝ P) :
     IsLocallyRupert (univ.image P ∪ univ.image (fun l => (1 : ℝ) • P (l + 1) + (1 / 2 : ℝ) • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l, ∑ l, (![1 / 2, 1 / 4, 1 / 5] : Fin 3 → ℝ) l • P l}) := by
-  refine sixVerticesWithThreeLargeCoefficientsAreLocallyRupert P (fun _ => 1) (fun _ => 1 / 2) _ hP (fun _ => le_rfl) (fun _ => by norm_num) (fun l => ?_) (fun l => ?_) fun v hv => ?_
+  refine sixVerticesThreeLargeCoefficientsLocally P (fun _ => 1) (fun _ => 1 / 2) _ hP (fun _ => le_rfl) (fun _ => by norm_num) (fun l => ?_) (fun l => ?_) fun v hv => ?_
   · exact mem_union_left _ (mem_union_left _ (mem_image_of_mem _ (mem_univ l)))
   · exact mem_union_left _ (mem_union_right _ (mem_image_of_mem (fun l => (1 : ℝ) • P (l + 1) + (1 / 2 : ℝ) • P (l + 2)) (mem_univ l)))
   · simp only [mem_union, mem_image, mem_univ, true_and, mem_insert, mem_singleton] at hv
@@ -627,11 +629,11 @@ theorem halfRows_all (hP : LinearIndependent ℝ P) :
     · exact .inr ⟨fun _ => 1 / 4, fun _ => by norm_num, by norm_num [Fin.sum_univ_three], rfl⟩
     · exact .inr ⟨_, fun l => by fin_cases l <;> norm_num, by norm_num [Fin.sum_univ_three], rfl⟩
 
-/-- An example for `anglesAtTheCommonPointOfThreePlanesAreAcute`: three perpendicular vectors of any lengths, and one tip. -/
+/-- An example for `anglesAtCommonPointOfThreePlanesAreAcute`: three perpendicular vectors of any lengths, and one tip. -/
 theorem rightRows_all (hP : LinearIndependent ℝ P) (hr : ∀ l m, l ≠ m → ⟪P l, P m⟫ = 0) :
     IsLocallyRupert (univ.image P ∪ univ.image (fun l => (3 / 4 : ℝ) • P (l + 1) + (3 / 4 : ℝ) • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
   by_contra hN
-  have k := anglesAtTheCommonPointOfThreePlanesAreAcute P (fun _ => 3 / 4) (fun _ => 3 / 4) _ hP (fun _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num) (fun l => ?_) (fun l => ?_) (fun v hv => ?_) hN 0 1 (by decide)
+  have k := anglesAtCommonPointOfThreePlanesAreAcute P (fun _ => 3 / 4) (fun _ => 3 / 4) _ hP (fun _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num) (fun l => ?_) (fun l => ?_) (fun v hv => ?_) hN 0 1 (by decide)
   · rw [hr 0 1 (by decide)] at k; exact lt_irrefl _ k.1
   · exact mem_union_left _ (mem_union_left _ (mem_image_of_mem _ (mem_univ l)))
   · exact mem_union_left _ (mem_union_right _ (mem_image_of_mem (fun l => (3 / 4 : ℝ) • P (l + 1) + (3 / 4 : ℝ) • P (l + 2)) (mem_univ l)))

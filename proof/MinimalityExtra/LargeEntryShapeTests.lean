@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.LargeEntryRowsToMinusASquare
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A tip and two triangles: one entry of at least one, two tests by the signed volume
@@ -1120,7 +1121,7 @@ theorem frac {ci cj ck s K : ℝ} (hc : ci + cj + ck < 1) (cj0 : 0 < cj) (hK : (
 
 /-! ## The statements, for every numbering -/
 
-theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForPositiveVolume : LocallyRupertForOneLargeEntryByTheTestForPositiveVolume := by
+theorem _root_.MinimalityExtra.locallyOneLargeEntryPositiveVolume : LocallyOneLargeEntryPositiveVolume := by
   intro p q b c H hp hS hh hc i j k hij hjk hik e h01 h02 h10 h12 h20 h21 w l κ lam wl test
   have S := shape_of hS
   have hc3 : c i + c j + c k < 1 := by
@@ -1149,7 +1150,7 @@ theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForPositive
       _ ≤ _ := h'
       _ = _ := kk
   exact C.testP hN wl lam0.le lc lk lm test
-theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryWithVolumeZero : LocallyRupertForOneLargeEntryWithVolumeZero := by
+theorem _root_.MinimalityExtra.locallyForOneLargeEntryWithVolumeZero : LocallyForOneLargeEntryWithVolumeZero := by
   intro p q b c H hp hS hh hc i j k hij hjk hik e h01 h02 h10 h12 h20 h21 w l wl
   obtain ⟨κ, hκ⟩ : ∃ κ, κ = (1 - e j i) / e j k := ⟨_, rfl⟩
   obtain ⟨lam, hlam⟩ : ∃ lam, lam = min (c j / (1 - c i - c k)) (min (κ / l) ((e i j * e k i + e j i * e k j - e i j * e j i) / (e k i * e j k + e i k * e j i - e i k * e k i))) := ⟨_, rfl⟩
@@ -1185,7 +1186,7 @@ theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryWithVolumeZero : Loc
   rw [← wl, sub_self, zero_div, mul_zero]
   refine mul_pos (mul_pos lam0 w0) (sub_pos.2 ?_)
   rw [lt_div_iff₀ (wl ▸ l0)]; linarith
-theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForNegativeVolume : LocallyRupertForOneLargeEntryByTheTestForNegativeVolume := by
+theorem _root_.MinimalityExtra.locallyOneLargeEntryNegativeVolume : LocallyOneLargeEntryNegativeVolume := by
   intro p q b c H hp hS hh hc i j k hij hjk hik e h01 h02 h10 h12 h20 h21 w l κ lam α v ρ σ θ M N A B C' P lw test
   have S := shape_of hS
   have hc3 : c i + c j + c k < 1 := by
@@ -1226,7 +1227,7 @@ theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForNegative
     ((min_le_right _ _).trans (min_le_left _ _)) ((le_div_iff₀ w0).1 ((min_le_right _ _).trans (min_le_right _ _)))
     θ0.le ((min_le_right _ _).trans (min_le_left _ _)) θc ((le_div_iff₀ κ0).1 ((min_le_right _ _).trans (min_le_right _ _)))
     lam0.le lc lk lm rfl rfl rfl rfl rfl rfl rfl test
-theorem _root_.MinimalityExtra.locallyRupertForOneLargeEntryWithAFarVertex : LocallyRupertForOneLargeEntryWithAFarVertex := by
+theorem _root_.MinimalityExtra.locallyForOneLargeEntryWithFarVertex : LocallyForOneLargeEntryWithFarVertex := by
   intro p q b c H hp hS hh hc i j k hij hjk hik e h01 h02 h10 h12 h20 h21 w l q1 far lw
   have S := shape_of hS
   have hc3 : c i + c j + c k < 1 := by
@@ -1274,7 +1275,7 @@ example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (
     faces (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> rfl)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> norm_num)
-  refine MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForPositiveVolume p _ _ _ ![385/409, 185/409, 115/409] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.locallyOneLargeEntryPositiveVolume p _ _ _ ![385/409, 185/409, 115/409] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
   all_goals norm_num [Fin.sum_univ_three, min_def, max_def]
 
@@ -1284,7 +1285,7 @@ example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (
     faces (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> rfl)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> norm_num)
-  refine MinimalityExtra.locallyRupertForOneLargeEntryWithVolumeZero p _ _ _ ![1087/1147, 767/1147, 187/1147] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.locallyForOneLargeEntryWithVolumeZero p _ _ _ ![1087/1147, 767/1147, 187/1147] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
   all_goals norm_num [Fin.sum_univ_three, min_def, max_def]
 
@@ -1294,7 +1295,7 @@ example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (
     faces (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> rfl)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> norm_num)
-  refine MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForNegativeVolume p _ _ _ ![108/161, 48/161, 158/161] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.locallyOneLargeEntryNegativeVolume p _ _ _ ![108/161, 48/161, 158/161] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
   case refine_10 =>
     refine .inl ?_
@@ -1307,7 +1308,7 @@ example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (
     faces (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> rfl)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> norm_num)
-  refine MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForNegativeVolume p _ _ _ ![901/1133, 181/1133, 1041/1133] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.locallyOneLargeEntryNegativeVolume p _ _ _ ![901/1133, 181/1133, 1041/1133] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
   case refine_10 =>
     refine .inr (.inl ?_)
@@ -1320,7 +1321,7 @@ example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (
     faces (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> rfl)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> norm_num)
-  refine MinimalityExtra.locallyRupertForOneLargeEntryByTheTestForNegativeVolume p _ _ _ ![573/877, 433/877, 413/877] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.locallyOneLargeEntryNegativeVolume p _ _ _ ![573/877, 433/877, 413/877] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
   case refine_10 =>
     refine .inr (.inr ?_)
@@ -1333,7 +1334,7 @@ example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (
     faces (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> rfl)
       (by intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num) (by intro i; fin_cases i <;> norm_num)
-  refine MinimalityExtra.locallyRupertForOneLargeEntryWithAFarVertex p _ _ _ ![109/251, 89/251, 89/251] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.locallyForOneLargeEntryWithFarVertex p _ _ _ ![109/251, 89/251, 89/251] hp S ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
   all_goals norm_num [Fin.sum_univ_three, min_def, max_def]
 

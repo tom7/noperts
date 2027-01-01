@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.BipyramidShortEdge
 public import MinimalityExtra.ApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon: a sharper test from the short edge
@@ -12,8 +13,8 @@ The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the v
 - `row_of_visible`: the row from the view along `23`, if the faces `046` and `045` are both not hidden.
 - `sharp_count`: the computation with the heights and the three rows.
 - `sharp_isLocallyRupert`: the theorem for one solid.
-- `bipyramidWithASharperShortEdgeTestIsLocallyRupert`: the theorem for every linear image.
-- `of_shortEdge_test`: the second test of `BipyramidWithAShortEdgeTestIsLocallyRupert` is a special case.
+- `bipyramidWithSharperShortEdgeTestLocally`: the theorem for every linear image.
+- `of_shortEdge_test`: the second test of `BipyramidWithShortEdgeTestLocally` is a special case.
 - `sharpEx_isLocallyRupert`, `sharpEx2_isLocallyRupert`: two solids that satisfy all hypotheses.
 -/
 
@@ -308,14 +309,14 @@ theorem sharp_isLocallyRupert (W : Core x U V a b m i d f J c k s1 R) (s10 : 0 <
 
 end ShortEdge
 
-theorem bipyramidWithASharperShortEdgeTestIsLocallyRupert : BipyramidWithASharperShortEdgeTestIsLocallyRupert := by
+theorem bipyramidWithSharperShortEdgeTestLocally : BipyramidWithSharperShortEdgeTestLocally := by
   intro x U V a b m i d f J c k s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es s10 n0 K hR last side test A
   have Wr : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact ShortEdge.sharp_isLocallyRupert (x := fun j => A (x j)) (U := fun j => LinearMap.adjoint (A.symm : ℝ³ →ₗ[ℝ] ℝ³) (U j))
     (V := fun j => LinearMap.adjoint (A.symm : ℝ³ →ₗ[ℝ] ℝ³) (V j)) { toRing := Wr.map A, es := es, K := K, hR := hR, last := last } s10 n0 side test
 
-/-- With `1 < b`, `1 ≤ J + c` and `J m < k`, the inequalities of the second test of `BipyramidWithAShortEdgeTestIsLocallyRupert` imply those of
-`BipyramidWithASharperShortEdgeTestIsLocallyRupert`. -/
+/-- With `1 < b`, `1 ≤ J + c` and `J m < k`, the inequalities of the second test of `BipyramidWithShortEdgeTestLocally` imply those of
+`BipyramidWithSharperShortEdgeTestLocally`. -/
 theorem of_shortEdge_test {b m i d J c k s1 H s0 f : ℝ} (b1 : 1 < b) (Jc : 1 ≤ J + c) (km : J * m < k) (J0 : 0 < J) (m0 : 0 < m) (i1 : i < 1) (d0 : 0
   < d)
     (n0 : b * s1 < m) (test : d * (m - b * s1) * (1 - i + d) < b ^ 2 * s1 * (1 - i) ^ 2) (e1 : J * H + c * s0 + k = 1) (e2 : i * H - d * s0 + f = 1)
@@ -363,7 +364,7 @@ theorem sharp_normal {x : Fin 7 → ℝ³} {t : Finset (Fin 7)} {n : ℝ³} {v :
 theorem sharpEx_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A
     (sharpX (905238499/17179869184) (225911167/4294967296) (69396749/2097152) (695780263/536870912) (128239699/8589934592)
       (70369633223425/70368744177664) (669090159/35184372088832) (612361755/34359738368) (279861047667/274877906944) j)) := by
-  refine bipyramidWithASharperShortEdgeTestIsLocallyRupert
+  refine bipyramidWithSharperShortEdgeTestLocally
     (sharpX (905238499/17179869184) (225911167/4294967296) (69396749/2097152) (695780263/536870912) (128239699/8589934592)
       (70369633223425/70368744177664) (669090159/35184372088832) (612361755/34359738368) (279861047667/274877906944))
     (sharpU (905238499/17179869184) (69396749/2097152) (695780263/536870912) (70369633223425/70368744177664) (669090159/35184372088832)
@@ -416,11 +417,11 @@ theorem sharpEx_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert 
     ext l
     fin_cases l <;> norm_num [sharpX]
 
-/-- The second example: `b < 0.07` and `J + c < 1`, and both faces are not hidden. `BipyramidWithAShortEdgeTestIsLocallyRupert` does not apply. -/
+/-- The second example: `b < 0.07` and `J + c < 1`, and both faces are not hidden. `BipyramidWithShortEdgeTestLocally` does not apply. -/
 theorem sharpEx2_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A
     (sharpX (46480883/67108864) (624895949/1073741824) (147300931/2147483648) (72127231/268435456) (8385699/268435456)
       (562951013788643/562949953421312) (915790493/2147483648) (1054183561/34359738368) (290110890094343/281474976710656) j)) := by
-  refine bipyramidWithASharperShortEdgeTestIsLocallyRupert
+  refine bipyramidWithSharperShortEdgeTestLocally
     (sharpX (46480883/67108864) (624895949/1073741824) (147300931/2147483648) (72127231/268435456) (8385699/268435456)
       (562951013788643/562949953421312) (915790493/2147483648) (1054183561/34359738368) (290110890094343/281474976710656))
     (sharpU (46480883/67108864) (147300931/2147483648) (72127231/268435456) (562951013788643/562949953421312) (915790493/2147483648)

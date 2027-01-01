@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoRowStarTip
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # Six vertices and a tip: two views with no lengths or angles
@@ -15,7 +16,7 @@ Each theorem uses two views and `locallyRupert_of_two_rows`. A view is given by 
 * In `views_J` and `star_J` the first vector is `J`, with the outline `I`, `J`, `K`, `Y`. The second one is on or near the common line of the
   faces `IYZ` and `JXZ`, with the outline `I`, `Z`, `J`, `T`.
 
-The main consequence is `SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert`, the case of `views_minusK`.
+The main consequence is `SixTipLargeCoefficientAndTwoViewsLocally`, the case of `views_minusK`.
 
 At the end: `two_views_tilt`, where both views are tilted, and `second_IZXK`, a second view which `TwoRowSameRow.lean` and
 `TwoRowChain.lean` share.
@@ -991,8 +992,8 @@ namespace MinimalityExtra
 
 open TiePair TwoRowStar
 
-theorem sixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert :
-    SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert := by
+theorem sixTipLargeCoefficientAndTwoViewsLocally :
+    SixTipLargeCoefficientAndTwoViewsLocally := by
   intro P a u b v p q c₁ c₂ c₃ r t hP u0 b0 v0 p0 q0 c10 c20 c30 csum pq bv ha hb IYZ KXY r0 t0 eIY eYK h1 h2 h3 h4 RS
   have e : ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2] =
       fun i => pt ⟨a, b, u, v, p, q, c₁, c₂, c₃⟩ P i := by

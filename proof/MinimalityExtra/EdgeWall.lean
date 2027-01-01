@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TricappedSideTurn
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A view along an edge between two opposite vertices
@@ -10,8 +11,8 @@ The solid has the type of the Septopert: the tip `6` with the neighbors `0`, `1`
 - `orient`: all ten faces have the same sense of rotation.
 - `near4`: a small tilt that hides `0` behind `4`. The outline is `4, 5, 1, 6, 2` or `4, 5, 1, 2`.
 - `near0`: a small tilt that hides `4` behind `0`. The outline is `3, 2, 0, 5`.
-- `oppositeEdgesAtAnAcuteAngleAreLocallyRupert`: the theorem for solids without symmetry.
-- `everyTipBeyondTheEdgeWallIsLocallyRupert`: six vertices in a symmetric position, and any tip over them.
+- `oppositeEdgesAtAcuteAngleLocally`: the theorem for solids without symmetry.
+- `everyTipBeyondTheEdgeWallLocally`: six vertices in a symmetric position, and any tip over them.
 -/
 
 @[expose] public section
@@ -143,7 +144,7 @@ theorem Faces.near0 (H : Faces x n126 n026 n016 n123 n024 n015 n045 n135 n234 n3
 
 end
 
-theorem _root_.MinimalityExtra.oppositeEdgesAtAnAcuteAngleAreLocallyRupert : OppositeEdgesAtAnAcuteAngleAreLocallyRupert := by
+theorem _root_.MinimalityExtra.oppositeEdgesAtAcuteAngleLocally : OppositeEdgesAtAcuteAngleLocally := by
   intro x m₁ m₂ m₃ h h1 h2 h3 h51 h45 v1 v2 v3
   simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq] at h
   obtain ⟨⟨_, a1⟩, ⟨_, a2⟩, ⟨_, a3⟩, ⟨_, a4⟩, ⟨_, a5⟩, ⟨_, a6⟩, _, a7⟩ := h
@@ -251,7 +252,7 @@ theorem pts_isLocallyRupert (hd : 0 < d) (hdx : d < x) (hE : x + d < x ^ 2 + 2 *
 
 end
 
-theorem _root_.MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert : EveryTipBeyondTheEdgeWallIsLocallyRupert := by
+theorem _root_.MinimalityExtra.everyTipBeyondTheEdgeWallLocally : EveryTipBeyondTheEdgeWallLocally := by
   intro d x T hd hdx hE hT hs
   convert pts_isLocallyRupert hd hdx hE (hT 0) (hT 1) (hT 2) hs using 1
   have e : T = !₂[T 0, T 1, T 2] := by ext l; fin_cases l <;> rfl
@@ -268,7 +269,7 @@ noncomputable def ex : Fin 7 → ℝ³ :=
 local macro "face" : tactic => `(tactic| (intro j; fin_cases j <;> simp [ex, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num))
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
-  refine oppositeEdgesAtAnAcuteAngleAreLocallyRupert ex !₂[305, 2849, 353] !₂[-2973, -169, -284] !₂[-6297, 3286, 2932] ?_ (outer_of 280919 ?_) (outer_of (-20671) ?_) (outer_of 327459 ?_) ?_ ?_ ?_ ?_ ?_
+  refine oppositeEdgesAtAcuteAngleLocally ex !₂[305, 2849, 353] !₂[-2973, -169, -284] !₂[-6297, 3286, 2932] ?_ (outer_of 280919 ?_) (outer_of (-20671) ?_) (outer_of 327459 ?_) ?_ ?_ ?_ ?_ ?_
   · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
     refine ⟨⟨!₂[-73, -2981, -100], outer_of (-16043) ?_⟩, ⟨!₂[-843, -327, -8732], outer_of (-67817) ?_⟩, ⟨!₂[2713, -7384, 2591], outer_of 243966 ?_⟩, ⟨!₂[1271, 1533, -3301], outer_of 138301 ?_⟩,
       ⟨!₂[2168, 328, 301], outer_of 217182 ?_⟩, ⟨!₂[891, 1162, 6337], outer_of 652362 ?_⟩, !₂[3018, 2965, 3017], outer_of 595994 ?_⟩ <;> face

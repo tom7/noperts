@@ -4,6 +4,7 @@ public import MinimalityExtra.OneWrongSignCapSplit
 public import MinimalityExtra.DirectedCorners
 public import MinimalityExtra.ShearInThePentagon
 public import MinimalityExtra.BelowRightAngles
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two wrong signs for the type of the Septopert
@@ -16,7 +17,7 @@ normal of the face `x i`, `x (3 + j)`, `x (3 + k)` with `⟪G i, p i⟫ = 1`. Wr
 - `second_corners`: `⟪X - Y, X - K⟫ + ⟪Y - X, Y - K⟫ = ‖X - Y‖²`.
 
 The end of the file proves the three statements `OneOfTwoFacesIsSeenAlongItsChord`, `LocallyRupertForThreeHeightsAlongAChord` and
-`LocallyRupertForTwoWrongSignsAndTwoRisingChords`.
+`LocallyTwoSignsAndTwoRisingChords`.
 -/
 
 @[expose] public section
@@ -184,7 +185,7 @@ theorem first_shear_case (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.un
     | exact (real_inner_comm _ _).trans_le h1
     | exact (real_inner_comm _ _).trans_le h2
     | exact (real_inner_comm _ _).trans_le h3
-  have view := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun i => ∑ j, q i j - 1) (fun i => q i i / (∑ j, q i j - 1)) (nine_of_ten S.faces) S.coord
+  have view := viewThroughTwoPiercingPointsBelowOne x q (fun i => ∑ j, q i j - 1) (fun i => q i i / (∑ j, q i j - 1)) (nine_of_ten S.faces) S.coord
     (fun _ => rfl) (fun _ => rfl) S.below hN j i k hij.symm hik hjk _ rfl
   have eR : ∀ a, ∑ m, q a m - 1 = q a i + q a j + q a k - 1 := fun a => by rw [sum_three' _ hij hjk hik]
   have Ri := N.height i
@@ -311,7 +312,7 @@ theorem locallyRupertForThreeHeightsAlongAChord : LocallyRupertForThreeHeightsAl
   have d3 : Q x j - P x k = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k := by unfold Q P; exact sub_sub_sub_cancel_right _ _ _
   exact first_shear_case S hN hij hjk hik kj' (by rw [d1, d2]; exact s) (by rw [d1, d3]; exact C)
 
-theorem locallyRupertForTwoWrongSignsAndTwoRisingChords : LocallyRupertForTwoWrongSignsAndTwoRisingChords := by
+theorem locallyTwoSignsAndTwoRisingChords : LocallyTwoSignsAndTwoRisingChords := by
   intro x q hF hq below i j k hij hjk hik g h hg hh gk hk r1 r2
   by_contra hN
   obtain ⟨G, S, e1, e2⟩ := exists_normals hF hq below i j hij hg hh

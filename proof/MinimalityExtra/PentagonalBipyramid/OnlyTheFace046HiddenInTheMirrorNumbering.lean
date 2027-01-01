@@ -262,7 +262,7 @@ theorem mirror (R : N.Ring x U V) (L : N.Label) (F : Facts N) (X : 0 ≤ (1 - N.
 theorem side (R : N.Ring x U V) {a b m i d f J c k : ℝ} (M : Mirror N (fun j => x (![3, 2, 1, 0, 4, 6, 5] j)) a b m i d f J c k)
     (u : (1 - i) * m < f * (a - 1)) (S0 : 0 < N.J + N.c + N.k - 1) : Loc x := by
   have hσ : Function.Injective (![3, 2, 1, 0, 4, 6, 5] : Fin 7 → Fin 7) := by decide
-  refine Loc.of_comp hσ (bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert _ a b m i d f J c k M.hm M.hA M.hB ?_
+  refine Loc.of_comp hσ (bipyramidQuadrilateralAtRingEdgeLocally _ a b m i d f J c k M.hm M.hA M.hB ?_
     M.a0 M.m0 M.J0 M.k0 M.i0 M.i1 M.d0 M.e.le M.s1p M.s0p u M.v)
   change det3 (x 6 - x 0) (x 4 - x 0) (x 5 - x 0) ≠ 0
   have s6 : ∀ j, x j - x 0 = (x j - x 3) - (x 0 - x 3) := fun j => (sub_sub_sub_cancel_right _ _ _).symm
@@ -276,7 +276,7 @@ theorem side (R : N.Ring x U V) {a b m i d f J c k : ℝ} (M : Mirror N (fun j =
 theorem labels (R : N.Ring x U V) (L : N.Label) {a b m i d f J c k s1 : ℝ} (M : Mirror N (fun j => x (![3, 2, 1, 0, 4, 6, 5] j)) a b m i d f J c k)
     (u : N.f * (N.a - 1) ≤ (1 - N.i) * N.m) (v : 1 - N.f ≤ N.i * (N.a - N.m)) (e : 1 + N.d < N.i + N.f) (iJ : i < J)
     (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (s0 : 0 < s1) (mb : b * s1 < m) (u' : (a - 1) * f ≤ (1 - i) * m) : Loc x :=
-  bipyramidWithTwoMirrorLabelsIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 a b m i d f J c k s1
+  bipyramidWithTwoMirrorLabelsLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 a b m i d f J c k s1
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4
     ⟨R.hm, R.hA, R.hB, L.c0, L.d0, L.iJ, L.J1, L.es, L.s10, L.mb, by linarith, by linarith, by linarith⟩
     ⟨M.hm, M.hA, M.hB, M.c0, M.d0, iJ, M.J1, es, s0, mb, u', by linarith [M.v], by linarith [M.e]⟩

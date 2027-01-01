@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexWithOneFaceHidden
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 @[expose] public section
 
@@ -484,7 +485,7 @@ theorem apexEdge_swapped (R : N.Ring x U V) (L : N.Label) (A3 : N.c * (N.a - 1 -
     exact pos_of_mul_pos_right key L.k0.le
   let σ : Fin 7 → Fin 7 := ![0, 1, 2, 3, 4, 6, 5]
   refine Loc.of_comp (σ := σ) (by decide) ?_
-  refine bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun j => x (σ j)) ![V 0, V 1, V 2, V 3, V 4] ![U 0, U 1, U 2, U 3, U 4]
+  refine bipyramidApexEdgeAtNarrowVertexLocally (fun j => x (σ j)) ![V 0, V 1, V 2, V 3, V 4] ![U 0, U 1, U 2, U 3, U 4]
     (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide))
     (rename R.a4 σ (by decide)) ?_ h235 h045
   change 0 ≤ det3 (x 6 - x 0) (x 5 - x 0) (x 1 - x 0) * det3 (x 6 - x 0) (x 5 - x 0) (x 2 - x 0)
@@ -544,7 +545,7 @@ theorem apexEdge_turned (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) �
     exact pos_of_mul_pos_right key L.a0.le
   let σ : Fin 7 → Fin 7 := ![1, 2, 3, 4, 0, 6, 5]
   refine Loc.of_comp (σ := σ) (by decide) ?_
-  refine bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun j => x (σ j)) ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
+  refine bipyramidApexEdgeAtNarrowVertexLocally (fun j => x (σ j)) ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
     (rename R.b1 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a3 σ (by decide))
     (rename R.a0 σ (by decide)) ?_ h345 h015
   change 0 ≤ det3 (x 6 - x 1) (x 5 - x 1) (x 2 - x 1) * det3 (x 6 - x 1) (x 5 - x 1) (x 3 - x 1)
@@ -647,7 +648,7 @@ theorem sideAcross_turned (R : N.Ring x U V) (L : N.Label) (A3 : N.c * (N.a - 1 
     linarith
   let σ : Fin 7 → Fin 7 := ![2, 3, 4, 0, 1, 5, 6]
   refine Loc.of_comp (σ := σ) (by decide) ?_
-  refine bipyramidWithASideAcrossAPlaneIsLocallyRupert (fun j => x (σ j)) ![U 2, U 3, U 4, U 0, U 1] ![V 2, V 3, V 4, V 0, V 1]
+  refine bipyramidWithSideAcrossPlaneLocally (fun j => x (σ j)) ![U 2, U 3, U 4, U 0, U 1] ![V 2, V 3, V 4, V 0, V 1]
     (rename R.a2 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide))
     (rename R.b2 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide))
     h235 h236 h125 h126 ?_
@@ -799,7 +800,7 @@ theorem low_center (R : N.Ring x U V) (L : N.Label) (c4 : Center x 4)
         have h13 := mul_le_mul_of_nonneg_left L.J1.le L.m0.le
         have h14 := mul_le_mul_of_nonneg_left mb J0.le
         linarith [show N.k < 1 - N.J by linarith, show 1 - N.J < 1 - N.i by linarith [L.iJ]]
-      exact MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0
+      exact MinimalityExtra.bipyramidWithApexOnFarSideOfFaceLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0
         R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.k0 L.i0 L.iJ L.J1 L.di L.L0 L.e1 L.e2 H0.le z0.le (by linarith) km am low Jk
         (by linarith)
 

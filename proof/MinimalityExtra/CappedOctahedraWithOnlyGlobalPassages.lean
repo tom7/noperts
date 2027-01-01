@@ -13,8 +13,8 @@ The solid is `sept`, the seven points of `Strict7SeptIsRupert`.
 * `IsSimilarToAThreefoldSolid.equilateral`: A solid of the family with seven vertices contains an equilateral triangle. `sept`, and all
   points near it, do not contain one (`eventually_no_equilateral`).
 * `eventually_faces`: The points near `sept` have its faces.
-* `cappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily`: With `strict7SeptHasOnlyGlobalPassages`, this gives the theorem.
-* `notEveryCappedOctahedronIsLocallyRupertOrThreefold`: The consequence.
+* `onlyGlobalCappedOctahedraNotThreefold`: With `strict7SeptHasOnlyGlobalPassages`, this gives the theorem.
+* `notAllCappedLocallyOrThreefold`: The consequence.
 -/
 
 @[expose] public section
@@ -149,12 +149,12 @@ theorem near : ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i 
 
 end OnlyGlobalCapped
 
-theorem cappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily : CappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily :=
+theorem onlyGlobalCappedOctahedraNotThreefold : OnlyGlobalCappedOctahedraNotThreefold :=
   OnlyGlobalCapped.near
 
-theorem notEveryCappedOctahedronIsLocallyRupertOrThreefold : NotEveryCappedOctahedronIsLocallyRupertOrThreefold := by
+theorem notAllCappedLocallyOrThreefold : NotAllCappedLocallyOrThreefold := by
   intro h
-  obtain ⟨ε, hε, k⟩ := cappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily
+  obtain ⟨ε, hε, k⟩ := onlyGlobalCappedOctahedraNotThreefold
   obtain ⟨h1, h2, -, h4⟩ := k _ fun i => by rw [sub_self, norm_zero]; exact hε
   exact (h _ h1).elim h4 h2
 

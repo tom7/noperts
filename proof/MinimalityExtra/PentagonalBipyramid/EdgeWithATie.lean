@@ -5,7 +5,7 @@ public import MinimalityExtra.TwoOutlinesAtAnEdge
 /-!
 # The outlines at the apex edge `35`, with `m ≤ b`
 
-`atEdge35` is `bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert` with `m ≤ b` for `m < b`. The price is that `b (1 - J - k) < c m` is strict.
+`atEdge35` is `bipyramidOutlineNextToApexEdge35Locally` with `m ≤ b` for `m < b`. The price is that `b (1 - J - k) < c m` is strict.
 The views next to `w = m (x 6 - x 3) - b (x 4 - x 3)`
 are turned toward `3 - 4` first, and only then toward `5 - 3`: If `m = b`, then `w` is the direction of the edge `46`, and `4` has to be hidden.
 -/

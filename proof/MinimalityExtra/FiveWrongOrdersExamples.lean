@@ -5,8 +5,8 @@ public import MinimalityExtra.FiveWrongOrders
 /-!
 # Examples of bipyramids with a view at a vertex or with more outlines
 
-- `exA`: An example for `BipyramidWithTwoNeighboringOutlinesIsLocallyRupert`. The first of the two views at `2` and `4` exists (`exA_out`), so `BipyramidWithWrongOrdersIsLocallyRupert` does not apply.
-- `exC`: An example for `BipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert`.
+- `exA`: An example for `BipyramidTwoNeighboringOutlinesLocally`. The first of the two views at `2` and `4` exists (`exA_out`), so `BipyramidWithWrongOrdersLocally` does not apply.
+- `exC`: An example for `BipyramidOutlineAndTwoMissingOnesLocally`.
 - `exD`: The view of `label_sign` without the wrong order. The sign of the face is not the one in `label_sign`.
 -/
 
@@ -78,7 +78,7 @@ theorem exA_outline_1 : ∃ u, HasOutline exA u ![0, 5, 2, 6] := by
   constructor <;> simp [exAU, exAV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
 theorem exA_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (exA i)) := by
-  refine bipyramidWithTwoNeighboringOutlinesIsLocallyRupert exA exAU exAV exAU_normal exAV_normal (fun k => ⟨exA_five.o1 k, exA_five.o4 k⟩) exA_outline_0 exA_outline_1 (none_2 exA_five ?_) (none_3 exA_five ?_) (none_4 exA_five ?_)
+  refine bipyramidTwoNeighboringOutlinesLocally exA exAU exAV exAU_normal exAV_normal (fun k => ⟨exA_five.o1 k, exA_five.o4 k⟩) exA_outline_0 exA_outline_1 (none_2 exA_five ?_) (none_3 exA_five ?_) (none_4 exA_five ?_)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ A
   · rintro w ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ h9 h10
     simp [exAU, exAV, PiLp.inner_apply, Fin.sum_univ_three] at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
@@ -147,7 +147,7 @@ theorem exC_outline_1 : ∃ u, HasOutline exC u ![0, 5, 2, 6] := by
   constructor <;> simp [exCU, exCV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
 theorem exC_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (exC i)) := by
-  refine bipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert exC exCU exCV exCU_normal exCV_normal (fun k => ⟨exC_five.o1 k, exC_five.o4 k⟩) exC_outline_1 (none_2 exC_five ?_) (none_3 exC_five ?_) ?_ ?_ ?_ ?_ ?_ A
+  refine bipyramidOutlineAndTwoMissingOnesLocally exC exCU exCV exCU_normal exCV_normal (fun k => ⟨exC_five.o1 k, exC_five.o4 k⟩) exC_outline_1 (none_2 exC_five ?_) (none_3 exC_five ?_) ?_ ?_ ?_ ?_ ?_ A
   · rintro w ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ h9 h10
     simp [exCU, exCV, PiLp.inner_apply, Fin.sum_univ_three] at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
     linarith

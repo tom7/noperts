@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.PairOfOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 @[expose] public section
 
@@ -615,7 +616,7 @@ theorem core {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k s1
 
 end SmallApexCoefficient
 
-theorem bipyramidWithASmallCoefficientAtAnApexEdgeIsLocallyRupert : BipyramidWithASmallCoefficientAtAnApexEdgeIsLocallyRupert := by
+theorem bipyramidWithSmallCoeffAtApexEdgeLocally : BipyramidWithSmallCoeffAtApexEdgeLocally := by
   intro x U V a b m i d f J c k s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es s10 ss km cj bJ cut A
   by_contra hL
   have W : StoppedWall.Ring x U V a b m i d f J c k :=

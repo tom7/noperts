@@ -4,6 +4,7 @@ public import MinimalityExtra.BipyramidSweepRows
 public import MinimalityExtra.QuadOutline
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.PairOfOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: its faces as linear functions of the view

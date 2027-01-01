@@ -4,6 +4,8 @@ public import MinimalityExtra.TricappedCapDirectionRows
 public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.PathInTheBasePlane
 public import MinimalityExtra.NextToAHubEdge
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A shape test for a tetrahedron with three caps, for all lengths and angles
@@ -431,7 +433,7 @@ example : IsLocallyRupert (univ.image exThreeCapRows) := by
   · unfold Test
     norm_num
 
-theorem tricappedThatFailsTheRowsTestIsLocallyRupert : TricappedThatFailsTheRowsTestIsLocallyRupert := by
+theorem tricappedThatFailsRowsTestLocally : TricappedThatFailsRowsTestLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ f hS n1 n2 n3 c1 c2 c3 h12 h13 h23 hf test
   rcases hf with rfl | ⟨lev, rfl⟩
   · exact tricappedWithFailedCapRowsTestIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 test

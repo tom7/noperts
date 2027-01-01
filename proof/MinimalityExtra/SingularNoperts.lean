@@ -254,8 +254,20 @@ end Definable
 
 variable {n : ℕ}
 
+/-- A family whose hull has interior points does not lie in a plane. -/
+theorem _root_.MinimalityExtra.not_coplanar_of_interior_range {m : ℕ} {q : Fin m → ℝ³}
+    (h : (interior (convexHull ℝ (Set.range q))).Nonempty) : ¬ Coplanar ℝ ((Finset.univ.image q : Finset ℝ³) : Set ℝ³) := by
+  rw [not_coplanar_iff_interior_convexHull_nonempty, Finset.coe_image, Finset.coe_univ, Set.image_univ]
+  exact h
+
+/-- The points of a nopert have a hull with interior points. -/
+theorem _root_.MinimalityExtra.SpansNopert.interior_nonempty {m : ℕ} {q : Fin m → ℝ³} (h : SpansNopert q) :
+    (interior (convexHull ℝ (Set.range q))).Nonempty := by
+  have := IsNopert.interior_nonempty h
+  rwa [Finset.coe_image, Finset.coe_univ, Set.image_univ] at this
+
 theorem spansNopert_iff (p : Fin n → ℝ³) : SpansNopert p ↔ ¬ Coplanar ℝ (Set.range p) ∧ ¬ IsRupert (univ.image p) := by
-  rw [SpansNopert, not_coplanar_iff_interior_convexHull_nonempty]
+  rw [SpansNopert, IsNopert, Finset.coe_image, Finset.coe_univ, Set.image_univ]
 
 /-- The square of the distance of two of the points. -/
 def sq (p : Fin n → ℝ³) (i j : Fin n) : ℝ := ∑ k, (p i k - p j k) ^ 2

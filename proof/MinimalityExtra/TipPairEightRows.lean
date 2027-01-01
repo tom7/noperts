@@ -19,7 +19,7 @@ The notation is that of `MinimalityExtra/TipPairRows.lean`: the origin is the co
 * `tip_four_rows`: a case with explicit multipliers.
 * `low_rule`: a case from `ShapeRulesForATipAndTwoTriangles`.
 
-`sixVerticesWithATipAndFourRowsAreLocallyRupert` and `sixVerticesWithATipLowAgainstOneSideAreLocallyRupert` are `tip_four_rows` and `low_rule` for
+`sixTipAndFourRowsLocally` and `sixTipLowAgainstOneSideLocally` are `tip_four_rows` and `low_rule` for
 the points.
 -/
 
@@ -825,7 +825,7 @@ private theorem seven_det {P : Fin 3 → ℝ³} (hP : LinearIndependent ℝ P) :
   DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)
 
 /-- **Two large coefficients in one row: four rows with explicit multipliers**, for the points. -/
-theorem sixVerticesWithATipAndFourRowsAreLocallyRupert :
+theorem sixTipAndFourRowsLocally :
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P → 1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 →
     1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q → 0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
     let σ := (1 - q) / p
@@ -882,7 +882,7 @@ theorem sixVerticesWithATipAndFourRowsAreLocallyRupert :
   exact tip_four_rows (seven_det hP) S F low' edge' α1 β0 last strict _
 
 /-- **Six vertices and a tip that is low against one side**, for the points. -/
-theorem sixVerticesWithATipLowAgainstOneSideAreLocallyRupert :
+theorem sixTipLowAgainstOneSideLocally :
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P → 1 ≤ a → 1 ≤ u → 0 < b → b < 1 → 0 < v → 0 < p → p < 1 →
     0 < q → q < a → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q → 0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
     (1 - v) / b ≤ (1 - q) / p → p * (1 + (1 - c₁ - c₂ - c₃) / c₁) < a + u - q →

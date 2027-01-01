@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithAPentagonView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: a short cancellation with one pentagonal view
@@ -11,7 +12,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `cancel`: the five scalar rows contradict each other.
 - `rows_apdq_r`: the row from the view `e - (m / b) g`. The other rows are those of `MinimalityExtra.PentagonView`.
 
-Proof of `BipyramidWithAShortPentagonCancellationIsLocallyRupert`.
+Proof of `BipyWithShortPentagonCancellationLocally`.
 -/
 
 @[expose] public section
@@ -173,13 +174,13 @@ theorem solid (W : Ring x U V a b m i d f J c k) {X : ℝ}
 end ShortPentagon
 
 open ShortPentagon StoppedWall in
-theorem bipyramidWithAShortPentagonCancellationIsLocallyRupert : BipyramidWithAShortPentagonCancellationIsLocallyRupert := by
+theorem bipyWithShortPentagonCancellationLocally : BipyWithShortPentagonCancellationLocally := by
   intro x U V a b m i d f J c k N H s0 X U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 hN hH hJ lab fd hu rs mb turn v0 hX tV0 tV4 tV1 main A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) hN hH hJ lab fd hu rs mb turn v0 hX tV0 tV4 tV1 main
 
 /-- **An example** which satisfies all the inequalities: `a = 59 / 10`, `b = 27 / 5`, `m = 39 / 10`, `i = 1 / 10`, `d = 2 / 5`, `f = 6 / 5`, `J = 2 / 5`, `c = 1 / 2`, `k = 3 / 5`, with `X = 11 / 10`.
-Here `x 3 = 0` and `p`, `e`, `g` are the unit vectors. The second statement says that the last inequality of `BipyramidWithAPentagonViewIsLocallyRupert` fails here for every tilt `Y` and every position `X` which satisfies `r < 1 + ((1 - c - k) / J) X`. -/
+Here `x 3 = 0` and `p`, `e`, `g` are the unit vectors. The second statement says that the last inequality of `BipyramidWithPentagonViewLocally` fails here for every tilt `Y` and every position `X` which satisfies `r < 1 + ((1 - c - k) / J) X`. -/
 private theorem bipyramidWithAShortPentagonCancellationExample :
     let x : Fin 7 → ℝ³ := ![!₂[2 / 5, 1 / 2, 3 / 5], !₂[1 / 10, -(2 / 5), 6 / 5], !₂[10 / 59, -(54 / 59), 39 / 59], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]]
     (∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))) ∧
@@ -205,7 +206,7 @@ private theorem bipyramidWithAShortPentagonCancellationExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithAShortPentagonCancellationIsLocallyRupert x
+  refine bipyWithShortPentagonCancellationLocally x
     ![!₂[28 / 23, 6 / 23, 1], !₂[1, -(79 / 164), 145 / 246], !₂[0, -(13 / 18), -1], !₂[0, 0, -1], !₂[1, 1, 1 / 6]]
     ![!₂[2 / 7, 4 / 7, 1], !₂[-(94 / 7), -(20 / 7), 1], !₂[-1, -(5 / 27), 0], !₂[-1, 0, 0], !₂[-(1 / 4), 1, 1]]
     (59 / 10) (27 / 5) (39 / 10) (1 / 10) (2 / 5) (6 / 5) (2 / 5) (1 / 2) (3 / 5) (-(94 / 7)) (2 / 7) (4 / 7) (11 / 10)

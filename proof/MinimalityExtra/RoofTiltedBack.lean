@@ -6,7 +6,7 @@ public import MinimalityExtra.TiltedRoof
 /-!
 # Roofs that are tilted against the fold
 
-Proofs of `TwoSlopesOfAPentagonGiveAThird` and `TiltedBackRoofIsLocallyRupert`. The tilt is `t = -s`.
+Proofs of `TwoSlopesOfAPentagonGiveAThird` and `TiltedBackRoofLocally`. The tilt is `t = -s`.
 
 - `outline_down`, `cross_down`: the views `g + x e + y f`, where the outline is `5, 2, 6, 0`.
 - `outline_side`, `cross_side`, `side_closed`: the views `e + y f + z g`, where the outline is `5, 4, 6, 1`.
@@ -910,7 +910,7 @@ theorem locallyRupert (D : Dual e f g) (H : Shape r h k s p q m a b d) : IsLocal
 end TiltedBack
 
 open TiltedBack in
-theorem tiltedBackRoofIsLocallyRupert : TiltedBackRoofIsLocallyRupert := by
+theorem tiltedBackRoofLocally : TiltedBackRoofLocally := by
   intro e f g r h s p q m a b d hi r0 h1 rh s0 s1 hp hq m0 m1 d0 d1 a0 ab b0 b1 main
   rw [abs_le] at hp hq
   exact locallyRupert (FoldedRoof.dual hi) ⟨r0, neg_abs_le h, le_abs_self h, h1, rh, s0, s1, hp.1, hp.2, hq.1, hq.2, m0, m1, d0, d1, a0, ab, b0, b1, main⟩

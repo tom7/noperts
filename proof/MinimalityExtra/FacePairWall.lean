@@ -9,7 +9,7 @@ public import Minimality.SlideDS
 /-!
 # Two faces that contain all vertices: a view parallel to one of them
 
-Proof of `TwoFacesSeenAlongOneOfThemIsLocallyRupert`. We forget the vertices of the first face `n = α` that are over the inside of its side `ab`. In the rest,
+Proof of `TwoFacesSeenAlongOneOfThemLocally`. We forget the vertices of the first face `n = α` that are over the inside of its side `ab`. In the rest,
 the only vertices outside of the hidden face `m = β` are `a` and `b`. They are no peaks. Let `y` be a peak on the hidden face. The linear function on the screen that is
 equal to the depth on the hidden face is not greater than the depth at the other vertices. So it is greater at `y` than at the neighbors of `y`, and `y` is its
 maximum (`lower_of_peak`). So there is one peak.
@@ -580,7 +580,7 @@ theorem hasInwardMotion {u : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → �
       exact (mem_filter.1 hl).2 (zero_smul _ _)
     exact not_mem_pairDirs hxW (fun i => hxinj.ne (h1k i)) hn hna hnb H1 H2 i j hr hl
 
-theorem _root_.MinimalityExtra.twoFacesSeenAlongOneOfThemIsLocallyRupert : MinimalityExtra.TwoFacesSeenAlongOneOfThemIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoFacesSeenAlongOneOfThemLocally : MinimalityExtra.TwoFacesSeenAlongOneOfThemLocally := by
   intro V n m u a b d α β hV hface hnu hmu ha hb hd hab hna hnb hnd hpa hpb hpd h1 h2 H1 H2
   have hn : n ≠ 0 := by rintro rfl; rw [inner_zero_left] at hna hnd; linarith
   obtain ⟨s, hG⟩ := exists_good hn hnu hmu ha hb hab hna hnb hnd hpa hpb hpd h1 h2
@@ -616,7 +616,7 @@ theorem exists_between_bounds {A B D J M : ℝ} (hB : 0 < B) (hD : 0 < D) (h : A
     obtain ⟨t, t1, t2⟩ := exists_between (max_lt h1 h2)
     exact ⟨t, (le_max_left _ _).trans_lt t1, (div_lt_iff₀ hB).1 ((le_max_right _ _).trans_lt t1), (lt_div_iff₀ hA).1 t2⟩
 
-theorem _root_.MinimalityExtra.wallForTwoFacesIsLocallyRupert : MinimalityExtra.WallForTwoFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.wallForTwoFacesLocally : MinimalityExtra.WallForTwoFacesLocally := by
   intro V n m e z a b d g₁ g₂ g₃ g₄ α β M hV hface hne hnz hmz hme ha hb hd hab hna hnb hnd h12 hd1 hd2 h34 z1 z2 z3 z4 m1 m2 m3 m4 hB hD hw H1 H2
   obtain ⟨t, t1, t2, t3⟩ := exists_between_bounds (J := ⟪e, b - d⟫) hB hD hw
   have front : ∀ g : ℝ³, 0 < ⟪g, z⟫ → -⟪g, e⟫ / ⟪g, z⟫ ≤ M → 0 < ⟪g, e + t • z⟫ := fun g h1 h2 => by
@@ -630,7 +630,7 @@ theorem _root_.MinimalityExtra.wallForTwoFacesIsLocallyRupert : MinimalityExtra.
   have hdep : ∀ v w : ℝ³, ⟪e + t • z, w⟫ - ⟪e + t • z, v⟫ = ⟪e, w - v⟫ + t * ⟪z, w - v⟫ := fun v w => by
     rw [← inner_sub_right, inner_add_left, real_inner_smul_left]
   have neg : ∀ x v w : ℝ³, ⟪x, v - w⟫ = -⟪x, w - v⟫ := fun x v w => by rw [← inner_neg_right, neg_sub]
-  refine MinimalityExtra.twoFacesSeenAlongOneOfThemIsLocallyRupert V n m (e + t • z) a b d α β hV hface ?_ ?_ ha hb hd hab hna hnb hnd
+  refine MinimalityExtra.twoFacesSeenAlongOneOfThemLocally V n m (e + t • z) a b d α β hV hface ?_ ?_ ha hb hd hab hna hnb hnd
     ⟨q, q1, fun v hv h1 h2 => q3 v a (h34 v hv).1 (h34 v hv).2.1 fun h => h2 ((h34 v hv).2.2 h1 h.1 h.2)⟩
     ⟨p, p1, fun v hv h1 h2 => p3 v b (h12 v hv).1 (h12 v hv).2.1 fun h => ?_⟩
     ⟨p, p1, p2 d b hd1 hd2, fun v hv h1 h2 => p3 v b (h12 v hv).1 (h12 v hv).2.1 fun h => ((h12 v hv).2.2 h.1 h.2).elim h1 h2⟩ ?_ ?_ H1 H2

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TwoShears
 public import MinimalityExtra.RightAngledTipBounds
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A hidden vertex can be replaced

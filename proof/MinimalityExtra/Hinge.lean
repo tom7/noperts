@@ -9,7 +9,7 @@ public import Minimality.BadViews
 
 Look at the solid along `u` and turn it a little about a line (the hinge). Suppose that every vertex on the
 outline that is not on the hinge moves strictly into the shadow. Then the solid is locally Rupert
-(`hingeIsLocallyRupert`).
+(`hingeLocally`).
 
 Only the points on the hinge need an argument, since the turn does not move them. Take the hinge through the
 origin, with direction `a`, and let `P` be the projection. After the turn by a small angle `s`, tilt the solid
@@ -320,7 +320,7 @@ end Minimality.Hinge
 
 namespace MinimalityExtra
 
-theorem hingeIsLocallyRupert : HingeIsLocallyRupert := fun V _ _ _ hu hoff h =>
+theorem hingeLocally : HingeLocally := fun V _ _ _ hu hoff h =>
   Minimality.Hinge.isLocallyRupert_of_hinge V hu hoff h
 
 /-- A solid with a hinge is not rigid to first order: The turn about the hinge moves no extreme vertex outward. -/

@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.LevelOfACorner
 public import MinimalityExtra.TricappedNoperts
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Two outer faces that are closer to the hub, on a tetrahedron with three caps
 
-Proofs of `TricappedWithTwoCloseOuterFacesIsLocallyRupert`, `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert` and `TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert`. The notation is that of `MinimalityExtra.LevelOfACorner`: `d i`, `b i j` are the numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the hub to `1`, `2`, `3`.
+Proofs of `TricappedWithTwoCloseOuterFacesLocally`, `TricappedTwoCloseFacesAnyOrderLocally` and `TricappedTwoOuterFacesCloserToHubLocally`. The notation is that of `MinimalityExtra.LevelOfACorner`: `d i`, `b i j` are the numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the hub to `1`, `2`, `3`.
 
 We write the numbers of the caps as `b 1 2 = d 1 * be`, `b 1 3 = d 1 * al`, `b 2 1 = d 2 * g`, `b 2 3 = d 2 * ta`, `b 3 1 = d 3 * s`, `b 3 2 = d 3 * f`. Further letters are `h = 1 - be`, `th = 1 / s`, `v = g - 1`, `c = 1 - ta`, `G = g - 1 + ta`, `om = al - 1 + 1 / g`, `S = s * ta`, `k = S + c`, `t = s * h`, `ep = d 3 / ta`.
 The products of the edges are `A = ⟪a, a⟫`, `P = ⟪a, y⟫`, `Y = ⟪y, y⟫`, `p = -⟪a, m⟫`, `N = -⟪y, m⟫` with `a = x 1 - x 2`, `y = x 3 - x 2`, `m = x 2 - x 0`.
@@ -709,7 +710,7 @@ theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1
 
 /-! ### All numberings -/
 
-theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesIsLocallyRupert : TricappedWithTwoCloseOuterFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesLocally : TricappedWithTwoCloseOuterFacesLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h'
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -727,7 +728,7 @@ theorem swap23 {P Q R : Prop} (h : P ∧ Q ∨ P ∧ R ∨ Q ∧ R) : P ∧ R �
   rcases h with h | h | ⟨h, k⟩
   exacts [.inr (.inl h), .inl h, .inr (.inr ⟨k, h⟩)]
 
-theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert : TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedTwoCloseFacesAnyOrderLocally : TricappedTwoCloseFacesAnyOrderLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h'
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -735,7 +736,7 @@ theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocall
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   by_contra hN
-  have two := @tricappedWithTwoCloseOuterFacesIsLocallyRupert
+  have two := @tricappedWithTwoCloseOuterFacesLocally
   -- for each pair of corners, one of the two caps is not too large
   have pair : ∀ {i j k p q r : Fin 7}, Tent x d b i j k p q r → b k j ≤ d k ∨ b j k ≤ d j := fun T => by
     by_contra h
@@ -840,12 +841,12 @@ theorem closer_iff (H : Tent x d b i j k p q r) :
 
 end
 
-theorem _root_.MinimalityExtra.tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert : TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedTwoOuterFacesCloserToHubLocally : TricappedTwoOuterFacesCloserToHubLocally := by
   intro x hS δ h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   simp only [δ, closer_iff F.T, closer_iff F.T.rot.swap, closer_iff F.T.rot] at h
-  exact tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap_numbers F.T.ci) (cap_numbers F.T.cj) (cap_numbers F.T.ck) h
+  exact tricappedTwoCloseFacesAnyOrderLocally x _ _ _ _ _ _ _ _ _ hS (cap_numbers F.T.ci) (cap_numbers F.T.cj) (cap_numbers F.T.ck) h
 
 /-! ### Example -/
 
@@ -874,13 +875,13 @@ theorem ex_solid : Solid ex := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex, inner3] <;> norm_num)
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
-  refine tricappedWithTwoCloseOuterFacesIsLocallyRupert ex 1 (91 / 100) (4 / 5) (9 / 10) 1 (1 / 2) (1 / 20) (3 / 20) (1 / 10) ex_solid ?_ ?_ ?_ (by norm_num) (by norm_num)
+  refine tricappedWithTwoCloseOuterFacesLocally ex 1 (91 / 100) (4 / 5) (9 / 10) 1 (1 / 2) (1 / 20) (3 / 20) (1 / 10) ex_solid ?_ ?_ ?_ (by norm_num) (by norm_num)
     (Or.inr (Or.inr (by norm_num)))
   all_goals ext l; fin_cases l <;> norm_num [ex]
 
 /-- The same solid, with the other theorem. -/
 theorem ex_isLocallyRupert' : IsLocallyRupert (univ.image ex) := by
-  refine tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert ex 1 (91 / 100) (4 / 5) (9 / 10) 1 (1 / 2) (1 / 20) (3 / 20) (1 / 10) ex_solid ?_ ?_ ?_
+  refine tricappedTwoCloseFacesAnyOrderLocally ex 1 (91 / 100) (4 / 5) (9 / 10) 1 (1 / 2) (1 / 20) (3 / 20) (1 / 10) ex_solid ?_ ?_ ?_
     (Or.inr (Or.inr (by norm_num)))
   all_goals ext l; fin_cases l <;> norm_num [ex]
 
@@ -889,6 +890,6 @@ theorem ex_isLocallyRupert'' : IsLocallyRupert (univ.image ex) := by
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame ex_solid
   have n2 : d 2 = 9 / 10 := (numbers F.T.rot.swap (d' := 9 / 10) (b' := 1) (c' := 1 / 2) (by ext l; fin_cases l <;> norm_num [ex])).1.symm
   have n3 : d 3 = 1 / 20 := (numbers F.T.rot (d' := 1 / 20) (b' := 3 / 20) (c' := 1 / 10) (by ext l; fin_cases l <;> norm_num [ex])).1.symm
-  exact tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert ex ex_solid (Or.inr (Or.inr ⟨(closer_iff F.T.rot.swap).2 (by rw [n2]; norm_num), (closer_iff F.T.rot).2 (by rw [n3]; norm_num)⟩))
+  exact tricappedTwoOuterFacesCloserToHubLocally ex ex_solid (Or.inr (Or.inr ⟨(closer_iff F.T.rot.swap).2 (by rw [n2]; norm_num), (closer_iff F.T.rot).2 (by rw [n3]; norm_num)⟩))
 
 end Minimality.TwoCloseOuterFaces

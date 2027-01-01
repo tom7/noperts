@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.LinearMotion
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # The linear motion of a tetrahedron with three caps, with the slopes of the sides
 
-Proof of `TricappedWithLinearMotionAndSlopesIsLocallyRupert`. The notation, the view and the motion are those of `MinimalityExtra.LinearMotion`.
+Proof of `TricappedLinearMotionAndSlopesLocally`. The notation, the view and the motion are those of `MinimalityExtra.LinearMotion`.
 
 * `velX`, `velY`: The velocity of a vertex on the screen. `Slopes`: The ten inequalities.
 * `Slopes.tests`: They give the ten numbers of `Tests`.
@@ -109,7 +110,7 @@ end Slope
 
 /-! ### The theorem and the example -/
 
-theorem _root_.MinimalityExtra.tricappedWithLinearMotionAndSlopesIsLocallyRupert : TricappedWithLinearMotionAndSlopesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedLinearMotionAndSlopesLocally : TricappedLinearMotionAndSlopesLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 z z1 h1 h2 h13 k1 k2 k3 p q g' X Y G B D E s06 s61 s12 s25 s50
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -120,7 +121,7 @@ theorem _root_.MinimalityExtra.tricappedWithLinearMotionAndSlopesIsLocallyRupert
 
 /-- The example satisfies the inequalities with the slopes. -/
 theorem exT_isLocallyRupert' : IsLocallyRupert (univ.image exT) := by
-  refine tricappedWithLinearMotionAndSlopesIsLocallyRupert exT (7 / 5) (5 / 4) (4 / 3) (7 / 6) (4 / 3) (3 / 5) (4 / 5) (21 / 5) (8 / 5) exT_solid ?_ ?_ ?_ (5 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (-2) 1 (-2) 19 (-6) ?_ ?_ ?_ ?_ ?_
+  refine tricappedLinearMotionAndSlopesLocally exT (7 / 5) (5 / 4) (4 / 3) (7 / 6) (4 / 3) (3 / 5) (4 / 5) (21 / 5) (8 / 5) exT_solid ?_ ?_ ?_ (5 / 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (-2) 1 (-2) 19 (-6) ?_ ?_ ?_ ?_ ?_
   on_goal 1 => ext l; fin_cases l <;> norm_num [exT]
   on_goal 1 => ext l; fin_cases l <;> norm_num [exT]
   on_goal 1 => ext l; fin_cases l <;> norm_num [exT]

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.CrossingOnASegment
 public import MinimalityExtra.PlaneThroughTwoEdges
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # The view along an edge of a bipyramid

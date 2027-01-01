@@ -4,6 +4,7 @@ public import MinimalityExtra.BipyramidSweep
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.BipyramidShortEdgeCount
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon: two tests from the short edge
@@ -14,7 +15,7 @@ The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the v
 - `rows_side`: two rows of the outline `1 5 3 6` next to the view `e - (h / b) p`.
 - `not_tilted`: the view along the edge `34` shows that `e` is not longer than its projection on `p`.
 - `shortEdge_isLocallyRupert`: the theorem for one solid.
-- `bipyramidWithAShortEdgeTestIsLocallyRupert`: the theorem for every linear image.
+- `bipyramidWithShortEdgeTestLocally`: the theorem for every linear image.
 - `shortEx_isLocallyRupert`: a solid that satisfies all hypotheses.
 -/
 
@@ -468,7 +469,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
 end ShortEdge
 
 open ShortEdge in
-theorem bipyramidWithAShortEdgeTestIsLocallyRupert : BipyramidWithAShortEdgeTestIsLocallyRupert := by
+theorem bipyramidWithShortEdgeTestLocally : BipyramidWithShortEdgeTestLocally := by
   intro x U V a b m i d f J c k s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB d0 iJ J1 es s10 n0 bb Jc km K hR last fd ma test A
   have c0 : 0 < c := by linarith
   have Wr : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -505,7 +506,7 @@ theorem short_normal {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (j �
 
 /-- The solid `shortX` satisfies the first test, with `s1 = 3/25` and `R = 103/100`. -/
 theorem shortEx_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (shortX j)) := by
-  refine bipyramidWithAShortEdgeTestIsLocallyRupert shortX shortU shortV 4 4 (49/50) (1/5) (2/25) (521/625) (2/5) 1 (249/500) (3/25) (103/100)
+  refine bipyramidWithShortEdgeTestLocally shortX shortU shortV 4 4 (49/50) (1/5) (2/25) (521/625) (2/5) 1 (249/500) (3/25) (103/100)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) A
   case u0 =>

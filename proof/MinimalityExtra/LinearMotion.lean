@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.SlidingSides
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # One view for all shapes with one close outer face, with a linear motion
 
-Proofs of `TricappedWithCapsInTheOtherOrderIsLocallyRupert`, `TricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert`, `OutlineBeyondABaseEdgeOfTricapped` and `TricappedWithLinearMotionIsLocallyRupert`. The notation is that of `MinimalityExtra.HubInFront` and `MinimalityExtra.ViewsAlongAHubFace`:
+Proofs of `TricappedWithCapsInOtherOrderLocally`, `TricappedLevelCornersCloseFaceLocally`, `OutlineBeyondABaseEdgeOfTricapped` and `TricappedWithLinearMotionLocally`. The notation is that of `MinimalityExtra.HubInFront` and `MinimalityExtra.ViewsAlongAHubFace`:
 The numbers of the caps are `d` and `b`, the vectors from the hub to `1`, `2`, `3` are `l`, `m`, `w`, and the view is `ray x 0 z = z w - l`.
 
 * `caps_order`, `isLocallyRupert_of_caps_order`: In the view along the edge `03`, the cap `6` is not higher than the cap `5`.
@@ -387,7 +388,7 @@ theorem isLocallyRupert_of_tests' (hS : Solid x) (F : Frame x d b e f g) (h12 : 
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert : TricappedWithCapsInTheOtherOrderIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithCapsInOtherOrderLocally : TricappedWithCapsInOtherOrderLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h3 h3' h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -396,7 +397,7 @@ theorem _root_.MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert :
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact isLocallyRupert_of_caps_order hS F h12 h3 h3' h
 
-theorem _root_.MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert : TricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedLevelCornersCloseFaceLocally : TricappedLevelCornersCloseFaceLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 h3' g' h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -416,7 +417,7 @@ theorem _root_.MinimalityExtra.outlineBeyondABaseEdgeOfTricapped : OutlineBeyond
   rw [← ray_zero]
   exact ⟨front F B, back F B, outline hS F B⟩
 
-theorem _root_.MinimalityExtra.tricappedWithLinearMotionIsLocallyRupert : TricappedWithLinearMotionIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithLinearMotionLocally : TricappedWithLinearMotionLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 z z1 h1 h2 k1 k2 k3 p q D₁ D₂ ll lm lw mm mw ww T' hub one two five six s06 s61 s12 s25 s50
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -477,7 +478,7 @@ theorem exC_solid : Solid exC := by
 
 /-- The example satisfies the hypotheses of the theorem with the motion. -/
 theorem exT_isLocallyRupert : IsLocallyRupert (univ.image exT) := by
-  refine tricappedWithLinearMotionIsLocallyRupert exT (7 / 5) (5 / 4) (4 / 3) (7 / 6) (4 / 3) (3 / 5) (4 / 5) (21 / 5) (8 / 5) exT_solid ?_ ?_ ?_ (5 / 4) (by norm_num) (by norm_num) (by norm_num) (-2) 1 (-2) 19 (-6) ?_ ?_ ?_ ?_ ?_
+  refine tricappedWithLinearMotionLocally exT (7 / 5) (5 / 4) (4 / 3) (7 / 6) (4 / 3) (3 / 5) (4 / 5) (21 / 5) (8 / 5) exT_solid ?_ ?_ ?_ (5 / 4) (by norm_num) (by norm_num) (by norm_num) (-2) 1 (-2) 19 (-6) ?_ ?_ ?_ ?_ ?_
   on_goal 1 => ext l; fin_cases l <;> norm_num [exT]
   on_goal 1 => ext l; fin_cases l <;> norm_num [exT]
   on_goal 1 => ext l; fin_cases l <;> norm_num [exT]
@@ -489,7 +490,7 @@ theorem exT_isLocallyRupert : IsLocallyRupert (univ.image exT) := by
     norm_num
 
 theorem exC_isLocallyRupert : IsLocallyRupert (univ.image exC) := by
-  refine tricappedWithCapsInTheOtherOrderIsLocallyRupert exC 2 (3 / 2) (1 / 4) 1 2 2 1 9 1 exC_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) ?_
+  refine tricappedWithCapsInOtherOrderLocally exC 2 (3 / 2) (1 / 4) 1 2 2 1 9 1 exC_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) ?_
   on_goal 1 => ext l; fin_cases l <;> norm_num [exC]
   on_goal 1 => ext l; fin_cases l <;> norm_num [exC]
   on_goal 1 => ext l; fin_cases l <;> norm_num [exC]
@@ -498,7 +499,7 @@ theorem exC_isLocallyRupert : IsLocallyRupert (univ.image exC) := by
 /-- The solid `PathInTheBasePlane.ex` satisfies the hypotheses of the theorem with two corners at one level, with `d₃ = 1`. -/
 theorem ex_level : IsLocallyRupert (univ.image PathInTheBasePlane.ex) := by
   obtain ⟨n1, n2, n3⟩ := PathInTheBasePlane.ex_numbers
-  refine tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert _ _ _ _ _ _ _ _ _ _ PathInTheBasePlane.ex_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num)) ?_
+  refine tricappedLevelCornersCloseFaceLocally _ _ _ _ _ _ _ _ _ _ PathInTheBasePlane.ex_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num)) ?_
   norm_num [PathInTheBasePlane.ex, inner3]
 
 end Minimality.LinearMotion

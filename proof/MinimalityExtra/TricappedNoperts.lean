@@ -3,14 +3,14 @@ module
 public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.OnlyLocal
 public import Minimality.Witnesses
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
 /-!
 # A tetrahedron with three caps
 
-Proofs of `FartherCapHasTriangularShadow`, `TricappedNopertsSatisfy`, `DegreeThreeVertexWithQuadrilateralShadowIsLocallyRupert` and
-`AnglesAtCapsOfTricappedNoperts` of `MinimalityExtra.lean`.
+Proofs of `FartherCapHasTriangularShadow` and `DegreeThreeTipQuadrilateralLocally` of `MinimalityExtra`.
 
 Distances from a plane or from a line in a plane are compared with affine functions that are zero there (`infDist_le`).
 -/
@@ -164,7 +164,7 @@ theorem cap_le (hF : ∀ t ∈ tricappedFaces, ∃ φ, IsFaceOf x t φ) (hR : ¬
   obtain ⟨g, hg⟩ := hF _ h2
   obtain ⟨h, hh⟩ := hF _ h3
   obtain ⟨k, hk⟩ := hF _ h4
-  refine ⟨B, hB, not_lt.1 fun hlt => hR (triangularShadowIsLocallyRupert _
+  refine ⟨B, hB, not_lt.1 fun hlt => hR (triangularShadowLocally _
     (fartherCapHasTriangularShadow _ (x c) (x p) (x q) (x 0) B g h k ?_ ((hk _).1 (by simp)) ((hk _).1 (by simp)) ((hk _).1 (by simp)) ?_
       ((hg _).1 (by simp)) ((hh _).1 (by simp)) ((hk _).2 ?_) hlt))⟩
   all_goals simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hd
@@ -274,53 +274,6 @@ theorem base_zero {B : ℝ³ →ᵃ[ℝ] ℝ} {p q r y : ℝ³} (hp : B p = 0) (
     rintro v (rfl | rfl | rfl) <;> simp [*]
   simpa using h hy
 
-theorem _root_.MinimalityExtra.tricappedNopertsSatisfy : TricappedNopertsSatisfy := by
-  intro x hF hR
-  replace hF : ∀ t ∈ tricappedFaces, ∃ φ, IsFaceOf x t φ := hF
-  refine ⟨fun c hc => ?_, ?_⟩
-  · obtain ⟨f, hf⟩ := hF {0, 1, 4} (by decide)
-    obtain ⟨g, hg⟩ := hF {1, 2, 4} (by decide)
-    have : ∃ B, IsFaceOf x {1, 2, 3} B ∧ B (x 0) ≤ B (x c) := by
-      simp only [mem_insert, mem_singleton] at hc
-      rcases hc with rfl | rfl | rfl
-      · exact cap_le hF hR (c := 4) (p := 1) (q := 2) (r := 3) (by decide) (by decide) (by decide) (by decide) (by decide)
-      · have := cap_le hF hR (c := 5) (p := 2) (q := 3) (r := 1) (by decide) (by decide) (by decide) (by decide) (by decide)
-        rwa [show ({2, 3, 1} : Finset (Fin 7)) = {1, 2, 3} by decide] at this
-      · have := cap_le hF hR (c := 6) (p := 1) (q := 3) (r := 2) (by decide) (by decide) (by decide) (by decide) (by decide)
-        rwa [show ({1, 3, 2} : Finset (Fin 7)) = {1, 2, 3} by decide] at this
-    obtain ⟨B, hB, hle⟩ := this
-    have B0 : B (x 0) < 0 := (hB _).2 (by decide)
-    exact infDist_plane_le (B := B) (f := f) (g := g) (h := x 0) ((hB _).1 (by decide)) ((hB _).1 (by decide)) ((hB _).1 (by decide)) B0.ne
-      ((hg _).1 (by decide)) ((hg _).1 (by decide)) ((hg _).2 (by decide)).ne ((hf _).1 (by decide)) ((hf _).2 (by decide)).ne B0
-      (face_nonpos hB _ (mem_image_of_mem x (mem_univ _))) hle
-  · have hb : ∀ {y}, y ∈ affineSpan ℝ {x 1, x 2, x 3} → ∀ t : Finset (Fin 7), t = {1, 2, 3} → ∀ B : ℝ³ →ᵃ[ℝ] ℝ, IsFaceOf x t B → B y = 0 := by
-      rintro y hy _ rfl B hB
-      exact base_zero ((hB _).1 (by decide)) ((hB _).1 (by decide)) ((hB _).1 (by decide)) hy
-    have self : ∀ (a : Fin 7) (y z : ℝ³), Metric.infDist (x a) line[ℝ, x a, y] ≤ Metric.infDist z line[ℝ, x a, y] := fun a y z => by
-      rw [Metric.infDist_zero_of_mem (left_mem_affineSpan_pair ℝ (x a) y)]; exact Metric.infDist_nonneg
-    intro s hs
-    simp only [mem_insert, mem_singleton] at hs
-    rcases hs with rfl | rfl | rfl | rfl | rfl | rfl <;> intro y hy z hz sy sz b hb' <;> simp only [mem_insert, mem_singleton] at hb' <;>
-      rcases hb' with rfl | rfl | rfl
-    · exact self ..
-    · exact corner_le hF hR (m := 3) (c₁ := 6) (e := 4) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 2) (c₁ := 6) (e := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact self ..
-    · exact corner_le hF hR (m := 3) (c₁ := 4) (e := 4) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 2) (c₁ := 4) (e := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 3) (c₁ := 5) (e := 4) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact self ..
-    · exact corner_le hF hR (m := 1) (c₁ := 5) (e := 5) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 3) (c₁ := 4) (e := 4) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact self ..
-    · exact corner_le hF hR (m := 1) (c₁ := 4) (e := 5) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 2) (c₁ := 6) (e := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 1) (c₁ := 6) (e := 5) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact self ..
-    · exact corner_le hF hR (m := 2) (c₁ := 5) (e := 6) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact corner_le hF hR (m := 1) (c₁ := 5) (e := 5) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (hb hy _ (by decide)) (hb hz _ (by decide)) sy sz
-    · exact self ..
-
 /-! ### Angles at a vertex of degree 3 -/
 
 /-- Positive weights give a point in the relative interior. -/
@@ -345,7 +298,7 @@ theorem corner_coords {c d p r v : ℝ³} {l m n : ℝ³ →ᵃ[ℝ] ℝ} (hl : 
   exact ⟨a, b, g, pos_of_mul_neg_left (em ▸ mv) m4.le, pos_of_mul_neg_left (el ▸ lv) l4.le, pos_of_mul_neg_left (en ▸ nv) n4.le,
     by linear_combination (norm := module) e⟩
 
-theorem _root_.MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocallyRupert : DegreeThreeVertexWithQuadrilateralShadowIsLocallyRupert := by
+theorem _root_.MinimalityExtra.degreeThreeTipQuadrilateralLocally : DegreeThreeTipQuadrilateralLocally := by
   intro V c d p q r l m n hc hd hp hq hr ⟨l1, l2, l3, l4, l5⟩ ⟨m1, m2, m3, m4, m5⟩ ⟨n1, n2, n3, n4, n5⟩ hV hang
   obtain ⟨a, b, g, a0, b0, g0, eq⟩ := corner_coords ⟨l1, l2, l3, l5⟩ ⟨m1, m2, m3, m4⟩ ⟨n1, n2, n3, n4⟩ l4 m5 n5
   have hli : LinearIndependent ℝ ![p - c, r - c, d - c] := by
@@ -353,7 +306,7 @@ theorem _root_.MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocally
   have hD := EdgeShadow.det3_ne_zero_of_linearIndependent hli
   rcases lt_or_ge (a + b) 1 with hab | hab
   · -- the shadow is a triangle
-    refine triangularCornerIsLocallyRupert V c d p r hc hp hr (affineIndependent_of_det3 hD) fun v hv v1 v2 v3 => ?_
+    refine triangularCornerLocally V c d p r hc hp hr (affineIndependent_of_det3 hD) fun v hv v1 v2 v3 => ?_
     by_cases vd : v = d
     · exact .inr (.inl ⟨1, one_pos, .inl (.inl (by rw [vd]; simp))⟩)
     have tri : ∀ {y : ℝ³} (m₀ m₁ m₃ : ℝ), 0 < m₀ → 0 < m₁ → 0 < m₃ → m₀ + m₁ + m₃ = 1 → y = m₀ • c + m₁ • p + m₃ • r →
@@ -399,7 +352,7 @@ theorem _root_.MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocally
     have S1 : 1 < a + b + 2 * (g * ε) := by linarith [mul_pos g0 ε0]
     set S := a + b + 2 * (g * ε) with hSdef
     have S0 : 0 < S := by linarith
-    refine acuteCornerIsLocallyRupert V c (d - ε • (p + r - (2 : ℝ) • c)) p q r hc hp hq hr (affineIndependent_of_det3 ?_) ?_ (fun v hv v1 v2 v3 v4 => ?_) hA
+    refine acuteCornerLocally V c (d - ε • (p + r - (2 : ℝ) • c)) p q r hc hp hq hr (affineIndependent_of_det3 ?_) ?_ (fun v hv v1 v2 v3 v4 => ?_) hA
     · have : det3 (p - c) (r - c) (d - ε • (p + r - (2 : ℝ) • c) - c) = det3 (p - c) (r - c) (d - c) := by
         simp only [det3_expand, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul]; ring
       rwa [this]
@@ -430,47 +383,5 @@ theorem _root_.MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocally
         · linarith
         · rw [vd, eq, hSdef]; module
       · exact .inl (hW v hv v1 vd v2 v3 v4)
-
-theorem _root_.MinimalityExtra.anglesAtCapsOfTricappedNoperts : AnglesAtCapsOfTricappedNoperts := by
-  intro x hF hR hS
-  replace hF : ∀ t ∈ tricappedFaces, ∃ φ, IsFaceOf x t φ := hF
-  have key : ∀ c d p r : Fin 7, {c, d, p} ∈ tricappedFaces → {c, d, r} ∈ tricappedFaces → {c, p, r} ∈ tricappedFaces → [c, d, p, r].Nodup →
-      (∃ q ∉ ({c, d, p, r} : Finset (Fin 7)), ∀ i ∉ ({c, d, p, q, r} : Finset (Fin 7)),
-        ∃ t : ℝ, x i + t • (x d - x c) ∈ intrinsicInterior ℝ (convexHull ℝ {x c, x p, x q, x r})) →
-      Real.pi / 2 ≤ ∠ (x p) (x c) (x d) ∧ Real.pi / 2 ≤ ∠ (x r) (x c) (x d) := by
-    intro c d p r h1 h2 h3 hd ⟨q, hq, hi⟩
-    obtain ⟨l, hl⟩ := hF _ h1
-    obtain ⟨m, hm⟩ := hF _ h2
-    obtain ⟨n, hn⟩ := hF _ h3
-    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hd
-    simp only [mem_insert, mem_singleton, not_or] at hq
-    have mem : ∀ i, x i ∈ univ.image x := fun i => mem_image_of_mem x (mem_univ i)
-    have no : ¬ (0 < ⟪x p - x c, x d - x c⟫ ∨ 0 < ⟪x r - x c, x d - x c⟫) := by
-      refine fun hang => hR (degreeThreeVertexWithQuadrilateralShadowIsLocallyRupert _ (x c) (x d) (x p) (x q) (x r) l m n (mem _) (mem _) (mem _) (mem _) (mem _)
-        ⟨(hl _).1 (by simp), (hl _).1 (by simp), (hl _).1 (by simp), (hl _).2 ?_, (hl _).2 ?_⟩
-        ⟨(hm _).1 (by simp), (hm _).1 (by simp), (hm _).1 (by simp), (hm _).2 ?_, (hm _).2 ?_⟩
-        ⟨(hn _).1 (by simp), (hn _).1 (by simp), (hn _).1 (by simp), (hn _).2 ?_, (hn _).2 ?_⟩ ?_ hang)
-      any_goals (simp only [mem_insert, mem_singleton]; clear * - hd hq hang; tauto)
-      intro v hv v1 v2 v3 v4 v5
-      obtain ⟨i, -, rfl⟩ := mem_image.1 hv
-      refine hi i ?_
-      simp only [mem_insert, mem_singleton, not_or]
-      exact ⟨fun e => v1 (e ▸ rfl), fun e => v2 (e ▸ rfl), fun e => v3 (e ▸ rfl), fun e => v4 (e ▸ rfl), fun e => v5 (e ▸ rfl)⟩
-    rw [not_or, not_lt, not_lt] at no
-    have ang : ∀ i, ⟪x i - x c, x d - x c⟫ ≤ 0 → Real.pi / 2 ≤ ∠ (x i) (x c) (x d) := by
-      intro i h
-      rw [EuclideanGeometry.angle, InnerProductGeometry.angle, vsub_eq_sub, vsub_eq_sub, ← not_lt, Real.arccos_lt_pi_div_two, not_lt]
-      exact div_nonpos_of_nonpos_of_nonneg h (by positivity)
-    exact ⟨ang p no.1, ang r no.2⟩
-  have a1 := key 4 1 0 2 (by decide) (by decide) (by decide) (by decide) (hS (4, 1, 0, 2) (by decide))
-  have a2 := key 4 2 0 1 (by decide) (by decide) (by decide) (by decide) (hS (4, 2, 0, 1) (by decide))
-  have a3 := key 5 2 0 3 (by decide) (by decide) (by decide) (by decide) (hS (5, 2, 0, 3) (by decide))
-  have a4 := key 5 3 0 2 (by decide) (by decide) (by decide) (by decide) (hS (5, 3, 0, 2) (by decide))
-  have a5 := key 6 1 0 3 (by decide) (by decide) (by decide) (by decide) (hS (6, 1, 0, 3) (by decide))
-  have a6 := key 6 3 0 1 (by decide) (by decide) (by decide) (by decide) (hS (6, 3, 0, 1) (by decide))
-  intro s hs
-  simp only [mem_insert, mem_singleton] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  exacts [a1.1, a2.1, a2.2, a3.1, a4.1, a4.2, a5.1, a6.1, a6.2]
 
 end Minimality.TricappedNoperts

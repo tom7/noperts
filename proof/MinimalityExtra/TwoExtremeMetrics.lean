@@ -287,11 +287,11 @@ theorem twoExtremeMetrics (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
   have alt1 := row_altitude x q faces hq B hN i j k hij hjk hik p hp' G hG (hp' i ▸ Gi) _ _ _ _ _ rfl rfl rfl rfl rfl
   have alt2 := row_altitude x q faces hq B hN j i k hij.symm hik hjk p hp' F hF (hp' j ▸ Fj.le) _ _ _ _ _ rfl rfl rfl rfl rfl
   have alt3 := row_altitude x q faces hq B hN j k i hjk hik.symm hij.symm p hp' K hK (hp' j ▸ Kj.le) _ _ _ _ _ rfl rfl rfl rfl rfl
-  have P0 := heightAtADirectedCornerOfSolidThatIsNotLocallyRupert x q faces hq B hN k i j hik.symm hij hjk.symm
+  have P0 := heightAtDirectedCornerOfNotLocally x q faces hq B hN k i j hik.symm hij hjk.symm
   -- the two views through piercing points
-  have del := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) nine hq
+  have del := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) nine hq
     (fun _ => rfl) (fun _ => rfl) B hN j k i hjk hik.symm hij.symm _ rfl
-  have eps := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) nine hq
+  have eps := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) nine hq
     (fun _ => rfl) (fun _ => rfl) B hN k j i hjk.symm hij.symm hik.symm _ rfl
   -- the numbers
   have re : 1 < q j i + q j k := by

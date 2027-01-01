@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.OneLabel
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon: two mirror labels
 
-Proof of `BipyramidWithTwoMirrorLabelsIsLocallyRupert`.
+Proof of `BipyramidWithTwoMirrorLabelsLocally`.
 
 The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the vectors from `3` to `5`, `4`, `6`. The second numbering is `x ∘ ![3, 2, 1, 0, 4, 6, 5]`.
 
@@ -824,7 +825,7 @@ theorem reindex {t u : Finset (Fin 7)} {n : ℝ³} (h : IsOuterNormal x t n) (σ
 end TwoMirrorLabels
 
 open TwoMirrorLabels in
-theorem bipyramidWithTwoMirrorLabelsIsLocallyRupert : BipyramidWithTwoMirrorLabelsIsLocallyRupert := by
+theorem bipyramidWithTwoMirrorLabelsLocally : BipyramidWithTwoMirrorLabelsLocally := by
   rintro x U V a b m i d f J c k s1 a' b' m' i' d' f' J' c' k' s1' a0 a1 a2 a3 a4 b0 b1 b2 b3 b4
     ⟨hm, hA, hB, c0, d0, iJ, J1, es, s10, n0, hu, hv, δ0⟩ ⟨hm', hA', hB', c0', d0', iJ', J1', es', s10', n0', hu', hv', δ0'⟩ A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -856,9 +857,9 @@ theorem outer_of_values {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (
   fun i hi j => by
     rw [(h i).1 hi]; exact h j
 
-/-- The solid `exX` satisfies all hypotheses of `BipyramidWithTwoMirrorLabelsIsLocallyRupert`. So all its linear images are locally Rupert. -/
+/-- The solid `exX` satisfies all hypotheses of `BipyramidWithTwoMirrorLabelsLocally`. So all its linear images are locally Rupert. -/
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (exX j)) := by
-  refine MinimalityExtra.bipyramidWithTwoMirrorLabelsIsLocallyRupert exX exU exV
+  refine MinimalityExtra.bipyramidWithTwoMirrorLabelsLocally exX exU exV
     (547/502) (307/753) (211/1506) (74/547) (20/547) (561/547) (211/547) (1943/1641) (992/1641) (176/1717)
     (1927/1853) (312/1853) (182/1853) (573/1927) (84/1927) (1976/1927) (992/1927) (1943/1927) (633/1927) (257/703)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?one ?two A

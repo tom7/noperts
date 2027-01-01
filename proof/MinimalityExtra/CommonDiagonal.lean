@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.PairOfOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Two quadrilateral outlines with a common diagonal
 
-Proof of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`, from `TwoOutlinesWithOppositeTurnsAreLocallyRupert`.
+Proof of `TwoQuadrilateralsCommonDiagonalLocally`, from `TwoOutlinesWithOppositeTurnsLocally`.
 
 - `fan`: Four directions at a corner.
 - `corners`: The turns of the path `c p d q`, if `c` and `d` are in the convex quadrilateral `a p b q`, on the two sides of its diagonal `p q`.
@@ -80,7 +81,7 @@ theorem turns_nonneg {n : ℕ} {x : Fin n → ℝ³} {s : ℝ} {u : ℝ³} {a b 
   obtain ⟨k1, k2⟩ := corners pa pb (weak h 0) (weak h 1) (weak h 2) (weak h 3) hc hd
   exact ⟨k1, hd, k2, by rwa [D_cyc] at hc⟩
 
-theorem _root_.MinimalityExtra.twoQuadrilateralsWithACommonDiagonalAreLocallyRupert : TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert := by
+theorem _root_.MinimalityExtra.twoQuadrilateralsCommonDiagonalLocally : TwoQuadrilateralsCommonDiagonalLocally := by
   intro n x a b c d p q v w hr hr' hv hw s h1 h2 h3 h4 A
   obtain ⟨σ, hσ⟩ := turns_of_outline (k := 3) (by omega) hr hv
   obtain ⟨τ, hτ⟩ := turns_of_outline (k := 3) (by omega) hr' hw
@@ -115,7 +116,7 @@ theorem _root_.MinimalityExtra.twoQuadrilateralsWithACommonDiagonalAreLocallyRup
       rw [D_turn]; exact p3
     · change 0 ≤ det3 (x c - x q) (x p - x c) (σ • v)
       rw [D_turn]; exact p4
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert n 1 1 x ![a, p, b, q] ![c, p, d, q] (σ • v) ((-τ) • w) hr hr' (outline_smul σ0 hv) (fun i => mul_nonneg (T i).le (R i)) (outline_smul τ0 hw).1
+  refine twoOutlinesWithOppositeTurnsLocally n 1 1 x ![a, p, b, q] ![c, p, d, q] (σ • v) ((-τ) • w) hr hr' (outline_smul σ0 hv) (fun i => mul_nonneg (T i).le (R i)) (outline_smul τ0 hw).1
     (subset_closure ⟨outline_smul τ0 hw, fun i => ?_⟩) A
   refine mul_nonpos_of_nonneg_of_nonpos (R' i) ?_
   have := (T' i).le

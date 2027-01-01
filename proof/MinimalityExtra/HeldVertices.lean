@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.ClosingRotations
 public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.Simplicial.Types
+public import Nopert
 
 /-!
 # Held vertices of a nopert
@@ -265,7 +266,7 @@ theorem ne_zero_of_norm_one {m : ℝ²} (h : ‖m‖ = 1) : m ≠ 0 := by rintro
 
 theorem _root_.MinimalityExtra.vertexIsHeldFromInside : VertexIsHeldFromInside := by
   intro n v k hv h
-  have := nonempty_of_spans hv.1
+  have := nonempty_of_spans hv.interior_nonempty
   obtain ⟨y, Ri, Ro, o, m, i, hy, ly, hRi, hRo, hp, hm, hi⟩ := exists_moves hv (P := (· ∈ convexHull ℝ (Set.range v)))
     fun ε hε => by obtain ⟨y, h1, h2, h3⟩ := h ε hε; exact ⟨y, h1, h2, h3⟩
   -- only the moved vertex can stick out
@@ -291,7 +292,7 @@ theorem _root_.MinimalityExtra.vertexIsHeldFromInside : VertexIsHeldFromInside :
 
 theorem _root_.MinimalityExtra.vertexIsHeldFromOutside : VertexIsHeldFromOutside := by
   intro n v k hv h
-  have := nonempty_of_spans hv.1
+  have := nonempty_of_spans hv.interior_nonempty
   obtain ⟨y, Ri, Ro, o, m, i, hy, ly, hRi, hRo, hp, hm, hi⟩ :=
     exists_moves hv (P := fun y => v k ∈ convexHull ℝ (Set.range (Function.update v k y))) h
   -- only the moved vertex of the outer copy is farther out
@@ -515,7 +516,7 @@ theorem isRupert_of_larger [NeZero n] {T : (Fin n → ℝ³) → Prop} (hO : IsO
 theorem _root_.MinimalityExtra.compactKindHasHeldNopert : CompactKindHasHeldNopert := by
   rintro n _ T hO hK hT p q ⟨v₁, hv₁, hT₁, h₁⟩
   have hD₁ : 0 < Metric.diam (Set.range v₁) := (dist_pos.2 h₁).trans_le (CompactFamily.dist_le_diam v₁ p q)
-  have hmem₁ := CompactFamily.normalized_mem hv₁.1 hv₁.2 hD₁
+  have hmem₁ := CompactFamily.normalized_mem hv₁.interior_nonempty hv₁.2 hD₁
   obtain ⟨v, hv, hmax⟩ := hK.exists_isMaxOn ⟨_, hmem₁, hT v₁ (-v₁ 0) _ (inv_pos.2 hD₁) hT₁⟩
     ((continuousOn_spread p q).mono Set.inter_subset_left)
   rw [isMaxOn_iff] at hmax
@@ -526,14 +527,14 @@ theorem _root_.MinimalityExtra.compactKindHasHeldNopert : CompactKindHasHeldNope
   have hs : SpansNopert v := hv.1.2.2
   refine ⟨v, hs, hv.2, hpq, fun k hkq hkp => ?_, ?_⟩
   · refine vertexIsHeldFromInside n v k hs fun ε hε => ?_
-    obtain ⟨s, hs0, hs1, hd, hR⟩ := isRupert_of_larger hO hT hs.1 hv.2 hpq hmax (k := k) (x := v p - v k)
+    obtain ⟨s, hs0, hs1, hd, hR⟩ := isRupert_of_larger hO hT hs.interior_nonempty hv.2 hpq hmax (k := k) (x := v p - v k)
       (fun s h0 h1 => spread_lt_inward hpq hkp hkq h0 h1) hε
     refine ⟨_, ?_, hd, hR⟩
     exact (convex_convexHull ℝ (Set.range v)).add_smul_sub_mem (subset_convexHull ℝ _ ⟨k, rfl⟩)
       (subset_convexHull ℝ _ ⟨p, rfl⟩) ⟨hs0.le, hs1.le⟩
   · refine vertexIsHeldFromOutside n v q hs fun ε hε => ?_
-    obtain ⟨s, hs0, hs1, hd, hR⟩ := isRupert_of_larger hO hT hs.1 hv.2 hpq hmax (k := q) (x := v q - v p)
-      (fun s h0 _ => spread_lt_outward hs.1 hpq h0) hε
+    obtain ⟨s, hs0, hs1, hd, hR⟩ := isRupert_of_larger hO hT hs.interior_nonempty hv.2 hpq hmax (k := q) (x := v q - v p)
+      (fun s h0 _ => spread_lt_outward hs.interior_nonempty hpq h0) hε
     refine ⟨_, ?_, hd, hR⟩
     have hpq' : p ≠ q := fun h => hpq (by rw [h])
     have h1 : v p ∈ convexHull ℝ (Set.range (Function.update v q (v q + s • (v q - v p)))) :=
@@ -597,7 +598,7 @@ theorem strict_of_weak {v : Fin 7 → ℝ³} (hv : SpansNopert v) {t : Fin 5} {r
   obtain ⟨N, hN⟩ : ∃ N, N = -(r • Minimality.cross (v b - v a) (v c - v a)) := ⟨_, rfl⟩
   have hN0 : N ≠ 0 := by
     rw [hN]
-    exact neg_ne_zero.2 (smul_ne_zero hr (cross_ne_zero (CompactFamily.convexIndependent_of_nopert hv.1 hv.2) hab hac hbc))
+    exact neg_ne_zero.2 (smul_ne_zero hr (cross_ne_zero (CompactFamily.convexIndependent_of_nopert hv.interior_nonempty hv.2) hab hac hbc))
   have hNd : ∀ x, ⟪N, v x - v a⟫ = -(r * det4 (v a) (v b) (v c) (v x)) := fun x => by
     rw [hN, inner_neg_left, real_inner_smul_left]; rfl
   have hNb : ⟪N, v b - v a⟫ = 0 := by
@@ -615,7 +616,7 @@ theorem strict_of_weak {v : Fin 7 → ℝ³} (hv : SpansNopert v) {t : Fin 5} {r
   have hcard : 4 ≤ ({a, b, c, l} : Finset (Fin 7)).card := by
     rw [Finset.card_insert_of_notMem (by simp [hab, hac, ha.symm]), Finset.card_insert_of_notMem (by simp [hbc, hb.symm]),
       Finset.card_insert_of_notMem (by simp [hc.symm]), Finset.card_singleton]
-  obtain ⟨i, hi, j, hij⟩ := CompactFamily.exists_inner_pos hv.1 hv.2 hN0 hcard
+  obtain ⟨i, hi, j, hij⟩ := CompactFamily.exists_inner_pos hv.interior_nonempty hv.2 hN0 hcard
   have hi0 : ⟪N, v i - v a⟫ = 0 := by
     simp only [Finset.mem_insert, Finset.mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl
@@ -682,7 +683,7 @@ theorem _root_.MinimalityExtra.simplicialTypeIsCompact : SimplicialTypeIsCompact
 theorem _root_.MinimalityExtra.sevenVertexTypeHasHeldNopert : SevenVertexTypeHasHeldNopert := by
   rintro t p q hpq ⟨v₁, hv₁, hT₁⟩
   have inj : ∀ {v : Fin 7 → ℝ³}, SpansNopert v → Function.Injective v := fun hv =>
-    (CompactFamily.convexIndependent_of_nopert hv.1 hv.2).injective
+    (CompactFamily.convexIndependent_of_nopert hv.interior_nonempty hv.2).injective
   obtain ⟨v, hv, hT, -, h1, h2⟩ := compactKindHasHeldNopert 7 (Simplicial.HasType t) (isOpen_hasType t)
     (simplicialTypeIsCompact t) hasType_similar p q ⟨v₁, hv₁, hT₁, (inj hv₁).ne hpq⟩
   exact ⟨v, hv, hT, fun k hkp hkq => h1 k hkq ((inj hv).ne hkp), h2⟩

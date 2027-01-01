@@ -62,7 +62,7 @@ theorem isLocallyRupert_of_parallel_side (R : N.Ring x U V) (L : N.Label) (H0 : 
     unfold view; module
   let σ : Fin 7 → Fin 7 := ![3, 4, 0, 1, 2, 5, 6]
   have hσ : Function.Injective σ := by decide
-  refine Loc.of_comp hσ (bipyramidWithTwoWideAnglesIsLocallyRupert (fun i => x (σ i)) ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2]
+  refine Loc.of_comp hσ (bipyramidWithTwoWideAnglesLocally (fun i => x (σ i)) ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2]
     (EdgeViewOfABipyramid.rename R.a3 σ (by decide)) (EdgeViewOfABipyramid.rename R.a4 σ (by decide))
     (EdgeViewOfABipyramid.rename R.a0 σ (by decide)) (EdgeViewOfABipyramid.rename R.a1 σ (by decide))
     (EdgeViewOfABipyramid.rename R.a2 σ (by decide)) (EdgeViewOfABipyramid.rename R.b3 σ (by decide))
@@ -341,7 +341,7 @@ theorem isLocallyRupert_of_tie_below (R : N.Ring x U V) (L : N.Label) (eq : N.m 
     have e3 : N.b - N.b * N.k - N.c * N.m + N.c * N.a = N.b * (1 - N.k) := by rw [← eq]; ring
     rw [e, e', e'', e3]
     exact test0
-  refine bipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine bipyramidHeightTestAtShortEdgeLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b)
     (N.i - N.d / N.b) s (1 / N.H) F0 F1 F2 F3 F4 G0 G1 G2 G3 G4 v1 v2 v3 c'0 d'0 hij hJ1 es' R' s0 bs' ?_ Jm' Jc' ?_ K' last T' test
   · refine le_of_mul_le_mul_left ?_ (mul_pos m0 H0)

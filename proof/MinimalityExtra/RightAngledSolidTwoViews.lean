@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.ContactPassage
 public import MinimalityExtra.ContactSlide
 public import MinimalityExtra.RightAngledSolidTwoBumps
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # A right-angled solid is Rupert by two views with the same apex angle
@@ -13,7 +14,7 @@ same angle at one corner, and the two sides at that corner are shorter in the se
 
 * `isRupert_of_two_screens`: A passage with two screens in which all points of the copy are inside, or on a half open segment from one point of the outer shadow.
 * `isRupert_of_two_views`: The passage for the right-angled solid.
-* `rightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle`: The theorem.
+* `rightSolidRupertByTwoViewsSameApexAngle`: The theorem.
 * `TwoViewsExample.isRupert`: An example with three different lengths.
 -/
 
@@ -404,8 +405,8 @@ namespace MinimalityExtra
 
 open TwoViews TwoBumps
 
-/-- `RightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle` is true. -/
-theorem rightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle : RightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle := by
+/-- `RightSolidRupertByTwoViewsSameApexAngle` is true. -/
+theorem rightSolidRupertByTwoViewsSameApexAngle : RightSolidRupertByTwoViewsSameApexAngle := by
   intro p q L π i j k hij hjk hik hL hp x hx hf hs R v v' w a b hR hw hv hv' vj vk hi hU hW hi' hj' hk' a0 a1 b0 b1 G11 G12 G22 U W U' W' s1 s2 t t0 t1
   obtain rfl : R = height q := funext hR
   have F := faces_of_type hx hf hs
@@ -496,7 +497,7 @@ theorem isRupert : IsRupert ({∑ l : Fin 3, (0 : ℝ) • pt l, pt 0, pt 1, pt 
   have s0 : Equiv.swap (0 : Fin 3) 1 0 = 1 := by decide
   have s1 : Equiv.swap (0 : Fin 3) 1 1 = 0 := by decide
   have s2 : Equiv.swap (0 : Fin 3) 1 2 = 2 := by decide
-  refine MinimalityExtra.rightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle pt q L (Equiv.swap 0 1) 0 1 2 (by decide) (by decide) (by decide) L0 hpt y rfl faces signs
+  refine MinimalityExtra.rightSolidRupertByTwoViewsSameApexAngle pt q L (Equiv.swap 0 1) 0 1 2 (by decide) (by decide) (by decide) L0 hpt y rfl faces signs
     (fun l => q l 0 + q l 1 + q l 2 - 1) ![2 / 5, 0, 3 / 5] ![3 / 4, 0, 1 / 4] ![9, 1, 16] (1 / 3) (4 / 5) (fun _ => rfl) (fun l => ?_) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_ (fun _ => 0) (fun _ => le_rfl) (by simp)
   · fin_cases l <;> norm_num [L]

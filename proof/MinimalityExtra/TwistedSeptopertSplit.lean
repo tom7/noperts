@@ -343,7 +343,7 @@ theorem twistedLevel_aux {V : Finset ℝ³} {r h k C s δ : ℝ} (hr : 0 < r) (h
       mq := by linarith only [hrs']
       face := hface })
 
-/-- The solids of `TwistedSeptopertIsLocallyRupert`, in the coordinates of the view. -/
+/-- The solids of `TwistedSeptopertLocally`, in the coordinates of the view. -/
 theorem exists_twistedLevel {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 < k) (hψ : 0 < |ψ|)
     (hψ' : |ψ| < Real.pi / 3) (hface : 2 * h * (r * Real.cos ψ) < h + k) :
     ∃ (d : ℝ³) (δ : ℝ), TwistedLevel (insert !₂[0, 0, h]

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.RobustCriterion
+public import Nopert
 import Minimality.BadViews
 
 /-!
@@ -253,7 +254,8 @@ theorem rigidNopertVerticesCanBeSplit : RigidNopertVerticesCanBeSplit := by
     calc ‖x k - (v ∘ σ) k‖ ≤ ‖x k - w k‖ + ‖w k - v (σ k)‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
       _ < min ε r := by linarith
   refine ⟨(M ((dist_pi_lt_iff hη).2 fun k => ?_)).notMem,
-    L x fun k => (hnear k).trans_le (min_le_right _ _), K x fun k => (hnear k).trans_le (min_le_left _ _)⟩
+    (isNopert_iff _).2 ⟨by simpa using L x fun k => (hnear k).trans_le (min_le_right _ _),
+      K x fun k => (hnear k).trans_le (min_le_left _ _)⟩⟩
   rw [dist_eq_norm]
   exact (hxw k).trans_le (min_le_left _ _)
 

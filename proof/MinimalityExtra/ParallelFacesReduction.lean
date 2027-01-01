@@ -316,7 +316,7 @@ private theorem c_le (F : Five y U V) (C : Ch y U V J c k d f b m t G H s H₁ r
 /-- `1 - J - k + J f > 0`. -/
 private theorem loc_pos (F : Five y U V) (C : Ch y U V J c k d f b m t G H s H₁ r₁ G₄ H₄) (fm : m < f) (s0 : J + k < 1 + J * f) : Loc y := by
   obtain ⟨E, -⟩ := facts F C
-  exact bipyramidWithParallelFacesIsLocallyRupert y U V J c k d f b m
+  exact bipyramidWithParallelFacesLocally y U V J c k d f b m
     (rename (F.hU 0) id (by decide)) (rename (F.hU 1) id (by decide)) (rename (F.hU 2) id (by decide)) (rename (F.hU 3) id (by decide))
     (rename (F.hU 4) id (by decide)) (rename (F.hV 0) id (by decide)) (rename (F.hV 1) id (by decide)) (rename (F.hV 2) id (by decide))
     (rename (F.hV 3) id (by decide)) (rename (F.hV 4) id (by decide)) C.hA
@@ -327,7 +327,7 @@ private theorem loc_pos (F : Five y U V) (C : Ch y U V J c k d f b m t G H s H�
 private theorem loc_far (F : Five y U V) (C : Ch y U V J c k d f b m t G H s H₁ r₁ G₄ H₄) (fm : m < f) (far : 1 + d * m / b < f)
     (s0 : J + k ≤ 1 + J * f) : Loc y := by
   obtain ⟨E, -⟩ := facts F C
-  exact bipyramidWithTwoFarParallelFacesIsLocallyRupert y U V J c k d f b m
+  exact bipyramidWithTwoFarParallelFacesLocally y U V J c k d f b m
     (rename (F.hU 0) id (by decide)) (rename (F.hU 1) id (by decide)) (rename (F.hU 2) id (by decide)) (rename (F.hU 3) id (by decide))
     (rename (F.hU 4) id (by decide)) (rename (F.hV 0) id (by decide)) (rename (F.hV 1) id (by decide)) (rename (F.hV 2) id (by decide))
     (rename (F.hV 3) id (by decide)) (rename (F.hV 4) id (by decide)) C.hA

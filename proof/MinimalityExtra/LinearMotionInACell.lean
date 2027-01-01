@@ -1,11 +1,13 @@
 module
 
 public import MinimalityExtra.LinearMotionSlopes
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # The linear motion of a tetrahedron with three caps, in all views with the same visible faces
 
-Proofs of `TricappedWithLinearMotionInACellIsLocallyRupert`, `TricappedWithASlidingCapIsLocallyRupert` and `TricappedWithSeventeenInequalitiesIsLocallyRupert`. The notation is that of `MinimalityExtra.LinearMotion`, but the view is `ray x y z = y m + z w - l`.
+Proofs of `TricappedWithLinearMotionInCellLocally`, `TricappedWithASlidingCapLocally` and `TricappedWithSeventeenBoundsLocally`. The notation is that of `MinimalityExtra.LinearMotion`, but the view is `ray x y z = y m + z w - l`.
 
 * `Cell`, `front`, `back`, `outline`: The conditions for the view, the faces and the outline. `Closed`, `Closed.near`: The same with equalities. A little larger `z` makes them strict.
 * `T`, `Tests`: The ten numbers. `isLocallyRupert_of_tests`: The theorem with the motion. `tricappedWithLinearMotion`: The theorem for `y = 0` is a special case.
@@ -586,7 +588,7 @@ theorem isLocallyRupert_of_seventeen' (hS : Solid x) (F : Frame x d b e f g) (h1
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.tricappedWithLinearMotionInACellIsLocallyRupert : TricappedWithLinearMotionInACellIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithLinearMotionInCellLocally : TricappedWithLinearMotionInCellLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 y z h1 h2 h3 h4 h5 h6 k1 k2 k3 p q D₁ D₂ ll lm lw mm mw ww T' hub one two five six s06 s61 s12 s25 s50
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -596,13 +598,13 @@ theorem _root_.MinimalityExtra.tricappedWithLinearMotionInACellIsLocallyRupert :
   exact isLocallyRupert_of_tests hS F ⟨h1, h2, h3, h4, h5, h6⟩ (c1 := k1) (c2 := k2) (c3 := k3) (p := p) (q := q) ⟨s06.1, s06.2, s61.1, s61.2, s12.1, s12.2, s25.1, s25.2, s50.1, s50.2⟩
 
 /-- The theorem for the views `z w - l` is the case `y = 0`. Here `z = 1` is allowed, too. -/
-theorem tricappedWithLinearMotion : TricappedWithLinearMotionIsLocallyRupert := by
+theorem tricappedWithLinearMotion : TricappedWithLinearMotionLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 z z1 h1 h2 k1 k2 k3 p q D₁ D₂ ll lm lw mm mw ww T' hub one two five six s06 s61 s12 s25 s50
   have hd2 : 0 < d₂ := by
     obtain ⟨d, b, e, f, g, F⟩ := exists_frame (show Solid x from hS)
     rw [(numbers F.T.rot.swap c2).1]
     exact F.T.cj.d0
-  refine tricappedWithLinearMotionInACellIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 0 z (by linarith) ?_ h1.le (by linarith) ?_ (by linarith) k1 k2 k3 p q ?_ ?_ ?_ ?_ ?_
+  refine tricappedWithLinearMotionInCellLocally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 0 z (by linarith) ?_ h1.le (by linarith) ?_ (by linarith) k1 k2 k3 p q ?_ ?_ ?_ ?_ ?_
   · linarith [mul_pos hd2 (sub_pos.2 z1)]
   · linarith [mul_pos hd2 (one_pos.trans z1)]
   · exact ⟨s06.1.trans_eq (by simp only [hub, T']; ring), s06.2.trans_eq (by simp only [six, T']; ring)⟩
@@ -611,7 +613,7 @@ theorem tricappedWithLinearMotion : TricappedWithLinearMotionIsLocallyRupert := 
   · exact ⟨s25.1.trans_eq (by simp only [two, T']; ring), s25.2.trans_eq (by simp only [five, T']; ring)⟩
   · exact ⟨s50.1.trans_eq (by simp only [five, T']; ring), s50.2.trans_eq (by simp only [hub, T']; ring)⟩
 
-theorem _root_.MinimalityExtra.tricappedWithASlidingCapIsLocallyRupert : TricappedWithASlidingCapIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithASlidingCapLocally : TricappedWithASlidingCapLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 y z y0 y1 h1 h2 h3 h4 h13 k1 k2 k3 ξ g' X Y B C D E a1 a2 a3 a4 a5 a6 a7 a8 a9
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -620,7 +622,7 @@ theorem _root_.MinimalityExtra.tricappedWithASlidingCapIsLocallyRupert : Tricapp
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact isLocallyRupert_of_speed hS F ⟨.of_nonneg F y0 h1 h2 h3 h4, y0, y1, h13⟩ (c1 := k1) (c2 := k2) (c3 := k3) (ξ := ξ) ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩
 
-theorem _root_.MinimalityExtra.tricappedWithSeventeenInequalitiesIsLocallyRupert : TricappedWithSeventeenInequalitiesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithSeventeenBoundsLocally : TricappedWithSeventeenBoundsLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h2 h3 h3' h K y B C D E θ η v X Y Cm Dm DL Xl H Bl
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -687,7 +689,7 @@ theorem slopeB_add_slopeE_neg : ∃ d b e f g, Frame LinearMotion.exT d b e f g 
 theorem exS_tests : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
   obtain ⟨l, m, w, -, -⟩ := exS_vectors
-  refine tricappedWithLinearMotionInACellIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (1 / 6) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 5 0 13 (-8) ?_ ?_ ?_ ?_ ?_
+  refine tricappedWithLinearMotionInCellLocally exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (1 / 6) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 5 0 13 (-8) ?_ ?_ ?_ ?_ ?_
   all_goals
     simp only [l, m, w, inner3]
     norm_num
@@ -696,7 +698,7 @@ theorem exS_tests : IsLocallyRupert (univ.image exS) := by
 theorem exS_speed : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
   obtain ⟨l, m, w, L, M⟩ := exS_vectors
-  refine tricappedWithASlidingCapIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (1 / 6) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1 6 (-1) 1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine tricappedWithASlidingCapLocally exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (1 / 6) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 1 6 (-1) 1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   all_goals
     try simp only [l, m, w, L, M, inner3]
     norm_num
@@ -705,7 +707,7 @@ theorem exS_speed : IsLocallyRupert (univ.image exS) := by
 theorem exS_seventeen : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
   obtain ⟨l, m, w, L, M⟩ := exS_vectors
-  refine tricappedWithSeventeenInequalitiesIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) 5 ?_ ?_
+  refine tricappedWithSeventeenBoundsLocally exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) 5 ?_ ?_
   all_goals
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, l, m, w, L, M, real_inner_smul_left, inner_sub_left, inner_add_left, inner3]
     norm_num

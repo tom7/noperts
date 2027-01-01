@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.CommonDiagonal
 public import MinimalityExtra.CentersOfABipyramid
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Bipyramids over a pentagon with one balanced vertex
 
-Proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, and the notation for bipyramids over a pentagon. The theorems about two wide angles are in `TwoWideAngles`.
+Proof of `BipyramidHasQuadOutlineNextToWideAngle`, and the notation for bipyramids over a pentagon. The theorems about two wide angles are in `TwoWideAngles`.
 
 - `br`: The side of the plane through an edge parallel to `P - Q`. It is the determinant of two vectors in the projection along `P - Q`.
 - `Ring`: A bipyramid over the pentagon `A B C D E` with the apexes `P`, `Q`. `a` is the normal of the face `ABP`, `a'` is the normal of `ABQ`, and so on. They are normalized such that the product with `P - Q` is `1` or `-1`. `Ring.rot`, `Ring.mirror`: The symmetries.
@@ -14,7 +15,7 @@ Proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, and the notation f
 - `Ring.wide`: If the angle from `A` over `B` to `C` is at least 180 degrees, then the angle from `D` to `A` is less than 180 degrees.
 - `Ring.straight`, `Ring.along`, `Ring.next`: A quadrilateral outline next to a wide angle.
 - `Faces`: The hypotheses. `Faces.ring`: The normalized normals.
-- `isLocallyRupert_of`: `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`, with the signs of `br`.
+- `isLocallyRupert_of`: `TwoQuadrilateralsCommonDiagonalLocally`, with the signs of `br`.
 - `Faces.bal`: If the angles at `2` and `3` are wide, then the vertex `0` is balanced.
 -/
 
@@ -437,7 +438,7 @@ theorem isLocallyRupert_of {a b c d : Fin 7} {v w : ℝ³} (hv : Cen x a b 5 6 v
     (h1 : 0 ≤ br (x 5) (x 6) (x a) v * br (x 5) (x 6) (x c) v) (h2 : 0 ≤ br (x 5) (x 6) (x b) v * br (x 5) (x 6) (x d) v)
     (h3 : 0 ≤ br (x 5) (x 6) (x c) w * br (x 5) (x 6) (x b) w) (h4 : 0 ≤ br (x 5) (x 6) (x d) w * br (x 5) (x 6) (x a) w) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
   have e : ∀ (i : Fin 7) (z : ℝ³), det3 (x 6 - x 5) (x i - x 5) z = -br (x 5) (x 6) (x i) z := fun i z => by simp only [br, det3, PiLp.sub_apply]; ring
-  refine twoQuadrilateralsWithACommonDiagonalAreLocallyRupert 7 x a b c d 5 6 v w hn.1 hn.2 (outline_of hv) (outline_of hw) ?_ ?_ ?_ ?_ L <;> change 0 ≤ det3 (x 6 - x 5) _ _ * det3 (x 6 - x 5) _ _ <;> rw [e, e, neg_mul_neg]
+  refine twoQuadrilateralsCommonDiagonalLocally 7 x a b c d 5 6 v w hn.1 hn.2 (outline_of hv) (outline_of hw) ?_ ?_ ?_ ?_ L <;> change 0 ≤ det3 (x 6 - x 5) _ _ * det3 (x 6 - x 5) _ _ <;> rw [e, e, neg_mul_neg]
   exacts [h1, h2, h3, h4]
 
 /-- Other names of the vertices. -/
@@ -507,7 +508,7 @@ theorem Faces.next (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) : (∃ u, Cen
       rw [show (1 - s) • (x 5 - x 6) - (x 4 - x 6) = s • (x 6 - x 5) - (x 4 - x 5) by module]
       exact C'.swap
 
-theorem _root_.MinimalityExtra.bipyramidHasAQuadrilateralOutlineNextToAWideAngle : BipyramidHasAQuadrilateralOutlineNextToAWideAngle := by
+theorem _root_.MinimalityExtra.bipyramidHasQuadOutlineNextToWideAngle : BipyramidHasQuadOutlineNextToWideAngle := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h
   obtain ⟨u, C⟩ | ⟨s, s0, s1, C⟩ := Faces.next ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ h
   · exact .inl ⟨u, outline_of C⟩
@@ -586,9 +587,9 @@ theorem ex_no4 : ¬ ∃ u, HasOutline ex u ![3, 5, 0, 6] := fun ⟨_, C⟩ =>
   (ex_faces.bal ex_side1 ex_side4).pair (cen_of C) ex_cen1 ex_wrong (fun ⟨r, r0, h⟩ => (ex_noView r r0).1 h) (fun ⟨r, r0, h⟩ => (ex_noView r r0).2.1 h)
     (fun ⟨r, r0, h⟩ => (ex_noView r r0).2.2.1 h) (fun ⟨r, r0, h⟩ => (ex_noView r r0).2.2.2 h)
 
-/-- The hypotheses of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert` hold for `ex`, with the outlines `1 5 3 6` and `4 5 2 6`. -/
+/-- The hypotheses of `TwoQuadrilateralsCommonDiagonalLocally` hold for `ex`, with the outlines `1 5 3 6` and `4 5 2 6`. -/
 theorem ex_isLocallyRupert'' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  refine twoQuadrilateralsWithACommonDiagonalAreLocallyRupert 7 ex 1 3 4 2 5 6 !₂[1, 2, 0] !₂[1, -3, -2] (by decide) (by decide)
+  refine twoQuadrilateralsCommonDiagonalLocally 7 ex 1 3 4 2 5 6 !₂[1, 2, 0] !₂[1, -3, -2] (by decide) (by decide)
     (outline_of (ex_faces.cen2 (by signs))) (outline_of (ex_faces.cen3 (by signs)).flip) ?_ ?_ ?_ ?_ L <;> simp [ex, det3] <;> norm_num
 
 /-- A bipyramid with an angle of exactly 180 degrees at `0`: The vertices `1` and `4` are in a plane with `5` and `6`. -/
@@ -602,7 +603,7 @@ noncomputable def exU' : Fin 5 → ℝ³ := ![!₂[2, 0, 1], !₂[-1, 1, 1], !�
 noncomputable def exV' : Fin 5 → ℝ³ := ![!₂[2, 0, -1], !₂[-1, 1, -1], !₂[-5, 2, -2], !₂[-9, 3, -4], !₂[6, -2, -1]]
 
 theorem ex'_outline : (∃ u, HasOutline ex' u ![0, 5, 2, 6]) ∨ ∃ s : ℝ, 0 < s ∧ s < 1 ∧ HasOutline ex' (ex' 4 - (s • ex' 5 + (1 - s) • ex' 6)) ![3, 5, 0, 6] := by
-  refine bipyramidHasAQuadrilateralOutlineNextToAWideAngle ex' exU' exV' (outer_of 2 ?_) (outer_of 2 ?_) (outer_of 4 ?_) (outer_of 8 ?_) (outer_of 2 ?_)
+  refine bipyramidHasQuadOutlineNextToWideAngle ex' exU' exV' (outer_of 2 ?_) (outer_of 2 ?_) (outer_of 4 ?_) (outer_of 8 ?_) (outer_of 2 ?_)
     (outer_of 2 ?_) (outer_of 2 ?_) (outer_of 4 ?_) (outer_of 8 ?_) (outer_of 2 ?_) ?_
   iterate 10 simp only [exU', exV']; face ex'
   simp [ex', det3]; norm_num

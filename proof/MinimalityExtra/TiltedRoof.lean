@@ -7,7 +7,7 @@ public import MinimalityExtra.FoldedRoof
 /-!
 # Folded and tilted roofs
 
-Proof of `TiltedRoofIsLocallyRupert`.
+Proof of `TiltedRoofLocally`.
 
 - `quad_cross`, `outline_quad`, `cross_quad`: the views `e - κ f`, where the outline is `1, 5, 3, 6`.
 - `ring_cross`, `closure_one`, `closure_five`: the two outlines next to the edge from `1` to `5`.
@@ -569,7 +569,7 @@ theorem signs (H : Shape r h t p q m a b d) {X Y Z : ℝ} (U : 0 < -(d * a * X) 
     constructor <;> linarith only [p3, t3, s3, p4, t4, s4]
 
 theorem locallyRupert (D : Dual e f g) (H : Shape r h t p q m a b d) : IsLocallyRupert (univ.image (tiltedRoof e f g r h t p q m a b d)) := by
-  refine leverAlongAnEdgeIsLocallyRupert _ (injective D H) fun n ne nQ => ?_
+  refine leverAlongAnEdgeLocally _ (injective D H) fun n ne nQ => ?_
   obtain ⟨X, hX⟩ : ∃ X, ⟪n, e⟫ = X := ⟨_, rfl⟩
   obtain ⟨Y, hY⟩ : ∃ Y, ⟪n, f⟫ = Y := ⟨_, rfl⟩
   obtain ⟨Z, hZ⟩ : ∃ Z, ⟪n, g⟫ = Z := ⟨_, rfl⟩
@@ -615,7 +615,7 @@ theorem locallyRupert (D : Dual e f g) (H : Shape r h t p q m a b d) : IsLocally
 end TiltedRoof
 
 open TiltedRoof in
-theorem tiltedRoofIsLocallyRupert : TiltedRoofIsLocallyRupert := by
+theorem tiltedRoofLocally : TiltedRoofLocally := by
   intro e f g r h t p q m a b d hi r0 r1 h1 t0 t1 th hp hq m0 m1 d0 d1 db b0 a0 a1
   rw [abs_le] at hp hq
   exact locallyRupert (FoldedRoof.dual hi) ⟨r0, r1, h1, t0, t1, th, hp.1, hp.2, hq.1, hq.2, m0, m1, d0, d1, db, b0, a0, a1⟩

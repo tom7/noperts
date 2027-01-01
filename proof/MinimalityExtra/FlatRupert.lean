@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.FlatNeedle
+public import Nopert
 
 /-!
 # Flat solids are Rupert
@@ -73,8 +74,7 @@ theorem limitOfNopertsIsSolid : LimitOfNopertsIsSolid := by
     rw [huw, abs_zero]
     exact mul_pos (thinAlpha_pos n) (norm_pos_iff.2 (sub_ne_zero.2 hij))
   obtain ⟨k, hk⟩ := hpair.exists
-  have hsol : (interior (convexHull ℝ ((univ.image (v k) : Finset ℝ³) : Set ℝ³))).Nonempty := by
-    rw [coe_image, coe_univ, Set.image_univ]; exact (hv k).1
+  have hsol : (interior (convexHull ℝ ((univ.image (v k) : Finset ℝ³) : Set ℝ³))).Nonempty := (hv k).interior_nonempty
   have hne : (univ : Finset (Fin n × Fin n)).Nonempty := ⟨(i, j), mem_univ _⟩
   obtain ⟨p, -, hp⟩ := exists_max_image univ (fun p : Fin n × Fin n => |⟪u, v k p.1 - v k p.2⟫|) hne
   exact (hv k).2 (Minimality.isRupert_of_boxApplies _ hsol

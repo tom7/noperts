@@ -101,7 +101,7 @@ theorem isLocallyRupert_of_narrow_vertex (R : N.Ring x U V) (L : N.Label) (nar :
   have q4 : 0 < ⟪V 4, x 5 - x 3⟫ := p ▸ form_pos (g4 R hI) (by linarith)
   let σ : Fin 7 → Fin 7 := ![4, 3, 2, 1, 0, 5, 6]
   have hσ : Function.Injective σ := by decide
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun j => x (σ j)) ![U 3, U 2, U 1, U 0, U 4] ![V 3, V 2, V 1, V 0, V 4]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun j => x (σ j)) ![U 3, U 2, U 1, U 0, U 4] ![V 3, V 2, V 1, V 0, V 4]
     (EdgeViewOfABipyramid.rename R.a3 σ (by decide)) (EdgeViewOfABipyramid.rename R.a2 σ (by decide))
     (EdgeViewOfABipyramid.rename R.b3 σ (by decide)) (EdgeViewOfABipyramid.rename R.b2 σ (by decide))
     (EdgeViewOfABipyramid.rename R.b1 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide)) ?_ q1 q4)
@@ -197,7 +197,7 @@ theorem isLocallyRupert_of_pentagon_shadow_of_side (R : N.Ring x U V) (L : N.Lab
     rw [p, F]; dsimp only
     have e : N.H * (1 / N.m) + N.s0 * (-N.b / N.m) + 1 * ((N.b - 1) / N.m) = (N.b * (1 - N.s0) - (1 - N.H)) / N.m := by field_simp; ring
     rw [e]; exact mul_nonneg t0.le (div_nonneg (by linarith) m0.le)
-  refine Loc.of_comp hσ (bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine Loc.of_comp hσ (bipyPentagonAlongApexEdgeSignsLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b) (N.i - N.d / N.b)
     (EdgeViewOfABipyramid.rename R.b0 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide)) (EdgeViewOfABipyramid.rename R.b3 σ (by decide))
     (EdgeViewOfABipyramid.rename R.b2 σ (by decide)) (EdgeViewOfABipyramid.rename R.b1 σ (by decide)) (EdgeViewOfABipyramid.rename R.a0 σ (by decide))
@@ -457,7 +457,7 @@ theorem isLocallyRupert_of_stopped_wall (R : N.Ring x U V) (L : N.Label) (am : N
   let σ : Fin 7 → Fin 7 := ![1, 0, 4, 3, 2, 6, 5]
   have hσ : Function.Injective σ := by decide
   obtain ⟨v1, v2, v3⟩ := other_numbering (N := N) m0.ne' b0.ne' R.hm R.hA R.hB
-  refine Loc.of_comp hσ (bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine Loc.of_comp hσ (bipyramidStoppedWallOfGoodShapeLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b) (N.i - N.d / N.b)
     (1 / Rv) t s (1 / N.H)
     (EdgeViewOfABipyramid.rename R.b0 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide)) (EdgeViewOfABipyramid.rename R.b3 σ (by decide))
@@ -553,7 +553,7 @@ theorem isLocallyRupert_of_short_edge (R : N.Ring x U V) (L : N.Label) (l : N.i 
   let σ : Fin 7 → Fin 7 := ![1, 0, 4, 3, 2, 6, 5]
   have hσ : Function.Injective σ := by decide
   obtain ⟨v1, v2, v3⟩ := other_numbering (N := N) m0.ne' b0.ne' R.hm R.hA R.hB
-  refine Loc.of_comp hσ (bipyramidWithASharperShortEdgeTestIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine Loc.of_comp hσ (bipyramidWithSharperShortEdgeTestLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b) (N.i - N.d / N.b) s (1 / N.H)
     (EdgeViewOfABipyramid.rename R.b0 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide)) (EdgeViewOfABipyramid.rename R.b3 σ (by decide))
     (EdgeViewOfABipyramid.rename R.b2 σ (by decide)) (EdgeViewOfABipyramid.rename R.b1 σ (by decide)) (EdgeViewOfABipyramid.rename R.a0 σ (by decide))
@@ -610,7 +610,7 @@ theorem isLocallyRupert_of_short_edge (R : N.Ring x U V) (L : N.Label) (l : N.i 
 
 /-! ## What is left -/
 
-/-- `m ≥ b s0` is closed (`BipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert`). -/
+/-- `m ≥ b s0` is closed (`BipyramidVisibleFaceAtApexVertexLocally`). -/
 theorem isLocallyRupert_of_behind (R : N.Ring x U V) (L : N.Label) (ck : N.c + N.k < 1) (front : (1 - N.b) * N.k + N.m * (1 - N.J - N.c) < 0)
     (mb : N.m < N.b) (r : N.b * N.s0 ≤ N.m) : Loc x := by
   obtain ⟨Rv, H, s0, s1, G, Nv, u, v, F, I, Lt⟩ := RingAndQuadrilateral.exists_faceLetters R
@@ -628,7 +628,7 @@ theorem isLocallyRupert_of_behind (R : N.Ring x U V) (L : N.Label) (ck : N.c + N
     refine lt_of_mul_lt_mul_right (a := N.k) ?_ L.k0.le
     have e : N.m * F * N.k = N.m * (1 - N.J - N.c) := by rw [mul_assoc, Lt.e045]
     linarith [L.k0]
-  exact bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k Rv H s0 s1 G Nv u v F I Lt I0 mb mF
+  exact bipyramidVisibleFaceAtApexVertexLocally x N.a N.b N.m N.i N.d N.f N.J N.c N.k Rv H s0 s1 G Nv u v F I Lt I0 mb mF
     (es1 ▸ L.mb) (es ▸ r) (.inl (eH ▸ apexHeight_pos L.J0 L.c0 (s0_lt_one_of_faces R L) L.e1 ck))
 
 /-- **What is left.** `K ≤ 0`, `I > 0` and the case inequalities: the solid is locally Rupert, or `m = a` and `f = 1`, or `b s0 > m`, `N ≤ 0`,

@@ -3,13 +3,14 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.RowsOfABipyramidOutline
 public import MinimalityExtra.ApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: the heights along an apex edge and two views
 
 The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the apices `P`, `Q`. With `D` as origin, `p = P - D`, `e = E - D`, `g = Q - D`.
 
-Proof of `BipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert`. `scalars` derives the inequalities of that theorem from a set of inequalities in the letters of the faces.
+Proof of `BipyApexEdgeHeightsAndTwoViewsLocally`. `scalars` derives the inequalities of that theorem from a set of inequalities in the letters of the faces.
 -/
 
 @[expose] public section
@@ -427,7 +428,7 @@ theorem solid (W : Ring x U V a b m i d f J c k) (hA : J * H + c * s0 + k = 1) (
 end ApexEdgeHeightsAndTwoViews
 
 open ApexEdgeHeightsAndTwoViews StoppedWall in
-theorem bipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert : BipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert := by
+theorem bipyApexEdgeHeightsAndTwoViewsLocally : BipyApexEdgeHeightsAndTwoViewsLocally := by
   intro x U V a b m i d f J c k H s0 s1 U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb K b1 a1 bs Ib M0 uu v0 D0 h1 h2 A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) e1 e2 es s10 mb K b1 a1 bs Ib M0 uu v0 D0 h1 h2
@@ -448,7 +449,7 @@ private theorem bipyramidWithTheApexEdgeHeightsAndTwoViewsExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert x
+  refine bipyApexEdgeHeightsAndTwoViewsLocally x
     ![!₂[123 / 95, 242 / 855, 1], !₂[1, 770 / 5241, 2673 / 3494], !₂[0, -(21 / 22), -1], !₂[0, 0, -1], !₂[1, 1, -(80 / 33)]]
     ![!₂[27 / 55, 26 / 45, 1], !₂[-(755 / 66), -(259 / 6), 1], !₂[-1, -(7 / 2), 0], !₂[-1, 0, 0], !₂[-(3 / 110), 1, 1]]
     (7 / 6) (2 / 7) (3 / 11) (1 / 3) (1 / 11) (8 / 9) (2 / 3) (9 / 11) (1 / 5) (27 / 55) (26 / 45) (242 / 855)

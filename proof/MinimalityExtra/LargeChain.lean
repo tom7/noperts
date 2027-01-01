@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.ThreeLargeEntries
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Six vertices, and a chain of large coefficients
 
-Proofs of `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert` and `SixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert`. The common point of three planes is the origin, as in `SixVertices.lean`. `e i j` is `coef q c i j`, the coefficient of `A i` at `P j`. The large coefficients are `e i j` and `e j k`, and `e i k` can be large too.
+Proofs of `SixVerticesWithChainOfLargeCoeffsLocally` and `SixVerticesWithShortChainOfLargeLocally`. The common point of three planes is the origin, as in `SixVertices.lean`. `e i j` is `coef q c i j`, the coefficient of `A i` at `P j`. The large coefficients are `e i j` and `e j k`, and `e i k` can be large too.
 
 - `setup`: a view `∑ l, r l • P l`, with the signs of all faces and the heights of all vertices.
 - `wide_rows`: the heights at a view with the outline `P j`, `P k`, `A j`, `A k`. The coordinate of `P i` can be negative, as long as the tip is hidden.
@@ -518,14 +519,14 @@ theorem closed_all (h0 : ∀ l, 0 < b l ∧ 0 < g l) (hcl : b 0 * b 1 * (1 - b 2
     have k : 0 < b 0 - g 2 := by linarith
     linarith [mul_nonneg (mul_pos (B 2) (B 0)).le (sub_nonneg.2 b1), mul_pos (G 1) k, mul_pos (mul_pos (G 2) (G 1)) (G 0)]
 
-theorem _root_.MinimalityExtra.sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert : SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.sixVerticesWithChainOfLargeCoeffsLocally : SixVerticesWithChainOfLargeCoeffsLocally := by
   intro P b g c hP h0 hcl hc hs b0 b1 g1 b2 g2 hA hB
   obtain ⟨⟨r01, r02⟩, ⟨r12, r10⟩, r20, r21⟩ := rows_six (b := b) (g := g)
   have e := fun l m => coef_tipRows (b := b) (g := g) (c := c) hs.ne l m
   refine of_tip hs.ne (chain (i := 0) (j := 1) (k := 2) (independent hP hs.ne) (shape_of (faces (fun l => (h0 l).1) (fun l => (h0 l).2) (closed_all h0 hcl b0 b1 g1 b2 g2) hc hs)) (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   all_goals simp only [e, r01, r02, r12, r10, r20, r21]; assumption
 
-theorem _root_.MinimalityExtra.sixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert : SixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.sixVerticesWithShortChainOfLargeLocally : SixVerticesWithShortChainOfLargeLocally := by
   intro P b g V hP h0 hcl b0 b1 g1 b2 g2 g0 t hA A h1 h2 h3
   obtain ⟨c, c0, cs, h⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
   obtain ⟨⟨r01, r02⟩, ⟨r12, r10⟩, r20, r21⟩ := rows_six (b := b) (g := g)
@@ -535,22 +536,22 @@ theorem _root_.MinimalityExtra.sixVerticesWithAShortChainOfLargeCoefficientsAreL
 
 /-! ## Examples -/
 
-/-- An example for `sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert` with three large coefficients. The largest one is `9 / 4`, the coefficient of `A 0` at `P 2`. -/
+/-- An example for `sixVerticesWithChainOfLargeCoeffsLocally` with three large coefficients. The largest one is `9 / 4`, the coefficient of `A 0` at `P 2`. -/
 theorem three_large (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![1, 2, 3 / 4] : Fin 3 → ℝ) l • P (l + 1) + (![9 / 4, 3 / 4, 3 / 4] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert P _ _ (fun _ => 1 / 4) hP (fun l => by fin_cases l <;> norm_num) ?_ (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> norm_num [Matrix.cons_val]
+  refine sixVerticesWithChainOfLargeCoeffsLocally P _ _ (fun _ => 1 / 4) hP (fun l => by fin_cases l <;> norm_num) ?_ (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> norm_num [Matrix.cons_val]
 
 /-- An example where the three large coefficients are `1`. -/
 theorem three_ones (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![1, 1, 3 / 4] : Fin 3 → ℝ) l • P (l + 1) + (![1, 1 / 2, 3 / 4] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert P _ _ (fun _ => 1 / 4) hP (fun l => by fin_cases l <;> norm_num) ?_ (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> norm_num [Matrix.cons_val]
+  refine sixVerticesWithChainOfLargeCoeffsLocally P _ _ (fun _ => 1 / 4) hP (fun l => by fin_cases l <;> norm_num) ?_ (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> norm_num [Matrix.cons_val]
 
 /-- An example where `A 0` and `A 1` have the same distance from the plane of `P 0`, `P 2`, `A 2`. -/
 theorem same_distance (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![1, 2, 3 / 4] : Fin 3 → ℝ) l • P (l + 1) + (![29 / 12, 3 / 4, 3 / 4] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert P _ _ (fun _ => 1 / 4) hP (fun l => by fin_cases l <;> norm_num) ?_ (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> norm_num [Matrix.cons_val]
+  refine sixVerticesWithChainOfLargeCoeffsLocally P _ _ (fun _ => 1 / 4) hP (fun l => by fin_cases l <;> norm_num) ?_ (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> norm_num [Matrix.cons_val]
 
-/-- An example for `sixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert` with two tips. -/
+/-- An example for `sixVerticesWithShortChainOfLargeLocally` with two tips. -/
 theorem short_all (hP : LinearIndependent ℝ P) :
     IsLocallyRupert ({P 0, P 1, P 2, P 1 + (3 / 4 : ℝ) • P 2, P 2 + (1 / 2 : ℝ) • P 0, (3 / 4 : ℝ) • P 0 + (3 / 4 : ℝ) • P 1} ∪ {∑ l, (1 / 4 : ℝ) • P l, ∑ l, (![1 / 2, 1 / 4, 1 / 5] : Fin 3 → ℝ) l • P l} : Finset ℝ³) := by
-  refine sixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert P ![1, 1, 3 / 4] ![3 / 4, 1 / 2, 3 / 4] _ hP (fun l => by fin_cases l <;> norm_num) (by norm_num [Matrix.cons_val]) (by norm_num) (by norm_num) (by norm_num) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num) (.inl (by norm_num))
+  refine sixVerticesWithShortChainOfLargeLocally P ![1, 1, 3 / 4] ![3 / 4, 1 / 2, 3 / 4] _ hP (fun l => by fin_cases l <;> norm_num) (by norm_num [Matrix.cons_val]) (by norm_num) (by norm_num) (by norm_num) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num) (.inl (by norm_num))
     (by norm_num [Matrix.cons_val]) (fun l => ?_) (fun l => ?_) fun v hv => ?_
   · fin_cases l <;> simp
   · fin_cases l <;> simp

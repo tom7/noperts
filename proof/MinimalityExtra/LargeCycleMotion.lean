@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.LargeCycle
 public import MinimalityExtra.LinearMotion
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # A motion at a view with the tip as a corner
@@ -326,16 +327,16 @@ theorem motion_ratio (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ 
 
 /-! ## The statement -/
 
-theorem _root_.MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert : TipAsACornerWithAMotionIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tipAsACornerWithAMotionLocally : TipAsACornerWithAMotionLocally := by
   intro p q b c H i j k s t hp S hH hr hij hjk hik s0 s1 t1 r1 p1 q1 hb hk hd hY hM hB
   exact motion hp (shape_of S) hH hr hij hjk hik s0 s1 r1 p1 q1 hb hk t1 hd hY hM hB
 
-/-- An example for `tipAsACornerWithAMotionIsLocallyRupert`, with `s = 1` and `t = 1 / 3`. -/
+/-- An example for `tipAsACornerWithAMotionLocally`, with `s = 1` and `t = 1 / 3`. -/
 theorem closeRows_motion (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (short : ⟪p 2, p 2⟫ < 2 * ⟪p 1, p 1⟫) : IsLocallyRupert (tipAndTwoTriangles p closeRows) := by
   have W1 : 0 < ⟪p 1, p 1⟫ := real_inner_self_pos.2 (hp.ne_zero 1)
   have top : ∀ l : Fin 3, (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) m * closeRows l m = 1 := fun l => by
     fin_cases l <;> norm_num [closeRows, Fin.sum_univ_three]
-  refine tipAsACornerWithAMotionIsLocallyRupert p closeRows _ _ _ 0 1 2 1 (1 / 3) hp closeRows_faces top hr (by decide) (by decide) (by decide) one_pos le_rfl (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine tipAsACornerWithAMotionLocally p closeRows _ _ _ 0 1 2 1 (1 / 3) hp closeRows_faces top hr (by decide) (by decide) (by decide) one_pos le_rfl (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   on_goal 7 => right
   on_goal 8 => simp only [closeRows, Matrix.cons_val]; linarith
   on_goal 8 => simp only [closeRows, Matrix.cons_val]; linarith

@@ -15,7 +15,7 @@ then all vertices that are not on the axis move horizontally to the inside. Befo
 solid about the line `c c'` by an angle of size `s ^ 2`. This lowers `v`, and `c`, `c'` stay at their height. So after a shift all vertices
 are strictly inside.
 
-This passage is of second order, as in `HingeIsLocallyRupert`.
+This passage is of second order, as in `HingeLocally`.
 
 `isLocallyRupert_of_acute`: This applies if three pairs of opposite points around the axis can be named such that the horizontal
 parts of three representatives form acute angles.

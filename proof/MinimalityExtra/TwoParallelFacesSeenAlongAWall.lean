@@ -6,6 +6,7 @@ public import MinimalityExtra.RowsOfABipyramidOutline
 public import MinimalityExtra.TwoParallelFacesNear
 public import MinimalityExtra.TwoParallelFaces
 public import MinimalityExtra.EarlyWall
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid with two parallel faces that share no vertex
@@ -676,7 +677,7 @@ theorem parallel1 (W : Ring x U V a 1 m i d f J c k) (cJ : J + c = 1) (ma : m < 
       rw [eJ] at e1 ⊢
       linear_combination -e2 - (d - i) * e1
     linarith
-  have key := bipyramidWithParallelFacesIsLocallyRupert (fun i => x (σ i)) ![U 0, U 4, U 3, U 2, U 1] ![V 0, V 4, V 3, V 2, V 1]
+  have key := bipyramidWithParallelFacesLocally (fun i => x (σ i)) ![U 0, U 4, U 3, U 2, U 1] ![V 0, V 4, V 3, V 2, V 1]
     (i - d) (d * a) (f - d * m) (c * a) (c * m + k) a m
     (rename W.a0 σ (by decide)) (rename W.a4 σ (by decide)) (rename W.a3 σ (by decide)) (rename W.a2 σ (by decide)) (rename W.a1 σ (by decide))
     (rename W.b0 σ (by decide)) (rename W.b4 σ (by decide)) (rename W.b3 σ (by decide)) (rename W.b2 σ (by decide)) (rename W.b1 σ (by decide))
@@ -732,7 +733,7 @@ theorem parallel2 (W : Ring x U V a 1 m i d f J c k) (cJ : J + c = 1) (ma : m < 
       have h3 : d < (1 - i + d) * (1 / a) := by rw [mul_one_div, lt_div_iff₀ a0]; linear_combination K
       exact h3.trans_le (mul_le_mul_of_nonneg_left h2 j0.le)
     linarith [mul_pos J0 c'0]
-  have key := bipyramidWithParallelFacesIsLocallyRupert (fun i => x (σ i)) ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
+  have key := bipyramidWithParallelFacesLocally (fun i => x (σ i)) ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
     (1 - i + d) c' (i - J * c') ((a - m) / (a * k)) ((1 + J * (a - m) / k) / a) (1 / k) (J / k)
     (rename W.b1 σ (by decide)) (rename W.b2 σ (by decide)) (rename W.b3 σ (by decide)) (rename W.b4 σ (by decide)) (rename W.b0 σ (by decide))
     (rename W.a1 σ (by decide)) (rename W.a2 σ (by decide)) (rename W.a3 σ (by decide)) (rename W.a4 σ (by decide)) (rename W.a0 σ (by decide))
@@ -889,7 +890,7 @@ theorem behind (W : Ring x U V a 1 m i d f J c k) (cJ : J + c = 1) (ma : m < a) 
   have Z0 : 0 ≤ (k / J - m) / a := by
     refine div_nonneg (sub_nonneg.2 ?_) a0.le
     rw [le_div_iff₀ J0]; linarith
-  have key := bipyramidWithAViewBehindAVertexIsLocallyRupert (fun i => x (σ i)) ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
+  have key := bipyramidWithViewBehindVertexLocally (fun i => x (σ i)) ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
     s1 a 1 m i d f (s1 / R) 0 ((k / J - m) / a)
     (rename W.b2 σ (by decide)) (rename W.b3 σ (by decide)) (rename W.b4 σ (by decide)) (rename W.b0 σ (by decide)) (rename W.b1 σ (by decide))
     (rename W.a2 σ (by decide)) (rename W.a3 σ (by decide)) (rename W.a4 σ (by decide)) (rename W.a0 σ (by decide)) (rename W.a1 σ (by decide))
@@ -1074,7 +1075,7 @@ theorem one_lt_a (W : Ring x U V a 1 m i d f J c k) (cJ : J + c = 1)
 end ParallelFacesTied
 
 open ParallelFacesTied in
-theorem bipyramidWithOppositeParallelFacesAndAWallViewIsLocallyRupert : BipyramidWithOppositeParallelFacesAndAWallViewIsLocallyRupert := by
+theorem bipyOppositeParallelFacesWallViewLocally : BipyOppositeParallelFacesWallViewLocally := by
   intro x U V a m i d f c k s u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 ic ma Jk u wall s0 sm label A
   have W : StoppedWall.Ring x U V a 1 m i d f (1 - c) c k :=
     { a0 := u0, a1 := u1, a2 := u2, a3 := u3, a4 := u4, b0 := v0, b1 := v1, b2 := v2, b3 := v3, b4 := v4
@@ -1101,7 +1102,7 @@ theorem ex_face {t : Finset (Fin 7)} {n : ℝ³} (c : ℝ) (h : ∀ j, (j ∈ t 
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (ex j)) := by
   have face : ∀ (t : Finset (Fin 7)) (n : ℝ³) (c : ℝ), (∀ j, (j ∈ t → ⟪n, ex j⟫ = c) ∧ (j ∉ t → ⟪n, ex j⟫ < c)) → IsOuterNormal ex t n :=
     fun _ _ c h => ex_face c h
-  refine bipyramidWithOppositeParallelFacesAndAWallViewIsLocallyRupert ex exU exV (3/2) (4/5) (1/4) (1/10) (21/25) (3/5) (2/5) (2/5)
+  refine bipyOppositeParallelFacesWallViewLocally ex exU exV (3/2) (4/5) (1/4) (1/10) (21/25) (3/5) (2/5) (2/5)
     (face _ _ (16/15) ?_) (face _ _ 1 ?_) (face _ _ 0 ?_) (face _ _ 0 ?_) (face _ _ 1 ?_)
     (face _ _ 1 ?_) (face _ _ 1 ?_) (face _ _ 0 ?_) (face _ _ 0 ?_) (face _ _ 1 ?_) ?_ ?_ ?_
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ (by norm_num) (by norm_num) (by norm_num)

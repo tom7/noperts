@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TwoRowChain
 public import MinimalityExtra.FiveRowsTip
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # Six vertices and a tip, two large coefficients in a chain: six views, a common line, a low tip
@@ -13,8 +14,8 @@ The origin is the common point of the planes `J K X`, `I K Y`, `I J Z`. Here `I,
 * `chain_common_line`: a box of low tips, from `star_minusK`.
 * `chain_low_tip`: two views, the difference `T - J` and a view in the plane `T I K`.
 
-The statement `SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert` and the statement
-`SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert`, which collects the pieces of this file and of
+The statement `SixTipTwoLargeInChainSixRowPieceLocally` and the statement
+`SixTipChainEightOrLocally`, which collects the pieces of this file and of
 `MinimalityExtra/TwoRowChain.lean`, are in `MinimalityExtra.lean`.
 -/
 
@@ -950,7 +951,7 @@ private theorem nU_of (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) (
     b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum hN).1
 
 /-- **A low tip in a chain.** With the notation and the hypotheses on the numbers of
-  `SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert`: if
+  `SixTipTwoLargeInChainSixRowPieceLocally`: if
 `q u c₁ + (q - a (1 - p)) c₃ < u (1 - p) (1 - c₂)`, then the solid is locally Rupert, for all lengths and angles. For instance at
 `a, u = 6/5, 1/2`, `b, v = 9/10, 7/5`, `p, q = 7/10, 4/5`, `c₁, c₂, c₃ = 1/10, 1/10, 1/5`.
 
@@ -971,8 +972,8 @@ theorem sixVerticesAndATipWithTwoLargeInAChainLowTipPieceIsLocallyRupert :
   exact hN (chain_low_tip (DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide))
     (Chain.of a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum) F5.1 F5.2.1 h _)
 
-theorem sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert :
-  SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert := by
+theorem sixTipTwoLargeInChainSixRowPieceLocally :
+  SixTipTwoLargeInChainSixRowPieceLocally := by
   intro P a u b v p q c₁ c₂ c₃ α β hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum α0 β0 hY hJ h
   by_contra hN
   have nU := nU_of P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum hN
@@ -981,7 +982,7 @@ theorem sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert :
     (Chain.of a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum) nU α β α0 β0 hY hJ h _)
 
 /-- **A box of low tips in a chain.** With the notation and the hypotheses on the numbers of
-  `SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert`, and with
+  `SixTipTwoLargeInChainSixRowPieceLocally`, and with
 `X = b ((1 - p) a v - (1 - b) (1 - u) q)`, `Y = a q (b + v - 1)`, `Z = v ((1 - u) q b + (1 - p) a (v - 1))` and `d = 1 - c₁ - c₂ - c₃`: if
 `X > 0`, `c₂ (X + Z - Y) < d Y`, `d X + c₁ (X + Z - Y) > 0` and `d Z + c₃ (X + Z - Y) > 0`, then the solid is locally Rupert. For instance
 at `a, u = 3/2, 2/5`, `b, v = 7/10, 2`, `p, q = 9/10, 1/5`, `c₁, c₂, c₃ = 1/10, 1/20, 1/10`.
@@ -1003,15 +1004,15 @@ theorem sixVerticesAndATipWithTwoLargeInAChainCommonLinePieceIsLocallyRupert :
   exact chain_common_line (DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide))
     (Chain.of a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum) X Y Z hX hY hZ h1 h2 h3 h4 _
 
-theorem sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert :
-    SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert := by
+theorem sixTipChainEightOrLocally :
+    SixTipChainEightOrLocally := by
   intro P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum hN
   obtain ⟨h1, h2, h3, h4, h5⟩ := chain_five P a u b v p q
     c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum hN
   refine ⟨h1, h2, h3, h4, h5, ?_, fun α β α0 β0 hY hJ => ?_, fun X Y Z d hX hY hZ hd k1 k2 k3 => ?_⟩
   · exact le_of_not_gt fun h => hN (sixVerticesAndATipWithTwoLargeInAChainLowTipPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 v1 u0
     u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum h)
-  · exact le_of_not_gt fun h => hN (sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ α β hP a1 v1
+  · exact le_of_not_gt fun h => hN (sixTipTwoLargeInChainSixRowPieceLocally P a u b v p q c₁ c₂ c₃ α β hP a1 v1
     u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum α0 β0 hY hJ h)
   · exact le_of_not_gt fun k4 => hN (sixVerticesAndATipWithTwoLargeInAChainCommonLinePieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1
     v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum X Y Z d hX hY hZ hd k1 k2 k3 k4)
@@ -1024,7 +1025,7 @@ example (P : Fin 3 → ℝ³) (hP : LinearIndependent ℝ P) :=
       norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 example (P : Fin 3 → ℝ³) (hP : LinearIndependent ℝ P) :=
-  sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert P (6/5) (1/2) (3/5) (13/10) (9/10) (1/2) (3/10) (3/10) (3/10) 1 2 hP
+  sixTipTwoLargeInChainSixRowPieceLocally P (6/5) (1/2) (3/5) (13/10) (9/10) (1/2) (3/10) (3/10) (3/10) 1 2 hP
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
       norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
       norm_num) (by norm_num)

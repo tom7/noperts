@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TricappedWideAngle
 public import MinimalityExtra.HubRim
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # A turn about a side of the base of a tetrahedron with three caps
@@ -162,7 +163,7 @@ theorem cycle_pos {x : Fin 7 → ℝ³} (hx : Function.Injective x) {s : ℝ} (h
     (hr : Function.Injective r) (hE : ∀ i, Edge x s u (r i) (r (i + 1))) (p : ZMod k)
     (hp : ∀ i, i ≠ p → ⟪x (r i), u⟫ < ⟪x (r (i - 1)), u⟫ ∨ ⟪x (r i), u⟫ < ⟪x (r (i + 1)), u⟫) : IsLocallyRupert (univ.image x) := by
   choose F G t t' hF hG ht h1 h2 h3 using hE
-  refine unimodalOutlineNextToAViewIsLocallyRupert (univ.image x) u 0 k (fun i => x (r i)) F G hu hk (hx.comp hr) (fun i => ?_) (fun i w hw => ?_)
+  refine unimodalOutlineNextToViewLocally (univ.image x) u 0 k (fun i => x (r i)) F G hu hk (hx.comp hr) (fun i => ?_) (fun i w hw => ?_)
     (fun i => Or.inl (h1 i)) (fun i => Or.inl (h2 i)) fun i j ji _ _ a b c d => ?_
   · obtain ⟨a1, a2, a3, a4, -⟩ := ht i
     exact ⟨mem_image_of_mem _ (mem_univ _), on (hF i) _ _ a2 a1, on (hG i) _ _ a4 a3, (pos_iff_pos_of_mul_pos (h3 i)).1 hs⟩
@@ -324,7 +325,7 @@ theorem tilted (h : Solid x) (h014 : IsOuterNormal x {0, 1, 4} n014) (h016 : IsO
   have o530 := o235.rot.next 0 h035
   have o360 := o316.rot.rot.next 0 h036
   have T : ∀ {a b c : Fin 7}, a ≠ b → b ≠ c → c ≠ a → Edge x s u a b → Edge x s u b c → Edge x s u c a → IsLocallyRupert (univ.image x) :=
-    fun ab bc ca e1 e2 e3 => triangularShadowIsLocallyRupert _ (triangular hu hx ab bc ca e1.side e2.side e3.side)
+    fun ab bc ca e1 e2 e3 => triangularShadowLocally _ (triangular hu hx ab bc ca e1.side e2.side e3.side)
   -- the path from `2` to the hub
   have path : 0 < ⟪n024, u⟫ → ⟪n016, u⟫ < 0 → Edge x s u 2 0 ∨ (Edge x s u 2 5 ∧ Edge x s u 5 0) ∨ (Edge x s u 2 3 ∧ Edge x s u 3 5 ∧ Edge x s u 5 0) ∨
       (Edge x s u 2 3 ∧ Edge x s u 3 0) ∨ (Edge x s u 2 5 ∧ Edge x s u 5 3 ∧ Edge x s u 3 0) ∨ (Edge x s u 2 3 ∧ Edge x s u 3 6 ∧ Edge x s u 6 0) ∨
@@ -923,7 +924,7 @@ open Minimality.SideWall Minimality.TricappedViews
 
 theorem oneOfTwoCapsIsHigher : OneOfTwoCapsIsHigher := fun _ h _ h12 h31 h30 => higher h h12 h31 h30
 
-theorem tricappedWithAcuteAnglesAtASideIsLocallyRupert : TricappedWithAcuteAnglesAtASideIsLocallyRupert := by
+theorem tricappedWithAcuteAnglesAtSideLocally : TricappedWithAcuteAnglesAtSideLocally := by
   intro x h s hs
   replace h : Solid x := h
   simp only [mem_insert, mem_singleton] at hs
@@ -935,7 +936,7 @@ theorem tricappedWithAcuteAnglesAtASideIsLocallyRupert : TricappedWithAcuteAngle
   · intro f hf f0 h0 h1 h2 h3 h4 h5
     exact im Minimality.TricappedViews.s23 (side12_angles h.s23 hf f0 h0 h1 h2 h3 h4 h5)
 
-theorem tricappedWithPerpendicularFacesIsLocallyRupert : TricappedWithPerpendicularFacesIsLocallyRupert := by
+theorem tricappedWithPerpendicularFacesLocally : TricappedWithPerpendicularFacesLocally := by
   intro x h hp
   replace h : Solid x := h
   have hπ : ∀ π : Equiv.Perm (Fin 7), ({1, 2, 3} : Finset (Fin 7)).map π.toEmbedding = {1, 2, 3} →
@@ -966,10 +967,5 @@ theorem tricappedWithPerpendicularFacesIsLocallyRupert : TricappedWithPerpendicu
       rw [e23, e12, inner_neg_right, inner_sub_left, real_inner_comm]; linarith
     · change ⟪x 3 - x 2, x 1 - x 3⟫ < 0
       rw [e23, e13, inner_neg_right, inner_sub_left]; linarith
-
-theorem allOutlinesOfTricappedNoperts : AllOutlinesOfTricappedNoperts := by
-  intro x h hL
-  obtain ⟨h1, h2, h3, h4⟩ := outlinesOfTricappedNoperts x h hL
-  exact ⟨h1, h2, h3, h4.resolve_right fun h5 => hL (tricappedWithPerpendicularFacesIsLocallyRupert x h h5.1)⟩
 
 end MinimalityExtra

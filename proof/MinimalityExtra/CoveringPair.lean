@@ -10,10 +10,10 @@ public import MinimalityExtra.LinearDepth
 All vertices lie in two half-planes with a common boundary line. The first half-plane has the points `o + r • e + h • z`, the second one the
 points `o + r • f + h • z`, with `r > 0`.
 
-* `levelSlopesForTwoFacesIsLocallyRupert`: Views close to the direction `e + a z` in the first plane, along which the shadow of the
+* `levelSlopesForTwoFacesLocally`: Views close to the direction `e + a z` in the first plane, along which the shadow of the
   first face covers the second one from end to end. The lower end of the first face and the side at its higher end give a level line (`core`).
-* `unimodalOutlineForTwoFacesIsLocallyRupert`: Views close to `e + a z` that are unimodal (`unimodalOutline`).
-* `twoDisjointFacesThatContainAllVerticesIsLocallyRupert`: At the slope where both faces have the same upper end, one of the two applies.
+* `unimodalOutlineForTwoFacesLocally`: Views close to `e + a z` that are unimodal (`unimodalOutline`).
+* `twoFacesHoldAllVerticesLocally`: At the slope where both faces have the same upper end, one of the two applies.
 -/
 
 @[expose] public section
@@ -424,7 +424,7 @@ theorem nice_ev (cF : ∀ p ∈ F, p = o + r p • e + h p • z ∧ 0 < r p) (x
       rw [inner_sub_right, inner_sub_right]; linarith
   filter_upwards [injective_ev cF x, h2] with y a b p hp q hq hne using ⟨a p hp q hq hne, b p hp q hq hne⟩
 
-theorem _root_.MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert : LevelSlopesForTwoFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.levelSlopesForTwoFacesLocally : LevelSlopesForTwoFacesLocally := by
   intro F G o e f z r h a c hD hG cF cG hin sep
   have near : ∀ {p q : ℝ → ℝ} (x : ℝ), Continuous p → Continuous q → p x < q x → ∀ᶠ y in 𝓝[≠] x, p y < q y := fun x hp hq h0 =>
     (hp.continuousAt.eventually_lt hq.continuousAt h0).filter_mono nhdsWithin_le_nhds
@@ -548,7 +548,7 @@ theorem unimodalOutline {i α β : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V
     have hiy : i ≠ y := by rintro rfl; exact lt_irrefl _ h2
     exact lt_asymm h2 (peak α la aw la0 la1 (fun v hv => by rcases hc v hv with a | a <;> linarith [a.1, a.2]) x y z hxy hyz hxz sx sz hy i hi hiy)
 
-theorem _root_.MinimalityExtra.unimodalOutlineForTwoFacesIsLocallyRupert : UnimodalOutlineForTwoFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalOutlineForTwoFacesLocally : UnimodalOutlineForTwoFacesLocally := by
   intro F G o e f z i r h a hV hcard hD cF cG hi hin
   obtain ⟨α, β, γ, ⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, -, -⟩ := exists_dual hD
   have vF : ∀ p ∈ F, ⟪α, p - o⟫ = r p ∧ ⟪β, p - o⟫ = 0 := fun p hp => by
@@ -623,7 +623,7 @@ theorem det_ne_zero (he : ⟪e, e⟫ = 1) (hf : ⟪f, f⟫ = 1) (hz : ⟪z, z⟫
 
 theorem det_exchange (e f z : ℝ³) : det3 f e z = -det3 e f z := by coords
 
-theorem _root_.MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert : TwoDisjointFacesThatContainAllVerticesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoFacesHoldAllVerticesLocally : TwoFacesHoldAllVerticesLocally := by
   intro F G o e f z r h s hV hcard hF hG he hf hz hez hfz hef cF cG hs hk hw
   have rF : ∀ p ∈ F, 0 < r p := fun p hp => (cF p hp).2
   have rG : ∀ p ∈ G, 0 < r p := fun p hp => (cG p hp).2
@@ -667,7 +667,7 @@ theorem _root_.MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRu
       (∃ p ∈ F, h p - t * r p = b) → (∀ q ∈ G, h q + t * r q ≤ b) → 0 ≤ t → ⟪e, f⟫ < t ^ 2 → IsLocallyRupert (F ∪ G) := by
     intro F G e f t hV hcard hD he hez hze hzf cF cG hi hq ht hkt
     obtain ⟨i, hi, hib⟩ := hi
-    refine unimodalOutlineForTwoFacesIsLocallyRupert F G o e f z i r h t hV hcard hD cF cG hi fun q hq' => ?_
+    refine unimodalOutlineForTwoFacesLocally F G o e f z i r h t hV hcard hD cF cG hi fun q hq' => ?_
     rw [inn e f t q hzf hez (cG q hq').1, inn e e t i hze hez (cF i hi).1, he]
     have e1 : ⟪e + t • z, e + t • z⟫ = 1 + t ^ 2 := by
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, he, hez, hze, hz]; ring
@@ -752,10 +752,10 @@ theorem _root_.MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRu
       exact (weak hD' hF (two G F _ _ (by rwa [union_comm]) hG hin n5) cG cF hin n4 n2
         fun q hq q' hq' h' => by_contra fun hne => n5 q hq q' hq' hne h').isLocallyRupert
 
-theorem _root_.MinimalityExtra.twoDisjointFacesFarFromTheirLineIsLocallyRupert : TwoDisjointFacesFarFromTheirLineIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoDisjointFacesFarFromTheirLineLocally : TwoDisjointFacesFarFromTheirLineLocally := by
   intro F G o e f z r h ρ L W hV hcard hF hG he hf hz hez hfz hef cF cG hρ hb hk
   have b1 : ∀ v ∈ F ∪ G, 0 < r v := fun v hv => hρ.trans_le (hb v hv).1
-  refine twoDisjointFacesThatContainAllVerticesIsLocallyRupert F G o e f z r h √⟪e, f⟫ hV hcard hF hG he hf hz hez hfz hef
+  refine twoFacesHoldAllVerticesLocally F G o e f z r h √⟪e, f⟫ hV hcard hF hG he hf hz hez hfz hef
     (fun p hp => ⟨cF p hp, b1 p (mem_union_left _ hp)⟩) (fun q hq => ⟨cG q hq, b1 q (mem_union_right _ hq)⟩) (Real.sqrt_nonneg _) ?_ fun p hp q hq => ?_
   · rcases le_total ⟪e, f⟫ 0 with h0 | h0
     · exact h0.trans (sq_nonneg _)
@@ -772,7 +772,7 @@ theorem _root_.MinimalityExtra.twoDisjointFacesFarFromTheirLineIsLocallyRupert :
         mul_le_mul_of_nonneg_left (abs_sub_le_iff.2 ⟨(hb p mp).2.2 q mq, (hb q mq).2.2 p mp⟩) (Real.sqrt_nonneg _)
       exact ⟨by linarith [(hb p mp).1], by linarith [(hb q mq).1]⟩
 
-theorem _root_.MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert : TwoDisjointFacesAtARightAngleIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoDisjointFacesAtRightAngleLocally : TwoDisjointFacesAtRightAngleLocally := by
   intro V m n a b hV hcard hm hn hmn hF hG hv
   classical
   have hnm : ⟪n, m⟫ = 0 := by rw [real_inner_comm]; exact hmn
@@ -831,7 +831,7 @@ theorem _root_.MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert : Tw
   set r : ℝ³ → ℝ := fun v => if ⟪m, v⟫ = a then (b - ⟪n, v⟫) / ‖n‖ else (a - ⟪m, v⟫) / ‖m‖ with hr
   have ef : ⟪e, f⟫ = 0 := by
     rw [he, hf, inner_neg_neg, real_inner_smul_left, real_inner_smul_right, hnm, mul_zero, mul_zero]
-  have main := twoDisjointFacesThatContainAllVerticesIsLocallyRupert F G o e f z r (fun v => ⟪c, v⟫ / ‖c‖) 0 (by rw [hFG]; exact hV) (by rw [hFG]; exact hcard)
+  have main := twoFacesHoldAllVerticesLocally F G o e f z r (fun v => ⟪c, v⟫ / ‖c‖) 0 (by rw [hFG]; exact hV) (by rw [hFG]; exact hcard)
     (by obtain ⟨v, h1, h2⟩ := hF; exact ⟨v, mem_filter.2 ⟨h1, h2⟩⟩) (by obtain ⟨v, h1, h2⟩ := hG; exact ⟨v, mem_filter.2 ⟨h1, h2⟩⟩)
     (by rw [he, inner_neg_neg]; exact unit n hn) (by rw [hf, inner_neg_neg]; exact unit m hm) (unit c c0)
     (by rw [he, hz, inner_neg_left, real_inner_smul_left, real_inner_smul_right, real_inner_comm, cn]; simp)

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.OverlapOfTwoCorners
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two linear rows at an altitude, and a test with two directed corners
@@ -10,8 +11,8 @@ The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, wit
 - `cuts_of_bounds`: if the altitude holds and one squared length lies between two multiples of the other, two linear rows hold.
 - `lower_bound`, `upper_bound`: the two bounds from the views through two piercing points.
 - `side_lower`, `side_upper`: the weaker bounds, which need no altitude.
-- `twoCutsFromAnAltitudeForCoordinatesBelowOne`: the two rows.
-- `twoDirectedCornersWithLinearRowsForCoordinatesBelowOne`: the test with two directed corners.
+- `twoCutsFromAltitudeBelowOne`: the two rows.
+- `twoDirectedCornersWithLinearRowsBelowOne`: the test with two directed corners.
 
 Why: in the letters `s = L + u`, `z = M + u`, `X = v + Γ * u`, `Y = w + Γ * u`, the altitude is `s * Y ≤ z * (Γ * s - X)`.
 It is not linear, but the views through piercing points bound `z / s` from both sides.
@@ -81,7 +82,7 @@ example : (1 : ℝ) ≤ 1 * 1 :=
   side_upper (j := 1 / 2) one_pos (by norm_num) (by norm_num) (by norm_num)
 
 /-- **The two rows at an altitude.** -/
-theorem _root_.MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne : TwoCutsFromAnAltitudeForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.twoCutsFromAltitudeBelowOne : TwoCutsFromAltitudeBelowOne := by
   intro x q faces hq B hN i j k hij hjk hik p hp c hc F G hF hG Γ guard A E hA E0 hE
   have nine := nine_of_ten faces
   obtain ⟨t, f, g, H⟩ := exists_solid nine hq
@@ -116,13 +117,13 @@ theorem _root_.MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne : Two
     exact add_nonneg (mul_nonneg (add_nonneg M0.le u0) v0) (mul_nonneg (add_nonneg L0.le u0) w0)
   -- the views through piercing points
   have pierce1 : c i * (L + u) ≤ (1 - c i - c k) * (M + u) + c k * (v - w) := by
-    have h := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) c nine hq
+    have h := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) c nine hq
       (fun _ => rfl) hc B hN i k j hik hjk.symm hij _ rfl
     simp only [← hp] at h
     simp only [inner_add_right, real_inner_smul_right, real_inner_comm (p i) (p j)] at h
     rw [eL, eM, eu, ev, ew]; linarith only [h]
   have pierce2 : c j * (M + u) ≤ (1 - c j - c k) * (L + u) + c k * (w - v) := by
-    have h := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) c nine hq
+    have h := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) c nine hq
       (fun _ => rfl) hc B hN j k i hjk hik.symm hij.symm _ rfl
     simp only [← hp] at h
     simp only [inner_add_right, real_inner_smul_right, real_inner_comm (p i) (p j)] at h
@@ -130,7 +131,7 @@ theorem _root_.MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne : Two
   -- the sides of the piercing points
   have side : ∀ a b, a ≠ b → c a * (⟪p a, p a⟫ + ⟪p b, p b⟫ - 2 * ⟪p a, p b⟫) ≤ ⟪p b, p b⟫ - ⟪p a, p b⟫ := by
     intro a b hab
-    have h := piercingNumberAndSideForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) c faces hq
+    have h := piercingNumberAndSideBelowOne x q (fun l => ∑ m, q l m - 1) c faces hq
       (fun _ => rfl) hc B hN a b hab
     have e : ![x 0, x 1, x 2] a - ![x 0, x 1, x 2] b = p a - p b := by rw [hp, hp]; exact (sub_sub_sub_cancel_right _ _ _).symm
     have e' : ![x 0, x 1, x 2] b - ![x 0, x 1, x 2] a = p b - p a := by rw [hp, hp]; exact (sub_sub_sub_cancel_right _ _ _).symm
@@ -175,8 +176,8 @@ theorem inner_sum_sum (p : Fin 3 → ℝ³) (α β : Fin 3 → ℝ) :
   rw [real_inner_smul_left, real_inner_smul_right, mul_assoc]
 
 /-- **The test with two directed corners.** -/
-theorem _root_.MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne :
-    TwoDirectedCornersWithLinearRowsForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.twoDirectedCornersWithLinearRowsBelowOne :
+    TwoDirectedCornersWithLinearRowsBelowOne := by
   intro x q faces hq B G hG n hn m o r hmo hmr hor guard m' o' r' hmo' hmr' hor' guard' test
   by_contra hN
   obtain ⟨t, f, g0, H⟩ := exists_solid (nine_of_ten faces) hq
@@ -189,13 +190,13 @@ theorem _root_.MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBel
     · obtain ⟨d, had, hbd⟩ := RightAngledComparison.third hab
       change ⟪p a, p b⟫ ≤ 0
       rw [hp, hp]; exact no_acute_perm (i := a) (j := b) (k := d) hab (by omega) (by omega) H hh hN B
-    · have k := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) c (nine_of_ten faces) hq
+    · have k := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) c (nine_of_ten faces) hq
         (fun _ => rfl) hc B hN a b d hab hbd had _ rfl
       simp only [← hp] at k
       simp only [inner_add_right, real_inner_smul_right] at k
       exact k
     · intro Γ hΓ A E hA E0 hE
-      refine MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne x q faces hq B hN a b d hab hbd had p hp c hc
+      refine MinimalityExtra.twoCutsFromAltitudeBelowOne x q faces hq B hN a b d hab hbd had p hp c hc
         (G a) (G b) (hG a) (hG b) Γ ?_ A E hA E0 hE
       rcases hΓ with ⟨s, le⟩ | ⟨s, le⟩
       · exact .inl ⟨by rwa [hp, ← hn], le⟩

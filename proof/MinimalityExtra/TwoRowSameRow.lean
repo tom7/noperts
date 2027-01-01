@@ -11,7 +11,7 @@ numbered `I, J, K, X, Y, Z, T` from `0` to `6`. Here `a ≥ 1`, `u ≥ 1` and `b
 
 Each of the pieces uses two views and `locallyRupert_of_two_rows`: four theorems `sameRow_one` to `sameRow_four` and their mirror images
 (`J ↔ K`, `Y ↔ Z`). The theorems about the points are at the end of the file. The statement
-`SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert`, which collects
+`SixTipLargeRowTenOrLocally`, which collects
 the eight of them and two more, is in `MinimalityExtra.lean`; it is proved in `MinimalityExtra/TwoRowSameRowNeedle.lean`.
 -/
 

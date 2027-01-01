@@ -3,11 +3,12 @@ module
 public import MinimalityExtra.FiveWrongOrdersChart
 public import MinimalityExtra.FiveWrongOrdersParallel
 public import MinimalityExtra.EdgeShadowRules
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # Bipyramids over a pentagon with two neighboring quadrilateral outlines
 
-Proofs of `BipyramidWithTwoNeighboringOutlinesIsLocallyRupert` and `BipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert`, and the case of `BipyramidWithWrongOrdersIsLocallyRupert` in which all five vertices are balanced (`five`).
+Proofs of `BipyramidTwoNeighboringOutlinesLocally` and `BipyramidOutlineAndTwoMissingOnesLocally`, and the case of `BipyramidWithWrongOrdersLocally` in which all five vertices are balanced (`five`).
 
 - `sides_or`, `limit_view`, `parallel_or`, `visible_or`: The inequalities of `FiveWrongOrdersAlgebra` in terms of the faces.
 - `In`, `Out`: The views at `1` and at `2` that are excluded. The other two are the same for the other direction of the pentagon.
@@ -263,10 +264,10 @@ theorem Loc.of_comp {σ : Fin 7 → Fin 7} (hσ : Function.Injective σ) (h : Lo
     exact ⟨fun ⟨i, h⟩ => ⟨σ i, h⟩, fun ⟨i, h⟩ => by obtain ⟨j, rfl⟩ := (Finite.injective_iff_surjective.1 hσ) i; exact ⟨j, h⟩⟩
   rw [← e]; exact h A
 
-/-- `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert` for the edge `15`. -/
+/-- `BipyramidApexEdgeAtNarrowVertexLocally` for the edge `15`. -/
 theorem edge (F : Five x U V) (e0 : 0 < ⟪V 2, x 5 - x 1⟫) (e2 : 0 < ⟪V 4, x 5 - x 1⟫) : Loc x :=
   have W := F.bal
-  bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert x U V W.a0 W.a1 W.b0 W.b1 W.b2 W.b4 (F.o1 0).le e0 e2
+  bipyramidApexEdgeAtNarrowVertexLocally x U V W.a0 W.a1 W.b0 W.b1 W.b2 W.b4 (F.o1 0).le e0 e2
 
 /-- `limit_view` for the next vertex, with the apexes exchanged. -/
 theorem limit_next (F : Five x U V) (cB : Cen x 0 2 5 6 u) (nD : ¬ ∃ w, Strict U V 2 3 1 4 w) (nl : ¬ Out x U V)
@@ -425,7 +426,7 @@ theorem spoke (F : Five x U V) (cB : Cen x 0 2 5 6 u) (T : Tip x U V)
   obtain ⟨M, M0, t0, t0', t1, t4, t4'⟩ := T
   obtain ⟨w, S, -, -⟩ := signs_1 F cB
   have W := F.bal
-  exact bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert x U V w M y W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1 W.b2 W.b3 W.b4 (F.o1 0) S.ui S.vi S.uj S.vj S.uk S.vk S.ul S.vl M0
+  exact bipyramidWithViewAlongApexEdgeLocally x U V w M y W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1 W.b2 W.b3 W.b4 (F.o1 0) S.ui S.vi S.uj S.vj S.uk S.vk S.ul S.vl M0
     t0 t0' t1 t4 t4' y0 l2 l4' l4 h0 h3
 
 /-- Theorem S for the edge between the two vertices with an outline. -/
@@ -723,14 +724,14 @@ theorem no_2 (W : Bal x U V) (h : ¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) : ¬ �
 theorem no_3 (W : Bal x U V) (h : ¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) : ¬ ∃ w, Strict U V 2 3 1 4 w := fun ⟨w, S⟩ => h ⟨w, outline_3 W S⟩
 theorem no_4 (W : Bal x U V) (h : ¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) : ¬ ∃ w, Strict U V 3 4 2 0 w := fun ⟨w, S⟩ => h ⟨w, outline_4 W S⟩
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoNeighboringOutlinesIsLocallyRupert : BipyramidWithTwoNeighboringOutlinesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidTwoNeighboringOutlinesLocally : BipyramidTwoNeighboringOutlinesLocally := by
   intro x U V hU hV y o ho hA hB hC hD hE hl hw view O O' i1 i2 oo p1 p2 p3
   have F : Five x U V := ⟨hU, hV, fun k => (ho k).1, fun k => (ho k).2⟩
   have cA : ∃ u, Cen x 4 1 5 6 u := hA.imp fun _ h => cen_of h
   have cB : ∃ u, Cen x 0 2 5 6 u := hB.imp fun _ h => cen_of h
   exact Conf.loc ⟨F, cA, cB, no_2 F.bal hC, no_3 F.bal hD, no_4 F.bal hE, i1, i2, oo, fun _ _ => p1, fun _ _ => p2, p3⟩ (left_of F hl) hw
 
-theorem _root_.MinimalityExtra.bipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert : BipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidOutlineAndTwoMissingOnesLocally : BipyramidOutlineAndTwoMissingOnesLocally := by
   intro x U V hU hV y o ho ⟨u, hB⟩ hC hD h hl o1 e0 e2
   have F : Five x U V := ⟨hU, hV, fun k => (ho k).1, fun k => (ho k).2⟩
   obtain ⟨w, T, -, -⟩ := signs_1 F (cen_of hB)
@@ -843,7 +844,7 @@ theorem outline_at (F : Five x U V) (j : Fin 5) (S : Strict U V (j - 1) j (j - 2
 
 /-- All five vertices are balanced, all orders are wrong, and there is no view. -/
 theorem five (F : Good x U V) : Loc x := by
-  obtain ⟨k, hk⟩ := bipyramidHasTwoNeighboringQuadrilateralOutlines x U V F.hU F.hV (fun k => ⟨F.o1 k, F.o4 k⟩) F.wrong fun k r r0 =>
+  obtain ⟨k, hk⟩ := bipyramidHasTwoNeighboringQuadOutlines x U V F.hU F.hV (fun k => ⟨F.o1 k, F.o4 k⟩) F.wrong fun k r r0 =>
     ⟨fun h => F.n1 k ⟨r, r0, h⟩, fun h => F.n2 k ⟨r, r0, h⟩, fun h => F.n3 k ⟨r, r0, h⟩, fun h => F.n4 k ⟨r, r0, h⟩⟩
   refine At.loc (k := k) ⟨F, fun j hj => ?_, fun j hj ⟨w, S⟩ => hj ((hk j).1 ⟨w, outline_at F.toFive j S⟩)⟩
   obtain ⟨u, h⟩ := (hk j).2 hj

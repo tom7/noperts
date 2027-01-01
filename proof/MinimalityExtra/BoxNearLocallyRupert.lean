@@ -18,8 +18,8 @@ spanned by `A B C` are seen as a hexagon with three peaks, and the corner `0` is
 corners strictly into the hexagon. The margins are large enough for skew coordinates and errors.
 
 ## Main results
-- `boxesAreLocallyRupertAlongOneView`
-- `sevenPointsNearObliqueBoxAreLocallyRupert`
+- `boxesLocallyAlongOneView`
+- `sevenPointsNearObliqueBoxLocally`
 -/
 
 namespace MinimalityExtra
@@ -667,9 +667,9 @@ end BoxNear
 
 open BoxNear ShearInThePentagon
 
-/-- `SevenPointsNearObliqueBoxAreLocallyRupert`. Why: large angles by `obliqueBoxWithoutCornerIsUnimodal`; otherwise sort
+/-- `SevenPointsNearObliqueBoxLocally`. Why: large angles by `obliqueBoxWithoutCornerIsUnimodal`; otherwise sort
 the lengths and use `BoxNear.right_angles`. -/
-theorem sevenPointsNearObliqueBoxAreLocallyRupert : SevenPointsNearObliqueBoxAreLocallyRupert := by
+theorem sevenPointsNearObliqueBoxLocally : SevenPointsNearObliqueBoxLocally := by
   intro p e l x y z a hli he ha hl herr
   by_cases big : ∃ i j, i ≠ j ∧ 5 / 2 * (1 / 150 : ℝ) < |⟪e i, e j⟫|
   · exact obliqueBoxWithoutCornerIsUnimodal p e l x y z a (1 / 150) hli he ha hl le_rfl
@@ -741,8 +741,8 @@ theorem sevenPointsNearObliqueBoxAreLocallyRupert : SevenPointsNearObliqueBoxAre
   rw [target]
   exact key
 
-/-- `BoxesAreLocallyRupertAlongOneView`. Why: `BoxNear.near_box` with the edges of the box and no errors. -/
-theorem boxesAreLocallyRupertAlongOneView : BoxesAreLocallyRupertAlongOneView := by
+/-- `BoxesLocallyAlongOneView`. Why: `BoxNear.near_box` with the edges of the box and no errors. -/
+theorem boxesLocallyAlongOneView : BoxesLocallyAlongOneView := by
   intro a b c a0 ab bc V hV
   have b0 : 0 < b := a0.trans_le ab
   have c0 : 0 < c := b0.trans_le bc

@@ -1,6 +1,8 @@
 module
 
 public import MinimalityExtra.TricappedSweepAtTheLevelOfTwoCorners
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
@@ -269,7 +271,7 @@ namespace MinimalityExtra
 open Minimality.TricappedRows
 
 /-- The first of the two statements. -/
-theorem tricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert : TricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert := by
+theorem tricappedLongerLevelSweepLocally : TricappedLongerLevelSweepLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ s h hS n1 n2 n3 c1 c2 c3 h12 h13 h23 es eh v e w α g bad
   by_contra hN
   refine absurd (sweep_setup (α := α) (g := g) hS n1 n2 n3 c1 c2 c3 h12 h13 h23 hN (fun L hL S _ _ hB Q A P T b β F H => ?_) es rfl) (not_le.2 bad)
@@ -294,7 +296,7 @@ theorem tricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert : Tricapp
   · rw [fs, fh]; exact min_le_right _ _
 
 /-- The same past the wall. -/
-theorem tricappedWithALongerSweepPastTheWallIsLocallyRupert : TricappedWithALongerSweepPastTheWallIsLocallyRupert := by
+theorem tricappedWithLongerSweepPastWallLocally : TricappedWithLongerSweepPastWallLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ r s hS n1 n2 n3 c1 c2 c3 h12 h13 h23 er es bb v e w α g bad
   by_contra hN
   refine absurd (sweep_setup (α := α) (g := g) hS n1 n2 n3 c1 c2 c3 h12 h13 h23 hN (fun L hL S R hA hB Q A P T b β F H => ?_) es rfl) (not_le.2 bad)
@@ -340,14 +342,14 @@ example : IsLocallyRupert (univ.image fun i => longerSweepMap (exE i)) ∧ IsLoc
   have m2 := image_numbers n2 longerSweepMap
   have m3 := image_numbers n3 longerSweepMap
   constructor
-  · refine MinimalityExtra.tricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (553 / 625) (2101 / 2500) S m1 m2 m3 (by
+  · refine MinimalityExtra.tricappedLongerLevelSweepLocally _ _ _ _ _ _ _ _ _ _ (553 / 625) (2101 / 2500) S m1 m2 m3 (by
       norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
     have m : min (1 / 1 : ℝ) (1 - (1 - 2101 / 2500) * (553 / 625)) = 1 - (1 - 2101 / 2500) * (553 / 625) := by rw [min_eq_right]; norm_num
     simp only [m]
     simp [longerSweepMap, exE, PiLp.inner_apply, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
     norm_num
-  · refine MinimalityExtra.tricappedWithALongerSweepPastTheWallIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (19993 / 20000) (553 / 625) S m1 m2 m3 (by norm_num) (by
+  · refine MinimalityExtra.tricappedWithLongerSweepPastWallLocally _ _ _ _ _ _ _ _ _ _ (19993 / 20000) (553 / 625) S m1 m2 m3 (by norm_num) (by
       norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
     have m : min (1 / 1 : ℝ) (1 - 553 / 625 + 553 / 625 * (19993 / 20000)) = 1 - 553 / 625 + 553 / 625 * (19993 / 20000) := by rw [min_eq_right]; norm_num

@@ -78,11 +78,11 @@ theorem exists_linearIsometryEquiv {u v : Fin n → ℝ³} (hu : Submodule.span 
 theorem exists_extension {p q : Fin n → ℝ³} (hp : SpansNopert p) (h : Similar q p) :
     ∃ (a : ℝ³) (r : ℝ) (L : ℝ³ ≃ₗᵢ[ℝ] ℝ³), 0 < r ∧ ∀ i, q i = a + r • L (p i) := by
   obtain ⟨r, hr, h⟩ := similar_iff_exists_pos_dist_eq.1 h
-  have hne : (range p).Nonempty := convexHull_nonempty_iff.1 (hp.1.mono interior_subset)
+  have hne : (range p).Nonempty := convexHull_nonempty_iff.1 (hp.interior_nonempty.mono interior_subset)
   obtain ⟨_, ⟨o, rfl⟩⟩ := hne
   have hspan : Submodule.span ℝ (range fun i => p i - p o) = ⊤ := by
     have h1 := (AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ ℝ³ ℝ³ ⟨p o, mem_range_self o⟩).1
-      (interior_convexHull_nonempty_iff_affineSpan_eq_top.1 hp.1)
+      (interior_convexHull_nonempty_iff_affineSpan_eq_top.1 hp.interior_nonempty)
     rw [vectorSpan_range_eq_span_range_vsub_right ℝ p o] at h1
     exact h1
   have hd : ∀ i j, ‖r⁻¹ • (q i - q o) - r⁻¹ • (q j - q o)‖ = ‖(p i - p o) - (p j - p o)‖ := by

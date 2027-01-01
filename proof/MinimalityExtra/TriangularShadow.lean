@@ -11,7 +11,7 @@ public import Minimality.Type08Lemmas
 /-!
 # Triangular shadows
 
-A solid with a triangular shadow is locally Rupert (`triangularShadowIsLocallyRupert`).
+A solid with a triangular shadow is locally Rupert (`triangularShadowLocally`).
 
 Let `a`, `b`, `c` be three vertices such that `ab`, `bc`, `ca` are edges. The shadow along `u` is the triangle
 `abc` when `u` lies in a supporting plane at each of the three edges, that is, when the normals of
@@ -104,7 +104,7 @@ theorem _root_.MinimalityExtra.HasTriangularShadow.hasInwardMotion {V : Finset â
     simp only [mem_insert, mem_singleton, not_or] at hvW
     rw [hco]; exact hin v hv hvW.1 hvW.2.1 hvW.2.2
 
-theorem _root_.MinimalityExtra.triangularShadowIsLocallyRupert : MinimalityExtra.TriangularShadowIsLocallyRupert := fun _ h =>
+theorem _root_.MinimalityExtra.triangularShadowLocally : MinimalityExtra.TriangularShadowLocally := fun _ h =>
   h.hasInwardMotion.isLocallyRupert
 
 /-! ### Three planes through one direction -/

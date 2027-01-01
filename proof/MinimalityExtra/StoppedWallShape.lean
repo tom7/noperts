@@ -1,12 +1,13 @@
 module
 
 public import MinimalityExtra.StoppedWall
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon with a stopped wall: a test of the shape alone
 
-Proof of `BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert`: the inequality in the two metric variables of
-`BipyramidWithAStoppedWallIsLocallyRupert` follows from a few inequalities between the letters of the solid.
+Proof of `BipyramidStoppedWallOfGoodShapeLocally`: the inequality in the two metric variables of
+`BipyramidWithAStoppedWallLocally` follows from a few inequalities between the letters of the solid.
 
 - `toward_boundary`: the surplus is smallest where the variable `x` is largest.
 - `two_ends`: the surplus on that boundary is positive if it is positive at the two ends.
@@ -387,17 +388,17 @@ theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * 
 
 end StoppedWallShape
 
-theorem bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert : BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert := by
+theorem bipyramidStoppedWallOfGoodShapeLocally : BipyramidStoppedWallOfGoodShapeLocally := by
   intro x U V a b m i d f J c k H s0 s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr hR pos neg A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
-  exact bipyramidWithAStoppedWallIsLocallyRupert x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr
+  exact bipyramidWithAStoppedWallLocally x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr
     (StoppedWallShape.margin W e1 es mb K S38.le fr hR pos neg) A
 
 namespace StoppedWallShape
 
-/-- The solid `StoppedWall.exX` also satisfies the hypotheses of `BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert`, with `R = 39/35`. -/
+/-- The solid `StoppedWall.exX` also satisfies the hypotheses of `BipyramidStoppedWallOfGoodShapeLocally`, with `R = 39/35`. -/
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (StoppedWall.exX j)) := by
-  refine bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert StoppedWall.exX StoppedWall.exU StoppedWall.exV (7/4) (9/8) (3/4) (1/4) (1/8) (7/8) (3/8) (5/8) (1/2) (9/13) (5/13) (11/35) (39/35)
+  refine bipyramidStoppedWallOfGoodShapeLocally StoppedWall.exX StoppedWall.exU StoppedWall.exV (7/4) (9/8) (3/4) (1/4) (1/8) (7/8) (3/8) (5/8) (1/2) (9/13) (5/13) (11/35) (39/35)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?pos ?neg A
   case u0 =>

@@ -1235,8 +1235,8 @@ theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ
 
 /-! ### The statements of `MinimalityExtra.lean` -/
 
-theorem _root_.MinimalityExtra.triangularEdgeShadowIsLocallyRupert :
-    MinimalityExtra.TriangularEdgeShadowIsLocallyRupert := by
+theorem _root_.MinimalityExtra.triangularEdgeShadowLocally :
+    MinimalityExtra.TriangularEdgeShadowLocally := by
   intro V p q a b hp hq ha hb hci hai hV hab
   have hli := (affineIndependent_iff_linearIndependent_vsub ℝ _ (0 : Fin 4)).1 hai
   have h3 : LinearIndependent ℝ ![a - p, b - p, q - p] := by
@@ -1266,8 +1266,8 @@ theorem _root_.MinimalityExtra.triangularEdgeShadowIsLocallyRupert :
       by rw [← neg_sub, inner_neg_left, t, neg_zero], hab t⟩).isLocallyRupert
   · exact (hasInwardMotion_of_edgeShadow hp hq ha hb hD hline hc t).isLocallyRupert
 
-theorem _root_.MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert :
-    MinimalityExtra.TwoFacesWithAllVerticesIsLocallyRupert :=
+theorem _root_.MinimalityExtra.twoFacesWithAllVerticesLocally :
+    MinimalityExtra.TwoFacesWithAllVerticesLocally :=
   fun _ _ _ _ _ hci hp hq hpq φp φq ψp ψq hV hφ hψ =>
     (hasInwardMotion_of_twoFaces hci hp hq hpq φp φq ψp ψq hV hφ hψ).isLocallyRupert
 

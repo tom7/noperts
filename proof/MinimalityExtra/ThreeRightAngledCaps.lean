@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.OuterFaceOrder
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A tetrahedron with three right-angled caps
 
-Proof of `TetrahedraWithThreeRightAngledCapsAreLocallyRupert`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, the caps `p`, `q`, `r` are opposite
+Proof of `TetrahedraWithThreeRightCapsLocally`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, the caps `p`, `q`, `r` are opposite
 to `i`, `j`, `k`.
 
 * `algebra`: Two inequalities for the lengths that contradict each other.
@@ -417,7 +418,7 @@ end
 
 /-! ### The theorem -/
 
-theorem _root_.MinimalityExtra.tetrahedraWithThreeRightAngledCapsAreLocallyRupert : TetrahedraWithThreeRightAngledCapsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.tetrahedraWithThreeRightCapsLocally : TetrahedraWithThreeRightCapsLocally := by
   intro x h hb
   replace h : Solid x := h
   by_contra hN
@@ -479,7 +480,7 @@ theorem exampleBoxes_rightAngled : RightAngled exampleBoxes 1 2 4 ∧ RightAngle
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> norm_num [exampleBoxes, inner3]
 
 theorem exampleBoxes_isLocallyRupert : IsLocallyRupert (univ.image exampleBoxes) := by
-  refine tetrahedraWithThreeRightAngledCapsAreLocallyRupert _ exampleBoxes_solid fun s hs => ?_
+  refine tetrahedraWithThreeRightCapsLocally _ exampleBoxes_solid fun s hs => ?_
   simp only [mem_insert, mem_singleton] at hs
   rcases hs with rfl | rfl | rfl
   exacts [exampleBoxes_rightAngled.1, exampleBoxes_rightAngled.2.1, exampleBoxes_rightAngled.2.2]

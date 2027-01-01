@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.PerpendicularSide
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid with two views at a vertex of the pentagon
 
-Proof of `BipyramidWithTwoViewsAtAVertexIsLocallyRupert`.
+Proof of `BipyramidWithTwoViewsAtVertexLocally`.
 
 - `Label`: The hypotheses about one view in the plane of the face `016`. `Label.map`: They do not change under a linear bijection.
 - `Num`: Coordinates with the origin `0`, and the inequalities that follow from the faces.
@@ -519,7 +520,7 @@ theorem isLocallyRupert (W : Label x U V r) (W' : Label (fun i => x (σ i)) ![V 
   have X := pos_of_mul_pos_right (h2.trans_le h) q0.le
   linarith [mul_pos (sub_pos.2 q1) X]
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoViewsAtAVertexIsLocallyRupert : BipyramidWithTwoViewsAtAVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithTwoViewsAtVertexLocally : BipyramidWithTwoViewsAtVertexLocally := by
   intro x U V r t a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o o1 o4 v r0 k2 l2 l3 k4 g2 g3 w t0 k2' l2' l3' k4' g2' g3' A
   have W : Label x U V r := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, o1, o4, r0, k2, l2, l3, k4, g2, g3⟩
   have sw : ∀ i, det3 (x 6 - x 0) (x 5 - x 0) (x i - x 0) = -o i := fun i => by simp only [o, det3]; ring
@@ -551,7 +552,7 @@ noncomputable def exU : Fin 5 → ℝ³ := ![!₂[0, 0, -9], !₂[3, 3, 0], !₂
 noncomputable def exV : Fin 5 → ℝ³ := ![!₂[-9, 0, 0], !₂[3, 6, 6], !₂[2, 2, 3], !₂[-2, -2, 1], !₂[-6, -3, 0]]
 
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex i)) := by
-  refine bipyramidWithTwoViewsAtAVertexIsLocallyRupert ex exU exV (1 / 3) (1 / 6) (outer_of 0 ?_) (outer_of 9 ?_) (outer_of 12 ?_) (outer_of 15 ?_) (outer_of 0 ?_)
+  refine bipyramidWithTwoViewsAtVertexLocally ex exU exV (1 / 3) (1 / 6) (outer_of 0 ?_) (outer_of 9 ?_) (outer_of 12 ?_) (outer_of 15 ?_) (outer_of 0 ?_)
     (outer_of 0 ?_) (outer_of 18 ?_) (outer_of 9 ?_) (outer_of 3 ?_) (outer_of 0 ?_) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ A
   iterate 10 simp only [exU, exV]; face ex
   all_goals simp [ex, exU, exV, det3, PiLp.inner_apply, Fin.sum_univ_three]

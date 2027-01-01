@@ -3,11 +3,12 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.FoldedRoof
 public import MinimalityExtra.LeverInAnyDirection
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Two faces at a pole: a quadrilateral and a pentagon
 
-Proofs of `TwoFacesAtAPoleWithAnIntervalIsLocallyRupert`, `TwoFacesAtAPoleIsLocallyRupert` and `BoxOfPentagonalBipyramidsIsLocallyRupert`.
+Proofs of `TwoFacesAtPoleWithIntervalLocally`, `TwoFacesAtAPoleLocally` and `BoxOfPentagonalBipyramidsLocally`.
 
 - `outline_quad`, `rises`: next to the common direction `W` of the two faces, the outline is `P, A, Q, D`, and `P Q` is in front.
 - `outline_pent`: next to the edge from `A` to `P`, the outline is `B, C, D, E` with `P` or with `A`.
@@ -269,7 +270,7 @@ theorem unimodal_outline (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X
 theorem locallyRupert (L : Dual A D W) (H : Shape m n r l t k u v h)
     (F : ∀ X, 0 ≤ X → X ≤ m → l + t + k * X ≤ 1 → 0 < r * (l + k * X) + (1 - t) * ((1 - n) * X - m)) :
     IsLocallyRupert (univ.image (twoFacesAtAPole A D W m n r l t k u v h)) := by
-  refine leverInAnyDirectionIsLocallyRupert 7 _ (-A) ?_ fun w w0 hw => ?_
+  refine leverInAnyDirectionLocally 7 _ (-A) ?_ fun w w0 hw => ?_
   · obtain ⟨m₃, d1, -, -⟩ := L 1 0 0
     intro e
     simp [neg_eq_zero.1 e] at d1
@@ -308,18 +309,18 @@ theorem locallyRupert_of_ends (L : LinearIndependent ℝ ![A, D, W]) (H : Shape 
 
 end TwoFaces
 
-theorem twoFacesAtAPoleWithAnIntervalIsLocallyRupert : TwoFacesAtAPoleWithAnIntervalIsLocallyRupert :=
+theorem twoFacesAtPoleWithIntervalLocally : TwoFacesAtPoleWithIntervalLocally :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2 F =>
     TwoFaces.locallyRupert (FoldedRoof.dual L) ⟨m0, m1, r0, r1, nr, l0, t0, k0, v0, h0, uv, e1, e2, q1, q2⟩ F
 
-theorem twoFacesAtAPoleIsLocallyRupert : TwoFacesAtAPoleIsLocallyRupert :=
+theorem twoFacesAtAPoleLocally : TwoFacesAtAPoleLocally :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2 lt =>
-    twoFacesAtAPoleWithAnIntervalIsLocallyRupert _ _ _ _ _ _ _ _ _ _ _ _ L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2
+    twoFacesAtPoleWithIntervalLocally _ _ _ _ _ _ _ _ _ _ _ _ L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2
       fun _ X0 _ X2 => absurd X2 (by linarith only [lt, X2, mul_nonneg k0.le X0])
 
-theorem boxOfPentagonalBipyramidsIsLocallyRupert : BoxOfPentagonalBipyramidsIsLocallyRupert := by
+theorem boxOfPentagonalBipyramidsLocally : BoxOfPentagonalBipyramidsLocally := by
   intro A D W m n r l t k u v h L m0 m1 r0 r1 n0 n1 u0 u1 v0 v1 h0 h1 l0 l1 t0 t1 k0
-  refine twoFacesAtAPoleIsLocallyRupert A D W m n r l t k u v h L (by linarith only [m0]) m1 (by linarith only [r0, l0,
+  refine twoFacesAtAPoleLocally A D W m n r l t k u v h L (by linarith only [m0]) m1 (by linarith only [r0, l0,
     l1]) r1 (by linarith only [r0, n0, l0, l1]) (by linarith only [l0, l1])
     (by linarith only [l0, l1, t0]) k0 (by linarith only [v0, l0, l1]) h0 (by linarith only [u0, v0, l0, l1])
     ?_ ?_ ?_ ?_ (by linarith only [l0, t0])

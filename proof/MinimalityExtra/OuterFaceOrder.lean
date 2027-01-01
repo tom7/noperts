@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.CapOrder
 public import MinimalityExtra.CapAgainstBase
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The order of the caps of a tetrahedron with three caps

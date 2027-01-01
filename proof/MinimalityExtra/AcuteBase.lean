@@ -3,6 +3,8 @@ module
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.RightAngledComparison
 public import MinimalityExtra.TipBelow
+public import MinimalityExtra.CappedOctahedron.Statements1
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # The base triangle is acute, if the coordinates are below one
@@ -11,9 +13,9 @@ The solid has the type of the Septopert with all ten faces, and `q i l < 1` for 
 
 - `slope_lt`, `no_valley`: `x 5` is not lower than both of its neighbors `x 0` and `x 4` on the outline.
 - `outline_flat`: the view in which the face `x 0`, `x 2`, `x 4` is seen as a line. `outline_down`: a view in which the heights go down from `x 0` over `x 1`, `x 3` to `x 2`.
-- `piercing_side_first`, `piercingNumberAndSideForCoordinatesBelowOne`: the piercing number and the side.
-- `altitude_any_first`, `altitudeForCoordinatesBelowOneAtAnyMetric`: the view next to an altitude.
-- `strict_of_guard`, `baseIsAcuteForCoordinatesBelowOne`, `exists_tip_of_acute`, `rightAngledTipExistsForCoordinatesBelowOne`: the base is acute, and the right-angled tip exists.
+- `piercing_side_first`, `piercingNumberAndSideBelowOne`: the piercing number and the side.
+- `altitude_any_first`, `altitudeBelowOneAtAnyMetric`: the view next to an altitude.
+- `strict_of_guard`, `baseIsAcuteForCoordinatesBelowOne`, `exists_tip_of_acute`, `rightAngledTipExistsBelowOne`: the base is acute, and the right-angled tip exists.
 -/
 
 @[expose] public section
@@ -350,7 +352,7 @@ theorem nine_of_ten (h : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3},
     ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m :=
   fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
 
-theorem _root_.MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne : PiercingNumberAndSideForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.piercingNumberAndSideBelowOne : PiercingNumberAndSideBelowOne := by
   intro x q R c h hq hR hc B hN i j hij
   obtain ⟨k, hjk, hik⟩ := RightAngledComparison.third hij
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten h) hq
@@ -466,7 +468,7 @@ theorem altitude_any (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3,
   subst hp
   exact altitude_any_first (H.perm hij hjk hik) (top_perm hh i j k hij hjk hik) (not_perm hij hjk hik hN) (below_perm hij hjk hik B) ha hb hg
 
-theorem _root_.MinimalityExtra.altitudeForCoordinatesBelowOneAtAnyMetric : AltitudeForCoordinatesBelowOneAtAnyMetric := by
+theorem _root_.MinimalityExtra.altitudeBelowOneAtAnyMetric : AltitudeBelowOneAtAnyMetric := by
   intro x q h hq B hN i j hij u m hu hm hg
   obtain ⟨k, hjk, hik⟩ := RightAngledComparison.third hij
   obtain ⟨m0, t, f, g, H, hgj⟩ := exists_solid_with (nine_of_ten h) hq j hm
@@ -594,7 +596,7 @@ theorem exists_tip_of_acute (H : Solid x q t f g) (w0 : 0 < ⟪x 1 - x 0, x 2 - 
   · rw [Fin.sum_univ_three]
     linarith
 
-theorem _root_.MinimalityExtra.rightAngledTipExistsForCoordinatesBelowOne : RightAngledTipExistsForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.rightAngledTipExistsBelowOne : RightAngledTipExistsBelowOne := by
   intro x q h hq B hN
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten h) hq
   have A := baseIsAcuteForCoordinatesBelowOne x q h hq B hN
@@ -668,7 +670,7 @@ theorem exampleObtuse_isLocallyRupert : IsLocallyRupert (Finset.univ.image examp
   norm_num at a
 
 /-- All conditions of the four statements can hold together, for the SeptopertM18. Its products are positive. -/
-theorem exampleM18_conditions_below (h : RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert) :
+theorem exampleM18_conditions_below (h : RightSolidsAroundSeptM18AreNotLocally) :
     (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal RightAngledTipBounds.exampleM18 t m) ∧
     (∃ q, Coordinates RightAngledTipBounds.exampleM18 q ∧ ∀ i l, i ≠ l → q i l < 1) ∧ ¬ IsLocallyRupert (Finset.univ.image RightAngledTipBounds.exampleM18) := by
   have c := RightAngledTipBounds.exampleM18_conditions

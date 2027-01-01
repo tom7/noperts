@@ -7,7 +7,7 @@ public import MinimalityExtra.CommonDepth
 /-!
 # Two parallel faces: chords that touch the plane between them
 
-Proofs of `TouchingChordsWithHiddenVerticesIsLocallyRupert` and its special case `TouchingChordsIsLocallyRupert`. The view is `u' = u - (ζ N) e`, for a small `ζ > 0`, and it is tilted much less. Here `e = cross n u` points to the right, and
+Proofs of `TouchingChordsWithHiddenVerticesLocally` and its special case `TouchingChordsLocally`. The view is `u' = u - (ζ N) e`, for a small `ζ > 0`, and it is tilted much less. Here `e = cross n u` points to the right, and
 `N = 1 / ⟪n, n⟫`. The criterion `CommonDepth.hasInwardMotion_of_support` is applied with the speed `S = lam / ζ + μ (y - o) ± δ`. Here `y` is the depth, `lam = y - μ x - ν`
 is the distance from the line between the chords, and `o` is the depth of the axis.
 
@@ -705,13 +705,13 @@ theorem of_chords {M F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ}
     exact gen (-ε) (neg_ne_zero.2 hε.ne') (by linarith) (by linarith only [mq, m1]) (by linarith only [mr, m2]) (by linarith)
       (Or.inr (by linarith))
 
-theorem _root_.MinimalityExtra.touchingChordsWithHiddenVerticesIsLocallyRupert : TouchingChordsWithHiddenVerticesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.touchingChordsWithHiddenVerticesLocally : TouchingChordsWithHiddenVerticesLocally := by
   intro F G M n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms hoff hM
   exact of_chords hab ⟨hF, hG, hnl, h1, h2, hp, hq, hr, hs, bF, bG, tp, tr, tq, ts⟩ hmn mp mq mr ms hoff hM
 
-theorem _root_.MinimalityExtra.touchingChordsIsLocallyRupert : TouchingChordsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.touchingChordsLocally : TouchingChordsLocally := by
   intro F G n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms hoff
-  simpa using touchingChordsWithHiddenVerticesIsLocallyRupert F G ∅ n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms
+  simpa using touchingChordsWithHiddenVerticesLocally F G ∅ n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms
     hoff (hidden_empty _ _)
 
 end MinimalityExtra.TouchingChords

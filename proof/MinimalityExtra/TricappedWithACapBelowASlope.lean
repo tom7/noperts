@@ -2,13 +2,15 @@ module
 
 public import MinimalityExtra.TricappedSweepViews
 public import MinimalityExtra
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
 /-!
 # A tetrahedron with three caps, one of them below a slope
 
-Proof of `TricappedWithACapBelowASlopeIsLocallyRupert` and of its metric version `isLocallyRupert_of_tie`, and an example.
+Proof of `TricappedWithCapBelowSlopeLocally` and of its metric version `isLocallyRupert_of_tie`, and an example.
 
 The sweep of views goes up to the first of the walls `R1` and `Rb`.
 * `exit_R1`: the views after the wall `R1`, where the face `025` disappears.
@@ -712,7 +714,7 @@ theorem isLocallyRupert_of_tie (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ 
   by_contra hN
   exact isLocallyRupert_of_tie_frame hS F ⟨h1, h2, h3, h12, h13, h23⟩ hJ tie hN
 
-theorem _root_.MinimalityExtra.tricappedWithACapBelowASlopeIsLocallyRupert : TricappedWithACapBelowASlopeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithCapBelowSlopeLocally : TricappedWithCapBelowSlopeLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h1 h2 h3 h12 h13 h23 slope
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -764,11 +766,11 @@ theorem exS_solid : Solid exS := by
     intro i hi j
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [exS, inner3] <;> norm_num)
 
-/-- The hypotheses of `TricappedWithACapBelowASlopeIsLocallyRupert` can be satisfied. -/
+/-- The hypotheses of `TricappedWithCapBelowSlopeLocally` can be satisfied. -/
 theorem exS_isLocallyRupert : IsLocallyRupert (univ.image exS) := by
   have c : IsCapWithNumbers exS 1 2 3 5 1 (1 / 2) (1 / 2) ∧ IsCapWithNumbers exS 2 1 3 6 1 (5 / 2) (1 / 4) ∧ IsCapWithNumbers exS 3 1 2 4 1 3 5 := by
     refine ⟨?_, ?_, ?_⟩ <;> · unfold IsCapWithNumbers; ext l; fin_cases l <;> norm_num [exS]
-  exact tricappedWithACapBelowASlopeIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid c.1 c.2.1 c.2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact tricappedWithCapBelowSlopeLocally exS _ _ _ _ _ _ _ _ _ exS_solid c.1 c.2.1 c.2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
 
 end Minimality.TricappedSweep

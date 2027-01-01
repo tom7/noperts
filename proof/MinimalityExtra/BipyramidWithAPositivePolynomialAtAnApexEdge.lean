@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
 public import MinimalityExtra.ApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: the heights along an apex edge and one polynomial
@@ -365,14 +366,14 @@ theorem rupert {ell I ep lam kap de : ℝ} (W : Ring x U V a b m i d f J c k) (e
 end PolynomialAtAnApexEdge
 
 open PolynomialAtAnApexEdge in
-theorem bipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert : BipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert := by
+theorem bipyPositivePolynomialAtApexEdgeLocally : BipyPositivePolynomialAtApexEdgeLocally := by
   intro x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde
     s10 v K ck mb uR z4m z4z w0 ep0 key A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact rupert (W.map A) es hR hH1 hH2 hl hI hep hlam hkap hde s10 v K ck mb uR z4m z4z w0 ep0 key
 
 open PolynomialAtAnApexEdge in
-theorem bipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert : BipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert := by
+theorem bipyTwoQuadraticBoundsAtApexEdgeLocally : BipyTwoQuadraticBoundsAtApexEdgeLocally := by
   intro x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de e0 w0' w1 u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde
     s10 v K ck mb uR z4m z4z w0 ep0 lam1 he h0 h1 PA PB
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -383,7 +384,7 @@ theorem bipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert : Bipyr
   have de0 : 0 < de := by linarith
   have lam0 : 0 < lam := pos_of_mul_pos_left (b := b) (by have := mul_pos J0 b0; linarith) b0.le
   have kap0 : 0 < kap := pos_of_mul_pos_left (b := b) (by have := mul_pos k0 b0; have := mul_pos m0 c0; linarith) b0.le
-  exact bipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB
+  exact bipyPositivePolynomialAtApexEdgeLocally x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB
     c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde s10 v K ck mb uR z4m z4z w0 ep0 fun q l W' hW q0 lq l0 lq2 _ =>
       of_two a0 ell0 ep0 lam0 lam1 kap0 de0 he h0 h1 PA PB hW q0 lq l0 lq2
 

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.Spectrum
 # A plane section that holds an enlarged shadow
 
 Proofs of `SectionHoldsShadowIsRupert`, `AffineSelfMapIsRupert`, `SolidNearBoxIsRupert`, `SolidNearCubeIsRupert` and
-`InwardAffineFieldIsLocallyRupert`.
+`InwardAffineFieldLocally`.
 
 - `isRupert_of_screens`: Rupert, with two screens given by their axes instead of rotations.
 - `isRupert_of_enlarged`: Points of the solid whose shadow is an enlarged shadow of the solid.
@@ -548,7 +548,7 @@ theorem mem_plane {f : Fin 2 → ℝ³} (hf : Orthonormal ℝ f) {m : ℝ³} (hm
 end SectionShadow
 
 open SectionShadow in
-theorem inwardAffineFieldIsLocallyRupert : InwardAffineFieldIsLocallyRupert := by
+theorem inwardAffineFieldLocally : InwardAffineFieldLocally := by
   intro V M v P hin hP hM
   refine HasInwardMotion.isLocallyRupert ?_
   rcases V.eq_empty_or_nonempty with rfl | ⟨x0, hx0⟩

@@ -3,14 +3,17 @@ module
 public import MinimalityExtra.SixVertices
 public import MinimalityExtra.EdgeMeetsPlane
 public import MinimalityExtra.OutlineWithOneApex
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # Edge shadows in the coefficients of a solid
 
-Proofs of `ShapeRulesForATipAndTwoTriangles` and `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`.
+Proofs of `ShapeRulesForATipAndTwoTriangles` and `BipyramidApexEdgeAtNarrowVertexLocally`.
 
 - `Sd`: a side of the shadow along an edge, with one end of the edge left out. `sd1`: from a face that is seen from the side. `sd2`: from a visible and a hidden face.
-- `edge_rule`: `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` for seven points, with four such sides. `plane_test`: the condition on the plane, from any normal of it.
+- `edge_rule`: `EdgeThroughPlaneOfItsShadowLocally` for seven points, with four such sides. `plane_test`: the condition on the plane, from any normal of it.
 - `top_exists`: The nine faces of `HasFacesAroundTheTip` imply the tenth face `A 0`, `A 1`, `A 2`. So this face is never an extra hypothesis.
 - `rule_far`, `rule_near`, `rule_top`: the three rules, for the indices `0`, `1`, `2`. `rules`: for all indices.
 - `gate`: when the face `p j`, `A i`, `A k` is hidden along the edge from `p i` to `A j`, in the coefficients at the common point of the three planes. `six_rule`: the first rule in these coefficients. `row_column`: a large row and a large column.
@@ -100,7 +103,7 @@ theorem edge_rule {N : ℝ³} {a b c d e : Fin 7} (hv : ⟪N, x e - x a⟫ ≠ 0
     · exact side (by rw [← hr2, ← hr3] at s3; exact s3)
     · exact side (by rw [← hr3, ← hr0] at s4; rw [← hr0]; exact s4)
   obtain ⟨σ, hσ⟩ := EdgeRow.exists_sign (by decide) ri O
-  have k := edgeThroughThePlaneOfItsShadowByDeterminants 6 (fun i => x (e.succAbove i)) (x e) r σ le_rfl ri (fun i j j1 j2 => hσ i j j1 j2) (by
+  have k := edgeThroughPlaneItsShadowByDeterminants 6 (fun i => x (e.succAbove i)) (x e) r σ le_rfl ri (fun i j j1 j2 => hσ i j j1 j2) (by
     change det3 (x (e.succAbove (r 1)) - x (e.succAbove (r 2))) (x (e.succAbove (r 3)) - x (e.succAbove (r 2))) (x (e.succAbove (r 0)) - x (e.succAbove (r 2))) *
       det3 (x (e.succAbove (r 1)) - x (e.succAbove (r 2))) (x (e.succAbove (r 3)) - x (e.succAbove (r 2))) (x e - x (e.succAbove (r 2))) ≤ 0
     rw [hr0, hr1, hr2, hr3]; exact hp) A
@@ -408,7 +411,7 @@ theorem same_side {a b y z N : ℝ³} (h1 : ⟪N, a⟫ = 0) (h2 : ⟪N, b⟫ = 0
   simp only [det3]
   linear_combination (b 0 * (y 1 * z 2 - y 2 * z 1) + b 1 * (y 2 * z 0 - y 0 * z 2) + b 2 * (y 0 * z 1 - y 1 * z 0)) * h1 - (a 0 * (y 1 * z 2 - y 2 * z 1) + a 1 * (y 2 * z 0 - y 0 * z 2) + a 2 * (y 0 * z 1 - y 1 * z 0)) * h2
 
-theorem _root_.MinimalityExtra.bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert : BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidApexEdgeAtNarrowVertexLocally : BipyramidApexEdgeAtNarrowVertexLocally := by
   intro x U V u0 u1 v0 v1 v2 v4 o ho h2 h4
   refine edge_rule (a := 1) (b := 0) (c := 6) (d := 2) (e := 5) h2.ne' (by decide) (by decide) (sd1 u0 (on u0 5 1)) (sd2 v0 v4 (off v0 5 1) h4) (sd2 v1 v2 (off v1 5 1) h2) (sd1 u1 (on u1 5 1)) ?_
   have k := same_side (y := x 2 - x 6) (z := x 5 - x 6) (on v0 0 6) (on v0 1 6)
@@ -446,10 +449,10 @@ theorem ruleRows_all (hp : LinearIndependent ℝ p) : IsLocallyRupert (tipAndTwo
   norm_num [ruleRows, Fin.sum_univ_three] at k
 
 open OutlineWithOneApex in
-/-- An example for `bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`. -/
+/-- An example for `bipyramidApexEdgeAtNarrowVertexLocally`. -/
 theorem exC_all (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exC i)) := by
   have F := exC_faces
-  refine bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert exC exCU exCV F.a0 F.a1 F.b0 F.b1 F.b2 F.b4 ?_ ?_ ?_ L <;>
+  refine bipyramidApexEdgeAtNarrowVertexLocally exC exCU exCV F.a0 F.a1 F.b0 F.b1 F.b2 F.b4 ?_ ?_ ?_ L <;>
     simp [exC, exCV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
 end MinimalityExtra.EdgeShadowRules

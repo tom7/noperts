@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.ViewFromVertex
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Views between two edges, for right angles at the tip and coordinates below one
@@ -294,8 +295,8 @@ theorem _root_.MinimalityExtra.twoSignsForCoordinatesBelowOne : TwoSignsForCoord
     rw [real_inner_smul_left, real_inner_smul_left]; exact mul_lt_mul_of_pos_left (sub_pos.1 sn) c0
   exact two_signs H hN B hperp hW hh e' hij hjk hik b.le hH.le C
 
-/-- **An altitude at a right-angled tip, or an exception.** The solid is as in `PiercingNumbersAndLengthsForCoordinatesBelowOne`, and `x 3`, `x 4`, `x 5` is a face, too. If the solid is not locally Rupert, then `1 ≤ q i i + q i j`, as in
-`PiercingPointsOfSolidThatIsNotLocallyRupert`, with one possible exception: The outer normal of the face with `x j` as the only vertex next to the tip has a negative product with the direction `u` of the altitude from the tip in the face with the edges `i` and `j`.
+/-- **An altitude at a right-angled tip, or an exception.** The solid is as in `PiercingNumbersAndLengthsBelowOne`, and `x 3`, `x 4`, `x 5` is a face, too. If the solid is not locally Rupert, then `1 ≤ q i i + q i j`, as in
+`PiercingPointsOfNotLocally`, with one possible exception: The outer normal of the face with `x j` as the only vertex next to the tip has a negative product with the direction `u` of the altitude from the tip in the face with the edges `i` and `j`.
 In this direction `x i` and `x j` have the same height. In the exceptional case
 - the inequality holds for the exchanged edges, `1 ≤ q j j + q j i`,
 - the piercing number of `j` is smaller than the one of `k`, and even `c j < c k * (1 - c k)`, and

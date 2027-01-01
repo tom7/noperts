@@ -345,7 +345,7 @@ private theorem J_lastRegion (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K :
     have last : N.b * (1 - N.J) * (Rr - 1) < N.c * (N.a - 1 - (N.m - N.b * N.s1)) := by
       rw [← hw, ← hr, ← hh, ← hg]; exact cg
     have Kd : N.d * (N.a - 1) < N.b * (1 - N.i) := by unfold Nums.K at K; linarith
-    exact bipyramidWithASweepThroughAFaceIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 Rr
+    exact bipyramidWithSweepThroughFaceLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 Rr
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB d0 L.iJ L.J1 L.es L.s10 L.mb b1.le F.Jc km Kd
       (hj ▸ hR) last ra row
   have E0 : 0 ≤ (N.J + N.c - 1) * (N.f * (N.a - 1) - N.m * (1 - N.i)) - N.k * (N.b * (1 - N.i) - N.d * (N.a - 1)) := by
@@ -392,7 +392,7 @@ private theorem J_lastRegion (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K :
     have := mul_pos J0 (sub_pos.2 H1)
     have := mul_pos (show 0 < 1 - N.s0 by linarith [F.s01]) (show 0 < N.c * (1 - N.i) - N.J * N.d by linarith)
     linarith
-  exact bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB
+  exact bipyramidOutlineNextToApexEdge51Locally x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB
     R.pos.2.2.2.2.2.2.2 J0 L.J1 Jc d0 L.k0 L.m0 i0 (by linarith [L.di]) L.L0 e side o (by linarith) (by linarith)
 
 /-- **`X4, Y4 < 0`, `S₀ ≤ 0`, `K > 0`**, up to `tie`. -/

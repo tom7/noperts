@@ -4,6 +4,7 @@ public import MinimalityExtra.OneWrongSign.RowsImplyPositiveProduct
 public import MinimalityExtra.OneWrongSignCapSplit
 public import MinimalityExtra.TipQuadrilateralRows
 public import MinimalityExtra.CyclicTriangle
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # One normal of the wrong sign, and two products that are not positive
@@ -12,7 +13,7 @@ The solid is an octahedron with the cap `x 6` over `x 0`, `x 1`, `x 2`, all six 
 the normals of the three faces next to `x 3`, `x 4`, `x 5` has the wrong sign: `⟪G k, p j⟫ ≤ 0`. The top is not higher at `x j` than at `x i`.
 
 - `rows`: If such a solid is not locally Rupert, then it satisfies `LinkR.Rows`.
-- `oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert`: The theorem.
+- `oneSignWithTwoNonpositiveProductsLocally`: The theorem.
 -/
 
 @[expose] public section
@@ -110,7 +111,7 @@ theorem rows (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     have x0 := N.pos i i
     obtain ⟨α, hα⟩ : ∃ α, α = (1 - q i k) / q i i := ⟨_, rfl⟩
     have αx : α * q i i = 1 - q i k := by rw [hα, div_mul_cancel₀ _ x0.ne']
-    have Q := quadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert x q (fun l m => ⟪G l, p m⟫) (nine_of_ten faces) hq one
+    have Q := quadrilateralRowsNextToTipOfNotLocally x q (fun l m => ⟪G l, p m⟫) (nine_of_ten faces) hq one
       (fun l a hal => by have := N.face l a hal.symm; simpa only [inn] using this) hN i j k hij hjk hik nji nki 0 α (p i - (0 : ℝ) • p j - α • p k) le_rfl
       (by rw [hα]; exact div_nonneg (by linarith only [below i k hik]) x0.le)
       (by
@@ -173,8 +174,8 @@ theorem normalized (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     have := T.pos_of_guard hg (by linarith only [FG]) (by linarith only [GV])
     linarith only [this, a0]
 
-/-- `OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert` is true. -/
-theorem _root_.MinimalityExtra.oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert : OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert := by
+/-- `OneSignWithTwoNonpositiveProductsLocally` is true. -/
+theorem _root_.MinimalityExtra.oneSignWithTwoNonpositiveProductsLocally : OneSignWithTwoNonpositiveProductsLocally := by
   intro x q faces hq below i j k hij hjk hik G hG h hh p hp nij nik nji njk nki nkj hQP two
   have pos : ∀ l, 0 < ⟪G l, p l⟫ := by
     have h0 : IsOuterNormal x {0, 4, 5} (G 0) := hG 0

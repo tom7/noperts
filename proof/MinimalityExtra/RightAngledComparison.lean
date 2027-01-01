@@ -1,14 +1,15 @@
 module
 
 public import MinimalityExtra.TipLengths
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # The solid with a right-angled tip over the same base
 
 - `baseOfSolidThatIsNotLocallyRupertIsAcute`: `strict` is the bound from the altitude, and `acute_aux` combines it with the view through two piercing points.
-- `rightAngledTipForSolidThatIsNotLocallyRupertExists`: `exists_right` is the construction from the orthocenter.
-- `boundsForAnArbitraryTipFromTheRightAngledTip`: `Tip` has the inequalities in the coordinates of the right-angled tip, and `diagonal_pos` is the sign of `q i i`.
-- `solidWithTheRightAngledTipHasTheSameFaces`: `inside` is the argument with the distances from the plane of a face.
+- `rightAngledTipForNotLocallyExists`: `exists_right` is the construction from the orthocenter.
+- `boundsForArbitraryTipFromRightAngledTip`: `Tip` has the inequalities in the coordinates of the right-angled tip, and `diagonal_pos` is the sign of `q i i`.
+- `solidWithRightAngledTipHasSameFaces`: `inside` is the argument with the distances from the plane of a face.
 -/
 
 @[expose] public section
@@ -85,7 +86,7 @@ theorem Nopert.ineq (N : Nopert x) (hq : Coordinates x q) {i j k : Fin 3} (hij :
 theorem Nopert.view (N : Nopert x) (hq : Coordinates x q) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) {p : Fin 3 → ℝ³} (hp : p = fun l => ![x 0, x 1, x 2] l - x 6) {D : Fin 3 → ℝ} (hD : ∀ i, D i = ∑ l, q i l - 1) :
     ⟪p i, (q i i / D i) • p i + (q j j / D j) • p j + (1 - q i i / D i - q j j / D j) • p k⟫ ≤ ⟪p k, (q i i / D i) • p i + (q j j / D j) • p j + (1 - q i i / D i - q j j / D j) • p k⟫ := by
   subst hp
-  exact viewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert x q D _ N.faces hq hD (fun _ => rfl) N.positive N.not i j k hij hjk hik _ rfl
+  exact viewThroughTwoPiercingPointsOfNotLocally x q D _ N.faces hq hD (fun _ => rfl) N.positive N.not i j k hij hjk hik _ rfl
 
 theorem Nopert.sum_le (N : Nopert x) (hq : Coordinates x q) {D : Fin 3 → ℝ} (hD : ∀ i, D i = ∑ l, q i l - 1) : ∑ i, q i i / D i ≤ 1 := by
   obtain ⟨t, f, g, H⟩ := exists_solid N.faces hq
@@ -237,7 +238,7 @@ theorem Nopert.exists_new (N : Nopert x) {O : ℝ³} {t : Fin 3 → ℝ} (ht : x
   rw [Fin.sum_univ_three] at h ⊢
   exact new_coordinates (b := fun l => ![x 0, x 1, x 2] l - O) (v := x 6 - O) ht (by simpa only [sub_sub_sub_cancel_right] using h)
 
-theorem _root_.MinimalityExtra.rightAngledTipForSolidThatIsNotLocallyRupertExists : RightAngledTipForSolidThatIsNotLocallyRupertExists := by
+theorem _root_.MinimalityExtra.rightAngledTipForNotLocallyExists : RightAngledTipForNotLocallyExists := by
   intro x h hp hN
   have N : Nopert x := ⟨h, hp, hN⟩
   obtain ⟨O, t, h1, h2, h3⟩ := N.exists_tip
@@ -506,7 +507,7 @@ where
     rw [Fin.sum_univ_three]
     fin_cases i <;> fin_cases j <;> fin_cases k <;> first | exact absurd rfl hij | exact absurd rfl hjk | exact absurd rfl hik | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; done) | (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; abel)
 
-theorem _root_.MinimalityExtra.boundsForAnArbitraryTipFromTheRightAngledTip : BoundsForAnArbitraryTipFromTheRightAngledTip := by
+theorem _root_.MinimalityExtra.boundsForArbitraryTipFromRightAngledTip : BoundsForArbitraryTipFromRightAngledTip := by
   intro x O τ q R W h hp hN h1 h2 h3 hq hR hW
   have T := Nopert.tip ⟨h, hp, hN⟩ h1 h2 h3 hq hR hW
   refine ⟨fun i => ⟨T.R0 i, T.positive i⟩, ⟨T.sum_le, fun i j k => T.view⟩, fun i j hij => ?_, fun i j k hij hjk hik => ⟨?_, ?_⟩⟩
@@ -648,7 +649,7 @@ theorem Tip.products (T : Tip x O b v τ q R W F) (hτ : ∀ l, 0 ≤ τ l) {s :
 end Faces
 
 set_option maxRecDepth 4000 in
-theorem _root_.MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces : SolidWithTheRightAngledTipHasTheSameFaces := by
+theorem _root_.MinimalityExtra.solidWithRightAngledTipHasSameFaces : SolidWithRightAngledTipHasSameFaces := by
   intro x O τ h hp hN h1 h2 h3
   have N : Nopert x := ⟨h, hp, hN⟩
   obtain ⟨q, hq⟩ := N.exists_new h2
@@ -676,12 +677,12 @@ local macro "face" y:ident a:term:max b:term:max c:term:max h:term:max : tactic 
   refine RightAngledTipBounds.normal_of_values $a $b $c $h fun j => ?_
   fin_cases j <;> simp [$y:ident, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num))
 
-/-- A solid near the SeptopertM18 with a lower tip: The angles at the tip `x 6` are a little larger than 90 degrees. It is one of the solids of `SolidsAroundSeptopertClassicAreNotLocallyRupert`, for `x = 64 / 81`, `z = 22 / 81`, `c = 1 / 999`. -/
+/-- A solid near the SeptopertM18 with a lower tip: The angles at the tip `x 6` are a little larger than 90 degrees. It is one of the solids of `SolidsNearClassicAreNotLocally`, for `x = 64 / 81`, `z = 22 / 81`, `c = 1 / 999`. -/
 noncomputable def exampleLowerTip : Fin 7 → ℝ³ :=
   ![!₂[-1, 1 / 999, 1 / 999], !₂[1 / 999, -1, 1 / 999], !₂[1 / 999, 1 / 999, -1], !₂[-(21850 / 80919), -(63850 / 80919), -(63850 / 80919)], !₂[-(63850 / 80919), -(21850 / 80919), -(63850 / 80919)],
     !₂[-(63850 / 80919), -(63850 / 80919), -(21850 / 80919)], !₂[0, 0, 0]]
 
-theorem exampleLowerTip_not_isLocallyRupert (h : SolidsAroundSeptopertClassicAreNotLocallyRupert) : ¬ IsLocallyRupert (Finset.univ.image exampleLowerTip) := by
+theorem exampleLowerTip_not_isLocallyRupert (h : SolidsNearClassicAreNotLocally) : ¬ IsLocallyRupert (Finset.univ.image exampleLowerTip) := by
   have k := h.1 (64 / 81) (22 / 81) (1 / 999) (.inr (by norm_num))
   have e := image_comp (x := ![!₂[0, 0, 0], !₂[-1, 1 / 999, 1 / 999], !₂[1 / 999, -1, 1 / 999], !₂[1 / 999, 1 / 999, -1], !₂[-(21850 / 80919), -(63850 / 80919), -(63850 / 80919)], !₂[-(63850 / 80919), -(21850 / 80919), -(63850 / 80919)],
     !₂[-(63850 / 80919), -(63850 / 80919), -(21850 / 80919)]]) ![1, 2, 3, 4, 5, 6, 0] (by decide)
@@ -694,7 +695,7 @@ theorem exampleLowerTip_not_isLocallyRupert (h : SolidsAroundSeptopertClassicAre
   fin_cases i <;> ext l <;> fin_cases l <;> simp <;> norm_num
 
 /-- The conditions of the four theorems can hold together, also if the tip is not the right-angled one. -/
-theorem exampleLowerTip_nopert (h : SolidsAroundSeptopertClassicAreNotLocallyRupert) : Nopert exampleLowerTip := by
+theorem exampleLowerTip_nopert (h : SolidsNearClassicAreNotLocally) : Nopert exampleLowerTip := by
   refine ⟨?_, ?_, exampleLowerTip_not_isLocallyRupert h⟩
   · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

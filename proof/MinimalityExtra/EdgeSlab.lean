@@ -8,8 +8,8 @@ public import MinimalityExtra.WidestPair
 /-!
 # A turn about an axis parallel to the screen: at most two lowest and at most two highest vertices
 
-`ScreenAxisIsLocallyRupert` has a condition on the lowest and the highest vertices. It is not needed if there are at most two of
-each kind (`isLocallyRupert`, for `EdgeSlabIsLocallyRupert`). The proof tilts the view from `u` to `u + ε q n`, where `n` is the direction up.
+`ScreenAxisLocally` has a condition on the lowest and the highest vertices. It is not needed if there are at most two of
+each kind (`isLocallyRupert`, for `EdgeSlabLocally`). The proof tilts the view from `u` to `u + ε q n`, where `n` is the direction up.
 
 - If the two edges are not parallel (`hasInwardMotion_of_cross`), then they have different slopes `s ≠ r` in the coordinates horizontal
   position and depth. After the tilt, their shadows are not horizontal any more, and the turn moves the ends of both by an
@@ -20,7 +20,7 @@ each kind (`isLocallyRupert`, for `EdgeSlabIsLocallyRupert`). The proof tilts th
 - If they are parallel, or one of them is a single vertex (`hasInwardMotion_of_parallel`), then we also tilt the axis, such that it stays
   perpendicular to the edges on the screen. After this, no point of one edge is straight above a point of the other one.
 
-`isLocallyRupert_of_doubleNormal` (for `DoubleNormalIsLocallyRupert`) is the case where the axis goes through a point of each edge.
+`isLocallyRupert_of_doubleNormal` (for `DoubleNormalLocally`) is the case where the axis goes through a point of each edge.
 At the end there is an example with crossing edges.
 -/
 
@@ -855,7 +855,7 @@ theorem isLocallyRupert_of_hinge (hu : u ≠ 0) (hnu : ⟪n, u⟫ ≠ 0)
     rw [real_inner_smul_left] at hmu
     exact hm (by rw [(mul_eq_zero.1 hmu).resolve_right hnu, zero_smul])
   have c0 : ∀ a : ℝ³, cross a (o - o) = 0 := fun a => by ext i; fin_cases i <;> simp [cross]
-  refine MinimalityExtra.hingeIsLocallyRupert V u o n hu ?_ fun m hm hmu v hv hmax =>
+  refine MinimalityExtra.hingeLocally V u o n hu ?_ fun m hm hmu v hv hmax =>
     (hturn m hmu (hmn m hm hmu) v hv hmax).imp (fun h => by rw [h]; exact c0 n) id
   by_contra! h0
   have h0 : ∀ v ∈ V, cross n (v - o) = 0 := h0
@@ -1070,7 +1070,7 @@ theorem isLocallyRupert_of_doubleNormal {V : Finset ℝ³} {a b c d p n u : ℝ�
       subst hcd hab
       rw [openSegment_same, Set.mem_singleton_iff] at hp hq
       subst hp hq
-      refine MinimalityExtra.widestPairIsLocallyRupert V p q u 1 hc ha hu0 (by rw [hn, real_inner_comm]; exact hnu) ⟨v₀, hv₀, by rw [hn]; exact hoff₀⟩
+      refine MinimalityExtra.widestPairLocally V p q u 1 hc ha hu0 (by rw [hn, real_inner_comm]; exact hnu) ⟨v₀, hv₀, by rw [hn]; exact hoff₀⟩
         (fun v hv hv0 => ?_) fun m _ _ v hv _ => ?_
       · rw [hn] at hv0 ⊢
         have n1 : v ≠ p := by rintro rfl; exact hv0 cp
@@ -1136,7 +1136,7 @@ theorem isLocallyRupert_crossing : IsLocallyRupert crossing := by
     rcases (mem_crossing v).1 hv with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [inner_coords] at h ⊢ <;> linarith
   · rintro (rfl | rfl) <;> refine ⟨by simp [mem_crossing], ?_⟩ <;> rw [forall_crossing] <;> simp [inner_coords]
 
-/-- `ScreenAxisIsLocallyRupert` does not apply to the example at this view and this direction `n`: Whatever `A`, `B` and `o` are, its last
+/-- `ScreenAxisLocally` does not apply to the example at this view and this direction `n`: Whatever `A`, `B` and `o` are, its last
 hypothesis is false if the two before it are true. -/
 theorem not_separated_crossing (A B : Finset ℝ³) (o : ℝ³)
     (hlow : ∀ v ∈ crossing, (∀ w ∈ crossing, ⟪!₂[0, 0, 1], v⟫ ≤ ⟪!₂[0, 0, 1], w⟫) →

@@ -7,7 +7,7 @@ public import MinimalityExtra.ScreenAxis
 # A level line from a vertex to the opposite edge
 
 A view is good if the level of a corner `T` of the outline meets the outline only in `T` and in the opposite edge `rs`
-(`levelLineIsLocallyRupert`, and `levelLineOfRimIsLocallyRupert` for a list of the corners). The motion is a turn about the axis through `T`
+(`levelLineLocally`, and `levelLineOfRimLocally` for a list of the corners). The motion is a turn about the axis through `T`
 that is perpendicular to `rs` on the screen, so the main step (`hasInwardMotion_of_strict`) is an application of the
 theorem on such turns, `Minimality.ScreenAxis.hasInwardMotion_of_screenAxis`. A small tilt of the view removes the
 ties and the case where the axis meets the edge (`hasInwardMotion`).
@@ -530,7 +530,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
 
 /-- **A unimodal outline has a level line.** The corners `y 0, y 1, …` of the outline, with period `k` and counterclockwise, become
 less deep from `y 0` to `y q`, and then deeper up to `y k = y 0`. No two corners on the two sides have the same depth. Then there
-are a corner `y p` and an edge that satisfy the hypotheses of `LevelLineOfRimIsLocallyRupert`, for the list that starts at `y p`.
+are a corner `y p` and an edge that satisfy the hypotheses of `LevelLineOfRimLocally`, for the list that starts at `y p`.
 
 Raise a level from the deepest corner to the least deep one. It meets one edge on each side. At the start the two edges go apart, at the
 end they come together. When this changes, the level is at a corner, and this corner is the farthest one from the edge on the
@@ -657,11 +657,11 @@ end MinimalityExtra.LevelLine
 
 namespace MinimalityExtra
 
-theorem levelLineIsLocallyRupert : LevelLineIsLocallyRupert :=
+theorem levelLineLocally : LevelLineLocally :=
   fun _ _ _ _ _ _ hr hs hT hdet hlow hhigh hcl =>
     (LevelLine.hasInwardMotion_of_levelLine hr hs hT hdet hlow hhigh hcl).isLocallyRupert
 
-theorem levelLineOfRimIsLocallyRupert : LevelLineOfRimIsLocallyRupert :=
+theorem levelLineOfRimLocally : LevelLineOfRimLocally :=
   fun _ _ _ _ _ _ ha hak hyk hV hinj hsup hl hr h1 h2 =>
     (LevelLine.hasInwardMotion_of_rim ha hak hyk hV hinj hsup hl hr h1 h2).isLocallyRupert
 

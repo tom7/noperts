@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.EdgeShadowRules
 public import MinimalityExtra.TriangularShadow
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Six vertices, and a row with two large coefficients that is answered
@@ -191,7 +192,7 @@ theorem opens_of_triangle (hx : Function.Injective x) {a b c : Fin 7} (hab : a �
     have e' : det3 (-m1) (-m2) (-m3) = -det3 m1 m2 m3 := by simp only [det3, PiLp.neg_apply]; ring
     simp only [inner_add_left, real_inner_smul_left, p0, q0, r0, mul_zero, add_zero] at e
     rw [e', (mul_eq_zero.1 e).resolve_right u1.ne', neg_zero]
-  exact triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_planes (p := -m1) (q := -m2) (r := -m3) (mem a h6.1) (mem b h6.2.1) (mem c h6.2.2) (hx.ne hab) (hx.ne hbc) (hx.ne hca)
+  exact triangularShadowLocally _ (Minimality.TriangularShadow.hasTriangularShadow_of_planes (p := -m1) (q := -m2) (r := -m3) (mem a h6.1) (mem b h6.2.1) (mem c h6.2.2) (hx.ne hab) (hx.ne hbc) (hx.ne hca)
     (by rw [inner_neg_left, p1, neg_zero]) (by rw [inner_neg_left, q1, neg_zero]) (by rw [inner_neg_left, r1, neg_zero])
     (key m1 a b h6.1 h6.2.1 p2 p1) (key m2 b c h6.2.1 h6.2.2 q2 q1) (key m3 c a h6.2.2 h6.1 r2 r1) (by rw [Minimality.det3_expand]; simp only [det3] at D; linarith))
 
@@ -586,7 +587,7 @@ theorem every (hp : LinearIndependent ℝ p) (S : Shape q n c) (hij : i ≠ j) (
 theorem rows_six : (rows b g 0 1 = b 0 ∧ rows b g 0 2 = g 0) ∧ (rows b g 1 2 = b 1 ∧ rows b g 1 0 = g 1) ∧ rows b g 2 0 = b 2 ∧ rows b g 2 1 = g 2 := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> simp [rows]
 
-theorem _root_.MinimalityExtra.sixVerticesWithAnAnsweredLargeRowAreLocallyRupert : SixVerticesWithAnAnsweredLargeRowAreLocallyRupert := by
+theorem _root_.MinimalityExtra.sixVerticesWithAnsweredLargeRowLocally : SixVerticesWithAnsweredLargeRowLocally := by
   intro P b g V hP h0 hcl0 hcl1 b0 g0 g1 t b2 hd A h1 h2' h3
   obtain ⟨c, c0, cs, h⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
   have B := fun l => (h0 l).1
@@ -609,10 +610,10 @@ theorem _root_.MinimalityExtra.sixVerticesWithAnAnsweredLargeRowAreLocallyRupert
 
 /-! ## Examples -/
 
-/-- An example for `sixVerticesWithAnAnsweredLargeRowAreLocallyRupert`: `g 2 ≤ 1`, and two tips. -/
+/-- An example for `sixVerticesWithAnsweredLargeRowLocally`: `g 2 ≤ 1`, and two tips. -/
 theorem answered_all (hP : LinearIndependent ℝ P) :
     IsLocallyRupert ({P 0, P 1, P 2, (2 : ℝ) • P 1 + (2 : ℝ) • P 2, (1 / 2 : ℝ) • P 2 + (2 : ℝ) • P 0, (3 / 4 : ℝ) • P 0 + (3 / 4 : ℝ) • P 1} ∪ {∑ l, (1 / 4 : ℝ) • P l, ∑ l, (![1 / 2, 1 / 4, 1 / 5] : Fin 3 → ℝ) l • P l} : Finset ℝ³) := by
-  refine sixVerticesWithAnAnsweredLargeRowAreLocallyRupert P ![2, 1 / 2, 3 / 4] ![2, 2, 3 / 4] _ hP (fun l => by fin_cases l <;> norm_num) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num) (by norm_num) (by norm_num) (.inr (.inl (by norm_num)))
+  refine sixVerticesWithAnsweredLargeRowLocally P ![2, 1 / 2, 3 / 4] ![2, 2, 3 / 4] _ hP (fun l => by fin_cases l <;> norm_num) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num) (by norm_num) (by norm_num) (.inr (.inl (by norm_num)))
     (by norm_num [Matrix.cons_val]) (.inl (by norm_num [Matrix.cons_val])) (fun l => ?_) (fun l => ?_) fun v hv => ?_
   · fin_cases l <;> simp
   · fin_cases l <;> simp
@@ -631,7 +632,7 @@ theorem answered_all (hP : LinearIndependent ℝ P) :
 theorem six_points (hP : LinearIndependent ℝ P) (h0 : ∀ l, 0 < b l ∧ 0 < g l) (hcl0 : b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2) (hcl1 : b 1 * b 2 * (1 - b 0) + g 1 * g 0 * (1 - g 2) < b 2 * g 0)
     (b0 : 1 ≤ b 0) (g0 : 1 ≤ g 0) (g1 : 1 ≤ g 1) (t : b 0 = 1 ∨ 1 < g 0 ∨ 1 < g 1) (b2 : b 2 ≤ 1) (hd : g 2 ≤ 1 ∨ b 1 * (b 0 - 1) ≤ g 0 * (g 1 - 1)) :
     IsLocallyRupert (univ.image P ∪ univ.image fun l => b l • P (l + 1) + g l • P (l + 2)) := by
-  refine sixVerticesWithAnAnsweredLargeRowAreLocallyRupert P b g _ hP h0 hcl0 hcl1 b0 g0 g1 t b2 hd (fun l => mem_union_left _ (mem_image_of_mem _ (mem_univ l))) (fun l => mem_union_right _ (mem_image_of_mem (fun l => b l • P (l + 1) + g l • P (l + 2)) (mem_univ l))) fun v hv => .inl ?_
+  refine sixVerticesWithAnsweredLargeRowLocally P b g _ hP h0 hcl0 hcl1 b0 g0 g1 t b2 hd (fun l => mem_union_left _ (mem_image_of_mem _ (mem_univ l))) (fun l => mem_union_right _ (mem_image_of_mem (fun l => b l • P (l + 1) + g l • P (l + 2)) (mem_univ l))) fun v hv => .inl ?_
   simp only [mem_union, mem_image, mem_univ, true_and] at hv
   rcases hv with ⟨l, rfl⟩ | ⟨l, rfl⟩
   · exact subset_convexHull ℝ _ (.inl ⟨l, rfl⟩)

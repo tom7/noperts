@@ -222,7 +222,7 @@ theorem shape_of_open_side_row {w : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N 
   have H2 : t ≤ p * n := by
     have h : b ^ 2 * s1 * (1 - i) ≤ d * (m - b * s1) := by
       refine not_lt.1 fun test => hN ?_
-      refine bipyramidWithASharperShortEdgeTestIsLocallyRupert w U V a b m i d f J c k s1 R Ri.a0 Ri.a1 Ri.a2 Ri.a3 Ri.a4 Ri.b0 Ri.b1
+      refine bipyramidWithSharperShortEdgeTestLocally w U V a b m i d f J c k s1 R Ri.a0 Ri.a1 Ri.a2 Ri.a3 Ri.a4 Ri.b0 Ri.b1
         Ri.b2 Ri.b3 Ri.b4 Ri.hm Ri.hA Ri.hB c0 d0 iJ J1 es s10 mbs (by linarith) hR ?_ (Or.inl ⟨by linarith, by linarith, H, s0, e1, e2, A3⟩) test
       have h := mul_lt_mul_of_pos_right e0 c0
       have h1 : (beta - n - y * r) * c = c * (a - 1 - (m - b * s1)) - b * (1 - J) * (R - 1) := by

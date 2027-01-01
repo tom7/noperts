@@ -3,6 +3,7 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.AcuteAngle
 public import MinimalityExtra.ObtuseViews
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # Four views of a capped octahedron with a mirror
@@ -141,7 +142,7 @@ macro "evp" loc:(Lean.Parser.Tactic.location)? : tactic =>
 theorem _root_.MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert : ViewsOfMirrorSolidThatIsNotLocallyRupert := by
   classical
   intro x n k hf hn h0 h3 h6 h12 h45 hN P Q hP hQ
-  have tip := (obtuseTipOfMirrorSolidThatIsNotLocallyRupert x n k hf hn h0 h3 h6 h12 h45 hN).1
+  have tip := (obtuseTipOfMirrorNotLocally x n k hf hn h0 h3 h6 h12 h45 hN).1
   obtain ⟨t, m⟩ := type_of_faces_of_mirror hf hn h0 h3 h6 h12 h45
   have long : dist (x 4) (x 5) < dist (x 1) (x 2) := not_le.1 fun hd => hN (isLocallyRupert_of_hasType t hn m hd)
   obtain ⟨Φ, c, L, a, b, ⟨p, q⟩, ⟨y, z⟩, ⟨u, w⟩, sec, HB, hx⟩ := exists_section t hn m

@@ -358,7 +358,7 @@ theorem level_line {k a : ℕ} {l : Fin (k + 4) → Fin 7} (hx : Function.Inject
     (d1 : det3 (pt p q t (l ((a + 1 : ℕ) : Fin (k + 4))) - pt p q t (l ((a : ℕ) : Fin (k + 4)))) (pt p q t (l 1) - pt p q t (l 0)) (dir p v) ≤ 0)
     (d2 : det3 (pt p q t (l ((a + 1 : ℕ) : Fin (k + 4))) - pt p q t (l ((a : ℕ) : Fin (k + 4)))) (pt p q t (l (Fin.last _)) - pt p q t (l 0)) (dir p v) ≤ 0) : IsLocallyRupert (univ.image (pt p q t)) := by
   have val : ∀ i < k + 4, ((i : ℕ) : Fin (k + 4)).val = i := fun i hi => by rw [Fin.val_natCast, Nat.mod_eq_of_lt hi]
-  refine levelLineOfRimIsLocallyRupert _ (dir p v) (-1) (k + 4) a (fun i => pt p q t (l ((i : ℕ) : Fin (k + 4)))) a1 ak ?_ (fun i _ => mem_image_of_mem _ (mem_univ _)) (fun i hi j hj e => ?_) (fun i _ y hy h1 h2 => ?_)
+  refine levelLineOfRimLocally _ (dir p v) (-1) (k + 4) a (fun i => pt p q t (l ((i : ℕ) : Fin (k + 4)))) a1 ak ?_ (fun i _ => mem_image_of_mem _ (mem_univ _)) (fun i hi j hj e => ?_) (fun i _ y hy h1 h2 => ?_)
     (fun i h1 h2 => ?_) (fun i h1 h2 => ?_) ?_ ?_
   · simp only [Fin.natCast_self, Nat.cast_zero]
   · have := congrArg Fin.val (hl (hx e))

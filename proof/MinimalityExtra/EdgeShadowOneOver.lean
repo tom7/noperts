@@ -841,8 +841,8 @@ theorem hasInwardMotion_of_twoFacesButOne {V : Finset ℝ³} {φ ψ α β : ℝ�
 
 /-! ### The statement of `MinimalityExtra.lean` -/
 
-theorem _root_.MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert :
-    MinimalityExtra.TwoFacesWithAllVerticesButOneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoFacesWithAllVerticesButOneLocally :
+    MinimalityExtra.TwoFacesWithAllVerticesButOneLocally := by
   rintro V φ ψ p q a b w hci hp hq ha hb hw φp φq ψp ψq hV φw ψw ⟨φa, ψa, amin⟩ ⟨ψb, φb, bmin⟩
     ⟨α, hα, αp, αw, αq⟩ ⟨β, hβ, βq, βw, βp⟩ t1 t2 t3
   exact (hasInwardMotion_of_twoFacesButOne hci hp hq ha hb hw φp φq ψp ψq hV φw ψw φa ψa ψb φb amin bmin hα αp αw αq

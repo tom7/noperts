@@ -5,11 +5,12 @@ public import MinimalityExtra.PentagonalBipyramid.ProductInequalityAtTheFirstEnd
 public import MinimalityExtra.PentagonalBipyramid.ProductInequalityAtTheSecondEnd
 public import MinimalityExtra.PentagonalBipyramid.ParallelFaceTies
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertex
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A narrow vertex with two faces that are not seen
 
-Proof of `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert`.
+Proof of `BipyNarrowVertexAndTwoUnseenFacesLocally`.
 
 - `isLocallyRupert_of_product_bound`: a lower bound on a quotient of the shape implies the product inequality.
 - `fails_at_an_end`: otherwise the inequality of the stopped wall fails at one of the two ends `y = 0`, `y = (b s0 - m) / H`.
@@ -273,7 +274,7 @@ namespace MinimalityExtra
 
 open PentagonalBipyramid
 
-theorem bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert : BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert := by
+theorem bipyNarrowVertexAndTwoUnseenFacesLocally : BipyNarrowVertexAndTwoUnseenFacesLocally := by
   intro x a b m i d f J c k H s0 s1 h narrow K T cases
   obtain ⟨U, V, R, L⟩ := exists_ring h
   have K' : b * (1 - i) - d * (a - 1) ≤ 0 := sub_nonpos.2 K

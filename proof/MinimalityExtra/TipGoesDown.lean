@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.AnEdgeAndOneMoreView
 public import MinimalityExtra.LargeCoordinates
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A vertex that moves into the solid
@@ -11,7 +12,7 @@ A vertex `O` moves to a point `T` of the solid, and the other vertices `w` stay.
 - `Areas`, `valley`: `O` is a valley of a unimodal outline, and without `O` there is no new corner. Then `T` is a corner between the same neighbors, or it is hidden.
 - `hidden`: `O` is hidden.
 - `Turns`, `peak`: `O` is a peak, and without `O` there is one new corner. There are four possible outlines.
-- `low`, `low_shape`, `low_P`, `unimodal_low`: `tipAndTwoTriangles p q` with a lower tip. The coordinates of the directions change by an affine map, so the view of `UnimodalQuadrilateralViewIsLocallyRupert` remains possible.
+- `low`, `low_shape`, `low_P`, `unimodal_low`: `tipAndTwoTriangles p q` with a lower tip. The coordinates of the directions change by an affine map, so the view of `UnimodalQuadrilateralViewLocally` remains possible.
 - `pair_low`, `three_low`: right angles at the old tip.
 -/
 
@@ -710,10 +711,10 @@ theorem peak (hc : Function.Injective c) (A : Turns w O c σ u) (H : Tops w O T 
 theorem inward {y : ℝ³} (hy : y ∈ convexHull ℝ (insert O (Set.range w))) (s0 : 0 ≤ s) (s1 : s < 1) : Inward O w (O + s • (y - O)) :=
   ⟨y, by rw [V, Fin.range_cons]; exact hy, s, s0, s1, rfl⟩
 
-theorem _root_.MinimalityExtra.hiddenVertexMovesInwardIsLocallyRupert : HiddenVertexMovesInwardIsLocallyRupert :=
+theorem _root_.MinimalityExtra.hiddenVertexMovesInwardLocally : HiddenVertexMovesInwardLocally :=
   fun _ _ _ _ _ _ _ _ _ hc ho hp hy s0 s1 => hidden hc ho hp (inward hy s0 s1)
 
-theorem _root_.MinimalityExtra.valleyMovesInwardIsLocallyRupert : ValleyMovesInwardIsLocallyRupert := by
+theorem _root_.MinimalityExtra.valleyMovesInwardLocally : ValleyMovesInwardLocally := by
   intro n k w O y u s c p hc h1 x r T h2 hp n1 n2 hy s0 s1 hT
   obtain ⟨σ, A⟩ := areas hc h1 h2
   exact valley hc A ⟨hp, n1, n2, hT⟩ (inward hy s0 s1)
@@ -726,14 +727,14 @@ theorem cross_ne {a b z : ℝ³} (hab : a ≠ b) (h : ¬ Collinear ℝ {a, b, z}
   · exact ⟨1, by simp⟩
   · exact ⟨t, by rw [vadd_eq_add, add_comm]⟩
 
-theorem _root_.MinimalityExtra.peakMovesInwardIsLocallyRupert : PeakMovesInwardIsLocallyRupert := by
+theorem _root_.MinimalityExtra.peakMovesInwardLocally : PeakMovesInwardLocally := by
   intro n k w O y u s c hc h1 x r T h2 hp hy s0 s1 h
   obtain ⟨a1, a2, a3⟩ := h 1 (by simp)
   obtain ⟨b1, b2, b3⟩ := h (Fin.last _) (by simp)
   obtain ⟨σ, A⟩ := turns hc h1 h2
   exact peak hc A ⟨hp, a1, b1, a2, b2⟩ (inward hy s0 s1) (cross_ne (fun e => b2.ne (by rw [e])) (by rwa [Set.insert_comm])) (cross_ne (fun e => a2.ne (by rw [e])) a3)
 
-theorem _root_.MinimalityExtra.rightAngledPeakMovesInwardIsLocallyRupert : RightAngledPeakMovesInwardIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightPeakMovesInwardLocally : RightPeakMovesInwardLocally := by
   intro n k w p t a b i j l c p0 hr hij hjl hil hc ci cj cl a0 b0 u x r h1 h2 hp t0 t1 ha hb
   have W : ∀ m, 0 < ‖p m‖ ^ 2 := fun m => pow_pos (norm_pos_iff.2 (p0 m)) 2
   have eT : ∑ m, t m • p m = t i • p i + t j • p j + t l • p l := by
@@ -783,7 +784,7 @@ theorem _root_.MinimalityExtra.rightAngledPeakMovesInwardIsLocallyRupert : Right
         exacts [⟨_, ci⟩, ⟨_, cj⟩, ⟨_, cl⟩]
       · rw [zero_add, sub_zero, smul_sum]
         exact sum_congr rfl fun m _ => by rw [smul_smul, mul_div_cancel₀ _ h.ne']
-  have key := MinimalityExtra.peakMovesInwardIsLocallyRupert n k w 0 y u (∑ m, t m) c hc h1 h2 hp hy (sum_nonneg fun m _ => t0 m) t1
+  have key := MinimalityExtra.peakMovesInwardLocally n k w 0 y u (∑ m, t m) c hc h1 h2 hp hy (sum_nonneg fun m _ => t0 m) t1
   rw [← ey] at key
   refine key fun m hm => ?_
   rw [mem_insert, mem_singleton] at hm
@@ -989,20 +990,20 @@ theorem three_low (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, 
   obtain ⟨z, z0, z1, h1, h2, h3⟩ := exists_z S hij hjk hik q1 hq
   exact pair_low hp S hh hr hij hjk hik h0 ht q2 q3 z0 z1 h1 h2 h3
 
-theorem _root_.MinimalityExtra.viewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert : ViewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.betweenEdgeViewsLowerTipsLocally : BetweenEdgeViewsLowerTipsLocally := by
   intro p q b c H t i j k z r hp S hH h0 ht hij hjk hik z0 z1 a A u e1 e2 e3 e4 e5 e6 e7 e8 h1 h2
   exact unimodal_low hp (shape_of S) hH hij hjk hik h0 ht ⟨z0, z1, e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
 
-theorem _root_.MinimalityExtra.reciprocalLargePairBelowRightAnglesIsLocallyRupert : ReciprocalLargePairBelowRightAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.reciprocalPairBelowRightLocally : ReciprocalPairBelowRightLocally := by
   intro p q b c H t i j k z hp S hH hr h0 ht hij hjk hik q1 q2 z0 z1 a h1 h2 h3
   refine pair_low hp (shape_of S) hH hr hij hjk hik h0 ht q1 q2 z0 z1 h1 h2 ?_
   have e : (1 - z) * (P q j j + P q j k) + z * (P q k j + P q k k) ≤ 1 := h3
   linarith
 
-theorem _root_.MinimalityExtra.threeLargeCoefficientsBelowRightAnglesIsLocallyRupert : ThreeLargeCoefficientsBelowRightAnglesIsLocallyRupert :=
+theorem _root_.MinimalityExtra.threeLargeCoeffsBelowRightAnglesLocally : ThreeLargeCoeffsBelowRightAnglesLocally :=
   fun _ _ _ _ _ _ _ _ _ hp S hH hr h0 ht hij hjk hik q1 q2 q3 h => three_low hp (shape_of S) hH hr hij hjk hik h0 ht q1 q2 q3 h
 
-theorem _root_.MinimalityExtra.fiveLargeCoefficientsBelowRightAnglesIsLocallyRupert : FiveLargeCoefficientsBelowRightAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.fiveLargeCoeffsBelowRightAnglesLocally : FiveLargeCoeffsBelowRightAnglesLocally := by
   intro p q b c H t i j hp S hH hr h0 ht h
   -- the rows `j'`, `k'` do not contain the exception
   obtain ⟨j', k', h1, h2, h3⟩ : ∃ j' k' : Fin 3, i ≠ j' ∧ j' ≠ k' ∧ i ≠ k' := (by decide : ∀ i : Fin 3, ∃ j' k' : Fin 3, i ≠ j' ∧ j' ≠ k' ∧ i ≠ k') i
@@ -1014,42 +1015,42 @@ theorem _root_.MinimalityExtra.fiveLargeCoefficientsBelowRightAnglesIsLocallyRup
 theorem quarter (l : Fin 3) : (0 : ℝ) ≤ (fun _ : Fin 3 => (1 / 4 : ℝ)) l := by norm_num
 theorem quarter_sum : ∑ l, (fun _ : Fin 3 => (1 / 4 : ℝ)) l < 1 := by norm_num [Fin.sum_univ_three]
 
-/-- The conditions of `ThreeLargeCoefficientsBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `ThreeLargeCoeffsBelowRightAnglesLocally` can be satisfied. -/
 theorem threeLarge_low (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) :
     IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, threeLarge l m • p m) :=
-  MinimalityExtra.threeLargeCoefficientsBelowRightAnglesIsLocallyRupert p _ _ _ _ (fun _ => 1 / 4) 0 1 2 hp threeLarge_faces threeLarge_top hr quarter quarter_sum (by decide) (by decide) (by decide) (by norm_num [threeLarge])
+  MinimalityExtra.threeLargeCoeffsBelowRightAnglesLocally p _ _ _ _ (fun _ => 1 / 4) 0 1 2 hp threeLarge_faces threeLarge_top hr quarter quarter_sum (by decide) (by decide) (by decide) (by norm_num [threeLarge])
     (by norm_num [threeLarge]) (by norm_num [threeLarge]) (.inr (by norm_num [threeLarge, Fin.sum_univ_three]))
 
-/-- The conditions of `ReciprocalLargePairBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `ReciprocalPairBelowRightLocally` can be satisfied. -/
 theorem sixLarge_low (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) :
     IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, sixLarge l m • p m) := by
-  refine MinimalityExtra.reciprocalLargePairBelowRightAnglesIsLocallyRupert p _ _ _ _ (fun _ => 1 / 4) 0 1 2 (1 / 2) hp sixLarge_faces sixLarge_top hr quarter quarter_sum (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) (by norm_num)
+  refine MinimalityExtra.reciprocalPairBelowRightLocally p _ _ _ _ (fun _ => 1 / 4) 0 1 2 (1 / 2) hp sixLarge_faces sixLarge_top hr quarter quarter_sum (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) (by norm_num)
     ?_ ?_ ?_ <;> norm_num [sixLarge, Fin.sum_univ_three]
 
-/-- The conditions of `FiveLargeCoefficientsBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `FiveLargeCoeffsBelowRightAnglesLocally` can be satisfied. -/
 theorem sixLarge_low' (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) :
     IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, sixLarge l m • p m) := by
-  refine MinimalityExtra.fiveLargeCoefficientsBelowRightAnglesIsLocallyRupert p _ _ _ _ (fun _ => 1 / 4) 0 1 hp sixLarge_faces sixLarge_top hr quarter quarter_sum fun l m h _ => ?_
+  refine MinimalityExtra.fiveLargeCoeffsBelowRightAnglesLocally p _ _ _ _ (fun _ => 1 / 4) 0 1 hp sixLarge_faces sixLarge_top hr quarter quarter_sum fun l m h _ => ?_
   fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [sixLarge]
 
-/-- The conditions of `ViewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `BetweenEdgeViewsLowerTipsLocally` can be satisfied. -/
 theorem sixLarge_low_view (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) :
     IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, sixLarge l m • p m) := by
   have N : ∀ l, ‖p l‖ = 1 := fun l => by
     have := hr l l
     simp only [real_inner_self_eq_norm_sq, ite_true] at this
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
-  refine MinimalityExtra.viewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert p _ _ _ _ (fun _ => 1 / 4) 0 1 2 (1 / 2) ![1 / 8, 7 / 16, 7 / 16] hp sixLarge_faces sixLarge_top quarter quarter_sum (by decide) (by decide) (by decide)
+  refine MinimalityExtra.betweenEdgeViewsLowerTipsLocally p _ _ _ _ (fun _ => 1 / 4) 0 1 2 (1 / 2) ![1 / 8, 7 / 16, 7 / 16] hp sixLarge_faces sixLarge_top quarter quarter_sum (by decide) (by decide) (by decide)
     (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_ ?_ (.inr ?_) ?_ (.inl ?_) <;>
     norm_num [sixLarge, Fin.sum_univ_three, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hr, N]
 
 /-- The three neighbors of a corner of a square. -/
 noncomputable def square3 : Fin 3 → ℝ³ := ![!₂[1, 0, 0], !₂[0, 1, 1], !₂[-1, 0, 0]]
 
-/-- The conditions of `ValleyMovesInwardIsLocallyRupert` can be satisfied: `O = (0, -1, -1)` moves toward the opposite corner. -/
+/-- The conditions of `ValleyMovesInwardLocally` can be satisfied: `O = (0, -1, -1)` moves toward the opposite corner. -/
 theorem square3_isLocallyRupert : IsLocallyRupert (univ.image (Fin.cons (!₂[0, -1, -1] + (1 / 4 : ℝ) • (!₂[0, 1, 1] - !₂[0, -1, -1])) square3 : Fin 4 → ℝ³)) := by
   have u0 : (!₂[0, 0, 1] : ℝ³) ≠ 0 := fun h => by simpa using congrFun (congrArg WithLp.ofLp h) 2
-  refine MinimalityExtra.valleyMovesInwardIsLocallyRupert 3 0 square3 !₂[0, -1, -1] !₂[0, 1, 1] !₂[0, 0, 1] (1 / 4) id 2 Function.injective_id (outline_of_sign (σ := 1) u0 fun i j h1 h2 => ?_)
+  refine MinimalityExtra.valleyMovesInwardLocally 3 0 square3 !₂[0, -1, -1] !₂[0, 1, 1] !₂[0, 0, 1] (1 / 4) id 2 Function.injective_id (outline_of_sign (σ := 1) u0 fun i j h1 h2 => ?_)
     (outline_of_sign (σ := 1) u0 fun i j h1 h2 => ?_) (fun i h1 h2 => ?_) ?_ ?_ (subset_convexHull ℝ _ (.inr ⟨1, rfl⟩)) (by norm_num) (by norm_num) (.inl ?_)
   · fin_cases i <;> fin_cases j <;> first | exact absurd rfl h1 | exact absurd rfl h2 | simp [S, det3, square3]
   · fin_cases i <;> fin_cases j <;> first | exact absurd rfl h1 | exact absurd rfl h2 | simp [S, det3, square3]
@@ -1065,12 +1066,12 @@ theorem square3_isLocallyRupert : IsLocallyRupert (univ.image (Fin.cons (!₂[0,
 /-- Three perpendicular vectors, and the vertex opposite to the first one. -/
 noncomputable def corner4 : Fin 4 → ℝ³ := ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 1, 1], !₂[0, 0, 1]]
 
-/-- The conditions of `RightAngledPeakMovesInwardIsLocallyRupert` can be satisfied, and so can those of `PeakMovesInwardIsLocallyRupert`. -/
+/-- The conditions of `RightPeakMovesInwardLocally` can be satisfied, and so can those of `PeakMovesInwardLocally`. -/
 theorem corner4_isLocallyRupert : IsLocallyRupert (univ.image (Fin.cons (∑ m, (1 / 4 : ℝ) • (![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1]] : Fin 3 → ℝ³) m) corner4 : Fin 5 → ℝ³)) := by
   have eu : (![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1]] : Fin 3 → ℝ³) 0 - (1 / 4 : ℝ) • (![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1]] : Fin 3 → ℝ³) 1 - (1 / 4 : ℝ) • (![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1]] : Fin 3 → ℝ³) 2 =
       !₂[1, -(1 / 4), -(1 / 4)] := by ext i; fin_cases i <;> simp
   have u0 : (!₂[1, -(1 / 4), -(1 / 4)] : ℝ³) ≠ 0 := fun h => by simpa using congrFun (congrArg WithLp.ofLp h) 0
-  refine MinimalityExtra.rightAngledPeakMovesInwardIsLocallyRupert 4 1 corner4 ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1]] (fun _ => 1 / 4) (1 / 4) (1 / 4) 0 1 2 id (fun m h => ?_) (fun m m' h => ?_) (by decide) (by decide) (by decide)
+  refine MinimalityExtra.rightPeakMovesInwardLocally 4 1 corner4 ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1]] (fun _ => 1 / 4) (1 / 4) (1 / 4) 0 1 2 id (fun m h => ?_) (fun m m' h => ?_) (by decide) (by decide) (by decide)
     Function.injective_id rfl rfl rfl (by norm_num) (by norm_num) ?_ ?_ ?_ quarter quarter_sum ?_ ?_
   · have := congrFun (congrArg WithLp.ofLp h) m
     fin_cases m <;> simp at this
@@ -1093,10 +1094,10 @@ theorem corner4_isLocallyRupert : IsLocallyRupert (univ.image (Fin.cons (∑ m, 
 /-- A unimodal square. -/
 noncomputable def square4 : Fin 4 → ℝ³ := ![!₂[1, 0, 0], !₂[0, 1, 1], !₂[-1, 0, 0], !₂[0, -1, -1]]
 
-/-- The conditions of `HiddenVertexMovesInwardIsLocallyRupert` can be satisfied: the tip of a pyramid moves toward a corner of the base. -/
+/-- The conditions of `HiddenVertexMovesInwardLocally` can be satisfied: the tip of a pyramid moves toward a corner of the base. -/
 theorem square4_isLocallyRupert : IsLocallyRupert (univ.image (Fin.cons (!₂[0, 0, 3] + (1 / 2 : ℝ) • (!₂[0, 1, 1] - !₂[0, 0, 3])) square4 : Fin 5 → ℝ³)) := by
   have u0 : (!₂[0, 0, 1] : ℝ³) ≠ 0 := fun h => by simpa using congrFun (congrArg WithLp.ofLp h) 2
-  refine MinimalityExtra.hiddenVertexMovesInwardIsLocallyRupert 4 1 square4 !₂[0, 0, 3] !₂[0, 1, 1] !₂[0, 0, 1] (1 / 2) id 1 Function.injective_id (outline_of_sign (σ := 1) u0 fun i j h1 h2 => ?_)
+  refine MinimalityExtra.hiddenVertexMovesInwardLocally 4 1 square4 !₂[0, 0, 3] !₂[0, 1, 1] !₂[0, 0, 1] (1 / 2) id 1 Function.injective_id (outline_of_sign (σ := 1) u0 fun i j h1 h2 => ?_)
     (fun i h1 h2 => ?_) (subset_convexHull ℝ _ (.inr ⟨1, rfl⟩)) (by norm_num) (by norm_num)
   · fin_cases i <;> fin_cases j <;> first | exact absurd rfl h1 | exact absurd rfl h2 | simp [S, det3, square4]
   · fin_cases i

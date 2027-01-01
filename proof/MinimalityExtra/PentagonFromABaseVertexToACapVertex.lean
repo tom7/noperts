@@ -5,6 +5,7 @@ public import MinimalityExtra.ShearInThePentagon
 public import MinimalityExtra.LeverPentagon
 public import MinimalityExtra.TricappedViews
 public import MinimalityExtra.FullLargeRow
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # The pentagon seen along the edge from a base vertex to a cap vertex
@@ -13,7 +14,7 @@ The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, wit
 `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `a`, `b`, `d` be different. The view is `V = x (3 + b) - x d`.
 
 - `no_peak_tip_capb`, `no_peak_tip_capa`, `no_peak_base_capa`: algebra, pairs of corners which are not both peaks.
-- `pentagonFromABaseVertexToACapVertex`, `pentagonFromABaseVertexToACapVertexWithoutFactor`: the two statements of `MinimalityExtra`.
+- `pentagonFromABaseVertexToACapVertex`, `baseToCapPentagonNoFactor`: the two statements of `MinimalityExtra`.
 -/
 
 @[expose] public section
@@ -296,7 +297,7 @@ theorem _root_.MinimalityExtra.pentagonFromABaseVertexToACapVertex : PentagonFro
   have GV' : 0 ≤ ⟪g b, V⟫ := by rw [eG, real_inner_smul_left]; exact mul_nonneg c0.le GV
   exact row_solid (H.perm hab hbd had) (not_perm hab hbd had hN) (top_perm hh a b d hab hbd had) y1 r1 hV GV' m1 al Q
 
-theorem _root_.MinimalityExtra.pentagonFromABaseVertexToACapVertexWithoutFactor : PentagonFromABaseVertexToACapVertexWithoutFactor := by
+theorem _root_.MinimalityExtra.baseToCapPentagonNoFactor : BaseToCapPentagonNoFactor := by
   intro x q faces hq a b d hab hbd had y1 r1 G hG V hV GV Q
   have := pentagonFromABaseVertexToACapVertex x q faces hq a b d hab hbd had y1 r1 G hG V hV GV 1 le_rfl (by rw [sub_self, zero_mul])
     (by linear_combination Q)

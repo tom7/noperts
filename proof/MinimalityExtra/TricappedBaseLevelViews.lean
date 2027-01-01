@@ -9,11 +9,13 @@ public import MinimalityExtra.PlaneView
 public import MinimalityExtra.TricappedTieOfTwoFacesClosed
 public import MinimalityExtra.FaceParallelToABaseEdge
 public import MinimalityExtra.TricappedBaseLevelViewsAlgebra
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # Views in which two corners of the base have one height
 
-Proof of `TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert`.
+Proof of `TricappedSmallFirstLargeThirdLocally`.
 -/
 
 @[expose] public section
@@ -234,7 +236,7 @@ private theorem heightRows (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂
       have N' := M.rot
       refine hN ?_
       rw [← ic perm231]
-      refine tricappedWithCapsInTheOtherOrderIsLocallyRupert (x ∘ perm231) _ _ _ _ _ _ _ _ _ N'.solid N'.k1 N'.k2 N'.k3 ?_ ?_
+      refine tricappedWithCapsInOtherOrderLocally (x ∘ perm231) _ _ _ _ _ _ _ _ _ N'.solid N'.k1 N'.k2 N'.k3 ?_ ?_
         (Or.inr ?_) (not_le.1 hc)
       · exact l23.le
       · exact dle
@@ -331,7 +333,7 @@ private theorem plane_of_outline {x : Fin 7 → ℝ³} {u : ℝ³} {r : ZMod 5 �
   have mem : ∀ i, x i ∈ univ.image x := fun i => mem_image_of_mem _ (mem_univ _)
   have level : ∀ i, (⟪u, x (r i)⟫ = e + ⟪u, x 0⟫) = (δ i = e) := fun i => by rw [val]; exact propext (add_left_inj _)
   rcases LeverPentagon.ccw_or (by norm_num) hr h with hw | hw
-  · refine planeViewIsLocallyRupert _ u (e + ⟪u, x 0⟫) 5 inferInstance (fun i => x (r i)) (by norm_num) (inj u r hr hw)
+  · refine planeViewLocally _ u (e + ⟪u, x 0⟫) 5 inferInstance (fun i => x (r i)) (by norm_num) (inj u r hr hw)
       (fun i => mem _) (main u r hr hw) ?_ ⟨p, ?_, fun i hi i1 i2 => ?_⟩ ⟨q, fun i hi i1 i2 => ?_⟩
     · exact le_trans (le_of_eq (congrArg Finset.card (filter_congr fun i _ => Iff.of_eq (level i)))) card
     · rw [val]; linarith
@@ -359,7 +361,7 @@ private theorem plane_of_outline {x : Fin 7 → ℝ³} {u : ℝ³} {r : ZMod 5 �
       · refine ⟨-p, by rwa [neg_neg], fun i hi i1 i2 => ⟨ex' p i i1 i2, fun k => ?_⟩⟩
         rw [k] at hi; linarith
     obtain ⟨p', hp1, hp2⟩ := peak
-    refine planeViewIsLocallyRupert _ u (e + ⟪u, x 0⟫) 5 inferInstance (fun i => x (r (-i))) (by norm_num) (inj u _ hr' rev)
+    refine planeViewLocally _ u (e + ⟪u, x 0⟫) 5 inferInstance (fun i => x (r (-i))) (by norm_num) (inj u _ hr' rev)
       (fun i => mem _) (main u _ hr' rev) ?_ ⟨p', ?_, fun i hi i1 i2 => ?_⟩ ⟨-(q + 1), fun i hi i1 i2 => ?_⟩
     · refine le_trans (card_le_card_of_injOn (fun i => -i) (fun i hi => ?_) neg_injective.injOn) card
       simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hi ⊢
@@ -870,8 +872,8 @@ namespace MinimalityExtra
 
 open TricappedBaseLevel
 
-theorem tricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert :
-    TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert := by
+theorem tricappedSmallFirstLargeThirdLocally :
+    TricappedSmallFirstLargeThirdLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c3 h12 h13 h23
   rcases h23.lt_or_eq with h23 | e23
   · exact locallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c3 h12 h13 h23
@@ -884,10 +886,10 @@ theorem tricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert :
   have N := M.rot
   rw [show univ.image x = univ.image (x ∘ perm231) by rw [← Finset.image_image, Finset.image_univ_equiv]]
   rcases c1.lt_or_eq with d11 | d11
-  · refine tricappedWithFaceParallelToABaseEdgeIsLocallyRupert (x ∘ perm231) _ _ _ _ _ _ N.solid N.k1 N.k3 ?_ (Or.inl ?_)
+  · refine tricappedFaceParallelToBaseEdgeLocally (x ∘ perm231) _ _ _ _ _ _ N.solid N.k1 N.k3 ?_ (Or.inl ?_)
     all_goals subst hL
     exacts [e23, d11.ne]
-  · refine tricappedWithTwoParallelFacesIsLocallyRupert (x ∘ perm231) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_ (Or.inl ?_)
+  · refine tricappedWithTwoParallelFacesLocally (x ∘ perm231) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_ (Or.inl ?_)
     all_goals subst hL
     exacts [e23, d11, h13.trans d11.le]
 

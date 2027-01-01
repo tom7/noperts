@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.OuterFaceOrder
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # A face at the hub that is parallel to an edge of the base
 
-Proofs of `TricappedWithFaceParallelToABaseEdgeIsLocallyRupert` and `OuterFacesOfTricappedNopertsAreVisibleInOneView`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, and the caps `p`, `q`, `r` are opposite to `i`, `j`, `k`.
+Proof of `TricappedFaceParallelToBaseEdgeLocally`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, and the caps `p`, `q`, `r` are opposite to `i`, `j`, `k`.
 The plane of the face `0kp` is parallel to the edge `ij` if `b i j = d i`.
 
 * `heights`: In the view along `ij`, the cap `r` has the height of the hub, and `i` and `k` are lower.
@@ -258,31 +259,13 @@ theorem corner_visible (hS : Solid x) (hN : ¬ IsLocallyRupert (univ.image x)) (
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.tricappedWithFaceParallelToABaseEdgeIsLocallyRupert : TricappedWithFaceParallelToABaseEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedFaceParallelToBaseEdgeLocally : TricappedFaceParallelToBaseEdgeLocally := by
   intro x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS c1 c3 e h
   replace hS : Solid x := hS
   obtain ⟨d, b, T⟩ := tent_of_solid hS
   obtain ⟨rfl, rfl⟩ := cap_unique T c1 (by ring)
   obtain ⟨rfl, rfl⟩ := cap_unique T.swap (b₁ := b₃₂) (b₂ := b₃₁) (d₁ := d₃) (D₁ := 1 + b₃₁ + b₃₂ - d₃) (by rw [← show _ = _ from c3]; abel) (by ring)
   exact isLocallyRupert_of_parallel T hS.injective e h
-
-theorem _root_.MinimalityExtra.outerFacesOfTricappedNopertsAreVisibleInOneView : OuterFacesOfTricappedNopertsAreVisibleInOneView := by
-  intro x hS hN s hs
-  replace hS : Solid x := hS
-  obtain ⟨d, b, T⟩ := tent_of_solid hS
-  have key : ∀ {i j k p q r : Fin 7}, Tent x d b i j k p q r → {j, k, p} ∈ faces → ({1, 2, 3} : Finset (Fin 7)) = {i, j, k} →
-      (∀ o, IsOuterNormal x {j, k, p} o → ⟪o, x i - x 0⟫ ≠ 0) → ⟪x i - x 0, x k - x 0⟫ < ⟪x i - x 0, x j - x 0⟫ →
-        IsVisibleAlong x {0, i, q} {1, 2, 3} {0, i, r} {j, k, p} := by
-    intro i j k p q r H h1 h2 ho hh m n m' o hm hn hm' ho' u u1 u2 u3
-    exact visible H (corner_visible hS hN H ho' (ho o ho') hh) hm (h2 ▸ hn) hm' ho' u1 u2 u3
-  simp only [mem_insert, mem_singleton] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact key T (by decide) (by decide)
-  · exact key T.rot.rot.swap (by decide) (by decide)
-  · exact key T.rot.rot (by decide) (by decide)
-  · exact key T.rot.swap (by decide) (by decide)
-  · exact key T.rot (by decide) (by decide)
-  · exact key T.swap (by decide) (by decide)
 
 /-! ### Examples -/
 
@@ -335,11 +318,11 @@ theorem ex2_solid : Solid ex2 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex2, inner3] <;> norm_num)
 
 theorem ex1_isLocallyRupert : IsLocallyRupert (univ.image ex1) := by
-  refine tricappedWithFaceParallelToABaseEdgeIsLocallyRupert ex1 1 1 2 (1 / 2) 1 2 ex1_solid ?_ ?_ rfl (Or.inl (by norm_num))
+  refine tricappedFaceParallelToBaseEdgeLocally ex1 1 1 2 (1 / 2) 1 2 ex1_solid ?_ ?_ rfl (Or.inl (by norm_num))
   all_goals ext l; fin_cases l <;> norm_num [ex1]
 
 theorem ex2_isLocallyRupert : IsLocallyRupert (univ.image ex2) := by
-  refine tricappedWithFaceParallelToABaseEdgeIsLocallyRupert ex2 1 1 2 2 2 5 ex2_solid ?_ ?_ rfl (Or.inl (by norm_num))
+  refine tricappedFaceParallelToBaseEdgeLocally ex2 1 1 2 2 2 5 ex2_solid ?_ ?_ rfl (Or.inl (by norm_num))
   all_goals ext l; fin_cases l <;> norm_num [ex2]
 
 end Minimality.FaceParallelToABaseEdge

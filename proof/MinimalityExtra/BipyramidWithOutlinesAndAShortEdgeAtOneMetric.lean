@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.BipyramidWithAPositivePolynomialAtAnApexEdge
 public import MinimalityExtra.BipyramidWithTwoHeightTestsAtAShortEdge
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: two outlines and the short edge at the same metric
@@ -147,7 +148,7 @@ theorem slope {a t ell R q sig l n v : ℝ} (a0 : 0 < a) (t0 : 0 < t) (ell0 : 0 
 end OutlinesAndShortEdge
 
 open OutlinesAndShortEdge in
-theorem bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert : BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert := by
+theorem bipyNegativeQuadraticAtShortEdgeLocally : BipyNegativeQuadraticAtShortEdgeLocally := by
   intro x U V a b m i d f J c k s1 R H s0 p u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 er s10 n0 sR km Jc bJ K last fd test A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact quadratic (ShortHeights.core (W.map A) es hR K last) er s10 n0 sR km Jc bJ fd hH1 hH2 test

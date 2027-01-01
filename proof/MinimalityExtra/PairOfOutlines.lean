@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.FacePlane
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Two outlines of a solid, without lengths and angles
@@ -9,8 +10,8 @@ public import MinimalityExtra.FacePlane
 * `convex_of_turns`: A closed path that turns left at each corner is a convex polygon, if it is reached from a convex polygon by a linear change of the view with left turns only.
 * `unimodal_outline`: On a convex polygon, a linear function is unimodal.
 * `consecutiveCornersOfAnOutline`: The condition for one outline.
-* `twoOutlinesWithOppositeTurnsAreLocallyRupert`: Two outlines, for all linear images of the solid.
-* `bipyramidOverAFoldedPentagonIsLocallyRupert`: A family with five parameters. `member_faces` and `member_not_flat` are about one of its solids.
+* `twoOutlinesWithOppositeTurnsLocally`: Two outlines, for all linear images of the solid.
+* `bipyramidOverFoldedPentagonLocally`: A family with five parameters. `member_faces` and `member_not_flat` are about one of its solids.
 -/
 
 @[expose] public section
@@ -361,7 +362,7 @@ theorem pair {n k l : ℕ} {x : Fin n → ℝ³} {r : Fin (k + 3) → Fin n} {r'
   rw [inner_neg_right, real_inner_comm] at h2
   linarith
 
-theorem _root_.MinimalityExtra.twoOutlinesWithOppositeTurnsAreLocallyRupert : TwoOutlinesWithOppositeTurnsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.twoOutlinesWithOppositeTurnsLocally : TwoOutlinesWithOppositeTurnsLocally := by
   intro n k l x r r' v w hr hr' b b' hv h h0 hw A
   obtain ⟨d, hd⟩ := turn_map x r A
   obtain ⟨d', hd'⟩ := turn_map x r' A
@@ -465,9 +466,9 @@ theorem turns_w (hr : r < 1) (hl : l < 1) (hb : 1 ≤ b) (hd0 : 0 ≤ d) (hk : 1
   · have := side l hl kl
     simp [turn, foldedBipyramid, det3]; linarith only [this]
 
-theorem _root_.MinimalityExtra.bipyramidOverAFoldedPentagonIsLocallyRupert : BipyramidOverAFoldedPentagonIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidOverFoldedPentagonLocally : BipyramidOverFoldedPentagonLocally := by
   intro r l b k d hr0 hr hl0 hl hb hd0 hd hk A
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 1 2 _ ![0, 5, 2, 6] ![0, 1, 2, 3, 4] !₂[0, 1, 0] !₂[0, 1, 1] (by decide) (by decide)
+  refine twoOutlinesWithOppositeTurnsLocally 7 1 2 _ ![0, 5, 2, 6] ![0, 1, 2, 3, 4] !₂[0, 1, 0] !₂[0, 1, 1] (by decide) (by decide)
     (outline_v hr0 hr hl0 hl hd0 hd) turns_v (fun e => by simpa using congrArg (fun v : ℝ³ => v 1) e) ?_ A
   have t : Tendsto (fun e : ℝ => (!₂[0, e, 1] : ℝ³)) (𝓝[<] 1) (𝓝 !₂[0, 1, 1]) := by
     have : Continuous fun e : ℝ => (!₂[0, e, 1] : ℝ³) := by fun_prop

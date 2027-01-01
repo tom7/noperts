@@ -12,7 +12,7 @@ public import MinimalityExtra.RightAngledSolidNearTheSeptopertNumbers
 * `faces_of_box`: What the comparison of two bumps needs, from the bounds for the coordinates.
 * `compare`: If the solid is not Rupert, then two rows cannot be compared at the two views.
 * `isRupert_of_extreme`: The passage for the two rows with the extreme twists.
-* `equalLengthSolidNearTheSeptopertIsRupertOrSymmetric`: The theorem.
+* `equalLengthsNearSeptopertOrSymmetric`: The theorem.
 * `example_isRupert`: An example that is not symmetric.
 -/
 
@@ -230,7 +230,7 @@ theorem isRupert_of_extreme {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} 
     intro l
     rcases all l with rfl | rfl | rfl
     exacts [five _ h5, five _ h4, five _ h6]
-  have := rightAngledSolidIsRupertByOppositeTiltsWithAShift p q (fun _ => ℓ) π i j k hij hjk hik (fun _ => hℓ.ne') hp 0 (133 / 100) (253 / 100) 0 (-ρ) ![ℓ * s₁, ℓ * s₂]
+  have := rightSolidRupertByOppositeTiltsWithShift p q (fun _ => ℓ) π i j k hij hjk hik (fun _ => hℓ.ne') hp 0 (133 / 100) (253 / 100) 0 (-ρ) ![ℓ * s₁, ℓ * s₂]
     fun m => ⟨s0 m, fun l => ⟨s1 l m, s2 l m⟩⟩
   simpa using this
 
@@ -317,7 +317,7 @@ theorem isRupert_of_twists {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {
   · exact plus M N hlt hall h
   · exact minus N M hlt hall h
 
-theorem _root_.MinimalityExtra.equalLengthSolidNearTheSeptopertIsRupertOrSymmetric : EqualLengthSolidNearTheSeptopertIsRupertOrSymmetric := by
+theorem _root_.MinimalityExtra.equalLengthsNearSeptopertOrSymmetric : EqualLengthsNearSeptopertOrSymmetric := by
   intro p q ℓ hℓ hp hd ho
   have B : Box q := ⟨hd, ho⟩
   by_cases hN : IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
@@ -343,7 +343,7 @@ theorem _root_.MinimalityExtra.equalLengthSolidNearTheSeptopertIsRupertOrSymmetr
   have xy : q 0 1 = q 0 2 := by
     by_contra h
     have z0 := abs_le.1 (hd 0); have x0 := abs_le.1 (ho 0 1 (by decide)); have y0 := abs_le.1 (ho 0 2 (by decide))
-    have R := (rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert p (q 0 0) (q 0 1) (q 0 2) 0 (CyclicArrows.independent_of_lengths (L := fun _ => ℓ) (fun _ => hℓ) hp)
+    have R := (rightSolidEqualLengthsChiralLocally p (q 0 0) (q 0 1) (q 0 2) 0 (CyclicArrows.independent_of_lengths (L := fun _ => ℓ) (fun _ => hℓ) hp)
       (fun l m h => by rw [hp, ite_eq_right h]) (fun l m => by
         rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, hp, hp]; simp)
       (by linarith) (by linarith) (by linarith) (by linarith) h (fun _ => le_rfl) (by simp)).isRupert
@@ -364,7 +364,7 @@ theorem _root_.MinimalityExtra.equalLengthSolidNearTheSeptopertIsRupertOrSymmetr
 /-- An example that is not symmetric: the Septopert with one coordinate changed from `11 / 14` to `79 / 100`. -/
 theorem example_isRupert : IsRupert ({0, EuclideanSpace.single 0 1, EuclideanSpace.single 1 1, EuclideanSpace.single 2 1} ∪
     Finset.univ.image fun l => ∑ m, (![![2 / 7, 79 / 100, 11 / 14], ![11 / 14, 2 / 7, 11 / 14], ![11 / 14, 11 / 14, 2 / 7]] : Fin 3 → Fin 3 → ℝ) l m • (EuclideanSpace.single m 1 : ℝ³)) := by
-  refine (equalLengthSolidNearTheSeptopertIsRupertOrSymmetric (fun l => EuclideanSpace.single l 1) _ 1 one_pos (OppositeTilts.axes fun _ => 1) ?_ ?_).resolve_right fun h => ?_
+  refine (equalLengthsNearSeptopertOrSymmetric (fun l => EuclideanSpace.single l 1) _ 1 one_pos (OppositeTilts.axes fun _ => 1) ?_ ?_).resolve_right fun h => ?_
   · intro a; fin_cases a <;> norm_num
   · intro a b h
     fin_cases a <;> fin_cases b <;> first | exact absurd rfl h | norm_num [abs_le]

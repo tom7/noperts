@@ -2,15 +2,16 @@ module
 
 public import MinimalityExtra.PairOfOutlines
 public import MinimalityExtra.AnEdgeAndOneMoreView
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A corner that passes between two others along a segment of views
 
-* `cornerThatPassesBetweenTwoOthersIsLocallyRupert`: The crossing, for one solid.
+* `cornerThatPassesBetweenTwoOthersLocally`: The crossing, for one solid.
 * `crossing`: A variant with any number of corners. It uses more heights and no turns.
-* `sumsOfRowsAreNonnegative`, `crossingFromRowsIsLocallyRupert`: The heights are compared by sums of rows. Then all linear images are locally Rupert.
+* `sumsOfRowsAreNonnegative`, `crossingFromRowsLocally`: The heights are compared by sums of rows. Then all linear images are locally Rupert.
 * `front_diagonal`: In a quadrilateral outline, the ends of the front diagonal are above the ends of the other one. These are rows.
-* `aBipyramidWithACrossingIsLocallyRupert`: An example. `faces` is about its type.
+* `aBipyramidWithACrossingLocally`: An example. `faces` is about its type.
 -/
 
 @[expose] public section
@@ -81,7 +82,7 @@ theorem crossing {n k : ℕ} {x : Fin n → ℝ³} {r : Fin (k + 3) → Fin n} {
   omega
 
 /-- **A corner that passes between two others.** At a view next to the crossing, `p < e < q`. If the solid is not locally Rupert, then also `c < b`. -/
-theorem _root_.MinimalityExtra.cornerThatPassesBetweenTwoOthersIsLocallyRupert : CornerThatPassesBetweenTwoOthersIsLocallyRupert := by
+theorem _root_.MinimalityExtra.cornerThatPassesBetweenTwoOthersLocally : CornerThatPassesBetweenTwoOthersLocally := by
   intro n x b c p e q w₀ w₁ r a hr hs h₀ e₀ h₁ e₁
   by_contra hL
   obtain ⟨t, t0, t1, a1, a2⟩ := time (sub_pos.2 h₀) (sub_pos.2 h₁) (sub_nonpos.2 e₀) (sub_pos.2 e₁)
@@ -197,7 +198,7 @@ theorem _root_.MinimalityExtra.sumsOfRowsAreNonnegative : SumsOfRowsAreNonnegati
     have := inner_eq_sum e (A : ℝ³ →ₗ[ℝ] ℝ³)
     exact this.symm ▸ Finset.sum_pos' (fun j _ => row_nonneg (h j) A hL) ⟨j, mem_univ j, row_pos hj A hL⟩
 
-theorem _root_.MinimalityExtra.crossingFromRowsIsLocallyRupert : CrossingFromRowsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.crossingFromRowsLocally : CrossingFromRowsLocally := by
   intro n x b c p e q w₀ w₁ r a hr hs h₀ e₀ h₁ e₁ A
   by_contra hL
   have strict : ∀ {w i j}, IsStrictSumOfRows x w (x i - x j) → ⟪A w, A (x j)⟫ < ⟪A w, A (x i)⟫ := fun h => by
@@ -206,7 +207,7 @@ theorem _root_.MinimalityExtra.crossingFromRowsIsLocallyRupert : CrossingFromRow
   have weak : ⟪A w₀, A (x q)⟫ ≤ ⟪A w₀, A (x e)⟫ := by
     have := (sumsOfRowsAreNonnegative n x _ _ A hL).1 e₀
     rwa [map_sub, inner_sub_right, sub_nonneg] at this
-  refine hL (cornerThatPassesBetweenTwoOthersIsLocallyRupert n (fun i => A (x i)) b c p e q (A w₀) (A w₁) hr ?_ (strict h₀) weak (strict h₁) (strict e₁))
+  refine hL (cornerThatPassesBetweenTwoOthersLocally n (fun i => A (x i)) b c p e q (A w₀) (A w₁) hr ?_ (strict h₀) weak (strict h₁) (strict e₁))
   rintro _ ⟨s, t, s0, t0, st, rfl⟩
   obtain ⟨d, hd⟩ := turn_map (k := 2) x r A
   have co : Continuous A := (A : ℝ³ →ₗ[ℝ] ℝ³).continuous_of_finiteDimensional
@@ -457,8 +458,8 @@ theorem passed : IsStrictSumOfRows bipyramidWithACrossing (int ![8, -1, -1]) (bi
 theorem before : IsSumOfRows bipyramidWithACrossing (int ![293, -68, -19]) (bipyramidWithACrossing 4 - bipyramidWithACrossing 6) :=
   ⟨1, fun _ => int ![293, -68, -19], fun _ => bipyramidWithACrossing 4 - bipyramidWithACrossing 6, fun _ => quad' (by decide) (.inr rfl) (.inr rfl), fun s t => by rw [Fin.sum_univ_one]⟩
 
-theorem _root_.MinimalityExtra.aBipyramidWithACrossingIsLocallyRupert : ABipyramidWithACrossingIsLocallyRupert :=
-  crossingFromRowsIsLocallyRupert 7 bipyramidWithACrossing 1 2 5 4 6 (int ![293, -68, -19]) (int ![8, -1, -1]) (by decide)
+theorem _root_.MinimalityExtra.aBipyramidWithACrossingLocally : ABipyramidWithACrossingLocally :=
+  crossingFromRowsLocally 7 bipyramidWithACrossing 1 2 5 4 6 (int ![293, -68, -19]) (int ![8, -1, -1]) (by decide)
     (segment_subset (k := 2) (r := ![1, 2, 5, 4, 6]) (by decide) (strict_int (u := ![2, 0, -1]) (by decide)) (weak_int (by decide)) (weak_int (by decide)) (turn_int (by decide)))
     low₀ before low₁ passed
 

@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.ParallelTrianglesPassages
 public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Two sides slide next to a tip

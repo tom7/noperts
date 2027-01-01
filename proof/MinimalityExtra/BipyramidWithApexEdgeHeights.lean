@@ -5,6 +5,7 @@ public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.HeightsInAFacePlane
 public import MinimalityExtra.BipyramidWithAPentagonView
 public import MinimalityExtra.BipyramidWithASecondPentagonView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: the heights at the apex edges `35` and `36`
@@ -15,8 +16,8 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `ridge`: the row of the view `e - t p - (s₁ - R t) g` with the outline `1 5 3 6`.
 - `apex`: the comparison of the heights in the view along `DP`.
 - `tilted`, and its case `y = 0`, `u = s₀`, which is `ringEdge`.
-- `bipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert`, `bipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert`,
-  `bipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert`.
+- `bipyramidWithLowCeilingAtApexEdgeLocally`, `bipyramidHeightsOfBothApexEdgesLocally`,
+  `bipyramidApexEdgeHeightTiltedViewLocally`.
 -/
 
 @[expose] public section
@@ -457,18 +458,18 @@ end ApexEdges
 
 open StoppedWall (Ring)
 
-theorem bipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert : BipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert := by
+theorem bipyramidWithLowCeilingAtApexEdgeLocally : BipyramidWithLowCeilingAtApexEdgeLocally := by
   intro x U V a b m i d f J c k H s0 s1 u a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 K C us A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact ApexEdges.lowCeiling (W.map A) ⟨e1, e2, es, s10, mb, v1, K⟩ C us
 
-theorem bipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert : BipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert := by
+theorem bipyramidHeightsOfBothApexEdgesLocally : BipyramidHeightsOfBothApexEdgesLocally := by
   intro x U V a b m i d f J c k H s0 s1 N R u a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 K hN N0 hR C h A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact ApexEdges.bothEdges (W.map A) ⟨e1, e2, es, s10, mb, v1, K⟩ hN N0 hR C h
 
-theorem bipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert :
-    BipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert := by
+theorem bipyramidApexEdgeHeightTiltedViewLocally :
+    BipyramidApexEdgeHeightTiltedViewLocally := by
   intro x U V a b m i d f J c k H s0 s1 N G y u a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 K hN hG fd hu v0 y0 uy vy Fy C main A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact ApexEdges.tilted (W.map A) ⟨e1, e2, es, s10, mb, v1, K⟩ hN hG fd hu v0 y0 uy vy Fy C main

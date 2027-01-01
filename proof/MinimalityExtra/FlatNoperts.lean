@@ -5,6 +5,7 @@ public import MinimalityExtra.RobustNopertsExist
 public import MinimalityExtra.Revolution
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.InnerProductSpace.Convex
+public import Nopert
 
 /-!
 # Noperts can be arbitrarily flat
@@ -174,9 +175,9 @@ theorem noFlatnessConstant : NoFlatnessConstant := by
   intro c hc
   obtain ⟨N, hN⟩ := flatNopertsExist (c / 4) (by positivity)
   obtain ⟨v, hz, ⟨i, j, hij⟩, -, hint, δ, hδ, hR⟩ := hN N le_rfl
-  refine ⟨Finset.univ.image v, EuclideanSpace.single 2 1, -(c / 4), c / 2, v i, v j, ?_, by simp, ?_,
-    by simp, by simp, ?_, hR v fun k => by simpa using hδ⟩
-  · simpa using hint
+  refine ⟨Finset.univ.image v, EuclideanSpace.single 2 1, -(c / 4), c / 2, v i, v j,
+    (isNopert_iff _).2 ⟨by simpa using hint, hR v fun k => by simpa using hδ⟩, by simp, ?_,
+    by simp, by simp, ?_⟩
   · intro p hp
     obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp hp
     have h1 : ⟪(EuclideanSpace.single 2 1 : ℝ³), v k⟫ = v k 2 := by

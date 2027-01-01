@@ -3,11 +3,12 @@ module
 public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.TwoWalls
 public import MinimalityExtra.QuadOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Quadrilateral outlines around the vertices of a pentagon
 
-Proofs of `OutlinesOnBothSidesOfAVertexGiveAView` and `BipyramidHasTwoNeighboringQuadrilateralOutlines`.
+Proofs of `OutlinesOnBothSidesOfAVertexGiveAView` and `BipyramidHasTwoNeighboringQuadOutlines`.
 
 - `cone`, `agree`, `opposite`: Two faces with a common edge are both visible or both hidden, if the edge is inside the outline. Exactly one is visible, if the edge is a side of the outline.
 - `Bal`: A bipyramid whose vertex `0` separates `1`, `2` from `3`, `4`. `Bal.mirror`, `Bal.swap`: The other direction of the pentagon, and the apexes exchanged.
@@ -439,7 +440,7 @@ theorem two_neighbors (S : Fin 5 → Bool) (h : ∃ i j, i ≠ j ∧ S i ∧ S j
   rw [e] at h h' ⊢
   exact key _ _ _ _ _ h h'
 
-theorem _root_.MinimalityExtra.bipyramidHasTwoNeighboringQuadrilateralOutlines : BipyramidHasTwoNeighboringQuadrilateralOutlines := by
+theorem _root_.MinimalityExtra.bipyramidHasTwoNeighboringQuadOutlines : BipyramidHasTwoNeighboringQuadOutlines := by
   classical
   intro x U V hU hV y o ho hw hn
   let S : Fin 5 → Bool := fun j => decide (∃ u, HasOutline x u ![Fin.castAdd 2 (j - 1), 5, Fin.castAdd 2 (j + 1), 6])
@@ -501,7 +502,7 @@ theorem exV_normal : ∀ i : Fin 5, IsOuterNormal ex {Fin.castAdd 2 i, Fin.castA
   exacts [rename h0 id (by decide), rename h1 id (by decide), rename h2 id (by decide), rename h3 id (by decide), rename h4 id (by decide)]
 
 theorem ex_outlines : ∃ k : Fin 5, ∀ j : Fin 5, (∃ u, HasOutline ex u ![Fin.castAdd 2 (j - 1), 5, Fin.castAdd 2 (j + 1), 6]) ↔ j = k ∨ j = k + 1 := by
-  refine bipyramidHasTwoNeighboringQuadrilateralOutlines ex exU exV exU_normal exV_normal ?_ ?_ ?_
+  refine bipyramidHasTwoNeighboringQuadOutlines ex exU exV exU_normal exV_normal ?_ ?_ ?_
   · intro k; fin_cases k <;> simp [ex, det3] <;> norm_num
   · intro k; fin_cases k <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
   · intro k r r0

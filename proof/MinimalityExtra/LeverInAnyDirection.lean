@@ -6,7 +6,7 @@ public import MinimalityExtra.ReciprocalViews
 /-!
 # A lever in any direction
 
-Proof of `LeverInAnyDirectionIsLocallyRupert`.
+Proof of `LeverInAnyDirectionLocally`.
 
 - `RisesInView.neg`: From the other side, the other diagonal is in front.
 - `exists_cross`: The diagonals of a quadrilateral outline cross.
@@ -22,7 +22,7 @@ namespace MinimalityExtra
 
 open LeverPentagon (S Ccw ccw_or S_neg locallyRupert_of_outline)
 
-theorem leverInAnyDirectionIsLocallyRupert : LeverInAnyDirectionIsLocallyRupert := by
+theorem leverInAnyDirectionLocally : LeverInAnyDirectionLocally := by
   intro n x d d0 H
   by_contra hL
   obtain ⟨k, c, hc, he, p, hp⟩ := H d (real_inner_self_pos.2 d0) fun u hu => hu.pos hL d0
@@ -96,7 +96,7 @@ theorem det_of_segment {a b c d y z : ℝ³} {t : ℝ} (hy : y ∈ segment ℝ a
   congr 1; module
 
 /-- The lever along an edge is the case of an edge `d = x 5 - x 1`. -/
-theorem leverAlongAnEdge_of_anyDirection (H : LeverInAnyDirectionIsLocallyRupert) : LeverAlongAnEdgeIsLocallyRupert := by
+theorem leverAlongAnEdge_of_anyDirection (H : LeverInAnyDirectionLocally) : LeverAlongAnEdgeLocally := by
   intro x hx e Q hQ
   refine H 7 x e (sub_ne_zero.2 (hx.ne (by decide))) fun m m0 hm => hQ m m0 ?_
   rintro u ⟨i, j, hi, ho, y, hy, z, hz, t, ht, k⟩
@@ -128,7 +128,7 @@ theorem unimodal_of_not_apart {y : Fin 4 → ℝ³} {m : ℝ³} (k : ¬ Reciproc
   · exact ⟨0, fin4 (fun h => absurd rfl h) (fun _ h => absurd rfl h) (fun _ _ => e) fun _ _ => o⟩
 
 /-- Two views that talk back to each other are the case `d = v`: An admissible function is positive at `u`, so the diagonal in front in the view `v` is not above the other one. -/
-theorem reciprocalViews_of_anyDirection (H : LeverInAnyDirectionIsLocallyRupert) : ReciprocalViewsAreLocallyRupert := by
+theorem reciprocalViews_of_anyDirection (H : LeverInAnyDirectionLocally) : ReciprocalViewsLocally := by
   intro n x u v hu hv
   refine H n x v hv.ne_zero fun m m0 hm => ?_
   have mu := hm u hu

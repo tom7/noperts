@@ -8,7 +8,7 @@ import Mathlib.Analysis.Convex.KreinMilman
 /-!
 # Views in a mirror plane
 
-Proof of `ViewInAMirrorPlaneIsLocallyRupert`: Look at a solid with a mirror along a direction in the mirror plane. If the depth increases along one half of
+Proof of `ViewInAMirrorPlaneLocally`: Look at a solid with a mirror along a direction in the mirror plane. If the depth increases along one half of
 the outline, from the axis to the axis, then the solid is locally Rupert.
 
 * `isLocallyRupert_of_climbs` is the general fact and needs no mirror: The depth increases on the right side of the outline and decreases on the left side. Equal
@@ -767,7 +767,7 @@ theorem up_of_ccw {n w f d : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (h : ⟪n, w�
     exact (mul_eq_zero.1 (show b * y = 0 by linarith)).resolve_right hcon.ne
   exact f0 (eq_zero_of_perp hn hw h (by rw [real_inner_comm]; exact k4) (hb ▸ k5) (by rw [real_inner_comm]; exact fw))
 
-theorem _root_.MinimalityExtra.viewInAMirrorPlaneIsLocallyRupert : ViewInAMirrorPlaneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewInAMirrorPlaneLocally : ViewInAMirrorPlaneLocally := by
   intro V o n e w hi hn he hw hne h hew hm H
   have n0 : n ≠ 0 := by rintro rfl; simp at hn
   have nn : ⟪n, n⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hn]; norm_num

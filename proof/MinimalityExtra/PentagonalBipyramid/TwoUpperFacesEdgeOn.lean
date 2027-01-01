@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.PentagonalBipyramid.TwoOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: a view along two faces at one apex
 
-Proof of `BipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert`.
+Proof of `BipyramidViewAlongTwoFacesAtApexLocally`.
 -/
 
 @[expose] public section
@@ -29,7 +30,7 @@ example : ∃ R H s0 s1 G N u v F I h eta : ℝ,
 
 open RingAndQuadrilateral OutlinePairsOfABipyramid SweepThroughAFace in
 open Minimality.TricappedViews (off) in
-theorem bipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert : BipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert := by
+theorem bipyramidViewAlongTwoFacesAtApexLocally : BipyramidViewAlongTwoFacesAtApexLocally := by
   intro x a b m i d f J c k R H s0 s1 G N u v F I h eta Lt hBCP hEAP h0 eta0 pABP pABQ pEAQ nBCQ t0 S0 S0s low bs1 X Y A
   obtain ⟨U, V, W⟩ := Lt.ring
   obtain ⟨a0', a1', a2', a3', a4', b0', b1', b2', b3', b4', hm, hA, hB, c0, d0, iJ, J1⟩ := W

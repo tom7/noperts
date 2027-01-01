@@ -8,7 +8,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 /-!
 # A nopert with seven vertices and a third of a turn has mirrors
 
-By `symmetricSevenVertexNopertIsCappedOctahedron` the solid is an octahedron with one cap. A symmetry fixes the tip `a` of the cap and permutes
+By `symmSevenVertexNopertIsCappedOctahedron` the solid is an octahedron with one cap. A symmetry fixes the tip `a` of the cap and permutes
 its neighbors `p 0`, `p 1`, `p 2`, and the opposite vertices `q 0`, `q 1`, `q 2` in the same way (`exists_perm_opposite`). If its square is not the
 identity, then it, or its square, is the turn `0 → 1 → 2 → 0` (`exists_turn`).
 
@@ -16,7 +16,7 @@ identity, then it, or its square, is the turn `0 → 1 → 2 → 0` (`exists_tur
 circumradius `ρ` and is at the height `-h ρ`. In these coordinates, the faces say three things about `q 0` (`face_apex`, `face_base`,
 `face_side`): It is below the plane `a`, `p 1`, `p 2`. It is lower than the triangle `p`. And in the projection along the axis, the angle between
 `q 0` and the direction opposite to `p 0` is less than 60 degrees. These are the hypotheses of
-`twistedSeptopertIsLocallyRupert`, except that the angle is not zero. So the angle is zero. Then `q 0` is a
+`twistedSeptopertLocally`, except that the angle is not zero. So the angle is zero. Then `q 0` is a
 combination of `p 0` and the sum of the `p k`, and the mirrors of the triangle `p` are mirrors of the solid (`exists_isometry`).
 -/
 
@@ -291,7 +291,7 @@ theorem face_side {A B C D h X Y Z : ℝ} (p0 : A * 1 + B * 0 + C * -h + D < 0)
 theorem image_three (f : Fin 3 → ℝ³) : (univ : Finset (Fin 3)).image f = {f 0, f 1, f 2} := by
   ext y; simp [Fin.exists_fin_succ, eq_comm]
 
-/-- `twistedSeptopertIsLocallyRupert` for a vertex `(X, Y, -k)` in place of the angle. -/
+/-- `twistedSeptopertLocally` for a vertex `(X, Y, -k)` in place of the angle. -/
 theorem isLocallyRupert_of_turned {h k X Y : ℝ} (h0 : 0 < h) (k0 : 0 < k) (hX : X < 0) (hY : Y ≠ 0) (hXY : Y ^ 2 < 3 * X ^ 2)
     (hf : 2 * h * -X < h + k) :
     IsLocallyRupert {!₂[0, 0, h], !₂[1, 0, 0], !₂[-(1 / 2), √3 / 2, 0], !₂[-(1 / 2), -(√3 / 2), 0], !₂[X, Y, -k],
@@ -313,7 +313,7 @@ theorem isLocallyRupert_of_turned {h k X Y : ℝ} (h0 : 0 < h) (k0 : 0 < k) (hX 
     have h3 : ‖z‖ ^ 2 = X ^ 2 + Y ^ 2 := by
       linear_combination (-‖z‖ ^ 2) * Real.sin_sq_add_cos_sq z.arg + (‖z‖ * Real.cos z.arg - X) * hc + (‖z‖ * Real.sin z.arg - Y) * hsn
     nlinarith only [hX, hXY, hr, hc, h1, h2, h3]
-  have key := twistedSeptopertIsLocallyRupert ‖z‖ h k z.arg hr h0 k0 ha ha' (by rw [hc]; exact hf)
+  have key := twistedSeptopertLocally ‖z‖ h k z.arg hr h0 k0 ha ha' (by rw [hc]; exact hf)
   rw [image_three, image_three] at key
   have c1 : Real.cos (2 * Real.pi / 3) = -(1 / 2) := by
     rw [show 2 * Real.pi / 3 = Real.pi - Real.pi / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three]
@@ -527,7 +527,7 @@ theorem isSymmetric_of_turn (H : ∀ f ∈ ofs, Face x f) (hR : ¬ IsLocallyRupe
 theorem _root_.MinimalityExtra.nopertWithThirdTurnHasMirrors : MinimalityExtra.NopertWithThirdTurnHasMirrors := by
   intro V g hcard hsol hL hg ⟨v, hv, h2⟩
   have hne : ∃ v ∈ V, g v ≠ v := ⟨v, hv, fun h => h2 (by rw [h, h])⟩
-  obtain ⟨x, hinj, rfl, H⟩ := symmetricSevenVertexNopertIsCappedOctahedron V g hcard hsol hL hg hne
+  obtain ⟨x, hinj, rfl, H⟩ := symmSevenVertexNopertIsCappedOctahedron V g hcard hsol hL hg hne
   have hg' : ∀ i, ∃ j, g (x i) = x j := fun i => by
     obtain ⟨j, -, hj⟩ := mem_image.1 (hg _ (mem_image_of_mem x (mem_univ i)))
     exact ⟨j, hj.symm⟩

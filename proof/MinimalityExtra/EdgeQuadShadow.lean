@@ -9,7 +9,7 @@ public import MinimalityExtra.EdgeShadow
 
 Look along an edge `pq` of a solid, and suppose that the shadow is a quadrilateral with the corners `p`, `a`, `c`,
 `b`, where `p` and `q` have the same shadow. If the segment `ab` passes through the triangle `pqc`, the
-solid is locally Rupert (`quadrilateralEdgeShadowIsLocallyRupert`).
+solid is locally Rupert (`quadrilateralEdgeShadowLocally`).
 
 After a small tilt either `p` or `q` is the corner, and we may choose. A rim with four corners has
 two peaks only if one pair of opposite corners is above the other pair. Suppose that this happens for both choices. The
@@ -131,7 +131,7 @@ end Minimality.EdgeQuad
 
 namespace MinimalityExtra
 
-theorem quadrilateralEdgeShadowIsLocallyRupert : QuadrilateralEdgeShadowIsLocallyRupert := by
+theorem quadrilateralEdgeShadowLocally : QuadrilateralEdgeShadowLocally := by
   intro V p q a b c hp hq ha hb hc hi ⟨y, ⟨s₁, s₂, hs₁, hs₂, hs, hy⟩, hy'⟩ hV hne
   rw [show ({p, q, c} : Set ℝ³) = {p, q, c, c} by simp] at hy'
   obtain ⟨m₀, m₁, m₂, m₃, h0, h1, h2, h3, hm, e⟩ := Minimality.AcuteCorner.pos_weights4 hy'

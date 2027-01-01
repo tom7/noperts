@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.PositiveSecondHeightSideConditions
 public import MinimalityExtra.PentagonalBipyramid.PositiveSecondHeightOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A narrow vertex with the letter of the face `126` positive

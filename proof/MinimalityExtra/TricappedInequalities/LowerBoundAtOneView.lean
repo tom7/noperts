@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TricappedInequalities.CapRowsAtOneView
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
@@ -169,7 +170,7 @@ theorem cap_five_edge_row (S : Shape L) (R : Rows30 L) : 0 ≤ L.dot L.uL vy := 
 theorem product_along_third_edge (M : Model x L) (S : Shape L) (hN : ¬ IsLocallyRupert (univ.image x)) :
     L.dot L.uL L.uW * L.g33 ≤ L.dot L.uL vw * L.dot L.uW vw := by
   have P := S.pos
-  have k := (tricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.d2 S.d3.le S.h12 S.h13
+  have k := (tricappedTwoSignsHubEdge3 x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.d2 S.d3.le S.h12 S.h13
     S.h23 hN).2
   have D : 0 < L.D3 := zero_lt_one.trans S.D3
   have e4 : U x L.b31 L.b32 (-L.d3) = L.D3 • (x 4 - x 0) := by

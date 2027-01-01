@@ -6,7 +6,7 @@ public import MinimalityExtra.SidePlanes
 /-!
 # A shadow with two sliding sides opens
 
-Proofs of `ShadowWithSlidingSidesIsFree`, `AnySlidingSidesNextToAViewIsLocallyRupert`, `ViewWithStationaryAreaIsNotFree` and
+Proofs of `ShadowWithSlidingSidesIsFree`, `AnySlidingSidesNextToViewLocally`, `ViewWithStationaryAreaIsNotFree` and
 `ZigzagShadowIsNotFree`, and of `FiveSidedShadowWithSlidingSidesIsFree` and its two versions for views next to a given view.
 
 - `exists_sliding` is the motion for which two lines slide along themselves.
@@ -345,7 +345,7 @@ theorem eventually_isStrictSide {V : Finset ℝ³} {p q u w : ℝ³} (h : ∀ v 
   · filter_upwards [self_mem_nhdsWithin] with t ht _ _
     rw [e, h3, zero_add]; exact mul_pos ht h4
 
-theorem _root_.MinimalityExtra.anySlidingSidesNextToAViewIsLocallyRupert : AnySlidingSidesNextToAViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.anySlidingSidesNextToViewLocally : AnySlidingSidesNextToViewLocally := by
   intro V k r u w i j σ hk hr hs h
   have : NeZero k := ⟨hk⟩
   obtain ⟨t, t1, t2⟩ :=
@@ -747,7 +747,7 @@ theorem eventually_hasSlidingSides {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlid
     with t t1 t2 t3 t4 t5 t6 t7 t8 t9
   exact ⟨t1, ⟨t2, t3, t4, t5⟩, t6, t7, t8, t9⟩
 
-theorem _root_.MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert : SlidingSidesNextToAViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.slidingSidesNextToAViewLocally : SlidingSidesNextToAViewLocally := by
   intro V a b c d e u w σ ha hb hc hd he hside h
   have side : ∀ s ∈ [(a, b), (b, c), (c, d), (d, e), (e, a)], ∀ᶠ t : ℝ in 𝓝[>] 0, IsStrictSide V s.1 s.2 (u + t • w) :=
     fun s hs => eventually_isStrictSide (hside s hs)
@@ -757,10 +757,10 @@ theorem _root_.MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert : SlidingS
     (s1.and (s2.and (s3.and (s4.and (s5.and (eventually_hasSlidingSides h w)))))).exists
   exact (fiveSidedShadowWithSlidingSidesIsFree V a b c d e _ σ ha hb hc hd he t1 t2 t3 t4 t5 t6).2
 
-theorem _root_.MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert :
-    SlidingSideWithVerticesOverItIsLocallyRupert := by
+theorem _root_.MinimalityExtra.slidingSideWithVerticesOverItLocally :
+    SlidingSideWithVerticesOverItLocally := by
   intro V a b c d e u σ τ ha hb hc hd he h1 h2 h3 h4 h5 h
-  refine slidingSidesNextToAViewIsLocallyRupert V a b c d e u (-τ • cross (b - a) u) σ ha hb hc hd he ?_ h
+  refine slidingSidesNextToAViewLocally V a b c d e u (-τ • cross (b - a) u) σ ha hb hc hd he ?_ h
   simp only [List.forall_mem_cons]
   refine ⟨fun v hv va vb => ?_, fun v hv x y => Or.inl (h2 v hv x y), fun v hv x y => Or.inl (h3 v hv x y),
     fun v hv x y => Or.inl (h4 v hv x y), fun v hv x y => Or.inl (h5 v hv x y), by simp⟩

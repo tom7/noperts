@@ -121,7 +121,7 @@ end FlatSolids
 
 open FlatSolids
 
-theorem edgeDepthsLikeALinearFunctionIsLocallyRupert : EdgeDepthsLikeALinearFunctionIsLocallyRupert := by
+theorem edgeDepthsLikeLinearFunctionLocally : EdgeDepthsLikeLinearFunctionLocally := by
   intro V u l hV hcard hu hl h
   have hW : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu
   have hN : ⟪u - l, u⟫ = ⟪u, u⟫ := by rw [inner_sub_left, hl, sub_zero]
@@ -134,14 +134,14 @@ theorem edgeDepthsLikeALinearFunctionIsLocallyRupert : EdgeDepthsLikeALinearFunc
     have := mul_pos (mul_pos hW hW) h1
     linarith
 
-theorem edgesRiseTogetherIsLocallyRupert : EdgesRiseTogetherIsLocallyRupert := by
+theorem edgesRiseTogetherLocally : EdgesRiseTogetherLocally := by
   intro V u l hV hcard hl h
-  refine edgeDepthsLikeALinearFunctionIsLocallyRupert V u l hV hcard ?_ hl fun v w hE _ => Or.inr (h v w hE)
+  refine edgeDepthsLikeLinearFunctionLocally V u l hV hcard ?_ hl fun v w hE _ => Or.inr (h v w hE)
   rintro rfl
   obtain ⟨v, w, hE⟩ := exists_isEdge hV (by omega)
   simpa using h v w hE
 
-theorem smallAnglesWithAPlaneIsLocallyRupert : SmallAnglesWithAPlaneIsLocallyRupert := by
+theorem smallAnglesWithAPlaneLocally : SmallAnglesWithAPlaneLocally := by
   classical
   intro V n hV hcard hn hne h
   obtain ⟨b, rfl⟩ := exists_basis hn
@@ -181,7 +181,7 @@ theorem smallAnglesWithAPlaneIsLocallyRupert : SmallAnglesWithAPlaneIsLocallyRup
     have h4 := sq_lt_sq.2 h3
     rw [inner_sub_left a, inner_add_left a]
     linear_combination h4
-  refine edgesRiseTogetherIsLocallyRupert V (a + b 0) (a - b 0) hV hcard ?_ fun v w hE => ?_
+  refine edgesRiseTogetherLocally V (a + b 0) (a - b 0) hV hcard ?_ fun v w hE => ?_
   · have b1 := real_inner_self_eq_norm_sq (b 0)
     rw [hn] at b1
     rw [inner_sub_left, inner_add_right a, inner_add_right (b 0), a1, a0, real_inner_comm, a0, b1]; norm_num
@@ -218,7 +218,7 @@ theorem isLocallyRupert_of_card_edges {V : Finset ℝ³} {n : ℝ³} {M : ℝ} (
     have := h v w hE
     have : 0 ≤ M * |⟪n, w - v⟫| := by positivity
     linarith
-  refine smallAnglesWithAPlaneIsLocallyRupert V n hV hcard hn (fun v w hE h0 => (hp v w hE).ne' (by rw [← h0, sub_self, norm_zero])) ?_
+  refine smallAnglesWithAPlaneLocally V n hV hcard hn (fun v w hE h0 => (hp v w hE).ne' (by rw [← h0, sub_self, norm_zero])) ?_
   calc _ < ∑ _e ∈ (V ×ˢ V).filter (fun e => IsEdge V e.1 e.2), Real.pi / M := ?_
     _ ≤ Real.pi := by
       rw [sum_const, nsmul_eq_mul, mul_div_assoc', div_le_iff₀ (by linarith), mul_comm]
@@ -234,7 +234,7 @@ theorem isLocallyRupert_of_card_edges {V : Finset ℝ³} {n : ℝ³} {M : ℝ} (
 
 end FlatSolids
 
-theorem flatSolidIsLocallyRupert : FlatSolidIsLocallyRupert := by
+theorem flatSolidLocally : FlatSolidLocally := by
   classical
   intro V n hV hcard hn h
   refine isLocallyRupert_of_card_edges hV hcard hn ?_ h

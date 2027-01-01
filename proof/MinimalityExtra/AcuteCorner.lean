@@ -10,7 +10,7 @@ public import Minimality.OctaTools
 /-!
 # The acute corner theorem
 
-Proofs of `QuadrilateralCornerIsLocallyRupert`, `AcuteCornerIsLocallyRupert` and `TriangularCornerIsLocallyRupert` of
+Proofs of `QuadrilateralCornerLocally`, `AcuteCornerLocally` and `TriangularCornerLocally` of
 `MinimalityExtra.lean`.
 
 Take the corner `c` as origin and `p - c`, `r - c`, `u` as a frame, where `u` is the view, and write
@@ -125,7 +125,7 @@ theorem Hidden.swap {c p q r u v : ℝ³} (h : Hidden c p q r u v) : Hidden c r 
   exact ⟨m₀, m₃, m₂, m₁, t, h0, h3, h2, h1, by linarith, by rw [e]; abel, by clear * - a1 a2 a3 a4; tauto, by tauto, by tauto,
     by tauto⟩
 
-/-- The three positions allowed in `AcuteCornerIsLocallyRupert`. -/
+/-- The three positions allowed in `AcuteCornerLocally`. -/
 theorem hidden_of_position {c p q r u v : ℝ³}
     (h : (∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, q, r})) ∨
       (∃ t : ℝ, 0 < t ∧ v - t • u ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
@@ -442,7 +442,7 @@ namespace MinimalityExtra
 
 open Minimality.AcuteCorner
 
-theorem quadrilateralCornerIsLocallyRupert : QuadrilateralCornerIsLocallyRupert := by
+theorem quadrilateralCornerLocally : QuadrilateralCornerLocally := by
   intro V c d p q r hc hp hq hr hi hx hV h
   refine (hasInwardMotion_of_quadCorner hc hp hq hr (det3_ne_zero_of_affineIndependent hi) hx
     (fun v hv v1 v2 v3 v4 => hidden_of_position (hV v hv v1 v2 v3 v4)) ?_).isLocallyRupert
@@ -451,13 +451,13 @@ theorem quadrilateralCornerIsLocallyRupert : QuadrilateralCornerIsLocallyRupert 
   exacts [.inl h, .inr (.inr (.inl h)), .inr (.inl h), .inr (.inr (.inr h))]
 
 /-- An acute angle at `c` says that `p` or `r` is higher than `c`. -/
-theorem acuteCornerIsLocallyRupert : AcuteCornerIsLocallyRupert := by
+theorem acuteCornerLocally : AcuteCornerLocally := by
   intro V c d p q r hc hp hq hr hi hx hV h
-  refine quadrilateralCornerIsLocallyRupert V c d p q r hc hp hq hr hi hx hV ?_
+  refine quadrilateralCornerLocally V c d p q r hc hp hq hr hi hx hV ?_
   simp only [inner_sub_left, sub_pos] at h
   exact (min_le_left _ _).trans_lt (lt_max_iff.2 h)
 
-theorem triangularCornerIsLocallyRupert : TriangularCornerIsLocallyRupert := by
+theorem triangularCornerLocally : TriangularCornerLocally := by
   intro V c d p r hc hp hr hi hV
   have hD := det3_ne_zero_of_affineIndependent hi
   have key : ∀ v ∈ V, v ≠ c → v ≠ p → v ≠ r → ∃ x y z : ℝ,

@@ -1406,13 +1406,13 @@ theorem solids_of_cert {two : Bool} {F V : ℕ} (I : Fin F → Finset (Fin V)) (
 /-- **A certificate closes a combinatorial type.** -/
 theorem genericSolids_of_cert {F V : ℕ} (I : Fin F → Finset (Fin V)) (T : CombType) (rules : List Rule)
     (hI : T.hasFaces I) (h3 : 3 ≤ F) (hT : T.ok = true) (hok : certOK false T rules = true)
-    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (Rule.clause T), SatCl ρ cl) : GenericSolidsAreLocallyRupert I :=
+    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (Rule.clause T), SatCl ρ cl) : GenericSolidsLocally I :=
   fun p a h1 h2 => solids_of_cert I T rules hI h3 hT hok hun p a h1 h2 (by simp)
 
 /-- **A certificate closes a combinatorial type, with the views next to `n k × (n p × n q)`.** -/
 theorem veryGenericSolids_of_cert {F V : ℕ} (I : Fin F → Finset (Fin V)) (T : CombType) (rules : List Rule)
     (hI : T.hasFaces I) (h3 : 3 ≤ F) (hT : T.ok = true) (hok : certOK true T rules = true)
-    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (Rule.clause T), SatCl ρ cl) : VeryGenericSolidsAreLocallyRupert I :=
+    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (Rule.clause T), SatCl ρ cl) : VeryGenericSolidsLocally I :=
   fun p a h1 h2 => solids_of_cert I T rules hI h3 hT hok hun p a h1 h2.1 fun _ => h2
 
 end Minimality.SignCert

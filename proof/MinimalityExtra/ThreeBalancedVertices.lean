@@ -12,7 +12,7 @@ A bipyramid over a pentagon with a vertex that is not balanced. Then one or thre
 - `three_reduce`: If no balanced vertex is between two centers, and every balanced vertex has a weak wrong order, the solid is locally
   Rupert, if the solids with two particular parallel faces (`Par`) or with one particular label (`Sel`) are.
 - `unbalanced`: With a strict wrong order and without the four label views at each balanced vertex, the solid is locally Rupert. This is
-  the case of `BipyramidWithWrongOrdersIsLocallyRupert` with a vertex that is not balanced.
+  the case of `BipyramidWithWrongOrdersLocally` with a vertex that is not balanced.
 
 - `pt`, `Chart`, `chart`: The bipyramid in coordinates. The wide angle is at `A`, which is `x 4`. The vertices `B`, `C`, `D`, `E` are `x 0`, `x 1`, `x 2`, `x 3`. The numbers are those of `ThreeBalancedVerticesAlgebra`.
 - `Chart.cenD`, `Chart.lab`, `Chart.closure`: The views of `ThreeBalancedVerticesAlgebra` as views of the solid. `Chart.cone`: The outline around `B`, in a view from a point of `AC` to a point of `PQ`.
@@ -290,7 +290,7 @@ theorem finish_left {n : ℕ} {r : Fin (n + 3) → Fin 7} (hr : Function.Injecti
     (c : ∀ i, 0 ≤ turn (k := 1) x ![4, 5, 1, 6] i v) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
   have inj : Function.Injective (![4, 5, 1, 6] : Fin 4 → Fin 7) := by decide
   have R := G
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 n 1 x r ![4, 5, 1, 6] v (-w) hr inj O (fun j => ?_) (neg_ne_zero.2 w0) ?_ L
+  refine twoOutlinesWithOppositeTurnsLocally 7 n 1 x r ![4, 5, 1, 6] v (-w) hr inj O (fun j => ?_) (neg_ne_zero.2 w0) ?_ L
   · change 0 ≤ turn x r j v * turn x r j (-w)
     rw [turn_neg]
     exact mul_nonneg ((signs hr O i).1 pos j).le (neg_nonneg.2 (tw j))
@@ -500,7 +500,7 @@ theorem case_ring (K : Known p q r s b c b' c') (hC : (p * s + q * r) * d' ≤ 2
     have q3 := (mul_eq_zero.1 q1).resolve_right pb0.ne'
     have q4 := (mul_eq_zero.1 q2).resolve_right N.b0.ne'
     linarith
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 1 2 x ![4, 5, 1, 6] ![0, 1, 2, 3, 4] v w inj (by decide) O (fun j => mul_nonneg (quad_pos inj O h4 j).le (co j)) w0 ?_ L
+  refine twoOutlinesWithOppositeTurnsLocally 7 1 2 x ![4, 5, 1, 6] ![0, 1, 2, 3, 4] v w inj (by decide) O (fun j => mul_nonneg (quad_pos inj O h4 j).le (co j)) w0 ?_ L
   refine near ![U 0, U 1, U 2, U 3, U 4, -V 0, -V 1, -V 2, -V 3, -V 4] w (x 5 - x 6) (fun i => ?_) fun w' h => ?_
   · have z : ∀ {t r : ℝ}, 0 ≤ t → 0 < r → 0 < t ∨ t = 0 ∧ 0 < r := fun h h' => h.lt_or_eq.imp id fun h => ⟨h.symm, h'⟩
     have m : ∀ n : ℝ³, ⟪n, x 5 - x 6⟫ = -1 → 0 < ⟪-n, x 5 - x 6⟫ := fun n h => by rw [inner_neg_left, h]; norm_num
@@ -573,11 +573,11 @@ theorem case_quad (K : Known p q r s b c b' c') (hA : 2 < l * e') (h : 2 < b' �
 /-! ### All cases -/
 
 omit C Z in
-/-- `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert` for the edge from `B` to `Q`. -/
+/-- `BipyramidApexEdgeAtNarrowVertexLocally` for the edge from `B` to `Q`. -/
 theorem edge_b (q0 : 0 < br (x 5) (x 6) (x 4) (x 1 - x 6)) (h1 : 0 < ⟪U 1, x 6 - x 0⟫) (h3 : 0 < ⟪U 3, x 6 - x 0⟫) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
   have F' := F.swap.rot.rot.rot
   refine names (y := fun i => x (τ (σ (σ (σ i))))) (fun i => τ (σ (σ (σ i)))) (by decide) rfl ?_
-  refine bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert _ _ _ F'.a0 F'.a1 F'.b0 F'.b1 F'.b2 F'.b4 ?_ h1 h3 L
+  refine bipyramidApexEdgeAtNarrowVertexLocally _ _ _ F'.a0 F'.a1 F'.b0 F'.b1 F'.b2 F'.b4 ?_ h1 h3 L
   change 0 ≤ det3 (x 6 - x 4) (x 5 - x 4) (x 0 - x 4) * det3 (x 6 - x 4) (x 5 - x 4) (x 1 - x 4)
   have e : ∀ i : Fin 7, det3 (x 6 - x 4) (x 5 - x 4) (x i - x 4) = br (x 5) (x 6) (x 4) (x i - x 6) := fun i => by simp only [br, det3, PiLp.sub_apply]; ring
   rw [e, e]; exact mul_nonneg G.o5.le q0.le
@@ -619,7 +619,7 @@ theorem all_cases (P : b * c' ≤ b' * c) (rp : r < p) (W : (p * s + q * r) * c'
   rcases lt_or_ge 2 ((p * s + q * r) * d') with hC | hC
   · have e1 : x 5 - x 1 = pt x (-(1 - 1) + 1 * p) (-(1 * q)) (1 - 1 * i) := by rw [diff h5 C.h1]; congr 1 <;> ring
     obtain ⟨-, y0, -, -, y3, -⟩ := values N 1 1
-    refine .inl fun L => bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert x U V F.a0 F.a1 F.b0 F.b1 F.b2 F.b4 ?_ ?_ ?_ L
+    refine .inl fun L => bipyramidApexEdgeAtNarrowVertexLocally x U V F.a0 F.a1 F.b0 F.b1 F.b2 F.b4 ?_ ?_ ?_ L
     · change 0 ≤ det3 (x 5 - x 0) (x 6 - x 0) (x 1 - x 0) * det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 0)
       rw [o_eq, o_eq, neg_mul_neg]
       refine mul_nonneg G.o1.le ?_

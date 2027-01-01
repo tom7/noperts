@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.VisibleFace
 public import MinimalityExtra.SmallDiagonalNumbers
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # One coefficient larger than one, and a small diagonal coefficient
@@ -237,7 +239,7 @@ end Solid
 
 section Statement
 
-theorem _root_.MinimalityExtra.largeCoefficientAndSmallDiagonalIsLocallyRupert : LargeCoefficientAndSmallDiagonalIsLocallyRupert := by
+theorem _root_.MinimalityExtra.largeCoefficientAndSmallDiagonalLocally : LargeCoefficientAndSmallDiagonalLocally := by
   intro p q b c H i j k hp S hH hr hij hjk hik B alt low
   exact smallDiagonal hp (shape_of S) hH hr hij hjk hik B alt low
 
@@ -250,11 +252,11 @@ theorem tall_faces : HasFacesAroundTheTip tall ![![1, -(7 / 8), 5 / 8], ![2 / 17
   | (intro l; fin_cases i <;> fin_cases l <;> norm_num [tall])
   | (fin_cases i <;> norm_num [tall, Fin.sum_univ_three])
 
-/-- An example for `largeCoefficientAndSmallDiagonalIsLocallyRupert`: With right angles at the tip, the solid for the matrix `tall` is locally Rupert for all lengths of the three edges. -/
+/-- An example for `largeCoefficientAndSmallDiagonalLocally`: With right angles at the tip, the solid for the matrix `tall` is locally Rupert for all lengths of the three edges. -/
 theorem tall_isLocallyRupert {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p tall) := by
   have hH : ∀ l, (![8 / 23, 8 / 23, 20 / 23] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![8 / 23, 8 / 23, 20 / 23] : Fin 3 → ℝ) m * tall l m = 1 := fun l => by
     fin_cases l <;> norm_num [tall, Fin.sum_univ_three]
-  refine largeCoefficientAndSmallDiagonalIsLocallyRupert p tall _ _ _ 0 1 2 hp tall_faces hH hr (by decide) (by decide) (by decide) ?_ ?_ (by norm_num [tall])
+  refine largeCoefficientAndSmallDiagonalLocally p tall _ _ _ 0 1 2 hp tall_faces hH hr (by decide) (by decide) (by decide) ?_ ?_ (by norm_num [tall])
   · intro l m h h'; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | (norm_num [tall]; done) | (norm_num at h')
   · intro l m h _; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [tall]
 

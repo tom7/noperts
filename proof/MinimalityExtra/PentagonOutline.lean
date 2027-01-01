@@ -8,7 +8,7 @@ public import Minimality.Planes
 
 * `rows`: The inequalities, for five real numbers (the heights).
 * `weak`: The same for the heights of the corners of an outline.
-* `pentagonalOutlineInequalities`, `pentagonalOutlineHasNumbering`, `flatOutlineIsLocallyRupert`.
+* `pentagonalOutlineInequalities`, `pentagonalOutlineHasNumbering`, `flatOutlineLocally`.
 -/
 
 @[expose] public section
@@ -765,7 +765,7 @@ theorem flat_not_level {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (hr 
     · exact level i (N (.inr ⟨e, e'⟩))
   · exact j2 hj
 
-theorem _root_.MinimalityExtra.flatOutlineIsLocallyRupert : FlatOutlineIsLocallyRupert := by
+theorem _root_.MinimalityExtra.flatOutlineLocally : FlatOutlineLocally := by
   intro n k x u r hr ho hc
   obtain ⟨N, hN, c, hN'⟩ := Minimality.exists_plane_of_coplanar hc
   have hk : 2 ≤ k + 2 := by omega

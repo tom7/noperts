@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.OneWrongSignShapeBound
 public import MinimalityExtra.PentagonFromABaseVertexToACapVertex
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # One wrong sign for the type of the Septopert: a test with four rows
@@ -108,7 +109,7 @@ theorem _root_.MinimalityExtra.locallyRupertByFourRowsAtTheTip : LocallyRupertBy
   have Q0 : 0 ≤ Q := by
     refine hQ ▸ div_nonneg (sub_nonneg.2 ?_) qki.le
     by_contra t
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 t) (G j)
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 t) (G j)
       (S.normal j) (.inl Fk'))
   have s0 : 0 < s := by
     have e : ∑ b, q j b - 1 = q j i + q j j + q j k - 1 := by rw [sum_three' _ hij hjk hik]
@@ -119,10 +120,10 @@ theorem _root_.MinimalityExtra.locallyRupertByFourRowsAtTheTip : LocallyRupertBy
     exact div_pos (sub_pos.2 (ratio_pos qji (below j k hjk) (e ▸ N.height j) (by linarith only [csum, ck]) cj ci (by rw [cv, e]) Qle)) αβ
   have es : s * (1 - c i - c j) = c j - c i * Q := by rw [hs, div_mul_cancel₀ _ αβ.ne']
   -- the view through two piercing points and the row of an altitude
-  have V := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten faces) hq
+  have V := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten faces) hq
     (fun _ => rfl) cv below hN j i k hij.symm hik hjk _ rfl
   change ⟪P x j, c j • P x j + c i • P x i + (1 - c j - c i) • P x k⟫ ≤ ⟪P x k, c j • P x j + c i • P x i + (1 - c j - c i) • P x k⟫ at V
-  have R := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q faces hq below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
+  have R := (twoCutsFromAltitudeBelowOne x q faces hq below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
       c cv H F hH hF Q (.inl ⟨Fk, by rw [hQ, div_mul_cancel₀ _ qki.ne']⟩) 0 (1 / s)
       (.inl (by rw [zero_mul]; exact ck.le)) (div_nonneg zero_le_one s0.le)
       (.inr (by rw [one_div_mul_eq_div, le_div_iff₀ s0]; exact (by linear_combination es)))).2
@@ -131,7 +132,7 @@ theorem _root_.MinimalityExtra.locallyRupertByFourRowsAtTheTip : LocallyRupertBy
   -- the two pentagons
   have T := pentagonFromABaseVertexToACapVertex x q faces hq i k j hik hjk.symm hij (below i k hik) (below k j hjk.symm)
     H hH _ rfl Hk m m1 al rowA
-  have O := pentagonFromABaseVertexToACapVertexWithoutFactor x q faces hq k j i hjk.symm hij.symm hik.symm (below k j hjk.symm)
+  have O := baseToCapPentagonNoFactor x q faces hq k j i hjk.symm hij.symm hik.symm (below k j hjk.symm)
     (below j i hij.symm) F hF _ rfl Fj rowO
   replace T := T.resolve_right hN
   replace O := O.resolve_right hN

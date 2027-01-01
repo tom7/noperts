@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.LargeCycle
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Three coefficients larger than one in a cycle: a sum with weights
@@ -274,7 +275,7 @@ theorem close_minor (S : Shape q n c) (hik : i ≠ k) (hjk : j ≠ k) (near : q 
 
 section Statement
 
-theorem _root_.MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert : LargeCoefficientAndALowCornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.largeCoefficientAndLowCornerLocally : LargeCoefficientAndLowCornerLocally := by
   intro p q b c H i j k hp S hH hr hij hjk hik large small close low
   by_contra hN
   exact (corner_low hp (shape_of S) hH hr (fun h => hN h.self) hij hjk hik large small close).not_ge low
@@ -295,7 +296,7 @@ theorem coord_lt (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ 
   have : (c i + c j + c k) * (∑ m, q i m - 1) = ∑ m, q i m - 1 := by rw [hs, one_mul]
   linarith
 
-theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyRupert : ThreeLargeCoefficientsInACycleWithCasesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.threeLargeCoeffsInCycleWithCasesLocally : ThreeLargeCoeffsInCycleWithCasesLocally := by
   intro p q b c H π hp S hH hr large small ne cases
   by_contra hN
   have S' := shape_of S
@@ -339,15 +340,15 @@ theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyR
 theorem closeRows_top (l : Fin 3) : (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) m * closeRows l m = 1 := by
   fin_cases l <;> norm_num [closeRows, Fin.sum_univ_three]
 
-/-- An example for `largeCoefficientAndALowCornerIsLocallyRupert`, with `k = 1`. -/
+/-- An example for `largeCoefficientAndLowCornerLocally`, with `k = 1`. -/
 theorem closeRows_long (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (long : 2 * ⟪p 0, p 0⟫ ≤ ⟪p 1, p 1⟫) : IsLocallyRupert (tipAndTwoTriangles p closeRows) := by
-  refine largeCoefficientAndALowCornerIsLocallyRupert p closeRows _ _ _ 2 0 1 hp closeRows_faces closeRows_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_
+  refine largeCoefficientAndLowCornerLocally p closeRows _ _ _ 2 0 1 hp closeRows_faces closeRows_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_
   on_goal 4 => simp only [closeRows, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith
   all_goals norm_num [closeRows, Fin.sum_univ_three]
 
-/-- An example for `threeLargeCoefficientsInACycleWithCasesIsLocallyRupert`: three perpendicular edges of any lengths. The third case is needed for `l = 1`. -/
+/-- An example for `threeLargeCoeffsInCycleWithCasesLocally`: three perpendicular edges of any lengths. The third case is needed for `l = 1`. -/
 theorem closeRows_all (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p closeRows) := by
-  refine threeLargeCoefficientsInACycleWithCasesIsLocallyRupert p closeRows _ _ _ 1 hp closeRows_faces closeRows_top hr (fun l => ?_) (fun l => ?_) (fun h => ?_) fun l => ?_
+  refine threeLargeCoeffsInCycleWithCasesLocally p closeRows _ _ _ 1 hp closeRows_faces closeRows_top hr (fun l => ?_) (fun l => ?_) (fun h => ?_) fun l => ?_
   · fin_cases l <;> norm_num [closeRows]
   · fin_cases l <;> norm_num [closeRows]
   · norm_num [Fin.sum_univ_three] at h

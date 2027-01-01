@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.TricappedMiddleRange.LowFirstView
 public import MinimalityExtra.TricappedMiddleRange.Numbers
 public import MinimalityExtra.TricappedCornerHighOrLow
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The middle range of the tricapped tetrahedron

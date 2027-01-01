@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.CloseView
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # The view along an altitude at the tip, from the signs of a few normals
@@ -15,7 +16,7 @@ for a single coordinate is needed.
 - `strict_aux`, `strict`: all outlines that can occur next to the altitude, for given strict signs.
 - `altitude_signs`: the tilt.
 - `three_below_first`: right angles at the tip, with three coordinates below one.
-- `altitudeViewAtTheTipIsLocallyRupert`, `altitudeWithThreeCoordinatesBelowOne`: the statements.
+- `altitudeViewAtTheTipLocally`, `altitudeWithThreeCoordinatesBelowOne`: the statements.
 - `exampleSigns`: a solid with three coordinates above one to which the first statement applies.
 -/
 
@@ -360,7 +361,7 @@ theorem edge_normal (H : Solid x q t f g) (l : Fin 3) : IsOuterNormal x (![{1, 2
   fin_cases l
   exacts [H.f0, H.f1, H.f2]
 
-theorem _root_.MinimalityExtra.altitudeViewAtTheTipIsLocallyRupert : AltitudeViewAtTheTipIsLocallyRupert := by
+theorem _root_.MinimalityExtra.altitudeViewAtTheTipLocally : AltitudeViewAtTheTipLocally := by
   intro x q hF hq i j k hij hjk hik P u hP P0 P1 h02 h12 hu a hg C
   by_contra hN
   obtain ⟨h, hh⟩ := hF {3, 4, 5} (by decide)
@@ -405,7 +406,7 @@ theorem exampleSigns_faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2,
   · exact ⟨!₂[-19, 60, 53], TipPiercing.normal_of_values 674 (by values)⟩
 
 theorem exampleSigns_isLocallyRupert : IsLocallyRupert (Finset.univ.image exampleSigns) := by
-  refine altitudeViewAtTheTipIsLocallyRupert _ exampleSignsCoordinates exampleSigns_faces (fun i => ?_) 0 1 2 (by decide) (by decide) (by decide) 0 _ ?_ ?_ ?_ ?_ ?_ rfl ?_ (fun m hm => ?_) (.inl fun m hm => ?_)
+  refine altitudeViewAtTheTipLocally _ exampleSignsCoordinates exampleSigns_faces (fun i => ?_) 0 1 2 (by decide) (by decide) (by decide) 0 _ ?_ ?_ ?_ ?_ ?_ rfl ?_ (fun m hm => ?_) (.inl fun m hm => ?_)
   · ext l
     rw [Fin.sum_univ_three]
     fin_cases i <;> fin_cases l <;> simp [exampleSigns, exampleSignsCoordinates]

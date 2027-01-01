@@ -5,7 +5,7 @@ public import MinimalityExtra.HubRim
 /-!
 # Tilting the view perpendicular to a plane
 
-The planar part of the proof of `RightHubEdgeIsLocallyRupert`. The vertices have coordinates `t` (along the
+The planar part of the proof of `RightHubEdgeLocally`. The vertices have coordinates `t` (along the
 edge `01`), `f` (perpendicular to it in the plane `E` of `0`, `1`, `5`) and `h` (the depth, perpendicular to
 `E`). The view along `h` can have ties. `View` lists what is used of a generic view next to a given one.
 

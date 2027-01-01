@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.TwoWalls
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid with a quadrilateral outline around a vertex of the pentagon
 
-Proofs of `BipyramidWithAViewAlongAnApexEdgeIsLocallyRupert` and `BipyramidWithThreeViewsAtASideIsLocallyRupert`.
+Proofs of `BipyramidWithViewAlongApexEdgeLocally` and `BipyramidWithThreeViewsAtSideLocally`.
 
 - `unimodal4`: A quadrilateral outline is unimodal, if a corner is lower than a neighbor, and the diagonal at the neighbor does not pass in front.
 - `row1`, `row0`, `row_side`: The heights in the views with the outlines `0 5 2 6`, `4 5 1 6` and `0 1 2 6`.
@@ -460,11 +461,11 @@ theorem Side3.isLocallyRupert (W : Side3 x U V v c) : IsLocallyRupert (univ.imag
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert : BipyramidWithAViewAlongAnApexEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithViewAlongApexEdgeLocally : BipyramidWithViewAlongApexEdgeLocally := by
   intro x U V v m a a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o ho s0 t0 s1 t1 s2 t2 s4 t4 u m0 p0 q0 p1 p4 q4 w a00 r2 r4 k4 z0 z3 A
   exact (Spoke.map ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, ho, ⟨s0, t0, s1, t1, s2, t2, s4, t4⟩, m0, p0, q0, p1, p4, q4, a00, r2, r4, k4, z0, z3⟩ A).isLocallyRupert
 
-theorem _root_.MinimalityExtra.bipyramidWithThreeViewsAtASideIsLocallyRupert : BipyramidWithThreeViewsAtASideIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithThreeViewsAtSideLocally : BipyramidWithThreeViewsAtSideLocally := by
   intro x U V v c a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o ho s4 t4 s0 t0 s1 t1 s3 t3 w c0 p1 p3 q3 z2 z4 A
   exact (Side3.map ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, ho, ⟨s4, t4, s0, t0, s1, t1, s3, t3⟩, c0, p1, p3, q3, z2, z4⟩ A).isLocallyRupert
 
@@ -483,7 +484,7 @@ noncomputable def exU : Fin 5 → ℝ³ := ![!₂[1, -3, 0], !₂[-3, -3, 6], !�
 noncomputable def exV : Fin 5 → ℝ³ := ![!₂[2, -1, -5], !₂[-2, 1, -2], !₂[-1, 3, -1], !₂[0, 2, -1], !₂[3, 2, -4]]
 
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex i)) := by
-  refine bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert ex exU exV !₂[1, 2, 1] (1 / 4) 0 (outer_of 4 ?_) (outer_of 6 ?_) (outer_of 4 ?_) (outer_of 2 ?_) (outer_of 2 ?_)
+  refine bipyramidWithViewAlongApexEdgeLocally ex exU exV !₂[1, 2, 1] (1 / 4) 0 (outer_of 4 ?_) (outer_of 6 ?_) (outer_of 4 ?_) (outer_of 2 ?_) (outer_of 2 ?_)
     (outer_of 3 ?_) (outer_of 4 ?_) (outer_of 2 ?_) (outer_of 1 ?_) (outer_of 1 ?_) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ A
   iterate 10 simp only [exU, exV]; face ex
   all_goals simp [ex, exU, exV, det3, PiLp.inner_apply, Fin.sum_univ_three]
@@ -500,7 +501,7 @@ noncomputable def exU' : Fin 5 → ℝ³ := ![!₂[-4, -1, 3], !₂[-2, -3, 4], 
 noncomputable def exV' : Fin 5 → ℝ³ := ![!₂[1, -2, -3], !₂[2, -3, -4], !₂[6, 1, -2], !₂[3, 2, -1], !₂[-2, 4, -2]]
 
 theorem ex'_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex' i)) := by
-  refine bipyramidWithThreeViewsAtASideIsLocallyRupert ex' exU' exV' !₂[3, -1, 2] 0 (outer_of 3 ?_) (outer_of 4 ?_) (outer_of 2 ?_) (outer_of 1 ?_) (outer_of 2 ?_)
+  refine bipyramidWithThreeViewsAtSideLocally ex' exU' exV' !₂[3, -1, 2] 0 (outer_of 3 ?_) (outer_of 4 ?_) (outer_of 2 ?_) (outer_of 1 ?_) (outer_of 2 ?_)
     (outer_of 6 ?_) (outer_of 8 ?_) (outer_of 4 ?_) (outer_of 2 ?_) (outer_of 4 ?_) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ A
   iterate 10 simp only [exU', exV']; face ex'
   all_goals simp [ex', exU', exV', det3, PiLp.inner_apply, Fin.sum_univ_three]

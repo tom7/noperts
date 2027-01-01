@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.RightAngledTip
 public import MinimalityExtra.LevelLine
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A level line next to a view along an edge
 
-Proofs of `EdgeViewWithALevelLineIsLocallyRupert` and `EdgeViewOfRightAngledTipIsLocallyRupert`.
+Proofs of `EdgeViewWithALevelLineLocally` and `EdgeViewOfRightAngledTipLocally`.
 
 The seven points are the tip `x 6 = 0`, the three edges `p 0`, `p 1`, `p 2` at the tip, and three points with the coordinates `q 0`, `q 1`, `q 2` in this basis. The view is `p 2 - p 1 + e p 0`, with a small `e > 0`. The screen
 coordinates are `v 0 + e v 1` and `v 1 + v 2`.
@@ -294,7 +295,7 @@ theorem of_order (hF : ∀ s ∈ Faces, ∃ m, IsOuterNormal x s m) (hq : Coordi
   have scr (i j l : Fin 7) : det3 (x j - x i) (x l - x i) (s • comb p ![e, -1, 1]) =
       s * det3 (p 0) (p 1) (p 2) * (C0 (cs q i) (cs q j) (cs q l) + e * C1 (cs q i) (cs q j) (cs q l)) := by
     rw [sub, sub]; exact screen p s e (cs q i) (cs q j) (cs q l)
-  refine levelLineOfRimIsLocallyRupert (univ.image x) (s • comb p ![e, -1, 1]) (-s) 5 3 (fun i => x (o i)) (by norm_num) (by norm_num) rfl
+  refine levelLineOfRimLocally (univ.image x) (s • comb p ![e, -1, 1]) (-s) 5 3 (fun i => x (o i)) (by norm_num) (by norm_num) rfl
     (fun i _ => mem_image_of_mem x (mem_univ _)) (fun i hi j hj k => ?_) (fun i hi v hv k1 k2 => ?_) (fun i i1 i3 => ?_) (fun i i3 i5 => ?_) ?_ ?_
   · have k := inj k
     revert k
@@ -371,10 +372,10 @@ local macro "normal" : tactic => `(tactic| (intro i hi j; fin_cases i <;> fin_ca
   | exact ⟨fun _ => by simp [PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num, fun h => absurd (by decide) h⟩
   | exact ⟨fun h => absurd h (by decide), fun _ => by simp [PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num⟩))
 
-theorem _root_.MinimalityExtra.edgeViewWithALevelLineIsLocallyRupert : EdgeViewWithALevelLineIsLocallyRupert := fun _ _ hF hq _ _ _ hij hjk hik w h a b ⟨h6, h2, h3, h4⟩ =>
+theorem _root_.MinimalityExtra.edgeViewWithALevelLineLocally : EdgeViewWithALevelLineLocally := fun _ _ hF hq _ _ _ hij hjk hik w h a b ⟨h6, h2, h3, h4⟩ =>
   test hF hq hij hjk hik w h a b h6 h2 h3 h4
 
-theorem _root_.MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert : EdgeViewOfRightAngledTipIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeViewOfRightAngledTipLocally : EdgeViewOfRightAngledTipLocally := by
   intro x q hF hq hp i j k hij hjk hik W hW w h a b h1 h2
   obtain ⟨_, _, _, S⟩ := exists_solid hF hq
   have hWk : 0 < W k := by
@@ -392,7 +393,7 @@ theorem _root_.MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert : EdgeVie
         (⟪![x 0, x 1, x 2] k - x 6, ![x 0, x 1, x 2] i - x 6⟫ - ⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] i - x 6⟫) := by
       simp only [inner_sub_left, inner_sub_right]; ring
     rw [e, hp k i hik.symm, hp j i hij.symm, sub_zero, sub_zero]
-  refine edgeViewWithALevelLineIsLocallyRupert x q hF hq i j k hij hjk hik w h a b ⟨?_, ?_, ?_, ?_⟩ <;> rw [split]
+  refine edgeViewWithALevelLineLocally x q hF hq i j k hij hjk hik w h a b ⟨?_, ?_, ?_, ?_⟩ <;> rw [split]
   · rw [sub_self, inner_zero_right, inner_zero_right, sub_zero]
   · rw [self, hp j k hjk, sub_zero]; exact hWk
   · rw [val, val]; exact sub_pos.2 h1
@@ -400,7 +401,7 @@ theorem _root_.MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert : EdgeVie
 
 /-- The example: a solid with right angles at the tip. The order is `2`, `1`, `0`. -/
 example : IsLocallyRupert (univ.image ![!₂[(47 : ℝ), 0, 0], !₂[0, 46, 0], !₂[0, 0, 47], !₂[13, 36, 37], !₂[37, 13, 37], !₂[37, 36, 13], !₂[0, 0, 0]]) := by
-  refine edgeViewOfRightAngledTipIsLocallyRupert _ ![![13 / 47, 36 / 46, 37 / 47], ![37 / 47, 13 / 46, 37 / 47], ![37 / 47, 36 / 46, 13 / 47]] (fun t ht => ?_) (fun i => ?_) (fun i j hij => ?_) 2 1 0 (by decide) (by decide) (by decide)
+  refine edgeViewOfRightAngledTipLocally _ ![![13 / 47, 36 / 46, 37 / 47], ![37 / 47, 13 / 46, 37 / 47], ![37 / 47, 36 / 46, 13 / 47]] (fun t ht => ?_) (fun i => ?_) (fun i j hij => ?_) 2 1 0 (by decide) (by decide) (by decide)
     ![47 ^ 2, 46 ^ 2, 47 ^ 2] (fun l => ?_) ?_ ?_ ?_ ?_ ?_ ?_
   · simp only [mem_insert, mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl

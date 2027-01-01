@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.RightAngledTipBounds
 public import MinimalityExtra.EdgeOnSection
 public import MinimalityExtra.FlatRupert
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # Very different lengths at a right-angled tip
@@ -10,7 +11,7 @@ public import MinimalityExtra.FlatRupert
 - `triangleHoldsBoxAroundShadowIsRupert`: a triangle in the solid that holds a rectangle around a shadow. The proof cuts the triangle to a trapezoid and uses `EdgeLongerThanShadowIsRupert`.
 - `boxCornerWithAShortEdgeIsRupert`, `boxCornerWithALongEdgeIsRupert`: solids in a box that contain a corner of the box.
 - `lengthsAtTheRightAngledTipOfANopert`: the type of the Septopert. All coordinates are between 0 and 1 (`all_coordinates`), so the solid is in a box.
-- `viewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`, `piercingNumbersAndLengthsAtARightAngledTip`: from `RightAngledTipBounds.two`.
+- `viewThroughTwoPiercingPointsOfNotLocally`, `piercingNumbersAndLengthsAtRightTip`: from `RightAngledTipBounds.two`.
 - `twoShortTestsForRightAnglesAtTheTip`: two tests without the factor `1 - q i k`.
 -/
 
@@ -338,7 +339,7 @@ theorem first_view (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert 
   rw [TipPiercing.comb, TipPiercing.comb]
   linarith
 
-theorem _root_.MinimalityExtra.viewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert : ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.viewThroughTwoPiercingPointsOfNotLocally : ViewThroughTwoPiercingPointsOfNotLocally := by
   intro x q R c h hq hR hc hp hN i j k hij hjk hik u hu
   obtain ⟨t, f, g, H⟩ := exists_solid h hq
   subst hu
@@ -350,9 +351,9 @@ theorem _root_.MinimalityExtra.viewThroughTwoPiercingPointsOfSolidThatIsNotLocal
     ⟪x 0 - x 6, (q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1)) • (x 1 - x 6) + (q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1)) • (x 2 - x 6) +
       (1 - q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) - q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1)) • (x 0 - x 6)⟫) first_view H (H.positive hp) hN k i j hik.symm hij hjk.symm
 
-theorem _root_.MinimalityExtra.piercingNumbersAndLengthsAtARightAngledTip : PiercingNumbersAndLengthsAtARightAngledTip := by
+theorem _root_.MinimalityExtra.piercingNumbersAndLengthsAtRightTip : PiercingNumbersAndLengthsAtRightTip := by
   intro x q R c W h hq hR hc hp hperp hW hN i j k hij hjk hik
-  have key := fun j k (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) => viewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert x q R c h hq hR hc hp hN i j k hij hjk hik _ rfl
+  have key := fun j k (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) => viewThroughTwoPiercingPointsOfNotLocally x q R c h hq hR hc hp hN i j k hij hjk hik _ rfl
   simp only [TipPiercing.comb, real_inner_self_eq_norm_sq, ← hW] at key
   have a := key j k hij hjk hik
   have b := key k j hik hjk.symm hij

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.ExchangedAxes
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Three different lengths: a cyclic exchange of the axes with the tip in the outline

@@ -2,13 +2,14 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.ThreeLargeFirstPiece
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # Six vertices and a tip, three large coefficients: five conditions
 
 The notation is that of `MinimalityExtra/ThreeLargeFirstPiece.lean`. `rows_S` uses three rows, with the tip on the outline in the view
 `X - Z`, and `rows_j` uses two views. The statement
-`SixVerticesAndATipWithThreeLargeCoefficientsSatisfyFiveConditionsUnlessLocallyRupert`, which collects these pieces, the first piece with
+`SixTipThreeLargeFiveOrLocally`, which collects these pieces, the first piece with
 three rows, the first piece of `MinimalityExtra/TwoRowChain.lean` and the theorem on chains of large coefficients, is in
 `MinimalityExtra.lean`.
 -/
@@ -826,7 +827,7 @@ private theorem chain_three (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : 
     (U : a * (1 - p) ≤ q * (b + v - u)) :
     IsLocallyRupert (Finset.univ.image
       ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2]) := by
-  have key := sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert P ![a, v, p] ![u, b, q] ![c₁, c₂, c₃] hP
+  have key := sixVerticesWithChainOfLargeCoeffsLocally P ![a, v, p] ![u, b, q] ![c₁, c₂, c₃] hP
     (by intro l; fin_cases l <;> simp <;> constructor <;> linarith)
     (by simpa using IYZ)
     (by intro l; fin_cases l <;> simpa)
@@ -845,8 +846,8 @@ private theorem chain_three (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : 
   rw [e1]
   tauto
 
-theorem sixVerticesAndATipWithThreeLargeCoefficientsSatisfyFiveConditionsUnlessLocallyRupert :
-  SixVerticesAndATipWithThreeLargeCoefficientsSatisfyFiveConditionsUnlessLocallyRupert := by
+theorem sixTipThreeLargeFiveOrLocally :
+  SixTipThreeLargeFiveOrLocally := by
   intro P a u b v p q c₁ c₂ c₃ hP a1 u1 v1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum hN
   refine ⟨?_, ?_, fun h => ?_, fun h1 h2 => ?_, ?_⟩
   · exact lt_of_not_ge fun h => hN (chain_three P a u b v p q c₁ c₂ c₃ hP a1 u1 v1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum h)

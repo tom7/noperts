@@ -90,12 +90,12 @@ theorem hasTriangularShadow_type32 {x : Fin 7 → ℝ³} (h : HasType 2 x) :
 /-- **Every solid of type 31 is locally Rupert.** -/
 theorem isLocallyRupert_type31 {x : Fin 7 → ℝ³} (h : HasType 1 x) :
     IsLocallyRupert (univ.image x) :=
-  triangularShadowIsLocallyRupert _ (hasTriangularShadow_type31 h)
+  triangularShadowLocally _ (hasTriangularShadow_type31 h)
 
 /-- **Every solid of type 32 is locally Rupert.** -/
 theorem isLocallyRupert_type32 {x : Fin 7 → ℝ³} (h : HasType 2 x) :
     IsLocallyRupert (univ.image x) :=
-  triangularShadowIsLocallyRupert _ (hasTriangularShadow_type32 h)
+  triangularShadowLocally _ (hasTriangularShadow_type32 h)
 
 end Simplicial
 

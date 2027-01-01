@@ -1,19 +1,20 @@
 module
 
 public import MinimalityExtra.ThreeWalls
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid with four walls
 
-Proof of `BipyramidWithFourWallsIsLocallyRupert`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
+Proof of `BipyramidWithFourWallsLocally`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
 
-- `Early`: The hypotheses of `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle`, but the face `016` has to be visible only at the second wall. `Early.foot`: The angle at the edge `15` is at least 90 degrees if `016` is visible in the view perpendicular to this edge. `large_of_walls`: The old theorem follows.
+- `Early`: The hypotheses of `BipyTwoWallsInOtherOrderHasLargeAngle`, but the face `016` has to be visible only at the second wall. `Early.foot`: The angle at the edge `15` is at least 90 degrees if `016` is visible in the view perpendicular to this edge. `large_of_walls`: The old theorem follows.
 - `no_room`, `no_room_vectors`: The inequality at the end of the proof, for numbers and for vectors.
 - `Walls4`: The hypotheses. `Walls4.map`: They do not change under a linear bijection.
 - `Walls4.one_lt_p`, `Walls4.l_le_q`: From the walls it follows that `1 < p` and `l ≤ q`.
 - `Walls4.row_c`, `Early.row_side`: Comparisons of heights in two quadrilaterals.
 - `not_both_0`, `unimodal`: In the view along the edge `15` the view is unimodal if `0` is higher than `6`, or at least as high as `1`.
-- `Walls4.finish`: The theorem for one solid. `room_of_le`: A simple inequality that is enough. `three_walls`: `BipyramidWithThreeWallsIsLocallyRupert` follows.
+- `Walls4.finish`: The theorem for one solid. `room_of_le`: A simple inequality that is enough. `three_walls`: `BipyramidWithThreeWallsLocally` follows.
 -/
 
 @[expose] public section
@@ -791,11 +792,11 @@ theorem Walls4.finish (W : Walls4 x U V a b c p q m l k r) (R : Room a b c p q m
 theorem Walls4.isLocallyRupert (W : Walls4 x U V a b c p q m l k r) (R : Room a b c p q m l r) (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (x i)) :=
   (W.map A).finish R
 
-theorem _root_.MinimalityExtra.bipyramidWithFourWallsIsLocallyRupert : BipyramidWithFourWallsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithFourWallsLocally : BipyramidWithFourWallsLocally := by
   intro x U V a b c p q m l k r a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 w hab hbc hc u3a v3b v0b u4c o h4 h3 hm l0 hl v e r0 cell R A
   exact Walls4.isLocallyRupert ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hab, hbc, hc, u3a, v3b, v0b, u4c, h4, h3, hm, l0, hl, r0, cell⟩ R A
 
-/-- The hypotheses of `BipyramidWithThreeWallsIsLocallyRupert` are stronger. -/
+/-- The hypotheses of `BipyramidWithThreeWallsLocally` are stronger. -/
 theorem walls4_of_walls3 (W : ThreeWalls.Walls3 x U V a b c p q l) : ∃ m k, Walls4 x U V a b c p q m l k 0 := by
   obtain ⟨s, H⟩ := W.bip
   obtain ⟨m, hm⟩ := W.position H
@@ -810,7 +811,7 @@ theorem walls4_of_walls3 (W : ThreeWalls.Walls3 x U V a b c p q l) : ∃ m k, Wa
     r0 := le_rfl
     cell := .inl (by rw [side, zero_smul, add_zero]; exact ⟨W.u2, W.v2, W.u3, W.h0⟩) }⟩
 
-/-- `BipyramidWithThreeWallsIsLocallyRupert` for one solid, from the theorem of this file. -/
+/-- `BipyramidWithThreeWallsLocally` for one solid, from the theorem of this file. -/
 theorem three_walls (W : ThreeWalls.Walls3 x U V a b c p q l) (h : p * (q - l * p) < 4 * l * (q * (c - b)) ^ 2) : IsLocallyRupert (univ.image x) := by
   obtain ⟨m, k, W'⟩ := walls4_of_walls3 W
   exact W'.finish (room_of_le W.hbc W'.l0 le_rfl (by linarith))

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TwoRowSameRow
 public import MinimalityExtra.FiveRowsTip
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # Six vertices and a tip, two large coefficients in one row: a solid with a long edge
@@ -12,7 +13,7 @@ The origin is the common point of the planes `J K X`, `I K Y`, `I J Z`. Here `I,
 `sameRow_needle` uses four rows one by one. Three of them hold for every tip and say that `J` and `K` are short against `I` and that
 `I · K` is large; the fourth one, from the outline `J`, `T`, `K`, `X` along `T I`, contradicts this.
 
-The statement `SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert`, which collects these pieces and those of
+The statement `SixTipLargeRowTenOrLocally`, which collects these pieces and those of
 `MinimalityExtra/TwoRowSameRow.lean`, is in `MinimalityExtra.lean`.
 -/
 
@@ -637,8 +638,8 @@ private theorem row_eight :
     fun h1 h2 => le_of_not_gt fun h3 => hL (sixVerticesAndATipWithTwoLargeInARowMirroredFourthPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1
         b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum h1 h2 h3)⟩
 
-theorem sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert :
-  SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert := by
+theorem sixTipLargeRowTenOrLocally :
+  SixTipLargeRowTenOrLocally := by
   intro P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum hN
   obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩ := row_eight
     P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum hN

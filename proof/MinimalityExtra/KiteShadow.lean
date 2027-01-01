@@ -7,6 +7,7 @@ public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.AnEdgeAndOneMoreView
 public import Minimality.InwardOpen
 public import MinimalityExtra
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # A shadow with a mirror line

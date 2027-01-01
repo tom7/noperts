@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.TricappedSweepViews
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Two views with two corners of the base at the same level
 
-The solid is that of `TricappedWithCapsInTheOtherOrderIsLocallyRupert`: a tetrahedron `0123` with the caps `4`, `5`, `6`
+The solid is that of `TricappedWithCapsInOtherOrderLocally`: a tetrahedron `0123` with the caps `4`, `5`, `6`
 on the faces `012`, `023`, `013`. The hub is `0`, and `l`, `m`, `w` are the edges from the hub to `1`, `2`, `3`.
 The numbers of the caps are written as
 `(d₁, b₁₂, b₁₃) = (d, a d, b d)`, `(d₂, b₂₁, b₂₃) = (e, e / u, c e)`, `d₃ = f`. The numbers `b₃₁`, `b₃₂` are not used.

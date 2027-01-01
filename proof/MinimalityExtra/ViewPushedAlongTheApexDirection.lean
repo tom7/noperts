@@ -3,11 +3,12 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.TwoQuadrilateralsAtALabel
 public import MinimalityExtra.BipyramidSweepRows
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A view pushed along the apex direction: the proof
 
-Proof of `BipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert` and of its strict form.
+Proof of `BipyViewPushedAlongApexDirectionLocally` and of its strict form.
 
 - `rows_n`: the outline `1 5 3 6` near `n = e - s1 g`.
 - `rows_w`: the outline `0 5 2 6` near `w = p + s g`.
@@ -382,7 +383,7 @@ theorem main (W : Ring x U V a b m i d f J c k) (e1 : J * H + c * s0 + k = 1) (e
 end PushedApexView
 
 open PushedApexView StoppedWall SweepThroughAFace TwoQuadrilateralRoom in
-theorem bipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert : BipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert := by
+theorem bipyViewPushedAlongApexDirectionLocally : BipyViewPushedAlongApexDirectionLocally := by
   intro x U V a b m i d f J c k H s0 s1 F I G N s U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 hF hI hG hN A1 A2 A3 A4
     sF sI Hs Ns sG A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -452,8 +453,8 @@ theorem bipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert : Bipyramid
     linarith
 
 open PushedApexView StoppedWall SweepThroughAFace TwoQuadrilateralRoom in
-theorem bipyramidWithAStrictViewPushedAlongTheApexDirectionIsLocallyRupert :
-    BipyramidWithAStrictViewPushedAlongTheApexDirectionIsLocallyRupert := by
+theorem bipyramidStrictViewPushedApexwardLocally :
+    BipyramidStrictViewPushedApexwardLocally := by
   intro x U V a b m i d f J c k H s0 s1 F I G N s U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 hF hI hG hN A4
     sF sI Hs Ns sG A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩

@@ -5,6 +5,7 @@ public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.BipyramidWithAPentagonView
 public import MinimalityExtra.BipyramidWithFourRows
 public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon with a far view along an apex edge
@@ -14,7 +15,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `cut_of_rows`: three rows of two views bound the component of `p - b e` along `g`.
 - `cut`: these rows hold if the solid is not locally Rupert, so the bound does.
 - `solid`: with the heights at the edge `DQ` and two rows of the view `e` this contradicts the test of the theorem.
-- `bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert`: the theorem.
+- `bipyramidWithFarViewAlongApexEdgeLocally`: the theorem.
 -/
 
 @[expose] public section
@@ -287,7 +288,7 @@ theorem solid (W : Ring x U V a b m i d f J c k) (hA : J * H + c * s0 + k = 1) (
 end FarView
 
 open FarView StoppedWall in
-theorem bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert : BipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert := by
+theorem bipyramidWithFarViewAlongApexEdgeLocally : BipyramidWithFarViewAlongApexEdgeLocally := by
   intro y U V a b m i d f J c k H s0 s1 z a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 n0 front hu hv fd w4 w0 w9 z0 zR zG zH z4 main A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact FarView.solid (W.map A) e1 e2 es s10 n0 front hu hv fd w4 w0.le (fun h => absurd h w0.ne) w9 z0 zR zG zH z4 main
@@ -309,7 +310,7 @@ example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fu
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert x
+  refine bipyramidWithFarViewAlongApexEdgeLocally x
     ![!₂[112862 / 109531, 7103 / 109531, 1], !₂[1, -(124133 / 979226), 443057 / 489613], !₂[0, -(441 / 670), -1], !₂[0, 0, -1], !₂[1, 1, -(1 / 76)]]
     ![!₂[20898 / 24229, 2305 / 24229, 1], !₂[-(45513 / 1043), -(35711 / 2086), 1], !₂[-1, -(128 / 335), 0], !₂[-1, 0, 0], !₂[-(6 / 5), 1, 1]]
     (185 / 64) (335 / 128) (441 / 256) (253 / 2048) (327 / 1024) (473 / 512) (315 / 1024) (359 / 512) (171 / 256) (20898 / 24229) (2305 / 24229) (7103 / 109531) 10

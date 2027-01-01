@@ -4,11 +4,12 @@ public import MinimalityExtra
 public import MinimalityExtra.ChordEdgeView
 public import MinimalityExtra.TypeOfFaces
 public import MinimalityExtra.Simplicial.Chain
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # An octahedron with one cap and a mirror: the longer chord away from the tip
 
-Proof of `LongerChordAwayFromTheTipIsLocallyRupert`. `isLocallyRupert_of_section` moves the section by the mirror plane to the coordinates of `MirrorSection`, and
+Proof of `LongerChordAwayFromTheTipLocally`. `isLocallyRupert_of_section` moves the section by the mirror plane to the coordinates of `MirrorSection`, and
 `isLocallyRupert_of_hasType` is the theorem for a solid that is labelled as in `Simplicial.faces 4`.
 -/
 
@@ -174,7 +175,7 @@ theorem isLocallyRupert_of_hasType {x : Fin 7 → ℝ³} {n o : ℝ³} (hx : Has
     funext i; simp [hxy i]
   rwa [e'] at this
 
-theorem _root_.MinimalityExtra.longerChordAwayFromTheTipIsLocallyRupert : LongerChordAwayFromTheTipIsLocallyRupert := by
+theorem _root_.MinimalityExtra.longerChordAwayFromTheTipLocally : LongerChordAwayFromTheTipLocally := by
   intro x n h hf hn h0 h3 h6 h12 h45 hd
   have nn : ⟪n, n⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hn]; norm_num
   have pr : ∀ i, ⟪x i - h • n, n⟫ = ⟪n, x i⟫ - h := fun i => by

@@ -3,6 +3,8 @@ module
 public import MinimalityExtra.TricappedSweepAtTheLevelOfTwoCorners
 public import MinimalityExtra.PerpendicularChords
 public import Rupert.Local
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 

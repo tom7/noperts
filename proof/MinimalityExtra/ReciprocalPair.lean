@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.ThreeLargeEntries
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Six vertices, and a reciprocal pair of large coefficients
 
-Proof of `SixVerticesWithAReciprocalLargePairAreLocallyRupert`. The common point of three planes is the origin, as in `SixVertices.lean`. `e i j` is `coef q c i j`, the coefficient of `A i` at `P j`. Both `e i j` and `e j i` are larger than `1`.
+Proof of `SixVerticesReciprocalLargePairLocally`. The common point of three planes is the origin, as in `SixVertices.lean`. `e i j` is `coef q c i j`, the coefficient of `A i` at `P j`. Both `e i j` and `e j i` are larger than `1`.
 
 - `one_gate`: along one of the edges from `P i` to `A j` and from `P j` to `A i` the shadow is a quadrilateral.
 - `model_last`, `last`: the view along the edge from `P k` to `A i`. The outline is `P i`, `P j`, `A i`, `A j`, and the tip can be one more corner. The view is unimodal.
@@ -317,7 +318,7 @@ theorem pair (hp : LinearIndependent ℝ p) (S : Shape q n c) (hij : i ≠ j) (e
   · exact first hp S hij hjk hik e1 e2 G
   · exact first hp S hij.symm hik hjk e2 e1 G
 
-theorem _root_.MinimalityExtra.sixVerticesWithAReciprocalLargePairAreLocallyRupert : SixVerticesWithAReciprocalLargePairAreLocallyRupert := by
+theorem _root_.MinimalityExtra.sixVerticesReciprocalLargePairLocally : SixVerticesReciprocalLargePairLocally := by
   intro P b g c j hP h0 hcl hc hs h1 h2
   have n1 : j ≠ j + 1 := by clear * -; revert j; decide
   refine of_tip hs.ne (pair (independent hP hs.ne) (shape_of (faces (fun l => (h0 l).1) (fun l => (h0 l).2) hcl hc hs)) n1 ?_ ?_) <;> rw [coef_tipRows hs.ne]
@@ -326,16 +327,16 @@ theorem _root_.MinimalityExtra.sixVerticesWithAReciprocalLargePairAreLocallyRupe
 
 /-! ## Examples -/
 
-/-- An example for `sixVerticesWithAReciprocalLargePairAreLocallyRupert`: only two coefficients are large. -/
+/-- An example for `sixVerticesReciprocalLargePairLocally`: only two coefficients are large. -/
 theorem two_large (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![2, 1 / 2, 3 / 4] : Fin 3 → ℝ) l • P (l + 1) + (![1 / 2, 2, 3 / 4] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithAReciprocalLargePairAreLocallyRupert P _ _ (fun _ => 1 / 4) 0 hP (fun l => ?_) (fun l => ?_) (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_
+  refine sixVerticesReciprocalLargePairLocally P _ _ (fun _ => 1 / 4) 0 hP (fun l => ?_) (fun l => ?_) (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_
   · fin_cases l <;> norm_num
   · fin_cases l <;> norm_num [Matrix.vecHead, Matrix.vecTail]
   all_goals norm_num
 
 /-- An example where the other row has the coefficients `1` and `1`. -/
 theorem pair_and_ones (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![1, 2, 1 / 2] : Fin 3 → ℝ) l • P (l + 1) + (![1, 1 / 2, 2] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithAReciprocalLargePairAreLocallyRupert P _ _ (fun _ => 1 / 4) 1 hP (fun l => ?_) (fun l => ?_) (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_
+  refine sixVerticesReciprocalLargePairLocally P _ _ (fun _ => 1 / 4) 1 hP (fun l => ?_) (fun l => ?_) (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_
   · fin_cases l <;> norm_num
   · fin_cases l <;> norm_num [Matrix.vecHead, Matrix.vecTail]
   · norm_num

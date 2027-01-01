@@ -3,11 +3,13 @@ module
 public import MinimalityExtra.TricappedThreeCapRows
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.LeverPentagon
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # Views perpendicular to an edge at the hub
 
-Proof of `TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert`.
+Proof of `TricappedPositiveProductHubEdgeLocally`.
 
 A tetrahedron with three caps whose first cap number satisfies `1 ≤ d₁`. The vertex `0` is the hub, `123` is the base, the cap `4` is
 on `012`, `5` on `023` and `6` on `013`. Write `l`, `m`, `w` for the edges from the hub to the corners `1`, `2`, `3`. The views
@@ -53,7 +55,7 @@ theorem of_outline {x : Fin 7 → ℝ³} {u : ℝ³} (hx : Function.Injective x)
   have top : ∀ i j : ZMod (k + 1), g (r p) + ⟪u, x 0⟫ < ⟪u, x (r i)⟫ → False := fun i _ hi => by
     rw [val (r i)] at hi; linarith [hp i]
   rcases LeverPentagon.ccw_or hk hr h with hw | hw
-  · refine planeViewIsLocallyRupert _ u (g (r p) + ⟪u, x 0⟫) (k + 1) inferInstance (fun i => x (r i)) (by omega) (hx.comp hr)
+  · refine planeViewLocally _ u (g (r p) + ⟪u, x 0⟫) (k + 1) inferInstance (fun i => x (r i)) (by omega) (hx.comp hr)
       (fun i => mem _) (main u r hw) ?_ ⟨p, (val (r p)).ge, fun i hi _ _ => (top i i hi).elim⟩ ⟨q, fun i _ i1 i2 => ?_⟩
     · exact le_trans (le_of_eq (congrArg Finset.card (filter_congr fun i _ => Iff.of_eq (level i)))) card
     · rw [val (r i), val (r (i - 1)), val (r (i + 1)), add_lt_add_iff_right, add_lt_add_iff_right]
@@ -74,7 +76,7 @@ theorem of_outline {x : Fin 7 → ℝ³} {u : ℝ³} (hx : Function.Injective x)
       rw [e] at this
       exact this
     have hr' : Function.Injective fun i : ZMod (k + 1) => r (-i) := hr.comp neg_injective
-    refine planeViewIsLocallyRupert _ u (g (r p) + ⟪u, x 0⟫) (k + 1) inferInstance (fun i => x (r (-i))) (by omega) (hx.comp hr')
+    refine planeViewLocally _ u (g (r p) + ⟪u, x 0⟫) (k + 1) inferInstance (fun i => x (r (-i))) (by omega) (hx.comp hr')
       (fun i => mem _) (main u _ rev) ?_ ⟨-p, ?_, fun i hi _ _ => (top (-i) i hi).elim⟩ ⟨-(q + 1), fun i _ i1 i2 => ?_⟩
     · refine le_trans (card_le_card_of_injOn (fun i => -i) (fun i hi => ?_) neg_injective.injOn) card
       simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hi ⊢
@@ -928,7 +930,7 @@ end MinimalityExtra.TricappedEdgeViewPencil
 
 namespace MinimalityExtra
 
-theorem tricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert : TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert :=
+theorem tricappedPositiveProductHubEdgeLocally : TricappedPositiveProductHubEdgeLocally :=
   TricappedEdgeViewPencil.locallyRupert
 
 end MinimalityExtra

@@ -90,7 +90,7 @@ private theorem det_edge {F G w b c : ℝ³} (Fw : ⟪F, w⟫ = 0) (Gw : ⟪G, w
   have := mul_pos (mul_pos_of_neg_of_neg Fc Gb) (real_inner_self_pos.2 w0)
   linarith
 
-/-- The two conditions on the faces at an edge, in `UnimodalOutlineNextToAViewIsLocallyRupert`. -/
+/-- The two conditions on the faces at an edge, in `UnimodalOutlineNextToViewLocally`. -/
 private theorem hull {s t : Finset (Fin 7)} {F G : ℝ³} (hF : IsOuterNormal y s F) (hG : IsOuterNormal y t G) (o q : Fin 7) (os : o ∈ s) (ot : o ∈ t)
     (h : ∀ j, j ∈ s → j ∈ t → j = o ∨ j = q) : ∀ w ∈ univ.image y, ⟪F, w - y o⟫ ≤ 0 ∧ ⟪G, w - y o⟫ ≤ 0 ∧
       (⟪F, w - y o⟫ = 0 → ⟪G, w - y o⟫ = 0 → w = y o ∨ w = y q) := by
@@ -356,7 +356,7 @@ private theorem parallel_one (W : Ring y U V a b m i d f J c k) (Lb : ApexEdgeHe
     rw [e1]; exact neg_pos.2 (neg_of_mul_pos_left h n.le)
   apply hL
   rcases D.lt_or_gt with n | n
-  · refine unimodalOutlineNextToAViewIsLocallyRupert _ (y 3 - y 4) (-(p + g)) 5 ![y 2, y 5, y 4, y 6, y 1] ![U 2, U 3, V 3, V 1, V 1] ![U 1, U 4, V 4, V 0, U 1]
+  · refine unimodalOutlineNextToViewLocally _ (y 3 - y 4) (-(p + g)) 5 ![y 2, y 5, y 4, y 6, y 1] ![U 2, U 3, V 3, V 1, V 1] ![U 1, U 4, V 4, V 0, U 1]
       u0' (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
     · have h : Function.Injective (y ∘ ![2, 5, 4, 6, 1]) := inj.comp (by decide)
       have r : (![y 2, y 5, y 4, y 6, y 1] : ZMod 5 → ℝ³) = y ∘ ![2, 5, 4, 6, 1] := by funext j; fin_cases j <;> rfl
@@ -386,7 +386,7 @@ private theorem parallel_one (W : Ring y U V a b m i d f J c k) (Lb : ApexEdgeHe
           linarith
         · exact .inr rfl
       rcases peak j h4 h5 with rfl | rfl <;> rcases peak l h6 h7 with rfl | rfl <;> first | exact h1 rfl | exact h2 rfl | exact h3 rfl
-  · refine unimodalOutlineNextToAViewIsLocallyRupert _ (y 3 - y 4) (-(p + g)) 5 ![y 1, y 6, y 4, y 5, y 2] ![V 1, V 3, U 3, U 2, V 1] ![V 0, V 4, U 4, U 1, U 1]
+  · refine unimodalOutlineNextToViewLocally _ (y 3 - y 4) (-(p + g)) 5 ![y 1, y 6, y 4, y 5, y 2] ![V 1, V 3, U 3, U 2, V 1] ![V 0, V 4, U 4, U 1, U 1]
       u0' (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
     · have h : Function.Injective (y ∘ ![1, 6, 4, 5, 2]) := inj.comp (by decide)
       have r : (![y 1, y 6, y 4, y 5, y 2] : ZMod 5 → ℝ³) = y ∘ ![1, 6, 4, 5, 2] := by funext j; fin_cases j <;> rfl
@@ -439,7 +439,7 @@ private theorem parallel_side (W : Ring y U V a b m i d f J c k) (Lb : ApexEdgeH
     have s : ∀ (X : ℝ³) (t : ℝ), X - (y 4 + t • (y 3 - y 4)) = (X - y 3) - (1 - t) • (y 4 - y 3) := fun X t => by module
     rw [s, s, s, W.hB]
     match_scalars <;> field_simp <;> ring
-  have h := bipyramidWithTwoParallelRingSidesIsLocallyRupert (fun j => y (ς j)) (fun j => U (j + 1)) (fun j => V (j + 1))
+  have h := bipyramidWithTwoParallelRingSidesLocally (fun j => y (ς j)) (fun j => U (j + 1)) (fun j => V (j + 1))
     ((i + f - d - 1) / (i + f - 1)) i f (rename W.a1 ς (by decide)) (rename W.a2 ς (by decide)) (rename W.a3 ς (by decide))
     (rename W.a4 ς (by decide)) (rename W.a0 ς (by decide)) (rename W.b1 ς (by decide)) (rename W.b2 ς (by decide))
     (rename W.b3 ς (by decide)) (rename W.b4 ς (by decide)) (rename W.b0 ς (by decide))

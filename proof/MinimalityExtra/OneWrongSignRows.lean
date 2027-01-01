@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.OneWrongSign
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Three tests for the type of the Septopert with normals of both signs
@@ -10,7 +11,7 @@ The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, wit
 - `pierce_row`: the row of a view through two piercing points, in the letters of the Gram matrix.
 - `oneQuadrilateral_rows`: the rows that the two tests with one quadrilateral share.
 - `first_test`, `second_test`: the arithmetic.
-- `oneQuadrilateralForOneWrongSign`, `oneQuadrilateralSecondTestForOneWrongSign`: the two tests. No view has to be found.
+- `oneQuadrilateralForOneWrongSign`, `oneQuadrilateralSecondTestOneSign`: the two tests. No view has to be found.
 - `tenRowsNextToAnEdgeForOneWrongSign`: the view next to an edge, with any proof of the two inequalities from ten rows.
 - one example shape for each test.
 -/
@@ -39,7 +40,7 @@ theorem pierce_row (faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 
     (X Z U V W : ℝ) (hX : X = ⟪p i, p i⟫) (hZ : Z = ⟪p k, p k⟫) (hU : U = -⟪p i, p j⟫) (hV : V = -⟪p i, p k⟫) (hW : W = -⟪p j, p k⟫) :
     0 ≤ (1 - c j - c k) * X - c j * U + (1 - c j - c k - c k) * V + c j * W - c k * Z := by
   obtain ⟨u, hu⟩ : ∃ u, u = c k • p k + c j • p j + (1 - c k - c j) • p i := ⟨_, rfl⟩
-  have h := MinimalityExtra.viewThroughTwoPiercingPointsForCoordinatesBelowOne x q R c (nine_of_ten faces) hq hR hc B hN k j i hjk.symm hij.symm hik.symm u
+  have h := MinimalityExtra.viewThroughTwoPiercingPointsBelowOne x q R c (nine_of_ten faces) hq hR hc B hN k j i hjk.symm hij.symm hik.symm u
     (by rw [hu, hp, hp, hp])
   rw [← hp, ← hp, hu] at h
   have eki : ⟪p k, p i⟫ = -V := by rw [real_inner_comm, hV, neg_neg]
@@ -187,7 +188,7 @@ theorem oneQuadrilateralForOneWrongSign : OneQuadrilateralForOneWrongSign := by
     (add_pos (add_pos_of_pos_of_nonneg (sub_pos.2 (B k j hjk.symm)) (mul_nonneg (pos k k).le (sub_pos.2 bone).le)) (mul_pos (Rp k) (cp j))).le
   exact first_test X0 Y0 U0 V0 W0 (cp j) (cp k).le Q0 N0 UD main WY (by linarith only [P2]) hL L0 T
 
-theorem oneQuadrilateralSecondTestForOneWrongSign : OneQuadrilateralSecondTestForOneWrongSign := by
+theorem oneQuadrilateralSecondTestOneSign : OneQuadrilateralSecondTestOneSign := by
   intro x q faces hq B i j k hij hjk hik G hG n hn one R c hR hc b b0 b1 b2 njk nij a D A P N ha hD hA hP hNN E Q w hE hQ hw w0 T
   by_contra hN
   subst ha hD hA hP hNN hE hQ
@@ -380,7 +381,7 @@ theorem oneQuadrilateralExample_isLocallyRupert : IsLocallyRupert (Finset.univ.i
 
 /-- The second test applies to the same shape and the same order. -/
 theorem oneQuadrilateralExample_isLocallyRupert_second : IsLocallyRupert (Finset.univ.image oneQuadrilateralExample) := by
-  refine oneQuadrilateralSecondTestForOneWrongSign oneQuadrilateralExample oneQuadrilateralExampleq oneQuadrilateralExample_faces oneQuadrilateralExample_coordinates oneQuadrilateralExample_below 2 0 1 (by decide) (by decide) (by decide) oneQuadrilateralExampleG oneQuadrilateralExample_normals oneQuadrilateralExamplen oneQuadrilateralExample_products oneQuadrilateralExample_one (fun l => ∑ m, oneQuadrilateralExampleq l m - 1) (fun l => oneQuadrilateralExampleq l l / (∑ m, oneQuadrilateralExampleq l m - 1)) (fun _ => rfl) (fun _ => rfl) (7/100) (by norm_num) ?_ ?_ ?_ ?_ _ _ _ _ _ rfl rfl rfl rfl rfl _ _ _ rfl rfl rfl ?_ ?_
+  refine oneQuadrilateralSecondTestOneSign oneQuadrilateralExample oneQuadrilateralExampleq oneQuadrilateralExample_faces oneQuadrilateralExample_coordinates oneQuadrilateralExample_below 2 0 1 (by decide) (by decide) (by decide) oneQuadrilateralExampleG oneQuadrilateralExample_normals oneQuadrilateralExamplen oneQuadrilateralExample_products oneQuadrilateralExample_one (fun l => ∑ m, oneQuadrilateralExampleq l m - 1) (fun l => oneQuadrilateralExampleq l l / (∑ m, oneQuadrilateralExampleq l m - 1)) (fun _ => rfl) (fun _ => rfl) (7/100) (by norm_num) ?_ ?_ ?_ ?_ _ _ _ _ _ rfl rfl rfl rfl rfl _ _ _ rfl rfl rfl ?_ ?_
   all_goals simp only [oneQuadrilateralExampleq, oneQuadrilateralExamplen, Fin.sum_univ_three, Matrix.cons_val]
   all_goals norm_num
 

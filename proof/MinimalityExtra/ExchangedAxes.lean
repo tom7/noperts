@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.ContactSlide
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A right-angled solid with unequal axes is Rupert by an exchange of the axes
@@ -14,7 +15,7 @@ contains the quadrilateral `(0, 0)`, `(1, 0)`, `(q j i, q j k)`, `(0, 1)`. If no
 * `rows`: The coordinates of a lower vertex on two axes are inside the quadrilateral of another lower vertex.
 * `scaled`: A point of one quadrilateral, scaled down, is inside another one.
 * `isRupert_of_exchange`: The passage.
-* `rightAngledSolidIsRupertByAnExchangeOfAxes`, `rightAngledSolidWithCyclicCoordinatesIsRupert`, `septopertFamilyWithAnyUnequalAxesIsRupert`: The theorems.
+* `rightAngledSolidRupertByExchangeOfAxes`, `rightSolidWithCyclicCoordinatesRupert`, `septopertFamilyWithAnyUnequalAxesRupert`: The theorems.
 * `Example.isRupert`: Cyclic coordinates with two different numbers off the diagonal, and the lengths 1, 2, 3.
 -/
 
@@ -473,8 +474,8 @@ namespace MinimalityExtra
 
 open ExchangedAxes
 
-/-- `RightAngledSolidIsRupertByAnExchangeOfAxes` is true. -/
-theorem rightAngledSolidIsRupertByAnExchangeOfAxes : RightAngledSolidIsRupertByAnExchangeOfAxes := by
+/-- `RightAngledSolidRupertByExchangeOfAxes` is true. -/
+theorem rightAngledSolidRupertByExchangeOfAxes : RightAngledSolidRupertByExchangeOfAxes := by
   intro p q L π i j k hij hjk hik hL hp x hx hf hs ha hb hne hP t t0 t1
   have W := walls_of_faces hx hf hs
   refine isRupert_of_exchange hij hjk hik hL hp W ha hb hne ⟨mul_pos (div_pos (hL _) (hL _)) (W.pos _ _), mul_pos (div_pos (hL _) (hL _)) (W.pos _ _), ?_⟩ t0 t1
@@ -539,13 +540,13 @@ theorem _root_.ExchangedAxes.isRupert_of_cyclic {p : Fin 3 → ℝ³} {q : Fin 3
     · have := mul_lt_mul_of_pos_right h x0; linarith
     · have := mul_lt_mul_of_pos_right h y0; linarith
 
-/-- `RightAngledSolidWithCyclicCoordinatesIsRupert` is true. -/
-theorem rightAngledSolidWithCyclicCoordinatesIsRupert : RightAngledSolidWithCyclicCoordinatesIsRupert := by
+/-- `RightSolidWithCyclicCoordinatesRupert` is true. -/
+theorem rightSolidWithCyclicCoordinatesRupert : RightSolidWithCyclicCoordinatesRupert := by
   intro p q L hL hp x hx hf hs c1 c2 c3 c4 hne t t0 t1
   exact isRupert_of_cyclic hL hp (walls_of_faces hx hf hs) c1 c2 c3 c4 hne t0 t1
 
-/-- `SeptopertFamilyWithAnyUnequalAxesIsRupert` is true. -/
-theorem septopertFamilyWithAnyUnequalAxesIsRupert : SeptopertFamilyWithAnyUnequalAxesIsRupert := by
+/-- `SeptopertFamilyWithAnyUnequalAxesRupert` is true. -/
+theorem septopertFamilyWithAnyUnequalAxesRupert : SeptopertFamilyWithAnyUnequalAxesRupert := by
   intro p z x L hL hp z0 zx x1 s hne t t0 t1
   have x0 : 0 < x := z0.trans zx
   have key : (z - x) * (z + 2 * x - 1) < 0 := mul_neg_of_neg_of_pos (by linarith) (by linarith)
@@ -653,7 +654,7 @@ theorem signs : ∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (F
 
 /-- The hypotheses of the theorems can hold: the lengths are 1, 2, 3, and the two numbers off the diagonal are different. -/
 theorem isRupert : IsRupert ({∑ l : Fin 3, (0 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, q l m • p m) :=
-  MinimalityExtra.rightAngledSolidWithCyclicCoordinatesIsRupert p q L Lpos hp x rfl faces signs
+  MinimalityExtra.rightSolidWithCyclicCoordinatesRupert p q L Lpos hp x rfl faces signs
     (by simp [q]) (by simp [q]) (by simp [q]) (by simp [q]) ⟨0, 1, by norm_num [L]⟩ (fun _ => 0) (fun _ => le_rfl) (by simp)
 
 end ExchangedAxes.Example

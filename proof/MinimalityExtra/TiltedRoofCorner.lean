@@ -7,7 +7,7 @@ public import MinimalityExtra.LevelOnAPath
 /-!
 # Tilted roofs that are nearly flat at the base
 
-Proofs of `RoofWithSmallTiltIsLocallyRupert` and `NearlyFlatTiltedRoofIsLocallyRupert`. The tilt is `t = -s`.
+Proofs of `RoofWithSmallTiltLocally` and `NearlyFlatTiltedRoofLocally`. The tilt is `t = -s`.
 
 - `outline_down`, `front_down`: the views `g + x e + y f`, where the outline is `5, 2, 6, 0`.
 - `outline_quad`, `outline_pent`, `front_side`: the views `e + y f + z g`, where the outline is `1, 5, 4, 6` or `1, 2, 5, 4, 6`. The number `cut` decides which one it is.
@@ -1406,7 +1406,7 @@ theorem small_tilt {e f g : ℝ³} {s : ℝ} (D : Dual e f g) (H : Box r h s p q
   obtain ⟨e', f', g', D', M, hL'⟩ := normalize D H.m0 hL
   exact hL' (box_locallyRupert D' H M)
 
-theorem _root_.MinimalityExtra.roofWithSmallTiltIsLocallyRupert : RoofWithSmallTiltIsLocallyRupert := by
+theorem _root_.MinimalityExtra.roofWithSmallTiltLocally : RoofWithSmallTiltLocally := by
   intro e f g r h t p q m a b d hi r0 r1 sg h1 rh t1 hp hq m0 m1 d0 d1 a1 ab b1
   have D := FoldedRoof.dual hi
   rw [abs_le] at hp hq
@@ -1455,7 +1455,7 @@ theorem compact_family {K : Set (Fin 5 → ℝ)} (hK : IsCompact K)
   obtain ⟨ρ, -, Tρ⟩ := (isCompact_Icc (a := fun _ : Fin 5 => -R) (b := fun _ => R)).ultrafilter_le_nhds ((hyperfilter ℕ).map fun n => prods (e n) (f n) (g n)) (le_principal_iff.2 hR)
   exact core G T' Tρ B
 
-theorem _root_.MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert : NearlyFlatTiltedRoofIsLocallyRupert := by
+theorem _root_.MinimalityExtra.nearlyFlatTiltedRoofLocally : NearlyFlatTiltedRoofLocally := by
   intro K hK H
   have c1 : Continuous fun c : Fin 5 → ℝ => (![c 0, c 1, -(c 2), c 3, c 4] : Fin 5 → ℝ) := continuous_pi fun j => by fin_cases j <;> simp <;> fun_prop
   have c2 : Continuous fun c : Fin 5 → ℝ => (![c 0, -(c 1), c 2, -(c 3), c 4] : Fin 5 → ℝ) := continuous_pi fun j => by fin_cases j <;> simp <;> fun_prop
@@ -1488,7 +1488,7 @@ end
 
 end RoofCorner
 
-/-- The hypotheses of `NearlyFlatTiltedRoofIsLocallyRupert` can be satisfied. -/
+/-- The hypotheses of `NearlyFlatTiltedRoofLocally` can be satisfied. -/
 example : let c : Fin 5 → ℝ := ![7 / 10, 1 / 10, -(1 / 10), 0, 1]
     c 2 ≠ 0 ∧ c 0 + |c 1| < 1 ∧ |c 2| + |c 1| < c 0 ∧ |c 3| < c 4 ∧ c 2 * (c 3 * (1 + |c 2|)) < |c 2| * c 0 := by
   norm_num [abs_of_pos]

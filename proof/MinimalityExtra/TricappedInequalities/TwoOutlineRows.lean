@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.TricappedInequalities.OrdersAtOneView
 public import MinimalityExtra.TricappedChordRow
 public import MinimalityExtra.TricappedSignsAlongAHubEdge
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 

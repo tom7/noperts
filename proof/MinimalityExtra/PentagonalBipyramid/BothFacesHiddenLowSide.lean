@@ -149,7 +149,7 @@ theorem ringPlane (R : N.Ring x U V) (L : N.Label) (K : 0 < N.K) (X : (1 - N.b) 
   have g := one_lt_bJc L X km b1
   have Jm : N.J * N.m < N.b * N.J + N.c + N.k - 1 := by linear_combination Y
   have bdj : N.d * (N.a - 1) ≤ N.b * (1 - N.i) := by unfold Nums.K at K; linarith
-  exact bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
+  exact bipyWithRingVertexInPlaneOfApexesLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 b1 g Jm bdj A3
 
 /-- **Step 2b**, `A3 ≤ 0`, `E1 > 0`: an apex edge at a narrow vertex (`noTwo.edge16`). -/
@@ -190,10 +190,10 @@ private theorem shortEdge (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K : 0 
       have := mul_le_mul_of_nonneg_right b1 L.s10.le
       linarith [L.s11]
     have g : 1 ≤ N.b * N.J + N.c := (one_lt_bJc L X km b1).le
-    exact bipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
+    exact bipyramidHeightTestAtShortEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es hr L.s10 L.mb bs km F.Jc g
       K' A3' fd test
-  · exact bipyramidWithAShortEdgeTestIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
+  · exact bipyramidWithShortEdgeTestLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.d0 L.iJ L.J1 L.es L.s10 L.mb b1 F.Jc km
       K' hr A3' fd (Or.inl ma) (Or.inl test)
 
@@ -223,7 +223,7 @@ private theorem apexEdge (R : N.Ring x U V) (L : N.Label) (F : Facts N) (A3 : N.
   have h2 : x 2 - x 3 = view x (1 / N.a) (-N.b / N.a) (N.m / N.a) := by
     have := from_three R 2
     simpa [cp, ce, cg] using this
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (![1, 2, 3, 4, 0, 6, 5] i))
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (![1, 2, 3, 4, 0, 6, 5] i))
     ![V 1, V 2, 0, 0, 0] ![U 1, U 2, U 3, 0, U 0]
     (rename R.b1 _ (by decide)) (rename R.b2 _ (by decide)) (rename R.a1 _ (by decide)) (rename R.a2 _ (by decide))
     (rename R.a3 _ (by decide)) (rename R.a0 _ (by decide)) ?_ ?_ ?_)

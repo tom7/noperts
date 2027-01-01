@@ -5,11 +5,12 @@ public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.OutlineOverASide
 public import MinimalityExtra.BipyramidWithATranslatedView
 public import MinimalityExtra.FiveWrongOrders
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon with an apex on the far side of a face, or in its plane
 
-Proof of `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`. Let `w` be the view in the planes of the faces `045` and `125`.
+Proof of `BipyramidWithApexOnFarSideOfFaceLocally`. Let `w` be the view in the planes of the faces `045` and `125`.
 If the face `016` is hidden in this view, a translated view applies (`translated`); otherwise the outline around the side `01` (`around`).
 -/
 
@@ -250,7 +251,7 @@ theorem around (R : Ring x U V a b m i d f J c k) (S : View a b m i d f J c k h 
   obtain ⟨T, hT, h3, h4, h0, h1, h2⟩ := point R W am v16
   let σ : Fin 7 → Fin 7 := ![3, 4, 0, 1, 2, 5, 6]
   refine Loc.of_comp (σ := σ) (by decide) ?_
-  exact bipyramidWithAnOutlineAroundASideIsLocallyRupert (fun j => x (σ j)) ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2]
+  exact bipyramidWithOutlineAroundSideLocally (fun j => x (σ j)) ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2]
     (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide))
     (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b2 σ (by decide)) (-vec x h η)
     (by change ⟪U 1, _⟫ = 0; rw [inner_neg_right, sign125 R S W.b0.ne' W.P0, neg_zero]) (by change ⟪U 4, _⟫ = 0; rw [inner_neg_right, sign045 R S W.k0, neg_zero])
@@ -292,7 +293,7 @@ theorem translated (R : Ring x U V a b m i d f J c k) (S : View a b m i d f J c 
     rw [e]; exact S.hidden126 W am
   have n2 : m / b * h < η := by rw [div_mul_eq_mul_div, div_lt_iff₀ b0]; linarith [S.hidden235 W]
   obtain ⟨h', t, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11⟩ := exists_step (F := (1 - J - c) / k) W.s0 u0 g1 g2 (S.front W).2 side n1 n2 B1 B2
-  exact bipyramidWithATranslatedViewIsLocallyRupert x U V a b m i d f J c k (-q) s s1 R' G N h' η t
+  exact bipyramidWithTranslatedViewLocally x U V a b m i d f J c k (-q) s s1 R' G N h' η t
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB W.c0 W.d0 W.iJ W.J1 (by linear_combination W.hk) (by linear_combination W.hf) es hR hG hN
     (by linarith [mul_pos j0 (sub_pos.2 Jk), mul_pos (sub_pos.2 W.J1) (sub_pos.2 f1), mul_pos W.i0 (sub_pos.2 W.J1)]) (by linarith [W.fd, W.iJ, W.J1]) v0
     (S.eta0 W) c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 (.inr ⟨f1.le, c11⟩)
@@ -300,7 +301,7 @@ theorem translated (R : Ring x U V a b m i d f J c k) (S : View a b m i d f J c 
 end FarSideOfAFace
 
 open FarSideOfAFace PentagonalBipyramid.NonpositiveHeight in
-theorem bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert := by
+theorem bipyramidWithApexOnFarSideOfFaceLocally : BipyramidWithApexOnFarSideOfFaceLocally := by
   intro x U V a b m i d f J c k H s0 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 k0 i0 iJ J1 di P0 e1 e2 H0 front delta km am low Jk wide
   have R : FarSideOfAFace.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   obtain ⟨g0, g4, g5, s1⟩ := vals016 R i0 e1 e2

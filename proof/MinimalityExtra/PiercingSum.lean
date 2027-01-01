@@ -150,7 +150,7 @@ theorem Tip.gap_le (T : Tip x q R c) (i j : Fin 3) (h : i ≠ j) : gap q R i j �
   exact div_le_div_of_nonneg_right (by linarith [altitudesForCoordinatesBelowOne x q T.faces T.coords (fun _ _ _ => T.coord_lt) T.perp T.not_rupert i j h]) (T.height_pos i).le
 
 theorem Tip.lengths (T : Tip x q R c) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : len x i * c i ≤ len x k * (1 - c i - c j) :=
-  (piercingNumbersAndLengthsForCoordinatesBelowOne x q R c (len x) (nine T.faces) T.coords T.height T.pierce (fun _ _ _ => T.coord_lt) T.perp (fun _ => rfl) T.not_rupert i j k hij hjk hik).1
+  (piercingNumbersAndLengthsBelowOne x q R c (len x) (nine T.faces) T.coords T.height T.pierce (fun _ _ _ => T.coord_lt) T.perp (fun _ => rfl) T.not_rupert i j k hij hjk hik).1
 
 /-- A product of an outer normal with an edge, by the rule of Cramer. -/
 theorem Tip.normal (T : Tip x q R c) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : gap q R i k * c j < gap q R j k * (1 - c i + gap q R i k) := by

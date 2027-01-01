@@ -4,6 +4,7 @@ module
 public meta import Minimality.SAT.Lit
 public meta import Minimality.SAT.Data
 public import MinimalityExtra.LevelCertRise
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 @[expose] public section
 
@@ -1189,7 +1190,7 @@ theorem unsat : ∀ ρ : Nat → Bool, ¬ ∀ c ∈ rules.map (LevelRule.clause 
   chunksM_sound 11 _ [steps] ⟨by decide +kernel, trivial⟩ (by decide +kernel)
 
 /-- **The theorem for bipyramids over a pentagon.** -/
-theorem _root_.MinimalityExtra.bipyramidWithRisingFacesIsLocallyRupert : BipyramidWithRisingFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithRisingFacesLocally : BipyramidWithRisingFacesLocally := by
   intro p a hS hG hL h1 h2
   refine unlevelSolids_of_certRise faces type rules rises (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel)
     (fun ρ hA h => unsat ρ fun c hc => ?_) p a hS hG hL fun r hr f x y hf hx hy => ?_

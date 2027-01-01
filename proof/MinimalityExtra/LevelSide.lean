@@ -6,8 +6,8 @@ public import MinimalityExtra.QuadrilateralShadow
 /-!
 # A level side of the shadow
 
-Proofs of `QuadrilateralShadowWithLevelSideIsLocallyRupert`, `AltitudeViewWithQuadrilateralShadowIsLocallyRupert` and
-`LevelSideWithHigherNeighborIsLocallyRupert` of `MinimalityExtra.lean`.
+Proofs of `QuadrilateralShadowWithLevelSideLocally`, `AltitudeViewQuadrilateralShadowLocally` and
+`LevelSideWithHigherNeighborLocally` of `MinimalityExtra.lean`.
 
 Let `ab` be a side of the shadow along `u` that is perpendicular to `u`. If the view is tilted toward `w`, then the vertices over `ab` move to
 the inner side of `ab`, or all to the outer side. This depends only on the part of `w` perpendicular to `ab`. The part of `w` along
@@ -253,7 +253,7 @@ namespace MinimalityExtra
 
 open Minimality.LevelSide
 
-theorem quadrilateralShadowWithLevelSideIsLocallyRupert : QuadrilateralShadowWithLevelSideIsLocallyRupert := by
+theorem quadrilateralShadowWithLevelSideLocally : QuadrilateralShadowWithLevelSideLocally := by
   intro V a b c d u σ ha hb hc hd hi hx hl hV
   have hD := det3_ne_zero_of_affineIndependent hi
   rw [add_sub_cancel_left] at hD
@@ -272,9 +272,9 @@ theorem quadrilateralShadowWithLevelSideIsLocallyRupert : QuadrilateralShadowWit
       · exact .inr ⟨-s, by rwa [neg_mul_neg], by rwa [neg_smul_neg]⟩
   · exact hasInwardMotion_of_levelSide ha hb hc hd hD eq' (by positivity) (by positivity) hab hl hV
 
-theorem altitudeViewWithQuadrilateralShadowIsLocallyRupert : AltitudeViewWithQuadrilateralShadowIsLocallyRupert := by
+theorem altitudeViewQuadrilateralShadowLocally : AltitudeViewQuadrilateralShadowLocally := by
   intro V a b c d e f ha hb hc hd hf hl hi hx hV
-  refine quadrilateralShadowWithLevelSideIsLocallyRupert V a b c d (e - f) (-1) ha hb hc hd hi hx
+  refine quadrilateralShadowWithLevelSideLocally V a b c d (e - f) (-1) ha hb hc hd hi hx
     (by rw [real_inner_comm, hl]) fun v hv v1 v2 v3 v4 => ?_
   by_cases h : v = e
   · refine .inr ⟨-1, by norm_num, ?_⟩
@@ -282,7 +282,7 @@ theorem altitudeViewWithQuadrilateralShadowIsLocallyRupert : AltitudeViewWithQua
     exact hf
   · exact .inl (hV v hv v1 v2 v3 v4 h)
 
-theorem levelSideWithHigherNeighborIsLocallyRupert : LevelSideWithHigherNeighborIsLocallyRupert := by
+theorem levelSideWithHigherNeighborLocally : LevelSideWithHigherNeighborLocally := by
   intro V u σ k r hk hinj hr hs h0 hl hn hp
   have : NeZero k := ⟨by omega⟩
   have n1 : (1 : ZMod k) ≠ 0 := by

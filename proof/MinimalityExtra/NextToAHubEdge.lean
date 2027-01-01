@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.FaceParallelToABaseEdge
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Views next to an edge at the hub of a tetrahedron with three caps
 
-Proofs of `HeightsInTheViewAlongAHubEdge`, `TwoComparisonsNextToAHubEdge`, `TricappedWithTwoSimilarCapsIsLocallyRupert` and `TricappedWithViewNextToAHubEdgeIsLocallyRupert`. The notation is that of `MinimalityExtra.TricappedInterval` and `MinimalityExtra.HubInFront`: `d i`, `b i j` are the
+Proofs of `HeightsInTheViewAlongAHubEdge`, `TwoComparisonsNextToAHubEdge`, `TricappedWithTwoSimilarCapsLocally` and `TricappedWithViewNextToHubEdgeLocally`. The notation is that of `MinimalityExtra.TricappedInterval` and `MinimalityExtra.HubInFront`: `d i`, `b i j` are the
 numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the hub to `1`, `2`, `3`.
 
 * `Cell`: The views with the outline `3 6 1 2 5`, in coordinates (`outline`). `unimodal`: It is unimodal. `level5`, `level2`: The level lines of `5` and `2`.
@@ -737,7 +738,7 @@ theorem _root_.MinimalityExtra.twoComparisonsNextToAHubEdge : TwoComparisonsNext
   rw [hu] at h56 h26
   exact two_comparisons hS F h12 (exists_turn F (lt_of_fold F h12.le)) t0 t1 t2 t3 h56 h26
 
-theorem _root_.MinimalityExtra.tricappedWithTwoSimilarCapsIsLocallyRupert : TricappedWithTwoSimilarCapsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithTwoSimilarCapsLocally : TricappedWithTwoSimilarCapsLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h3 hE
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -746,7 +747,7 @@ theorem _root_.MinimalityExtra.tricappedWithTwoSimilarCapsIsLocallyRupert : Tric
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact isLocallyRupert_of_similar hS F h12 h3 hE
 
-theorem _root_.MinimalityExtra.tricappedWithViewNextToAHubEdgeIsLocallyRupert : TricappedWithViewNextToAHubEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithViewNextToHubEdgeLocally : TricappedWithViewNextToHubEdgeLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ t hS c1 c2 c3 D₁ D₂ D₃ s τ κ σ ω θ a₁ a₀ E h12 h23 t0 t1 t2 t3 P1 V1 P2 V2
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -758,11 +759,11 @@ theorem _root_.MinimalityExtra.tricappedWithViewNextToAHubEdgeIsLocallyRupert : 
 
 /-! ### Examples -/
 
-/-- An example for `TricappedWithTwoSimilarCapsIsLocallyRupert`. -/
+/-- An example for `TricappedWithTwoSimilarCapsLocally`. -/
 noncomputable def ex1 : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 4 / 7, -1 / 7], !₂[-3 / 2, 1, 1], !₂[4 / 5, -2 / 5, 1 / 5]]
 
-/-- An example for `TricappedWithViewNextToAHubEdgeIsLocallyRupert`. -/
+/-- An example for `TricappedWithViewNextToHubEdgeLocally`. -/
 noncomputable def ex2 : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[4 / 19, 12 / 19, -1 / 19], !₂[-6 / 5, 1, 1], !₂[4 / 5, -2 / 5, 1 / 5]]
 
@@ -807,11 +808,11 @@ theorem ex2_solid : Solid ex2 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex2, inner3] <;> norm_num)
 
 theorem ex1_isLocallyRupert : IsLocallyRupert (univ.image ex1) := by
-  refine tricappedWithTwoSimilarCapsIsLocallyRupert ex1 3 2 2 1 2 (1 / 2) (1 / 2) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num)
+  refine tricappedWithTwoSimilarCapsLocally ex1 3 2 2 1 2 (1 / 2) (1 / 2) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num)
   all_goals ext l; fin_cases l <;> norm_num [ex1]
 
 theorem ex2_isLocallyRupert : IsLocallyRupert (univ.image ex2) := by
-  refine tricappedWithViewNextToAHubEdgeIsLocallyRupert ex2 6 5 5 1 2 (1 / 2) (1 / 4) 1 3 1 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine tricappedWithViewNextToHubEdgeLocally ex2 6 5 5 1 2 (1 / 2) (1 / 4) 1 3 1 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num [min_def]) (by norm_num [min_def])
   all_goals ext l; fin_cases l <;> norm_num [ex2]
 

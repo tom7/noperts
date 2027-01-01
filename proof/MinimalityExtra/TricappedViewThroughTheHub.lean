@@ -7,13 +7,14 @@ public import MinimalityExtra.OuterFaceOrder
 public import MinimalityExtra.NextToAHubEdge
 public import MinimalityExtra.CapNotBeyondTheMiddleCorner
 public import MinimalityExtra.TricappedWithACapBelowASlope
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A quadrilateral view through the hub of a tetrahedron with three caps
 
 * `hub_alg`: The inequality behind the lemma.
 * `hub_quad`, `hub_quad_closed`: In the views of a cell the two caps are not lower than the hub and the third corner of the base, if the solid is not locally Rupert. The closed cell too, if the cell is not empty.
-* `tricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert`: The theorem.
+* `tricappedWithQuadViewThroughHubLocally`: The theorem.
 -/
 
 @[expose] public section
@@ -281,8 +282,8 @@ namespace Minimality.HubQuad
 
 open Minimality.HubInFront Minimality.NextToAHubEdge
 
-theorem _root_.MinimalityExtra.tricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert :
-    TricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithQuadViewThroughHubLocally :
+    TricappedWithQuadViewThroughHubLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 y z y0 z0 c1 c2 c3 c4 c5 c6 u h hh
   replace hS : Solid x := hS
   obtain ⟨d, b, H⟩ := tent_of_solid hS

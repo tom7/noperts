@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithAPentagonView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon with a translated view
@@ -12,7 +13,7 @@ and `view x u v w = u p + v e + w g`.
 - `ringRow`: a row of the view `w = p - h e + η g`, with the outline `0 1 2 5`; `ringForms` are two such rows, `w·(s g - e) ≥ 0` and `w·(p - x 0) ≥ 0`.
 - `apexRow`: a row of the view `y = w + t e`, with the outline `1 5 4 6`; `apexForms` are two such rows, `d y·e ≥ (i + f - 1) y·g` and `y·(g - x 1) ≥ 0`.
 - `solid`: with the two rows of the view `e` (outline `1 5 4 6`) these contradict the last inequality. The theorem for one image of the solid.
-- `bipyramidWithATranslatedViewIsLocallyRupert`: the theorem.
+- `bipyramidWithTranslatedViewLocally`: the theorem.
 -/
 
 @[expose] public section
@@ -319,7 +320,7 @@ example : ∃ H s0 s1 R G N : ℝ, (7109/10000 : ℝ) * H + 23281/10000 * s0 + 1
 end TranslatedView
 
 open StoppedWall (Ring) in
-theorem bipyramidWithATranslatedViewIsLocallyRupert : BipyramidWithATranslatedViewIsLocallyRupert := by
+theorem bipyramidWithTranslatedViewLocally : BipyramidWithTranslatedViewLocally := by
   intro y U V a b m i d f J c k H s0 s1 R G N h η t a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es eR eG eN lab fd v0 η0 h1 wG wF wH wN wr yu yF yH yI main A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact TranslatedView.solid (W.map A) e1 e2 es eR eG eN lab fd v0 η0 h1 wG wF wH wN wr yu yF yH yI main

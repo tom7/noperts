@@ -5,7 +5,7 @@ public import MinimalityExtra.ContactMirror
 /-!
 # Three edges at a vertex and three more vertices
 
-Proofs of `PermutedTripodCopyInAQuadrilateralIsRupert`, `TripodWithPointsInATriangleIsRupert` and `TripodWithOneCommonCoordinateIsRupert`.
+Proofs of `PermutedTripodCopyInQuadrilateralRupert`, `TripodWithPointsInATriangleIsRupert` and `TripodWithOneCommonCoordinateIsRupert`.
 
 The solids have the vertices `0`, `p 0`, `p 1`, `p 2` and, in the basis `p 0`, `p 1`, `p 2`, three more vertices with the coordinates `q 0`, `q 1`, `q 2`.
 -/
@@ -149,7 +149,7 @@ theorem exists_isometry {p : Fin 3 → ℝ³} (hli : LinearIndependent ℝ p) (�
   refine ⟨g, (g.isometryOfInner fun x y => ?_).isometry, hg⟩
   exact LinearMap.congr_fun₂ hi x y
 
-theorem _root_.MinimalityExtra.permutedTripodCopyInAQuadrilateralIsRupert : PermutedTripodCopyInAQuadrilateralIsRupert := by
+theorem _root_.MinimalityExtra.permutedTripodCopyInQuadrilateralRupert : PermutedTripodCopyInQuadrilateralRupert := by
   intro p q τ i j k β γ hli hG hij hik hjk hβγ hai haj hak hs h
   obtain ⟨g, hg, hgp⟩ := exists_isometry hli τ.symm fun l n => by
     have := hG (τ.symm l) (τ.symm n)
@@ -285,7 +285,7 @@ theorem _root_.MinimalityExtra.tripodWithOneCommonCoordinateIsRupert : TripodWit
         | exact (real_inner_comm _ _).trans h02'
         | exact (real_inner_comm _ _).trans h12
   have hzi : z i < x := hm.trans_le (hz m).2
-  refine permutedTripodCopyInAQuadrilateralIsRupert p _ τ i j k 1 1 hli (fun l n => by rw [hG (τ l) (τ n), hG l n]; simp only [τ.injective.eq_iff]) hij hik hjk (by norm_num)
+  refine permutedTripodCopyInQuadrilateralRupert p _ τ i j k 1 1 hli (fun l n => by rw [hG (τ l) (τ n), hG l n]; simp only [τ.injective.eq_iff]) hij hik hjk (by norm_num)
     (by simpa using (hz i).1.ne') (by simpa [hij] using hx) (by simpa [hik] using hx) (by simp [hij, hik]; linarith) fun l => ?_
   simp only [ite_eq_right hij, ite_eq_right hik, ite_true, one_mul]
   by_cases hl : l = m

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.KiteShadow
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Shadows with a mirror line, first-order passages

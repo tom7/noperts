@@ -348,7 +348,7 @@ theorem hasInwardMotion [Nonempty ι] {V : Finset ℝ³} (hV : (V : Set ℝ³) =
 /-- A solid with only one front face in some view is locally Rupert, by the theorem on a face that hides the rest. -/
 theorem isLocallyRupert_of_oneFront [Finite κ] [Nonempty ι] {V : Finset ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hVP : (V : Set ℝ³) = Set.range P)
     (hcard : 3 ≤ V.card) {d : ℝ³} (o : κ) (ho : 0 < ⟪n o, d⟫) (hf : ∀ f, f ≠ o → ⟪n f, d⟫ < 0) : IsLocallyRupert V := by
-  refine faceThatHidesTheRestIsLocallyRupert V (n o) d (c o) hV hcard ho.ne' fun v hv => ?_
+  refine faceThatHidesTheRestLocally V (n o) d (c o) hV hcard ho.ne' fun v hv => ?_
   have hv' : v ∈ Set.range P := by rw [← hVP]; exact hv
   obtain ⟨w, rfl⟩ := hv'
   rcases (S.le o w).lt_or_eq with hlt | heq

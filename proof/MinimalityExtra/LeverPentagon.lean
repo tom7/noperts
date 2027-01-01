@@ -105,7 +105,7 @@ theorem locallyRupert_of_ccw {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n
   obtain ⟨c, hc⟩ : ∃ c : ℝ, ∀ i, c < ⟪u, x (r i)⟫ := by
     obtain ⟨c, hc⟩ := (Set.finite_range fun i => ⟪u, x (r i)⟫).bddBelow
     exact ⟨c - 1, fun i => by linarith [hc ⟨i, rfl⟩]⟩
-  refine planeViewIsLocallyRupert _ u c (k + 1) inferInstance (fun i => x (r i)) (by omega) (inj u h) mem (side u h) ?_ ⟨p, (hc p).le, fun i _ i1 i2 => ?_⟩
+  refine planeViewLocally _ u c (k + 1) inferInstance (fun i => x (r i)) (by omega) (inj u h) mem (side u h) ?_ ⟨p, (hc p).le, fun i _ i1 i2 => ?_⟩
     ⟨p, fun i hi => absurd hi (hc i).not_gt⟩
   · have : (univ.filter fun i : ZMod (k + 1) => ⟪u, x (r i)⟫ = c) = ∅ := filter_eq_empty_iff.2 fun i _ => (hc i).ne'
     exact (card_eq_zero.2 this).le.trans (by omega)
@@ -187,7 +187,7 @@ theorem signs {r : Fin 5 → Fin n} (hr : Function.Injective r) (h : HasOutline 
     rw [S_neg] at this
     linarith
 
-theorem _root_.MinimalityExtra.pentagonWithATriangleInFrontIsLocallyRupert : PentagonWithATriangleInFrontIsLocallyRupert := by
+theorem _root_.MinimalityExtra.pentagonWithTriangleInFrontLocally : PentagonWithTriangleInFrontLocally := by
   intro n x u r hr ho m mu m2 m3 m1 m4 h hc
   obtain ⟨s, hs⟩ := signs hr ho
   have R := fun p hp => locallyRupert_of_outline (by decide) hr ho p hp
@@ -377,7 +377,7 @@ theorem near_edge {x : Fin 7 → ℝ³} {n1 n2 n3 : ℝ³} {a b c d q : Fin 7} (
   have lt : ∀ i j : Fin 7, (0 < ⟪x i - x j, x q - x 6⟫ → 0 < ⟪x i - x j, w⟫) → 0 < ⟪x i - x j, x q - x 6⟫ → ⟪x j, w⟫ < ⟪x i, w⟫ := fun i j h h' => by
     have := h h'
     rwa [inner_sub_left, sub_pos] at this
-  refine pentagonWithATriangleInFrontIsLocallyRupert 7 x w _ hi ho n2 n0 ((ofFace f2 m5 b).1 (by simp)) ((ofFace f2 m5 c).1 (by simp))
+  refine pentagonWithTriangleInFrontLocally 7 x w _ hi ho n2 n0 ((ofFace f2 m5 b).1 (by simp)) ((ofFace f2 m5 c).1 (by simp))
     ((ofFace f2 m5 a).2 (by simp [n10, n12, n13])) ((ofFace f2 m5 d).2 (by simp [n40, n42, n43])) ?_
   rcases hc with ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩
   · exact .inl ⟨lt _ _ k1 p, lt _ _ k2 q⟩
@@ -385,7 +385,7 @@ theorem near_edge {x : Fin 7 → ℝ³} {n1 n2 n3 : ℝ³} {a b c d q : Fin 7} (
   · exact .inr (.inr (.inl ⟨lt _ _ k5 p, lt _ _ k6 q⟩))
   · exact .inr (.inr (.inr ⟨lt _ _ k7 p, lt _ _ k8 q⟩))
 
-theorem _root_.MinimalityExtra.leverAtAVertexIsLocallyRupert : LeverAtAVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.leverAtAVertexLocally : LeverAtAVertexLocally := by
   intro x hx v hF c m hcm e he Q above hc
   by_contra hL
   have hQ : ∀ u ∈ Q, 0 ≤ ⟪u, e⟫ := by

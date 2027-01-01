@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.BipyramidWithAPentagonView
 public import MinimalityExtra.BipyramidWithApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon with a bounded apex edge
@@ -16,7 +17,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `edgeRow`: the limit of such views at `t = 1/b`, `z = 0`.
 - `heightRow`: the limit of such views at `t = 0`, `z = s₀`, which gives `M ≤ s₀ X`.
 - `solid`: these give `T ≤ B X`, and the theorem follows for one image of the solid.
-- `bipyramidWithABoundedApexEdgeIsLocallyRupert`: the theorem.
+- `bipyramidWithBoundedApexEdgeLocally`: the theorem.
 -/
 
 @[expose] public section
@@ -408,7 +409,7 @@ example : ∃ (i d f k H s0 : ℝ), (1/4 : ℝ) * H + 3/4 * s0 + k = 1 ∧ i * H
 end BoundedApexEdge
 
 open StoppedWall (Ring) in
-theorem bipyramidWithABoundedApexEdgeIsLocallyRupert : BipyramidWithABoundedApexEdgeIsLocallyRupert := by
+theorem bipyramidWithBoundedApexEdgeLocally : BipyramidWithBoundedApexEdgeLocally := by
   intro y U V a b m i d f J c k H s0 s1 x z h B a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es x0 zr h0 h4 h9 bd ht main A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact BoundedApexEdge.solid (W.map A) e1 e2 es x0 zr h0 h4 h9 bd ht main

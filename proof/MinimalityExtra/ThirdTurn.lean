@@ -616,7 +616,7 @@ theorem hasInwardMotion_of_thirdTurn {x : Fin 7 → ℝ³} (hx : ConvexIndepende
     · exact k2 g2 g3 v u
     · exact k3 g3 g1 (v.trans u) v
 
-theorem _root_.MinimalityExtra.thirdTurnIsLocallyRupert : MinimalityExtra.ThirdTurnIsLocallyRupert :=
+theorem _root_.MinimalityExtra.thirdTurnLocally : MinimalityExtra.ThirdTurnLocally :=
   fun _ g hx g0 g1 g2 g3 g4 g5 g6 hm =>
     (ThirdTurn.hasInwardMotion_of_thirdTurn hx g g0 g1 g2 g3 g4 g5 g6 hm).isLocallyRupert
 

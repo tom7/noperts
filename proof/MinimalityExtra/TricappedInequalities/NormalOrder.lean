@@ -4,6 +4,7 @@ public import MinimalityExtra.TricappedInterval
 public import MinimalityExtra.TricappedViews
 public import MinimalityExtra.PathInTheBasePlane
 public import MinimalityExtra.TricappedRowsOfSixNumberings
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The tetrahedron with three caps in the normal order of the cap numbers

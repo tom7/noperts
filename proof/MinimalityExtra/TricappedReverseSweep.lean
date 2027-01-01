@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.TricappedPastTheWalls
 public import MinimalityExtra.TricappedLongerSweep
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
@@ -406,8 +408,8 @@ theorem shapeCertificate (M : Model x L) (d1 : 1 ≤ L.d1) (d2 : 1 ≤ L.d2) (d3
   linarith
 
 /-- The certificate in the numbers of the caps. -/
-theorem _root_.MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert :
-    MinimalityExtra.TricappedWithAShapeCertificateIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithShapeCertificateLocally :
+    MinimalityExtra.TricappedWithShapeCertificateLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ p q r s t h ρ w κ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 ep eq er es et eh E c α m ρ0 ρm hw κ0 κ1 κc gap
   replace hS : Solid x := hS
   obtain ⟨L, hL⟩ : ∃ L, L = lettersOf x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ := ⟨_, rfl⟩

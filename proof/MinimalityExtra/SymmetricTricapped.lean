@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.ThirdTurn
 public import MinimalityExtra.MirrorSolid
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # A symmetric tetrahedron with three capped faces
@@ -565,7 +566,7 @@ theorem isLocallyRupert_of_swap (hx : ConvexIndependent ℝ x) (g : ℝ³ →ᵃ
     simp only [inner_smul_left, inner_smul_right, RCLike.conj_to_real] at h
     apply mul_left_cancel₀ t0
     linarith only [h]
-  refine MirrorThree.mirrorWithThreeVerticesIsLocallyRupert x (r • a) (r * ⟪a, x 0⟫) hx ?_ ?_ ?_ ?_ ?_ ?_ hm
+  refine MirrorThree.mirrorWithThreeVerticesLocally x (r • a) (r * ⟪a, x 0⟫) hx ?_ ?_ ?_ ?_ ?_ ?_ hm
   · rw [norm_smul, hr, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 a0)]
   · rw [real_inner_smul_left]
   · rw [real_inner_smul_left, k1, k0]
@@ -676,8 +677,8 @@ theorem isLocallyRupert_of_symmetric (V : Finset ℝ³) (hV : IsTricappedTetrahe
     obtain ⟨i, -, rfl⟩ := mem_image.1 hv
     exact ⟨i, h⟩
 
-theorem _root_.MinimalityExtra.symmetricTricappedTetrahedronIsLocallyRupert :
-    MinimalityExtra.SymmetricTricappedTetrahedronIsLocallyRupert :=
+theorem _root_.MinimalityExtra.symmetricTricappedTetrahedronLocally :
+    MinimalityExtra.SymmetricTricappedTetrahedronLocally :=
   fun V g hV hg hne => isLocallyRupert_of_symmetric V hV g hg hne
 
 end MinimalityExtra.SymmetricTricapped

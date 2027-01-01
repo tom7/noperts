@@ -218,8 +218,8 @@ theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ �
 
 /-! ### The statement of `MinimalityExtra.lean` -/
 
-theorem _root_.MinimalityExtra.twoEdgesOfAFaceIsLocallyRupert :
-    MinimalityExtra.TwoEdgesOfAFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoEdgesOfAFaceLocally :
+    MinimalityExtra.TwoEdgesOfAFaceLocally := by
   rintro V χ φ ψ p q r s m n hci hp hq hr hs hm hn hV ⟨χp, χq, φp, φq⟩ ⟨χr, χs, ψr, ψs⟩ hφ hψ hX ⟨φm, ψm, χm⟩
     ⟨φn, ψn, χn⟩ ⟨α, hα, αm, αq, αp⟩ ⟨β, hβ, βn, βs, βr⟩
   exact (hasInwardMotion_of_twoEdges hci hp hq hr hs hm hn hV χp χq φp φq χr χs ψr ψs hφ hψ hX φm ψm χm φn ψn χn

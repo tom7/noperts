@@ -174,7 +174,7 @@ theorem coplanarRimDepthUnimodal : CoplanarRimDepthUnimodal := by
   · rintro rfl
     exact ⟨hpeak _ hi1, hpeak _ hi2⟩
 
-theorem coplanarConvexQuadrilateralNeverTwoPeaked : CoplanarConvexQuadrilateralNeverTwoPeaked := by
+theorem coplanarConvexQuadNeverTwoPeaked : CoplanarConvexQuadNeverTwoPeaked := by
   intro x n hx l h
   have e1 : (0 : ZMod 4) - 1 = 3 := by decide
   have e2 : (1 : ZMod 4) - 1 = 0 := by decide

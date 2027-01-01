@@ -6,6 +6,7 @@ public import MinimalityExtra.ViewAlongAnEdgeToTheOtherApex
 public import MinimalityExtra.TwoParallelFacesSeenAlongAWall
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex
 public import MinimalityExtra.TwoViewsAtAVertex
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # Pentagonal bipyramids whose faces `045` and `046` are not hidden in the view from `3` to `2`
@@ -88,7 +89,7 @@ theorem of_low (R : N.Ring x U V) (L : N.Label) (mb : N.m < N.b) (Jc : 1 ≤ N.J
   have F0 : F ≤ 0 := nonpos_of_mul_nonpos_left (by rw [hF]; linarith) L.k0
   have mF : N.m * F < N.b := lt_of_le_of_lt (mul_nonpos_of_nonneg_of_nonpos L.m0.le F0) L.b0
   have s01 : N.s0 < 1 := s0_lt_one_of_faces R L
-  exact bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k r N.H N.s0 N.s1 G n u v F I
+  exact bipyramidVisibleFaceAtApexVertexLocally x N.a N.b N.m N.i N.d N.f N.J N.c N.k r N.H N.s0 N.s1 G n u v F I
     (faceLetters R L hr hG hu hn hv hF hI) I0 mb mF L.mb z (.inl (apexHeight_pos J0 L.c0 s01 L.e1 ck))
 
 /-- Two views at the vertex `0`: `b s0 > m`, `H + m > b s0` and `H + m - b s0 > H (1 - b + m F)`. -/
@@ -119,7 +120,7 @@ theorem of_twoViews (R : N.Ring x U V) (L : N.Label) (K : 0 < N.b * (1 - N.i) - 
     have h : N.m * ⟪U 2, x 6 - x 3⟫ < 0 := m235 ▸ mul_neg_of_pos_of_neg L.b0 e235
     exact neg_of_mul_neg_right h L.m0.le
   have t0 : 0 < (N.H + N.m - N.b * N.s0) / (N.a * N.H) := div_pos S0 (mul_pos L.a0 H0)
-  refine bipyramidWithTwoViewsAtAVertexIsLocallyRupert (fun i => x (σ i)) ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2] N.s1
+  refine bipyramidWithTwoViewsAtVertexLocally (fun i => x (σ i)) ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2] N.s1
     ((N.H + N.m - N.b * N.s0) / (N.a * N.H))
     (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide))
     (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b2 σ (by decide))
@@ -221,7 +222,7 @@ theorem of_ringEdge (R : N.Ring x U V) (L : N.Label) (l : 1 - N.i + N.d ≤ N.f)
       linear_combination N.J * L.e2 - N.i * L.e1
     have : 0 < N.s0 * (N.i * N.c + N.J * N.d) := mul_pos (L.s10.trans L.s01) (add_pos (mul_pos L.i0 L.c0) (mul_pos J0 L.d0))
     linarith
-  exact bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB (det_ne R)
+  exact bipyramidQuadrilateralAtRingEdgeLocally x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB (det_ne R)
     L.a0 L.m0 J0 L.k0 L.i0 (L.iJ.trans L.J1) L.d0 l h1 h2 u v A
 
 /-- The test of the short edge. -/
@@ -238,7 +239,7 @@ theorem of_shortEdge (R : N.Ring x U V) (L : N.Label) (K : 0 < N.b * (1 - N.i) -
     linear_combination (1 - N.i) * hr + L.es
   have D : N.d * (N.m - N.b * N.s1) < N.b * (N.b * N.s1) * (1 - N.i) :=
     short_test L.b0 L.d0 L.f0 i1 mb L.m0 e (y := N.b * N.s1) (by rw [mul_div_cancel_left₀ _ L.b0.ne']; exact hr') le u
-  exact bipyramidWithASharperShortEdgeTestIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
+  exact bipyramidWithSharperShortEdgeTestLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.s10 L.mb
     (by linarith) hr' (short_bound b1 L.J1 Jc r1 le strict) (.inr ⟨by linarith, by linarith⟩) (by linarith) A
 
@@ -251,7 +252,7 @@ theorem of_parallel (R : N.Ring x U V) (L : N.Label) (b1 : N.b = 1) (Jc : N.J + 
   obtain ⟨g015, e015, -⟩ := vals015 R L
   have s1m : N.s1 < N.m := by simpa [b1] using L.mb
   have v1 : 1 - N.f - N.i * (N.a - N.m) < (N.i - N.d) * N.s1 := by simpa [b1] using L.v1
-  exact bipyramidWithOppositeParallelFacesAndAWallViewIsLocallyRupert x U V N.a N.m N.i N.d N.f N.c N.k N.s1
+  exact bipyOppositeParallelFacesWallViewLocally x U V N.a N.m N.i N.d N.f N.c N.k N.s1
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 hm hA R.hB L.c0 L.d0 (hJ ▸ L.iJ) am (hJ ▸ Jm) (by linarith)
     (by rw [inner_sub_right, real_inner_smul_right, e015, sub_self]) L.s10 s1m v1
 
@@ -335,7 +336,7 @@ theorem locallyRupert_level (R : N.Ring x U V) (L : N.Label) (mb : N.m = N.b) (c
   obtain ⟨g126, -, -, -⟩ := vals126 R
   obtain ⟨e235, -, m235⟩ := vals235 R
   obtain ⟨g046, -, p046⟩ := vals046 R
-  refine bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert (fun i => x (σ i)) ![V 3, V 2, V 1, V 0, V 4] ![U 3, U 2, U 1, U 0, U 4]
+  refine bipyViewsFromNeighborsToApexesLocally (fun i => x (σ i)) ![V 3, V 2, V 1, V 0, V 4] ![U 3, U 2, U 1, U 0, U 4]
     (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide))
     (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a4 σ (by decide)) ?_ ?_ ?_ ?_ (.inr (.inr ?_))
   · change 0 ≤ det3 (x 6 - x 3) (x 5 - x 3) (x 4 - x 3) * det3 (x 6 - x 3) (x 5 - x 3) (x 0 - x 3)
@@ -380,7 +381,7 @@ theorem of_neighbors (R : N.Ring x U V) (L : N.Label) (K : 0 ≤ N.b * (1 - N.i)
   obtain ⟨p125, -, -, f125⟩ := vals125 R
   obtain ⟨g016, e016, p016⟩ := vals016 R L
   obtain ⟨p045, -, g045⟩ := vals045 R
-  refine bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert (fun i => x (σ i)) ![V 3, V 4, V 0, V 1, V 2] ![U 3, U 4, U 0, U 1, U 2]
+  refine bipyViewsFromNeighborsToApexesLocally (fun i => x (σ i)) ![V 3, V 4, V 0, V 1, V 2] ![U 3, U 4, U 0, U 1, U 2]
     (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b2 σ (by decide))
     (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide)) ?_ ?_ ?_ ?_ (.inr (.inr ?_))
   · change 0 ≤ det3 (x 6 - x 4) (x 5 - x 4) (x 3 - x 4) * det3 (x 6 - x 4) (x 5 - x 4) (x 2 - x 4)
@@ -445,7 +446,7 @@ theorem of_ringAndQuadrilateral (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 -
   have h3 : (N.J + N.c - 1) * (N.a * N.i + N.f - N.i * N.m - 1) ≤ N.k * (N.b * N.i - N.d) := by
     have p : 0 ≤ N.a * N.i + N.f - N.i * N.m - 1 := by linarith
     exact le_trans (mul_nonpos_of_nonpos_of_nonneg (by linarith) p) (mul_nonneg L.k0.le (by linarith [L.di]))
-  exact bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB (det_ne R) F
+  exact bipyramidWithRingAndQuadrilateralLocally x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB (det_ne R) F
     L.a0 L.b0 L.i0 L.d0 L.f0 J0 L.c0 L.k0 (L.iJ.trans L.J1) L.J1 h1 h2 (by linarith) (by linarith)
     (by rw [show 1 - N.c - N.k = 0 by linarith, mul_zero]; exact mul_pos J0 (sub_pos.2 df)) (by linarith) h3 A
 
@@ -493,7 +494,7 @@ theorem of_outline (R : N.Ring x U V) (L : N.Label) (K : 0 < N.b * (1 - N.i) - N
     linarith
   have P3 : N.i * ((N.a - 1) * (N.J - N.k) + N.J - N.b * N.J) < N.J * (1 - N.f) + (N.i + N.f - 1 - N.d) * N.k := by
     linarith
-  refine bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert (fun i => x (σ i)) (1 / N.J) 1 (N.k / N.J) N.i (N.i + N.f - 1 - N.d) N.f (1 / N.a)
+  refine bipyramidOutlineNextToApexEdge35Locally (fun i => x (σ i)) (1 / N.J) 1 (N.k / N.J) N.i (N.i + N.f - 1 - N.d) N.f (1 / N.a)
     ((N.a - 1) / N.a) (N.b / N.a) h5 h0 h1 det0 ((one_lt_div J0).2 L.J1) (one_div_pos.2 L.a0) (div_pos (by linarith) L.a0) e
     (div_pos L.b0 L.a0) (div_pos L.k0 J0) kJ1 ?_ (by linarith [mul_pos L.i0 H0, mul_pos L.d0 (sub_pos.2 (s0_lt_one_of_faces R L)), L.e2]) ?_ ?_ ?_ ?_
   · rw [← add_div, div_lt_one L.a0]; linarith
@@ -626,7 +627,7 @@ theorem of_pentagon (R : N.Ring x U V) (L : N.Label) (K : 0 < N.b * (1 - N.i) - 
   have Bt : 0 < N.J / N.k + t * (T - u125) := by
     have : N.J / N.k + t * (T - u125) = N.J * N.a / N.k + δ * -(T - u125) := by rw [htd]; linear_combination B0
     rw [this]; exact hB
-  refine bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert (fun i => x (σ i)) ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
+  refine bipyPentagonShadowAlongApexEdgeLocally (fun i => x (σ i)) ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
     (N.J / N.k) (1 / N.k) (N.J / N.k) (N.b / N.a + (N.a - 1) / (N.a * N.J) * N.k) ((N.a - 1) / (N.a * N.J)) 1
     (N.f - (N.i + N.f - 1 - N.d) / N.J * N.k) ((N.i + N.f - 1 - N.d) / N.J) (1 + N.d - N.f) (1 - t)
     (rename R.b1 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b0 σ (by decide))

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TricappedViewThroughTheHub
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ structure Rows (L : Letters) : Prop where
     0 ≤ h 1 ∧ 0 ≤ h 5 ∧ h 3 ≤ h 1 ∧ h 3 ≤ h 5
   /-- `TricappedInterval.inner_cap_nonneg`. -/
   capAgainstBase : L.d2 ≤ L.b23 → 0 ≤ L.h 0 1 (-1) 5
-  /-- `TricappedWithLevelOfACornerIsLocallyRupert`, first part. -/
+  /-- `TricappedWithLevelOfCornerLocally`, first part. -/
   levelOfACorner : ∀ y z : ℝ, L.d3 < L.b31 * z → L.d1 * (1 - z) < 1 + L.b12 → L.b12 < L.d1 * y → z < L.d3 * (y + z - 1) →
     L.d2 * (y + z - 1) < y → L.d1 * z < L.b13 → z < 1 →
     let h := L.h (-1) y z
@@ -165,7 +166,7 @@ theorem rows (M : Model x L) (hN : ¬ IsLocallyRupert (univ.image x)) : Rows L :
     have e : x 2 - x 3 = U x 0 1 (-1) := by simp only [U]; module
     rw [e] at k
     simpa only [flip] using k
-  have hc := tricappedWithLevelOfACornerIsLocallyRupert x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3
+  have hc := tricappedWithLevelOfCornerLocally x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3
   have eu : ∀ y z : ℝ, y • (x 2 - x 0) - (x 1 - x 0) + z • (x 3 - x 0) = U x (-1) y z := fun y z => by simp only [U]; module
   · intro y z c0 c1 c2 c3 c4 c5 c6 h g1 g2 g3 g4 g5
     have k := (hc y z c0 c1).1 c2 c3 c4 c5 c6

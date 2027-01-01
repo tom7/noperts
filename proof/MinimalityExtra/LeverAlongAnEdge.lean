@@ -6,7 +6,7 @@ public import MinimalityExtra.LeverPentagon
 /-!
 # A lever along an edge
 
-Proof of `LeverAlongAnEdgeIsLocallyRupert`.
+Proof of `LeverAlongAnEdgeLocally`.
 
 - `front_above`: In a quadrilateral outline of a solid that is not locally Rupert, the diagonal in front is above the other one.
 - `outline_of_cross`: outlines from the coordinates of the shadow.
@@ -58,7 +58,7 @@ theorem outline_of_cross {n k : ℕ} {x : Fin n → ℝ³} {w m₁ m₂ : ℝ³}
 end LeverAlongAnEdge
 
 open LeverAlongAnEdge LeverPentagon in
-theorem leverAlongAnEdgeIsLocallyRupert : LeverAlongAnEdgeIsLocallyRupert := by
+theorem leverAlongAnEdgeLocally : LeverAlongAnEdgeLocally := by
   rintro x hx e Q hQ
   by_contra hL
   have e0 : 0 < ⟪e, e⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))

@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.NearPlanes
+public import Nopert
 
 /-!
 # Noperts with nine faces, given the far part
@@ -164,7 +165,7 @@ theorem nopertsWithNineFaces_of_far (far : FitsOnlyWithin nineVertices 256) : No
   obtain ⟨hull, d1, d2, d3, d4⟩ := H ((dist_pi_lt_iff hε).mpr fun f => by rw [dist_eq_norm]; exact hn f)
   have mem : ∀ i, movedVertex n i ∈ {x : ℝ³ | ∀ f, ⟪n f, x⟫ ≤ 1000} := fun i => hull ▸ subset_convexHull ℝ _ ⟨i, rfl⟩
   refine ⟨fun f g h => by_contra fun hne => d4 f g hne h, ⟨0, zero_mem_interior n⟩, fun f => ?_, Finset.univ.image (movedVertex n), ?_,
-    rob _ d2⟩
+    (isNopert_iff _).2 ⟨by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hull]; exact ⟨0, zero_mem_interior n⟩, rob _ d2⟩⟩
   · exact ⟨_, mem _, _, mem _, _, mem _, PlanePolytope.linearIndependent_of_tdet (d3 f), inner_movedVertex (d1 _) (on_face f _ (Or.inl rfl)),
       inner_movedVertex (d1 _) (on_face f _ (Or.inr (Or.inl rfl))), inner_movedVertex (d1 _) (on_face f _ (Or.inr (Or.inr rfl)))⟩
   · rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hull]

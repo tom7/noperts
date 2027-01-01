@@ -5,7 +5,7 @@ public import MinimalityExtra.EdgeMeetsPlanePerpendicular
 /-!
 # An edge that meets the plane of the other three corners of its shadow
 
-Proofs of `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` and `EdgeThroughThePlaneOfItsShadowByDeterminants`, and an example with seven points.
+Proofs of `EdgeThroughPlaneOfItsShadowLocally` and `EdgeThroughPlaneItsShadowByDeterminants`, and an example with seven points.
 -/
 
 @[expose] public section
@@ -30,7 +30,7 @@ theorem edge_id {n : ℕ} {x : Fin n → ℝ³} {a : ℝ³} {c : Fin 4 → Fin n
 end EdgeMeetsPlane
 
 open EdgeMeetsPlane in
-theorem edgeThroughThePlaneOfItsShadowIsLocallyRupert : EdgeThroughThePlaneOfItsShadowIsLocallyRupert := by
+theorem edgeThroughPlaneOfItsShadowLocally : EdgeThroughPlaneOfItsShadowLocally := by
   intro n x a c hn hc h ⟨s, hs, hp⟩ L
   have e : (fun i => L ((Fin.cons a x : Fin (n + 1) → ℝ³) i)) = Fin.cons (L a) fun i => L (x i) := by
     funext i; refine Fin.cases ?_ (fun i => ?_) i <;> simp
@@ -43,7 +43,7 @@ theorem edgeThroughThePlaneOfItsShadowIsLocallyRupert : EdgeThroughThePlaneOfIts
     exact this
 
 open EdgeMeetsPlane LeverPentagon EdgeRow in
-theorem edgeThroughThePlaneOfItsShadowByDeterminants : EdgeThroughThePlaneOfItsShadowByDeterminants := by
+theorem edgeThroughPlaneItsShadowByDeterminants : EdgeThroughPlaneItsShadowByDeterminants := by
   intro n x a c σ hn hc h hp
   have g := h 1 (c 3) (hc.ne (by decide)) (hc.ne (by decide))
   rw [show (1 + 1 : Fin 4) = 2 from rfl] at g
@@ -51,7 +51,7 @@ theorem edgeThroughThePlaneOfItsShadowByDeterminants : EdgeThroughThePlaneOfItsS
     have k : det3 (x (c 2) - x (c 1)) (x (c 3) - x (c 1)) (a - x (c 0)) = - det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) (a - x (c 0)) := by simp only [det3, PiLp.sub_apply]; ring
     rw [k, e] at g; simp at g
   have d0 : a - x (c 0) ≠ 0 := fun e => g0 (by rw [e]; simp [det3])
-  refine edgeThroughThePlaneOfItsShadowIsLocallyRupert n x a c hn hc (outline_of_sign (σ := σ) d0 fun i j j1 j2 => h i j j1 j2) ?_
+  refine edgeThroughPlaneOfItsShadowLocally n x a c hn hc (outline_of_sign (σ := σ) d0 fun i j j1 j2 => h i j j1 j2) ?_
   obtain ⟨B, hB⟩ : ∃ B, B = x (c 1) - x (c 2) := ⟨_, rfl⟩
   obtain ⟨E, hE⟩ : ∃ E, E = x (c 3) - x (c 2) := ⟨_, rfl⟩
   rw [← hB, ← hE] at hp g0
@@ -88,7 +88,7 @@ namespace EdgeMeetsPlane
 
 /-- The example of the docstring, with seven points. -/
 theorem example_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L ((Fin.cons (pt 0 0 10) ![pt 0 0 (-20), pt 5 (-4) 0, pt 10 0 0, pt 5 4 0, pt 5 1 20, pt 5 (-1) 20] : Fin 7 → ℝ³) i)) := by
-  refine edgeThroughThePlaneOfItsShadowByDeterminants 6 _ _ ![0, 1, 2, 3] 1 le_rfl (by decide) (fun i j => ?_) ?_ L
+  refine edgeThroughPlaneItsShadowByDeterminants 6 _ _ ![0, 1, 2, 3] 1 le_rfl (by decide) (fun i j => ?_) ?_ L
   · fin_cases i <;> fin_cases j <;> simp [det3, pt] <;> norm_num
   · simp [det3, pt]; norm_num
 

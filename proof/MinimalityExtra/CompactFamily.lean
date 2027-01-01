@@ -7,6 +7,7 @@ public import MinimalityExtra.RupertStable
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.Simplicial.Nopert
+public import Nopert
 
 /-!
 # The noperts with `n` vertices form a compact family
@@ -76,9 +77,10 @@ theorem diam_limit {n : ℕ} [NeZero n] {v : ℕ → Fin n → ℝ³} {w : Fin n
 theorem isClosed_nopertsOfDiameterOne (n : ℕ) [NeZero n] : IsClosed (nopertsOfDiameterOne n) := by
   refine IsSeqClosed.isClosed fun v w hv hlim => ?_
   have hd := diam_limit (fun k => (hv k).2.1) hlim
-  refine ⟨?_, hd, ?_, ?_⟩
+  refine ⟨?_, hd, (isNopert_iff _).2 ⟨?_, ?_⟩⟩
   · exact tendsto_nhds_unique ((tendsto_pi_nhds.1 hlim) 0) (by simp [fun k => (hv k).1])
-  · obtain ⟨i, j, hij⟩ := exists_dist_eq_diam w
+  · rw [coe_image, coe_univ, Set.image_univ]
+    obtain ⟨i, j, hij⟩ := exists_dist_eq_diam w
     refine limitOfNopertsIsSolid n v w (fun k => (hv k).2.2) hlim i j fun h => ?_
     rw [h, dist_self, hd] at hij
     exact zero_ne_one hij
@@ -164,9 +166,9 @@ theorem normalized_mem {n : ℕ} [NeZero n] {v : Fin n → ℝ³} (hs : (interio
   have hrange : Set.range (fun i => (Metric.diam (Set.range v))⁻¹ • (-v 0 + v i)) =
       (Metric.diam (Set.range v))⁻¹ • (-v 0 +ᵥ Set.range v) := by
     ext x; simp [Set.mem_smul_set, Set.mem_vadd_set]
-  refine ⟨by simp, ?_, ?_, fun h => hr ?_⟩
+  refine ⟨by simp, ?_, (isNopert_iff _).2 ⟨?_, fun h => hr ?_⟩⟩
   · rw [hrange, diam_smul₀, diam_vadd, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hD), inv_mul_cancel₀ hD.ne']
-  · rw [hrange, convexHull_smul, convexHull_vadd, interior_smul₀ hD', interior_vadd]
+  · rw [coe_image, coe_univ, Set.image_univ, hrange, convexHull_smul, convexHull_vadd, interior_smul₀ hD', interior_vadd]
     exact (hs.vadd_set).smul_set
   · refine Minimality.isRupert_of_isRupert_image_add (-v 0) _ ?_
     have h1 := isRupert_image_smul hD.ne' h
@@ -229,7 +231,9 @@ theorem exists_face_gap {A : Finset (Fin 7)} (hA : 4 ≤ A.card) :
     (P := fun d x => ∃ i ∈ A, ∃ j, d ≤ ⟪x.2, x.1 j - x.1 i⟫)
     (fun d e x hde ⟨i, hi, j, h⟩ => ⟨i, hi, j, hde.trans h⟩) ?_
   rintro ⟨v, n⟩ ⟨hv, hn⟩
-  obtain ⟨i, hi, j, h⟩ := exists_inner_pos hv.2.2.1 hv.2.2.2 (Metric.ne_of_mem_sphere hn one_ne_zero) hA
+  have hs := hv.2.2.interior_nonempty
+  rw [coe_image, coe_univ, Set.image_univ] at hs
+  obtain ⟨i, hi, j, h⟩ := exists_inner_pos hs hv.2.2.2 (Metric.ne_of_mem_sphere hn one_ne_zero) hA
   have hc : Continuous fun x : (Fin 7 → ℝ³) × ℝ³ => ⟪x.2, x.1 j - x.1 i⟫ := by fun_prop
   exact ⟨_, half_pos h, (hc.continuousAt.eventually (lt_mem_nhds (half_lt_self h))).mono
     fun x hx => ⟨i, hi, j, le_of_lt hx⟩⟩
@@ -242,10 +246,15 @@ theorem sevenVertexNopertVerticesStayApart : SevenVertexNopertVerticesStayApart 
   have key : ∃ d : ℝ, 0 < d ∧ ∀ v ∈ nopertsOfDiameterOne 7, ∀ i, ∀ p ∈ convexHull ℝ (v '' {i}ᶜ), d ≤ dist (v i) p := by
     refine exists_uniform (nopertsAreCompact 7) (P := fun d v => ∀ i, ∀ p ∈ convexHull ℝ (v '' {i}ᶜ), d ≤ dist (v i) p)
       (fun d e v hde h i p hp => hde.trans (h i p hp)) fun w hw => ?_
-    obtain ⟨d, hd, h⟩ := exists_gap_near (convexIndependent_of_nopert hw.2.2.1 hw.2.2.2)
+    have hs := hw.2.2.interior_nonempty
+    rw [coe_image, coe_univ, Set.image_univ] at hs
+    obtain ⟨d, hd, h⟩ := exists_gap_near (convexIndependent_of_nopert hs hw.2.2.2)
     exact ⟨d, hd, eventually_of_mem (Metric.ball_mem_nhds w hd) h⟩
   obtain ⟨d, hd, h⟩ := key
-  refine ⟨d, hd, fun v hs hr i p hp => ?_⟩
+  refine ⟨d, hd, fun v hN i p hp => ?_⟩
+  have hs := hN.interior_nonempty
+  rw [coe_image, coe_univ, Set.image_univ] at hs
+  have hr := hN.2
   rcases (Metric.diam_nonneg (s := Set.range v)).eq_or_lt with h0 | hD
   · rw [← h0, mul_zero]; exact dist_nonneg
   have h1 := h _ (normalized_mem hs hr hD) i ((Metric.diam (Set.range v))⁻¹ • (-v 0 + p)) (by
@@ -267,7 +276,10 @@ theorem sevenVertexNopertFacesStayApart : SevenVertexNopertFacesStayApart := by
     · exact ⟨1, one_pos, fun h => absurd h hA⟩
   choose d hd h using hex
   obtain ⟨B, -, hB⟩ := exists_min_image univ d ⟨∅, mem_univ _⟩
-  refine ⟨d B, hd B, fun v hs hr n b hn hb => ?_⟩
+  refine ⟨d B, hd B, fun v hN n b hn hb => ?_⟩
+  have hs := hN.interior_nonempty
+  rw [coe_image, coe_univ, Set.image_univ] at hs
+  have hr := hN.2
   by_contra! hc
   obtain ⟨p, -, q, -, hpq⟩ : ∃ p ∈ (univ : Finset (Fin 7)), ∃ q ∈ (univ : Finset (Fin 7)), p ≠ q :=
     ⟨0, mem_univ _, 1, mem_univ _, by decide⟩

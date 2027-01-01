@@ -6,6 +6,8 @@ public import MinimalityExtra.TricappedMiddleRange.UpperHalfDone
 public import MinimalityExtra.TricappedMiddleRange.CaseOnePolynomial
 public import MinimalityExtra.TricappedMiddleRange.CaseTwoPolynomial
 public import MinimalityExtra.TricappedMiddleRange.CaseThree
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # The statement about six numbers holds, and what follows for the solids
@@ -51,7 +53,7 @@ theorem isLocallyRupert_of_high_or_narrow (x : Fin 7 → ℝ³) (d₁ b₁₂ b�
     (cases : (let h := fun i => ⟪x 3 - x 0, x i - x 0⟫
         (1 + b₁₃) * (h 3 - h 2) ≤ h 3) ∨ (b₂₁ - d₂) * b₃₁ ≤ d₃ * b₂₁) :
     IsLocallyRupert (univ.image x) := by
-  have landed := MinimalityExtra.tricappedWithMiddleCornerHighOrLowIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂
+  have landed := MinimalityExtra.tricappedMiddleCornerHighOrLowLocally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂
     hS k1 k2 k3 h12 h13 h23 h3 tie one two
   rcases cases with high | narrow
   · exact landed (Or.inl high)
@@ -128,8 +130,8 @@ theorem isLocallyRupert_of_high_or_narrow (x : Fin 7 → ℝ³) (d₁ b₁₂ b�
   rw [f3, inner_sub_right]
   exact not_le.1 low
 
-theorem _root_.MinimalityExtra.tricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert :
-    MinimalityExtra.TricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert :=
+theorem _root_.MinimalityExtra.tricappedHighCornerOrLowCapLocally :
+    MinimalityExtra.TricappedHighCornerOrLowCapLocally :=
   fun x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS k1 k2 k3 h12 h13 h23 h3 tie one two cases =>
     isLocallyRupert_of_high_or_narrow x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS k1 k2 k3 h12 h13 h23 h3 tie one two cases
 

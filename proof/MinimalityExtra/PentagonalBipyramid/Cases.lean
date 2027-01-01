@@ -67,6 +67,8 @@ public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.PentagonalBipyramid.EdgeWithATie
 public import MinimalityExtra.PentagonalBipyramid.ThreeViewsAtTheCorners
 public import MinimalityExtra.PentagonalBipyramid.CornerNumbers
+public import MinimalityExtra.PentagonalBipyramid.Statements2
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # The cases of a bipyramid over a pentagon
@@ -206,7 +208,7 @@ def Nums.AltB (N : Nums) : Prop :=
 /-- `K`: its sign is the sign of `125` in the view from `3` to `6`. -/
 def Nums.K (N : Nums) : ℝ := N.b * (1 - N.i) - N.d * (N.a - 1)
 
-/-- There is no `s` as in `BipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert`. -/
+/-- There is no `s` as in `BipyViewPushedAlongApexDirectionLocally`. -/
 def Nums.NoPushed (N : Nums) : Prop := ∀ F I G M s : ℝ, N.k * F = 1 - N.J - N.c → N.J * I = 1 - N.c - N.k → G * (N.b * N.f - N.d * N.m) = N.K →
   M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) → 1 + s * F ≤ 0 → I + s ≤ 0 → 0 ≤ N.H + s → 0 ≤ M + s → 0 ≤ 1 + s * G → False
 
@@ -237,14 +239,14 @@ def JLeaf (P : Nums → Prop) : Prop := ∀ (y : Fin 7 → ℝ³) (U V : Fin 5 �
 /-- A case with alternative A: moreover there is no pushed view. -/
 def JLeafA (P : Nums → Prop) : Prop := JLeaf fun N => N.NoPushed ∧ P N
 
-/-- There is no `t` as in `BipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert`. -/
+/-- There is no `t` as in `BipyramidWithQuadViewInFacePlaneLocally`. -/
 def Nums.NoAcross (N : Nums) : Prop := ∀ F I G M t : ℝ, N.k * F = 1 - N.J - N.c → N.J * I = 1 - N.c - N.k → G * (N.b * N.f - N.d * N.m) = N.K →
   M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) → N.m * G < N.a - 1 → M + N.m < N.a → N.f < 1 - N.i + N.d →
   N.b * (N.J + N.c + N.k - 1) < N.c * (N.a - 1 + N.b - N.m) → 0 < t → t ≤ 1 → t < N.b →
   1 - t + F * (t * (N.m / N.b)) < 0 → I + t * (N.m / N.b - 1) < 0 → 0 < N.H + t * (N.m / N.b - N.s0) → 0 < (N.b - t) * M + t * N.a →
   1 - N.J ≤ N.k → N.k ≤ 1 + N.J * (t * (N.m / N.b)) → False
 
-/-- There is no `z` as in `BipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert`. -/
+/-- There is no `z` as in `BipyramidViewTiltedFromRingEdgeLocally`. -/
 def Nums.NoTilted (N : Nums) : Prop := ∀ G M z : ℝ, G * (N.b * N.f - N.d * N.m) = N.K → M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) →
   N.m * G < N.a - 1 → M + N.m < N.a → N.f < 1 - N.i + N.d → 0 < N.K → 0 ≤ z → (N.m * G + 1 - N.a) / N.b + G * z ≤ 0 →
   (M + N.m - N.a) / N.b + z ≤ 0 → 0 ≤ 1 + (1 - N.J - N.c) / N.k * z →
@@ -252,13 +254,13 @@ def Nums.NoTilted (N : Nums) : Prop := ∀ G M z : ℝ, G * (N.b * N.f - N.d * N
 
 theorem noAcross {y : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums} (R : N.Ring y U V) (L : N.Label) (h : ¬ Loc y) : N.NoAcross :=
   fun F I G M t hF hI hG hM un vn fd front t0 t1 tb sF sI sH sN k1 k2 => h <|
-    bipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 F I G M t
+    bipyramidWithQuadViewInFacePlaneLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 F I G M t
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB R.c0 R.d0 R.iJ R.J1 L.e1 L.e2 L.es L.s10.le
       hF hI hG hM un vn fd front t0 t1 tb sF sI sH sN k1 k2
 
 theorem noTilted {y : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums} (R : N.Ring y U V) (L : N.Label) (h : ¬ Loc y) : N.NoTilted :=
   fun G M z hG hM un vn fd K0 z0 zu zv zF test => h <|
-    bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 G M z
+    bipyramidViewTiltedFromRingEdgeLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 G M z
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB R.c0 R.d0 R.iJ R.J1 L.e1 L.e2 L.es L.s10 L.mb
       hG hM un vn fd K0 z0 zu zv zF test
 
@@ -295,7 +297,7 @@ theorem front015 {N : Nums} (R : N.Ring x U V) (L : N.Label) : 0 < ⟪U 0, x 6 -
 theorem J_neighbor {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.b < N.m) : Loc x := by
   let σ : Fin 7 → Fin 7 := ![0, 4, 3, 2, 1, 6, 5]
   have hσ : Function.Injective σ := by decide
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (σ i)) ![V 4, V 3, 0, 0, 0] ![U 4, U 3, U 2, 0, U 0]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (σ i)) ![V 4, V 3, 0, 0, 0] ![U 4, U 3, U 2, 0, U 0]
     (rename R.b4 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a0 σ (by decide)) ?_ ?_ ?_)
   · change 0 ≤ det3 (x 6 - x 0) (x 5 - x 0) (x 4 - x 0) * det3 (x 6 - x 0) (x 5 - x 0) (x 3 - x 0)
     have e : ∀ A p e g : ℝ³, A = N.J • p + N.c • e + N.k • g → det3 (g - A) (p - A) (e - A) = (1 - N.J - N.c - N.k) * det3 g p e ∧
@@ -317,12 +319,12 @@ theorem J_neighbor {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.b < N.m) :
     rw [← sub_sub_sub_cancel_right (x 6) (x 4) (x 3), inner_sub_right]
     exact front015 R L
 
-/-- **L3**, general form: `1 + d ≤ i + f`, and `2` is in front of the view from `5` to `1` as in `bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert`. -/
+/-- **L3**, general form: `1 + d ≤ i + f`, and `2` is in front of the view from `5` to `1` as in `bipyramidQuadrilateralAtRingEdgeLocally`. -/
 theorem J_ringEdge {N : Nums} (R : N.Ring x U V) (L : N.Label) (l : 1 + N.d ≤ N.i + N.f) (h1 : (1 - N.i) * N.m < N.f * (N.a - 1))
     (h2 : 1 - N.f < N.i * (N.a - N.m)) : Loc x := by
   have J0 : 0 < N.J := L.i0.trans L.iJ
   have e0 : N.s0 * (N.J * N.d + N.c * N.i) = N.i * (1 - N.k) - N.J * (1 - N.f) := by linear_combination N.i * L.e1 - N.J * L.e2
-  refine bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2
+  refine bipyramidQuadrilateralAtRingEdgeLocally x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2
     L.a0 L.m0 J0 L.k0 L.i0 (L.iJ.trans L.J1) L.d0 (by linarith) ?_ ?_ h1 h2
   · linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 (L.iJ.trans L.J1))) (mul_pos L.d0 (sub_pos.2 L.J1)))]
   · linarith [mul_pos (L.s10.trans L.s01) (add_pos (mul_pos J0 L.d0) (mul_pos L.c0 L.i0))]
@@ -390,7 +392,7 @@ theorem J_shortEdge {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.b * (N.J
   have j0 : 1 - N.i ≠ 0 := (sub_pos.2 L.i1).ne'
   have hR : (1 - N.i) * ((N.f - N.d * N.s1) / (1 - N.i)) = N.f - N.d * N.s1 := mul_div_cancel₀ _ j0
   unfold Nums.K at K
-  refine bipyramidWithASharperShortEdgeTestIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 _
+  refine bipyramidWithSharperShortEdgeTestLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 _
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.s10 L.mb (by linarith) hR (L.short hR Δ) ?_ D
   rcases h with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩
   · exact .inl ⟨by linarith, by linarith, N.H, N.s0, L.e1, L.e2, h3⟩
@@ -401,7 +403,7 @@ theorem J_twoViews {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : 1 ≤ N.J + 
     (Q : 0 < N.a * (N.b * N.f - N.d * N.m) + N.K * (N.b - 1 - N.m)) : Loc x := by
   rcases le_or_gt (1 + N.d) (N.i + N.f) with l | l
   · exact J_ringEdge' R L t l
-  refine bipyramidWithTwoViewsOnALineIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
+  refine bipyramidWithTwoViewsOnLineLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 ?_ h t l Q
   linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]
 
@@ -465,7 +467,7 @@ theorem vals046 {N : Nums} (R : N.Ring x U V) : 0 < ⟪V 4, x 6 - x 3⟫ ∧ ⟪
 /-- The side `23` across the plane of `0`, `5`, `6`: `Δ ≤ 0`, and in the view from `3` to `2` the faces `045`, `046` are hidden and `016` is visible. -/
 theorem J_sideAcross {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.c * (N.a - 1 - N.m) ≤ N.b * (N.J + N.k - 1))
     (h1 : (1 - N.b) * N.k + N.m * (1 - N.J - N.c) < 0) (h2 : 1 - N.c - N.k + N.J * (N.m - N.b) < 0) (h3 : N.b * N.s0 < N.H + N.m) : Loc x := by
-  refine bipyramidWithASideAcrossAPlaneIsLocallyRupert x U V R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 ?_ ?_ ?_ ?_ ?_
+  refine bipyramidWithSideAcrossPlaneLocally x U V R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 ?_ ?_ ?_ ?_ ?_
   · obtain ⟨g0, e1, p0⟩ := vals015 R L
     have e := (R.ev (U 0)).1
     refine pos_of_mul_pos_right (a := N.a) ?_ L.a0.le
@@ -496,7 +498,7 @@ theorem J_sideAcross {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.c * (N.
 /-- The edge `12` at a wide angle: `Δ ≥ 0` and `a (i + f - d) + b ≤ 1 + m`. -/
 theorem J_wideAngle {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.b * (N.J + N.k - 1) ≤ N.c * (N.a - 1 - N.m))
     (h : N.a * (N.i + N.f - N.d) + N.b ≤ 1 + N.m) : Loc x := by
-  refine bipyramidWithAnEdgeAtAWideAngleIsLocallyRupert x U V R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 ?_ ?_
+  refine bipyramidWithEdgeAtWideAngleLocally x U V R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 ?_ ?_
   · change det3 (x 5 - x 0) (x 6 - x 0) (x 1 - x 0) * det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 0) ≤ 0
     obtain ⟨h1, h2, -, -⟩ := planeA' R L
     refine nonpos_of_mul_nonpos_right (a := N.a) ?_ L.a0
@@ -525,7 +527,7 @@ theorem J_wideAngle {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.b * (N.J
 theorem J_apexEdge45 {N : Nums} (R : N.Ring x U V) (L : N.Label) (b1 : N.b < 1) (h : N.s0 < N.H) : Loc x := by
   let σ : Fin 7 → Fin 7 := ![0, 4, 3, 2, 1, 5, 6]
   have hσ : Function.Injective σ := by decide
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (σ i)) ![U 4, U 3, 0, 0, 0] ![V 4, V 3, V 2, 0, V 0]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (σ i)) ![U 4, U 3, 0, 0, 0] ![V 4, V 3, V 2, 0, V 0]
     (rename R.a4 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b0 σ (by decide)) ?_ ?_ ?_)
   · change 0 ≤ det3 (x 5 - x 0) (x 6 - x 0) (x 4 - x 0) * det3 (x 5 - x 0) (x 6 - x 0) (x 3 - x 0)
     obtain ⟨-, -, h3, h4⟩ := planeA' R L
@@ -547,7 +549,7 @@ theorem J_apexEdge16 {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.c * (N.
     (h2 : N.k * (N.i - N.d) < (1 - N.J - N.c) * (1 - N.f)) : Loc x := by
   let σ : Fin 7 → Fin 7 := ![0, 1, 2, 3, 4, 6, 5]
   have hσ : Function.Injective σ := by decide
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (σ i)) ![V 0, V 1, 0, 0, 0] ![U 0, U 1, U 2, 0, U 4]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (σ i)) ![V 0, V 1, 0, 0, 0] ![U 0, U 1, U 2, 0, U 4]
     (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a4 σ (by decide)) ?_ ?_ ?_)
   · change 0 ≤ det3 (x 6 - x 0) (x 5 - x 0) (x 1 - x 0) * det3 (x 6 - x 0) (x 5 - x 0) (x 2 - x 0)
     have sw : ∀ p g v : ℝ³, det3 g p v = -det3 p g v := fun p g v => by simp only [det3]; ring
@@ -619,7 +621,7 @@ theorem J_shortEdge' {N : Nums} (R : N.Ring x U V) (L : N.Label) (l : N.i + N.f 
     subst hB hA
     refine ⟨?_, ?_, ?_⟩ <;> rw [hm] <;> match_scalars <;> field_simp <;> ring
   obtain ⟨v1, v2, v3⟩ := vec R.hm R.hA R.hB
-  refine Loc.of_comp hσ (bipyramidWithASharperShortEdgeTestIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine Loc.of_comp hσ (bipyramidWithSharperShortEdgeTestLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b) (N.i - N.d / N.b) s (1 / N.H)
     (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide))
     (rename R.a0 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide))
@@ -793,7 +795,7 @@ theorem J_twoViewsAt125 {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : 1 ≤ N
     refine ⟨?_, ?_, by simpa using face_lt R.b3 5 3⟩
     · rw [face_eq R.b3 4 3, sub_self, inner_zero_right]
     · rw [face_eq R.b3 6 3, sub_self, inner_zero_right]
-  refine bipyramidWithTwoTiltedViewsIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k ((δ - P) / E) (-G / E) 0 0 ε ε
+  refine bipyramidWithTwoTiltedViewsLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k ((δ - P) / E) (-G / E) 0 0 ε ε
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 ?_ (by linarith) l (.inr ⟨?_, by linarith⟩) ?_ le_rfl le_rfl ?_ ?_ (by linarith) (by linarith [L.J0]) (by linarith [L.k0])
   · linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]
   · exact ⟨neg (by linarith), neg (by rw [u1]; linarith [mul_pos δ0 u1p]), pos' (by linarith), pos' (by linarith), pos' (by linarith), neg (by linarith), neg (by linarith),
@@ -816,7 +818,7 @@ theorem J_twoViewsAll {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : 1 ≤ N.J
   · exact J_twoViewsAt125 R L h t ω
   · exact J_wideAngle R L Δ ω
 
-/-- The hypotheses of the two theorems by a squeeze (`BipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert`, `..AQCDE..`) which do not follow from the faces and the label.
+/-- The hypotheses of the two theorems by a squeeze (`BipyramidTwoLabelsAndViewBCDEQLocally`, `..AQCDE..`) which do not follow from the faces and the label.
 `y` is a tilt, `p + t e - Z g` the view with a pentagon as the outline. -/
 def Nums.Squeezed (N : Nums) : Prop := ∃ R G M n y t Z : ℝ, (1 - N.i) * R = N.f - N.d * N.s1 ∧ G * (N.b * N.f - N.d * N.m) = N.K ∧
   M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧ N.b * N.s0 < N.m ∧ 0 < y ∧ y * R < N.s1 ∧ y * N.b < 1 ∧
@@ -848,12 +850,12 @@ theorem J_squeezed {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Squeezed) 
     linarith [congrArg ((N.m - N.b * N.s1) * ·) hG, congrArg (N.b * (N.a - 1) * ·) hR]
   have s0r' : N.s0 * N.b < N.m := by linarith
   rcases h with ⟨hn, w1, w2, w3⟩ | ⟨hn, w1, w2, w3⟩
-  · exact bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r N.H N.s0 G M n y t Z
+  · exact bipyramidTwoLabelsAndViewBCDEQLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r N.H N.s0 G M n y t Z
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es hR L.e2 L.e1 hG hM hn s0r' y0 yR yb u tu v tv D0 yH w1 z1 z2 z3 w2 z4 w3 main
-  · exact bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r N.H N.s0 G M n y t Z
+  · exact bipyramidWithTwoLabelsAndViewQCDELocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r N.H N.s0 G M n y t Z
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es hR L.e2 L.e1 hG hM hn s0r' y0 yR yb u tu v tv D0 yH z1 z2 w1 z3 w2 z4 w3 main
 
-/-- The hypotheses of `BipyramidWithAViewBeyondTheBoundIsLocallyRupert` which do not follow from the faces and the label. -/
+/-- The hypotheses of `BipyramidWithViewBeyondBoundLocally` which do not follow from the faces and the label. -/
 def Nums.Beyond (N : Nums) : Prop :=
   N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m) ∧ (1 - N.b) * N.k + N.m * (1 - N.J - N.c) ≤ 0 ∧ 1 - N.c - N.k + N.J * (N.m - N.b) ≤ 0 ∧ N.b * N.s0 ≤ N.H + N.m ∧
   ∃ G M X Z : ℝ, G * (N.b * N.f - N.d * N.m) = N.K ∧ M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧
@@ -865,12 +867,12 @@ theorem J_beyond {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Beyond) : Lo
   obtain ⟨Δ, A1, A2, A3, G, M, X, Z, hG, hM, h1, h2, h3, h4, h5, h6, h7, main⟩ := h
   have b0 := L.b0.ne'
   have c0 := L.c0.ne'
-  exact bipyramidWithAViewBeyondTheBoundIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 N.H N.s0 G ((N.m * G + 1 - N.a) / N.b) M ((M + N.m - N.a) / N.b) X Z
+  exact bipyramidWithViewBeyondBoundLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 N.H N.s0 G ((N.m * G + 1 - N.a) / N.b) M ((M + N.m - N.a) / N.b) X Z
     ((1 + N.m) / N.b) ((1 - N.J - N.k) / N.c) R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.e1 L.e2 hG (div_mul_cancel₀ _ b0) hM
     (div_mul_cancel₀ _ b0) (by linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]) L.mb (L.v_lt hM) Δ A3 (by linarith) (by linarith)
     h1 h2 h3 h4 h5 h6 h7 (div_mul_cancel₀ _ b0) (div_mul_cancel₀ _ c0) main
 
-/-- The hypotheses of `BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert`, for `J d ≤ c (1 - i)`: the main branch with `1 ≤ b`, and `b s0 < H + m`, not `b = J + c = 1`, and one
+/-- The hypotheses of `BipyramidStoppedWallOfGoodShapeLocally`, for `J d ≤ c (1 - i)`: the main branch with `1 ≤ b`, and `b s0 < H + m`, not `b = J + c = 1`, and one
 inequality for the two values `max 0 (m - b s0)` and `m - b s1` of `h`. -/
 def Nums.Stopped (N : Nums) : Prop :=
   (N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m) ∧ 1 - N.c - N.k + N.J * (N.m - N.b) < 0 ∧ 0 < N.K ∧ N.J * N.m < N.k ∧ (1 - N.i) * (1 - N.c - N.k) < N.J * (N.f - N.d) ∧
@@ -881,7 +883,7 @@ def Nums.Stopped (N : Nums) : Prop :=
 
 theorem J_stopped {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Stopped) : Loc x := by
   obtain ⟨⟨Δ, A2, K, km, fd, Jc, b1, cd⟩, S0, b2, r, hR, main⟩ := h
-  exact bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 r
+  exact bipyramidStoppedWallOfGoodShapeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 r
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es
     (by linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]) L.mb L.v1 b1 Jc K S0 b2 km fd (by linarith) (by linarith) hR
     (fun _ => main) (fun h => absurd h (by linarith))
@@ -951,7 +953,7 @@ theorem vals126 {N : Nums} (R : N.Ring x U V) : 0 < ⟪V 1, x 6 - x 3⟫ ∧ ⟪
   rw [face_eq R.b1 1 6, face_eq R.b1 2 6] at e
   exact ⟨by simpa using face_lt R.b1 3 6, face_eq R.b1 2 6, by linear_combination -e.1, by linear_combination -N.b * e.2.2 - N.d * e.1⟩
 
-/-- **An outline at the edge from `6` to `0`** (`BipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert`, in the mirror image). With `P = b f - d m`, `y = d (a - m) - b (1 - f)`:
+/-- **An outline at the edge from `6` to `0`** (`BipyramidOutlineNextToApexEdge51Locally`, in the mirror image). With `P = b f - d m`, `y = d (a - m) - b (1 - f)`:
 `P < b`, `y > 0`, `Δ > 0`, and `2` is in the quadrilateral; the other six conditions follow from the faces and the label. -/
 theorem J_outline60 {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m)) (l1 : N.b * N.f - N.d * N.m < N.b)
     (y0 : N.b * (1 - N.f) < N.d * (N.a - N.m)) (E : N.K * (N.b * (1 - N.k) - N.c * N.m) < (N.b * N.f - N.d * N.m) * (N.b * N.J - N.c * (N.a - 1)))
@@ -1008,7 +1010,7 @@ theorem J_outline60 {N : Nums} (R : N.Ring x U V) (L : N.Label) (Δ : N.b * (N.J
       simp only [det3, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; field_simp; ring
     exact fun h => (mul_ne_zero b0.ne' R.pos.2.2.2.2.2.2.2) (by rw [← key R.hm, h, mul_zero])
 
-/-- **A view behind the vertex `3`, first numbering** (`BipyramidWithAViewBehindAVertexIsLocallyRupert` with the vertices `2 3 4 0 1 6 5`). `M = m + a ρ`: the view `(2 - 3) + ρ (6 - 3)`; it has the signs of alternative A
+/-- **A view behind the vertex `3`, first numbering** (`BipyramidWithViewBehindVertexLocally` with the vertices `2 3 4 0 1 6 5`). `M = m + a ρ`: the view `(2 - 3) + ρ (6 - 3)`; it has the signs of alternative A
 or B with `M` for `m`. The other view is `e - h p - κ g`. -/
 theorem J_behind {N : Nums} (R : N.Ring x U V) (L : N.Label) {M h κ : ℝ} (hM : N.m ≤ M)
     (v : (N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m) ∧ (1 - N.b) * N.k + M * (1 - N.J - N.c) < 0 ∧ 1 - N.c - N.k + N.J * (M - N.b) < 0 ∧ N.b * N.s0 ≤ N.H + M) ∨
@@ -1031,7 +1033,7 @@ theorem J_behind {N : Nums} (R : N.Ring x U V) (L : N.Label) {M h κ : ℝ} (hM 
   obtain ⟨t0, t1, t2, t3⟩ := vals125 R
   obtain ⟨w0, w1, w2, w3⟩ := vals126 R
   have ρa : N.a * ((M - N.m) / N.a) = M - N.m := by field_simp
-  refine Loc.of_comp hσ (bipyramidWithAViewBehindAVertexIsLocallyRupert (fun i => x (σ i)) ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
+  refine Loc.of_comp hσ (bipyramidWithViewBehindVertexLocally (fun i => x (σ i)) ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
     N.s1 N.a N.b N.m N.i N.d N.f h κ ((M - N.m) / N.a)
     (rename R.b2 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide))
     (rename R.a2 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide))
@@ -1110,7 +1112,7 @@ theorem J_behind {N : Nums} (R : N.Ring x U V) (L : N.Label) {M h κ : ℝ} (hM 
     refine nonneg_of_mul_nonneg_right (a := 1 - N.i) ?_ j0
     linarith [mul_nonneg (sub_nonneg.2 u3) g0.le, congrArg (h * ·) g3]
 
-/-- **A view behind the vertex `3`, second numbering** (`BipyramidWithAViewBehindAVertexIsLocallyRupert` with the vertices `4 3 2 1 0 5 6`). The first view is `e + ρ p`. The second one is `b (X p + Z g - e)`,
+/-- **A view behind the vertex `3`, second numbering** (`BipyramidWithViewBehindVertexLocally` with the vertices `4 3 2 1 0 5 6`). The first view is `e + ρ p`. The second one is `b (X p + Z g - e)`,
 in which the four faces at `4` are hidden. If `c + k < 1`, then the best `Z` is `m (1 - c - k) / (b (1 - k) - c m)`. -/
 theorem J_behind' {N : Nums} (R : N.Ring x U V) (L : N.Label) (H0 : 0 < N.H) (r : N.m < N.b * N.s0) {ρ X Z : ℝ} (ρ0 : 0 ≤ ρ)
     (v : (N.i + N.f < 1 + N.d ∧ N.K * N.m < (N.b * N.f - N.d * N.m) * (N.a - 1 - N.b * ρ) ∧ (N.b * (1 - N.f) + N.d * (N.m - N.a)) * (1 + N.b * ρ) < (N.i * N.b - N.d) * (N.a - N.m)) ∨
@@ -1135,7 +1137,7 @@ theorem J_behind' {N : Nums} (R : N.Ring x U V) (L : N.Label) (H0 : 0 < N.H) (r 
     refine ⟨?_, ?_⟩ <;> rw [hm] <;> match_scalars <;> field_simp <;> ring
   obtain ⟨v1, v3⟩ := vec R.hm R.hA
   have ev : ∀ n : ℝ³, N.a * ⟪n, x 2 - x 3⟫ = ⟪n, x 5 - x 3⟫ - N.b * ⟪n, x 4 - x 3⟫ + N.m * ⟪n, x 6 - x 3⟫ := fun n => by linear_combination -(R.ev n).1
-  refine Loc.of_comp hσ (bipyramidWithAViewBehindAVertexIsLocallyRupert (fun i => x (σ i)) ![U 3, U 2, U 1, U 0, U 4] ![V 3, V 2, V 1, V 0, V 4]
+  refine Loc.of_comp hσ (bipyramidWithViewBehindVertexLocally (fun i => x (σ i)) ![U 3, U 2, U 1, U 0, U 4] ![V 3, V 2, V 1, V 0, V 4]
     ((N.H + N.m - N.b * N.s0) / (N.a * N.H)) (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) ((N.m - N.b * Z) / N.a) ((1 - N.b * X) / N.a) ρ
     (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a4 σ (by decide))
     (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide))
@@ -1377,12 +1379,12 @@ theorem J_cancelsBehind {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Cance
   exact ThreeViewsAtTheCorners.cancel_behind (R.map B) Vs (div_nonneg K0 l.le) (one_pos.trans R1) (by rw [lt_div_iff₀ b0]; linarith [L.mb]) b1 Jc Δ A1 A2 h (D := w / N.b) s0'
     (by linarith) (by linarith) (div_nonneg (g1.trans w1.le) b0.le) (by rw [ew]; exact w1) (by rw [ew]; exact w2)
 
-/-- `BipyramidWithOneLabelAndAShapeBoundIsLocallyRupert`: what does not follow from the faces and the label. -/
+/-- `BipyramidOneLabelAndShapeBoundLocally`: what does not follow from the faces and the label. -/
 theorem J_oneLabel {N : Nums} (R : N.Ring x U V) (L : N.Label) (K : 0 < N.K) (l : 1 + N.d < N.i + N.f) (q1 : (N.a - 1) * N.f ≤ (1 - N.i) * N.m) (q2 : 1 - N.f < N.i * (N.a - N.m))
     (n : N.m < N.a - 1 + N.b) (h1 : (N.a + N.b - 1) * (1 - N.f) ≤ N.m * (N.i - N.d))
     (h2 : ((1 - N.i) * N.m - (N.a - 1) * N.f) * ((N.a - 1) * (N.f - N.d * N.s1) - (1 - N.i) * (N.m - N.b * N.s1)) < N.s1 * ((N.a - 1) - (N.m - N.b * N.s1)) * N.K) : Loc x := by
   unfold Nums.K at K h2
-  exact bipyramidWithOneLabelAndAShapeBoundIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.s10 L.mb
+  exact bipyramidOneLabelAndShapeBoundLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.s10 L.mb
     (by linarith) q1 (by linarith) (.inl (by linarith)) (by linarith) n h1 h2
 
 /-- If `b < 1` and `H ≤ s0`, then `1 + d ≤ i + f`. (The other sign of `s0 - H` is `J_apexEdge45`.) -/
@@ -1433,7 +1435,7 @@ theorem Nums.Label.short_of_ring {N : Nums} (L : N.Label) (Δ : N.b * (N.J + N.k
   have e3 := mul_lt_mul_of_pos_left S (add_pos L.d0 (mul_pos b0 (sub_pos.2 L.i1)))
   linarith
 
-/-- The hypotheses of `BipyramidWithAShortPentagonCancellationIsLocallyRupert` which do not follow from the faces and the label. `X` is the position of the view of the pentagon `1 2 3 4 6`. -/
+/-- The hypotheses of `BipyWithShortPentagonCancellationLocally` which do not follow from the faces and the label. `X` is the position of the view of the pentagon `1 2 3 4 6`. -/
 def Nums.Pentagon (N : Nums) : Prop :=
   N.i + N.f < 1 + N.d ∧ N.m * (1 - N.i) < (N.a - 1) * N.f ∧ N.b * N.s0 < N.m ∧ N.m ≤ N.b ∧ 0 ≤ N.i * (N.b - N.m) + N.f - N.d ∧
   ∃ M X : ℝ, M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧ M + N.m < N.a ∧ N.a - 1 ≤ N.b * X ∧ N.m < N.b * (N.s0 + N.H * X) ∧
@@ -1444,7 +1446,7 @@ theorem J_pentagon {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Pentagon) 
   obtain ⟨l, hu, rs, mb, turn, M, X, hM, hv, hX, t0, t4, t1, main⟩ := h
   have b0 := L.b0
   have J0 := L.J0
-  refine bipyramidWithAShortPentagonCancellationIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k M N.H N.s0 X
+  refine bipyWithShortPentagonCancellationLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k M N.H N.s0 X
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 hM L.e2 L.e1
     (by linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]) l hu (by linarith) mb turn
     (div_neg_of_neg_of_pos (by linarith) b0) ((div_le_iff₀' b0).2 hX) ((div_lt_iff₀' b0).2 t0) ?_ ?_ ?_
@@ -1460,7 +1462,7 @@ theorem J_pentagon {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Pentagon) 
         (N.b * (N.k * X * (1 - N.s0)) - ((1 - N.J) * (N.m - N.b * N.s0) + (N.c + N.k) * (N.b - N.m) * N.s0)) / N.b := by field_simp
     rw [this]; exact div_pos main b0
 
-/-- The hypotheses of `BipyramidWithAFacePlaneSlopeIsLocallyRupert` which do not follow from the faces and the label. `M` is the letter of the face `126`, `r = m / b` is the height of the plane of the face `235`,
+/-- The hypotheses of `BipyramidWithFacePlaneSlopeLocally` which do not follow from the faces and the label. `M` is the letter of the face `126`, `r = m / b` is the height of the plane of the face `235`,
 `s` is the lower view of the outline `0 5 3 6`, and `l < L` are two views in that plane. -/
 def Nums.SlopeInTheFacePlane (N : Nums) : Prop :=
   N.i + N.f ≤ 1 + N.d ∧ N.m * (1 - N.i) < (N.a - 1) * N.f ∧ 1 ≤ N.c + N.k ∧
@@ -1473,10 +1475,10 @@ theorem J_slope {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.SlopeInTheFac
   obtain ⟨fd, hu, ck, M, r, s, l, L', hM, rb, v0, ss, sr, kr, Fs, l0, lN, lH, lL, LI, cJ, main⟩ := h
   have lab : (1 - N.i) * N.k ≤ (1 - N.J) * N.f := by
     linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]
-  exact bipyramidWithAFacePlaneSlopeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k M N.H N.s0 r s l L'
+  exact bipyramidWithFacePlaneSlopeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k M N.H N.s0 r s l L'
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 hM L.e2 L.e1 rb lab fd hu v0 ss sr ck kr Fs l0 lN lH lL LI cJ main
 
-/-- The hypotheses of `BipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert` which do not follow from the faces and the label: the same letters as in `Nums.SlopeInTheFacePlane`, and `t = 1 - k - c r`. -/
+/-- The hypotheses of `BipyramidTwoSlopesAlongFacePlaneLocally` which do not follow from the faces and the label: the same letters as in `Nums.SlopeInTheFacePlane`, and `t = 1 - k - c r`. -/
 def Nums.TwoSlopesInTheFacePlane (N : Nums) : Prop :=
   1 ≤ N.c + N.k ∧
   ∃ M r s l L t : ℝ, M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧ r * N.b = N.m ∧ N.s0 < s ∧ s ≤ r ∧
@@ -1488,17 +1490,17 @@ theorem J_twoSlopes {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.TwoSlopes
   obtain ⟨ck, M, r, s, l, L', t, hM, rb, ss, sr, Fs, Fr, l0, lN, lH, lL, LI, ht, t0, tJ, cU, main⟩ := h
   have lab : (1 - N.i) * N.k ≤ (1 - N.J) * N.f := by
     linarith [L.es, mul_pos L.s10 (add_pos (mul_pos L.c0 (sub_pos.2 L.i1)) (mul_pos L.d0 (sub_pos.2 L.J1)))]
-  exact bipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k M N.H N.s0 r s l L' t
+  exact bipyramidTwoSlopesAlongFacePlaneLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k M N.H N.s0 r s l L' t
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 hM L.e2 L.e1 rb lab ss sr ck Fs Fr l0 lN lH lL LI ht t0 tJ cU main
 
-/-- `BipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert`: what does not follow from the faces and the label. -/
+/-- `BipyramidWithLowCeilingAtApexEdgeLocally`: what does not follow from the faces and the label. -/
 def Nums.WallHeight (N : Nums) : Prop := 0 < N.K ∧ ∃ u : ℝ, CeilingAtAnApexEdge N.a N.b N.m N.J N.c N.k N.H N.s0 u ∧ u < N.s1
 
-/-- `BipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert`: what does not follow from the faces and the label. `M` is the letter of the face `126`, `R` belongs to the face `015`. -/
+/-- `BipyramidHeightsOfBothApexEdgesLocally`: what does not follow from the faces and the label. `M` is the letter of the face `126`, `R` belongs to the face `015`. -/
 def Nums.BothHeights (N : Nums) : Prop := 0 < N.K ∧ ∃ M R u : ℝ, M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧ 0 < M ∧ (1 - N.i) * R = N.f - N.d * N.s1 ∧
   CeilingAtAnApexEdge N.a N.b N.m N.J N.c N.k N.H N.s0 u ∧ ((N.b * N.s1 < R ∧ (R - N.b * N.s1) * u < (N.a - N.m) * N.s1) ∨ (R ≤ N.b * N.s1 ∧ R - N.b * N.s1 < N.a - N.m))
 
-/-- `BipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert` or its case at the ring edge itself (`ApexEdges.ringEdge`). -/
+/-- `BipyramidApexEdgeHeightTiltedViewLocally` or its case at the ring edge itself (`ApexEdges.ringEdge`). -/
 def Nums.HeightAtTheEdge (N : Nums) : Prop := 0 < N.K ∧ N.i + N.f ≤ 1 + N.d ∧ N.m * (1 - N.i) < (N.a - 1) * N.f ∧
   ∃ M : ℝ, M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧ M + N.m < N.a ∧
     ((1 - N.i + N.d) * (N.m - N.b * N.s1) < (N.a - 1) * N.f ∨
@@ -1506,23 +1508,23 @@ def Nums.HeightAtTheEdge (N : Nums) : Prop := 0 < N.K ∧ N.i + N.f ≤ 1 + N.d 
         CeilingAtAnApexEdge N.a N.b N.m N.J N.c N.k N.H N.s0 u ∧
         ∀ s, N.s1 ≤ s → s ≤ u → ((1 - N.i + N.d) * s + (1 - N.i) * y) * (N.m - N.b * s) + (N.a - 1) * N.d * y * s < (N.a - 1) * N.f * (s + y))
 
-/-- `BipyramidWithABoundedApexEdgeIsLocallyRupert`: what does not follow from the faces and the label. The view `e + x p - z g` has the outline `0 5 3 4`, `B` bounds the apex edge and `h` the height. -/
+/-- `BipyramidWithBoundedApexEdgeLocally`: what does not follow from the faces and the label. The view `e + x p - z g` has the outline `0 5 3 4`, `B` bounds the apex edge and `h` the height. -/
 def Nums.BoundedApexEdge (N : Nums) : Prop := ∃ x z h B : ℝ, 0 < x ∧ N.b * z < N.m ∧ (N.f - N.d * N.s1) / (1 - N.i) * x + N.s1 < z ∧
   0 < 1 + x - (1 - N.J - N.c) / N.k * z ∧ 1 + (1 - N.c - N.k) / N.J * x < z ∧ BoundOfTheApexEdge N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 B ∧
   HeightAlongTheApexDirection N.a N.b N.m N.i N.d N.J N.c N.k N.H N.s0 N.s1 h ∧ h + x * B < z
 
-/-- `BipyramidWithParallelFacesIsLocallyRupert` in the letters of the main class: the faces `236` and `045` are parallel. -/
+/-- `BipyramidWithParallelFacesLocally` in the letters of the main class: the faces `236` and `045` are parallel. -/
 def Nums.ParallelFaces (N : Nums) : Prop :=
   N.b = 1 ∧ N.J + N.c = 1 ∧ N.c < 1 ∧ N.c * N.a < N.c * N.m + N.k ∧ N.m < N.a ∧ N.m < N.c * N.m + N.k ∧ N.i - N.d + N.f - N.d * N.m < 1 + (N.i - N.d) * (N.c * N.m + N.k)
 
 theorem J_wallHeight {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.WallHeight) : Loc x := by
   obtain ⟨K, u, C, us⟩ := h
-  exact bipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 u
+  exact bipyramidWithLowCeilingAtApexEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 u
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1 K C us
 
 theorem J_bothHeights {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.BothHeights) : Loc x := by
   obtain ⟨K, M, R', u, hM, M0, hR, C, h⟩ := h
-  exact bipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 M R' u
+  exact bipyramidHeightsOfBothApexEdgesLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 M R' u
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1 K hM M0 hR C h
 
 theorem J_heightAtTheEdge {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.HeightAtTheEdge) : Loc x := by
@@ -1531,12 +1533,12 @@ theorem J_heightAtTheEdge {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Hei
     have W : MinimalityExtra.StoppedWall.Ring x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k :=
       ⟨R.a0, R.a1, R.a2, R.a3, R.a4, R.b0, R.b1, R.b2, R.b3, R.b4, R.hm, R.hA, R.hB, L.c0, L.d0, L.iJ, L.J1⟩
     exact MinimalityExtra.ApexEdges.ringEdge (W.map A) ⟨L.e1, L.e2, L.es, L.s10, L.mb, L.v1, K⟩ hM fd hu v0 h
-  · exact bipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 M G y u
+  · exact bipyramidApexEdgeHeightTiltedViewLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 M G y u
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1 K hM hG fd hu v0 y0 uy vy Fy C main
 
 theorem J_boundedApexEdge {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.BoundedApexEdge) : Loc x := by
   obtain ⟨y, z, h, B, y0, zr, h0, h4, h9, bd, ht, main⟩ := h
-  exact bipyramidWithABoundedApexEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 y z h B
+  exact bipyramidWithBoundedApexEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 y z h B
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es y0 zr h0 h4 h9 bd ht main
 
 theorem J_parallel {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.ParallelFaces) : Loc x := by
@@ -1546,7 +1548,7 @@ theorem J_parallel {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.ParallelFa
   have hm : x 5 - x 3 = N.a • (x 2 - x 3) + (x 4 - x 3) - N.m • (x 6 - x 3) := by simpa only [b1, one_smul] using R.hm
   have he : x 4 - x 3 = (x 5 - x 3) - N.a • (x 2 - x 3) + N.m • (x 6 - x 3) := by rw [hm]; module
   have eJ : N.J = 1 - N.c := by linarith
-  refine Loc.of_comp hσ (bipyramidWithParallelFacesIsLocallyRupert (fun i => x (σ i)) ![U 0, U 4, U 3, U 2, U 1] ![V 0, V 4, V 3, V 2, V 1]
+  refine Loc.of_comp hσ (bipyramidWithParallelFacesLocally (fun i => x (σ i)) ![U 0, U 4, U 3, U 2, U 1] ![V 0, V 4, V 3, V 2, V 1]
     (N.i - N.d) (N.d * N.a) (N.f - N.d * N.m) (N.c * N.a) (N.c * N.m + N.k) N.a N.m
     (rename R.a0 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide))
     (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide))
@@ -1558,7 +1560,7 @@ theorem J_parallel {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.ParallelFa
   · change x 4 - x 3 = (x 5 - x 3) - N.a • (x 2 - x 3) + N.m • (x 6 - x 3)
     exact he
 
-/-- `BipyramidWithATranslatedViewIsLocallyRupert`: what does not follow from the faces and the label. The views `p - h e + η g` and `p + (t - h) e + η g`; `M` is the letter of the face `126`. -/
+/-- `BipyramidWithTranslatedViewLocally`: what does not follow from the faces and the label. The views `p - h e + η g` and `p + (t - h) e + η g`; `M` is the letter of the face `126`. -/
 def Nums.TranslatedView (N : Nums) : Prop := ∃ R G M h η t : ℝ, (1 - N.i) * R = N.f - N.d * N.s1 ∧ G * (N.b * N.f - N.d * N.m) = N.b * (1 - N.i) - N.d * (N.a - 1) ∧
   M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧ N.i + N.f ≤ 1 + N.d ∧ (M + N.m - N.a) / N.b < 0 ∧
   0 < η ∧ 0 < 1 - h + η ∧ 0 < 1 - (N.m * G + 1 - N.a) / N.b * h + G * η ∧ 1 - h + (1 - N.J - N.c) / N.k * η < 0 ∧ N.H - N.s0 * h + η < 0 ∧
@@ -1566,7 +1568,7 @@ def Nums.TranslatedView (N : Nums) : Prop := ∃ R G M h η t : ℝ, (1 - N.i) *
   0 < N.H + N.s0 * (t - h) + η ∧ 0 < (1 - N.c - N.k) / N.J + t - h + η ∧
   (N.s1 * (1 + N.d - N.i - N.f) * t < (N.i + N.f - 1 - N.d * N.s1) * (1 - h + η) ∨ 1 ≤ N.f ∧ N.s1 * (1 + N.d - N.i - N.f) * t < (R - 1) * (1 - h + η))
 
-/-- `BipyramidWithTwoLimitViewsAndASquareIsLocallyRupert`: what does not follow from the faces and the label. `G`, `M` are the letters of the faces `125`, `126`. -/
+/-- `BipyramidTwoLimitViewsAndSquareLocally`: what does not follow from the faces and the label. `G`, `M` are the letters of the faces `125`, `126`. -/
 def Nums.TwoLimitViews (N : Nums) : Prop := ∃ R G M δ x0 z0 t l x z σ τ μ : ℝ, (1 - N.i) * R = N.f - N.d * N.s1 ∧
   G * (N.b * N.f - N.d * N.m) = N.b * (1 - N.i) - N.d * (N.a - 1) ∧ M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a) ∧
   1 ≤ N.J + N.c ∧ 1 < N.c + N.k ∧ N.m ≤ N.b ∧ δ * N.k = N.J + N.c - 1 ∧
@@ -1585,7 +1587,7 @@ theorem J_translatedView {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.Tran
     have : 0 ≤ N.s1 * (N.c * (1 - N.i) + N.d * (1 - N.J)) :=
       mul_nonneg L.s10.le (add_nonneg (mul_nonneg L.c0.le (by linarith [L.iJ, L.J1])) (mul_nonneg L.d0.le (by linarith [L.J1])))
     linarith [L.es]
-  exact bipyramidWithATranslatedViewIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 R' G M h η t
+  exact bipyramidWithTranslatedViewLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 R' G M h η t
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es hR hG hM lab fd v0 η0 h1 wG wF wH wN wr yu yF yH yI main
 
 theorem J_twoLimitViews {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.TwoLimitViews) : Loc x := by
@@ -1594,11 +1596,11 @@ theorem J_twoLimitViews {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.TwoLi
     have : 0 ≤ N.s1 * (N.c * (1 - N.i) + N.d * (1 - N.J)) :=
       mul_nonneg L.s10.le (add_nonneg (mul_nonneg L.c0.le (by linarith [L.iJ, L.J1])) (mul_nonneg L.d0.le (by linarith [L.J1])))
     linarith [L.es]
-  exact bipyramidWithTwoLimitViewsAndASquareIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 R' G M δ x0 z0 t l x' z σ τ μ
+  exact bipyramidTwoLimitViewsAndSquareLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 R' G M δ x0 z0 t l x' z σ τ μ
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es hR hG hM lab cJ ck mb hδ x00 zr h0 h9
     hl h0l t0 tu tv tI gu vv hx hz hσ hτ μ0 m1 m2 w1 w2
 
-/-- `BipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert`: what does not follow from the faces and the label. The views `p - b e + m g` and `p - b e - z g`. -/
+/-- `BipyramidWithFarViewAlongApexEdgeLocally`: what does not follow from the faces and the label. The views `p - b e + m g` and `p - b e - z g`. -/
 def Nums.FarCut (N : Nums) : Prop := ∃ z : ℝ, N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m) ∧ (1 - N.i) * N.m < (N.a - 1) * N.f ∧ 1 - N.f < N.i * (N.a - N.m) ∧
   N.i + N.f ≤ 1 + N.d ∧ 1 - N.b + (1 - N.J - N.c) / N.k * N.m < 0 ∧ N.b * N.s0 < N.H + N.m ∧ (1 - N.c - N.k) / N.J + N.m < N.b ∧ 0 < z ∧
   (N.f - N.d * N.s1) / (1 - N.i) - N.b * N.s1 < z ∧ N.a < (N.m + z) * ((N.b * (1 - N.i) - N.d * (N.a - 1)) / (N.b * N.f - N.d * N.m)) ∧ N.H - N.b * N.s0 < z ∧
@@ -1606,15 +1608,15 @@ def Nums.FarCut (N : Nums) : Prop := ∃ z : ℝ, N.b * (N.J + N.k - 1) < N.c * 
 
 theorem J_farCut {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.FarCut) : Loc x := by
   obtain ⟨z, front, hu, hv, fd, w4, w0, w9, z0, zR, zG, zH, z4, main⟩ := h
-  exact bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 z
+  exact bipyramidWithFarViewAlongApexEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 z
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es L.s10 L.mb
     front hu hv fd w4 w0 w9 z0 zR zG zH z4 main
 
 /-- What is left of the main class after these seventeen regions. -/
 structure Nums.NoThree (N : Nums) : Prop where
-  /-- `bipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert` -/
+  /-- `bipyHeightsAtBothApexEdgesVertexLocally` -/
   bothApexEdges : 0 < N.K → N.s0 < 1 → 1 ≤ N.c + N.k
-  /-- `bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert` -/
+  /-- `bipyTwoApexEdgeHeightsFaceInViewLocally` -/
   apexEdgesAndFace : 0 < N.K → N.s0 < 1 → N.m < N.b → N.m - N.b * N.s1 < N.a - 1 → 1 < N.c + N.k
   /-- `J_wallHeight` -/
   wallHeight : ¬ N.WallHeight
@@ -1663,9 +1665,9 @@ structure Nums.NoThree (N : Nums) : Prop where
     N.s1 * ((N.a - 1) - (N.m - N.b * N.s1)) * N.K ≤ ((1 - N.i) * N.m - (N.a - 1) * N.f) * ((N.a - 1) * (N.f - N.d * N.s1) - (1 - N.i) * (N.m - N.b * N.s1))
 
 theorem noThree {y : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums} (R : N.Ring y U V) (L : N.Label) (h : ¬ Loc y) : N.NoThree where
-  bothApexEdges K s01 := not_lt.1 fun ck => h fun B => bipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
+  bothApexEdges K s01 := not_lt.1 fun ck => h fun B => bipyHeightsAtBothApexEdgesVertexLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB R.c0 R.d0 R.iJ R.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1 K s01 ck B
-  apexEdgesAndFace K s01 mb wide := not_le.1 fun ck => h fun B => bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
+  apexEdgesAndFace K s01 mb wide := not_le.1 fun ck => h fun B => bipyTwoApexEdgeHeightsFaceInViewLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB R.c0 R.d0 R.iJ R.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1 K s01 ck mb wide B
   wallHeight q := h (J_wallHeight R L q)
   bothHeights q := h (J_bothHeights R L q)
@@ -1706,7 +1708,7 @@ theorem ck_facts {y : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums} (R : N
     have : 0 < N.c * (N.a - 1 - N.m + N.b * N.s1) := by linarith
     have := pos_of_mul_pos_right this L.c0.le
     linarith
-  exact h fun B => bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
+  exact h fun B => bipyTwoApexEdgeHeightsFaceInViewLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB R.c0 R.d0 R.iJ R.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1 K s01 ck mb wide B
 
 /-- The hypotheses of `J_cancelsBehind` are consistent. -/
@@ -1743,7 +1745,7 @@ theorem J_smallB {y : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums} (R : N
   have mle : N.m ≤ N.b := not_lt.1 fun q => h (J_neighbor R L q)
   obtain ⟨a1, bs, Ib, M0, v0, h1, h2⟩ := ApexEdgeHeightsAndTwoViews.scalars L.b0 L.i0 L.d0 L.c0 L.k0 L.iJ L.e1 L.e2 L.es L.s01 L.s11 L.R1 L.mb L.di
     A.2.2.2 A.2.1 km Jk b1 mle Hs fd bf short (.inl (ck_facts R L h A K).le)
-  exact h (bipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4
+  exact h (bipyApexEdgeHeightsAndTwoViewsLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4
     R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.e1 L.e2 L.es L.s10 L.mb K b1 a1.le bs Ib M0 (by linear_combination bf) v0 fd h1 h2)
 
 /-! ### The corner case: `c < 1`, and what the outline and the two far views leave
@@ -2485,7 +2487,7 @@ def TieBetweenCenters : Prop := ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³
 theorem loc_of_mirrorPair (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (S : Sol x U V) (M : MPair x) : Loc x := by
   obtain ⟨⟨a, b, m, i, d, f, J, c, k, s1, hm, hA, hB, es, c0, d0, iJ, J1, r⟩,
     a', b', m', i', d', f', J', c', k', s1', hm', hA', hB', es', c0', d0', iJ', J1', r'⟩ := M
-  exact bipyramidWithTwoMirrorLabelsIsLocallyRupert x U V a b m i d f J c k s1 a' b' m' i' d' f' J' c' k' s1'
+  exact bipyramidWithTwoMirrorLabelsLocally x U V a b m i d f J c k s1 a' b' m' i' d' f' J' c' k' s1'
     (rename (S.hU 0) id (by decide)) (rename (S.hU 1) id (by decide)) (rename (S.hU 2) id (by decide)) (rename (S.hU 3) id (by decide)) (rename (S.hU 4) id (by decide))
     (rename (S.hV 0) id (by decide)) (rename (S.hV 1) id (by decide)) (rename (S.hV 2) id (by decide)) (rename (S.hV 3) id (by decide)) (rename (S.hV 4) id (by decide))
     ⟨hm, hA, hB, c0, d0, iJ, J1, es, r⟩ ⟨hm', hA', hB', c0', d0', iJ', J1', es', r'⟩
@@ -2634,7 +2636,7 @@ theorem not_balanced_between (OJ : MainClass Q) (OT : TieBetweenCenters) (S : So
     simp only [Wrong0, not_or, not_lt] at w'
     have t' : ¬ (⟪V 0, x 2 - x 3⟫ = 0 ∨ ⟪U 0, x 2 - x 3⟫ = 0 ∨ ⟪V 4, x 2 - x 3⟫ = 0 ∨ ⟪U 4, x 2 - x 3⟫ = 0) := fun h => t ⟨w, h⟩
     simp only [not_or] at t'
-    exact hN (bipyramidWithASideAcrossAPlaneIsLocallyRupert x U V W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1 W.b2 W.b3 W.b4
+    exact hN (bipyramidWithSideAcrossPlaneLocally x U V W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1 W.b2 W.b3 W.b4
       (lt_of_le_of_ne w'.2.1 (Ne.symm t'.2.1)) (lt_of_le_of_ne w'.1 (Ne.symm t'.1)) (lt_of_le_of_ne w'.2.2.2 t'.2.2.2) (lt_of_le_of_ne w'.2.2.1 t'.2.2.1) (apart W))
 
 theorem nn (OJ : MainClass Q) (OT : TieBetweenCenters) (S : Sol x U V) (hR : ¬ Settled Q x) : NN x := fun k b ⟨c, c'⟩ =>
@@ -2658,7 +2660,7 @@ theorem trichotomy (S : Sol x U V) (b : Bal0 x) : Wrong0 x U V ∨ Tie0 x U V �
   simp only [Wrong0, not_or, not_lt] at w'
   have t' : ¬ (⟪V 0, x 2 - x 3⟫ = 0 ∨ ⟪U 0, x 2 - x 3⟫ = 0 ∨ ⟪V 4, x 2 - x 3⟫ = 0 ∨ ⟪U 4, x 2 - x 3⟫ = 0) := fun h => t ⟨w, h⟩
   simp only [not_or] at t'
-  exact .inr (.inr (bipyramidWithASideAcrossAPlaneIsLocallyRupert x U V W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1 W.b2 W.b3 W.b4
+  exact .inr (.inr (bipyramidWithSideAcrossPlaneLocally x U V W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1 W.b2 W.b3 W.b4
     (lt_of_le_of_ne w'.2.1 (Ne.symm t'.2.1)) (lt_of_le_of_ne w'.1 (Ne.symm t'.1)) (lt_of_le_of_ne w'.2.2.2 t'.2.2.2) (lt_of_le_of_ne w'.2.2.1 t'.2.2.1) (apart W)))
 
 /-! ## Ties at a vertex of the ring -/
@@ -2815,7 +2817,7 @@ theorem one0 (S : Sol x U V) (b : Bal0 x) (c4 : Center x 4) (k0 : ⟪U 0, x 2 - 
   obtain ⟨t, α, β, t0, t1, e⟩ := tie_numbers W
   have B : TiedSides.Base x U V t α β :=
     ⟨W.a0, W.a1, W.a2, W.a3, W.a4, W.b0, W.b1, W.b2, W.b3, W.b4, t0.le, t1.le, e⟩
-  exact bipyramidWithASideParallelToOneFaceIsLocallyRupert x U V t α β W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1
+  exact bipyramidSideParallelToOneFaceLocally x U V t α β W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1
     W.b2 W.b3 W.b4 k0 l0 k4 l4 t0.le t1.le e (alpha_gt W c4 B k0)
 
 /-- One tie, at the face `016`. -/
@@ -2861,7 +2863,7 @@ theorem two01 (S : Sol x U V) (b : Bal0 x) (k0 : ⟪U 0, x 2 - x 3⟫ = 0) (l0 :
     (k4 : ⟪U 4, x 2 - x 3⟫ ≤ 0) (l4 : ⟪V 4, x 2 - x 3⟫ ≤ 0) : Loc x := by
   have W := S.bal b
   obtain ⟨t, α, β, t0, t1, e⟩ := tie_numbers W
-  exact bipyramidWithTwoParallelRingSidesIsLocallyRupert x U V t α β W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1
+  exact bipyramidWithTwoParallelRingSidesLocally x U V t α β W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1
     W.b2 W.b3 W.b4 k0 l0 (k4.lt_of_ne (same_pole W k0)) (l4.lt_of_ne (same_pole (x := fun i => x (τ i)) W.swap l0)) t0 t1.le e
 
 /-- Cross ties at the faces `015` and `046`. -/
@@ -2872,7 +2874,7 @@ theorem cross (S : Sol x U V) (b : Bal0 x) (c1 : Center x 1) (c4 : Center x 4) (
   have B : TiedSides.Base x U V t α β :=
     ⟨W.a0, W.a1, W.a2, W.a3, W.a4, W.b0, W.b1, W.b2, W.b3, W.b4, t0.le, t1.le, e⟩
   have n : ⟪V 0, x 2 - x 3⟫ ≠ 0 := fun h => same_pole (x := fun i => x (τ i)) W.swap h l4
-  exact bipyramidWithASideParallelToTwoFacesIsLocallyRupert x U V t α β W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1
+  exact bipyramidSideParallelToTwoFacesLocally x U V t α β W.a0 W.a1 W.a2 W.a3 W.a4 W.b0 W.b1
     W.b2 W.b3 W.b4 k0 l4 (l0.lt_of_ne' n) (k4.lt_of_ne (same_pole W k0)) t0.le t1.le e (alpha_gt W c4 B k0)
     (beta_gt W c1 B l4)
 
@@ -3797,7 +3799,7 @@ theorem J_tree (S : Sol x U V) (R : N.Ring x U V) (L : N.Label) (c4 : Center x 4
     have : 0 < N.c * (N.b * N.s1 - (N.m - N.a + 1)) := by linarith
     linarith [pos_of_mul_pos_right this L.c0.le]
   have K' : N.b * (1 - N.i) - N.d * (N.a - 1) ≤ 0 := K
-  refine bipyramidWithAShortFourthCoordinateIsLocallyRupert x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k u R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2 F
+  refine bipyramidShortFourthCoordinateLocally x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k u R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2 F
     (outline_of_cen (C.flip : Cen x 0 3 5 6 u)) L.a0 L.b0 L.m0 L.i0 L.d0 L.f0 J0 L.c0 L.k0 L.iJ L.J1 ?_ ?_ ?_ ?_ A1 A2 ?_ (by linarith) km
   · linarith [L.es, mul_pos L.s10 D]
   · rw [← L.es, ← e0]; linarith [mul_pos (mul_pos (sub_pos.2 L.s01) D) D0]
@@ -3834,7 +3836,7 @@ theorem AltA.narrow (L : N.Label) (A : N.AltA) : N.m ≤ N.a - 1 + N.b := by
   linarith [pos_of_mul_pos_right h2 L.c0.le]
 
 /-- **The pentagon shadow.** `045` is hidden from `3` to `2`, `k ≤ J m`, `f - d > (1 - i) I` and `c (a - 1 - m) ≥ b (J + k - 1)`. Then the solid is
-locally Rupert by `BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert`. The sign of `K` is not used. -/
+locally Rupert by `BipyPentagonAlongApexEdgeSignsLocally`. The sign of `K` is not used. -/
 theorem J_pentagonShadow (R : N.Ring x U V) (L : N.Label) (A : (1 - N.b) * N.k + N.m * (1 - N.J - N.c) < 0) (km : N.k ≤ N.J * N.m) (fd : (1 - N.i) * (1 - N.c - N.k) < N.J * (N.f - N.d))
     (W : N.b * (N.J + N.k - 1) ≤ N.c * (N.a - 1 - N.m)) : Loc x := by
   have F := face015_of R L
@@ -3850,7 +3852,7 @@ theorem J_pentagonShadow (R : N.Ring x U V) (L : N.Label) (A : (1 - N.b) * N.k +
   rw [a4, b4] at e4
   rw [a6, b6] at g4
   have q : 0 < 1 - N.J := sub_pos.2 L.J1
-  refine bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ.le L.J1 km
+  refine bipyPentagonAlongApexEdgeSignsLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ.le L.J1 km
     ?_ ?_ ?_ (.inr ?_) ?_
   · have t : (N.k * N.a) * ⟪U 4, x 2 - x 3⟫ = ⟪U 4, x 5 - x 3⟫ * ((1 - N.b) * N.k + N.m * (1 - N.J - N.c)) := by linear_combination -N.k * e4.1 - N.m * e4.2.1
     exact neg_of_mul_neg_right (t ▸ mul_neg_of_pos_of_neg w4 A) (mul_pos L.k0 L.a0).le
@@ -3878,7 +3880,7 @@ theorem J_narrow (R : N.Ring x U V) (L : N.Label) (nar : N.m ≤ N.a - 1 + N.b) 
   let σ : Fin 7 → Fin 7 := ![2, 3, 4, 0, 1, 6, 5]
   have hσ : Function.Injective σ := by decide
   have K' : 0 < N.b * (1 - N.i) - N.d * (N.a - 1) := K
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (σ i)) ![V 2, V 3, 0, 0, 0] ![U 2, U 3, U 4, 0, U 1]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (σ i)) ![V 2, V 3, 0, 0, 0] ![U 2, U 3, U 4, 0, U 1]
     (rename R.b2 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a1 σ (by decide)) ?_ ?_ ?_)
   · change 0 ≤ det3 (x 6 - x 2) (x 5 - x 2) (x 3 - x 2) * det3 (x 6 - x 2) (x 5 - x 2) (x 4 - x 2)
     have hm := R.hm
@@ -3915,7 +3917,7 @@ theorem J_small (R : N.Ring x U V) (L : N.Label) (km : N.k < N.J * N.m) (cd : N.
     (s : (N.b * N.J + N.c) * N.s0 ≤ 1) : Loc x := by
   have e0 : N.s0 * (N.J * N.d + N.c * N.i) = N.i * (1 - N.k) - N.J * (1 - N.f) := by linear_combination N.i * L.e1 - N.J * L.e2
   have D0 : 0 < N.J * N.d + N.c * N.i := add_pos (mul_pos (L.i0.trans L.iJ) L.d0) (mul_pos L.c0 L.i0)
-  refine bipyramidWithASmallCoefficientAtAnApexEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1
+  refine bipyramidWithSmallCoeffAtApexEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.s10.le ?_ km cd g ?_
   · rw [mul_comm N.i N.c, ← e0]; exact mul_lt_mul_of_pos_right L.s01 D0
   · rw [mul_comm N.i N.c, ← e0]; linarith [mul_le_mul_of_nonneg_right s D0.le]
@@ -3944,7 +3946,7 @@ theorem pushed {y : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums} (R : N.R
     (hM : M * (N.i * N.b - N.d) = N.b * (1 - N.f) + N.d * (N.m - N.a))
     (sF : 1 + s * F ≤ 0) (sI : I + s ≤ 0) (Hs : 0 ≤ N.H + s) (Ms : 0 ≤ M + s) (sG : 0 ≤ 1 + s * G) : Loc y := by
   obtain ⟨A1, A2, A3, A4⟩ := A
-  exact bipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
+  exact bipyViewPushedAlongApexDirectionLocally y U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1
     F I G M s R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB R.c0 R.d0 R.iJ R.J1 L.e1 L.e2 L.es L.s10 L.mb L.v1
     hF hI hG hM A1 A2 A3 A4 sF sI Hs Ms sG
 

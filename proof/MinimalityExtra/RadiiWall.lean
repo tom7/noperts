@@ -4,11 +4,12 @@ public import MinimalityExtra
 public import MinimalityExtra.SymmetricBipyramid
 public import MinimalityExtra.QuadrilateralTwoSides
 public import MinimalityExtra.TricappedViews
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # The five radii of a bipyramid over a pentagon
 
-Proof of `BipyramidWithSplitRadiiIsLocallyRupert`. The ring is `0 1 2 3 4` and the apexes are `5` and `6`. We look perpendicular to the plane
+Proof of `BipyramidWithSplitRadiiLocally`. The ring is `0 1 2 3 4` and the apexes are `5` and `6`. We look perpendicular to the plane
 `5 6 0`. There the vertices `1`, `2` are above this plane and `3`, `4` are below it, and `0`, `5`, `6` have the same height.
 
 The outline of a generic view next to this one is not listed. We only use the relation `Rim x w i j`: the side `i j` of the shadow goes from `i`
@@ -768,7 +769,7 @@ theorem Plane.motion {u : ℝ³} {s : ℝ} (P : Plane x u s) (c12 : 0 < s * C x 
       · right; linarith
       · left; linarith
 
-theorem _root_.MinimalityExtra.bipyramidWithSplitRadiiIsLocallyRupert : BipyramidWithSplitRadiiIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithSplitRadiiLocally : BipyramidWithSplitRadiiLocally := by
   intro x hx H a r d12 d34 c12 c34 hn
   have H : ∀ f ∈ bfs, Face x f := H
   have hL : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))

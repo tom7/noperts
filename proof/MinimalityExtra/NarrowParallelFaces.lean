@@ -441,7 +441,7 @@ private theorem Chart.twoLabels (hB : c ≤ 1 - J * b) (hE : k * b ≤ b * f - (
     linarith
   have wu : k - 1 < f - 1 := by linarith
   refine Loc.of_comp (σ := ![4, 3, 2, 1, 0, 5, 6]) (by decide) ?_
-  refine bipyramidWithTwoMirrorLabelsIsLocallyRupert _ ![U 3, U 2, U 1, U 0, U 4] ![V 3, V 2, V 1, V 0, V 4]
+  refine bipyramidWithTwoMirrorLabelsLocally _ ![U 3, U 2, U 1, U 0, U 4] ![V 3, V 2, V 1, V 0, V 4]
     (D1 / W) ((b * f - d * m) / W) ((1 - J) * (b * f - d * m) / W) ((J * d + c) / D1) (d / D1) ((c * f + d * k) / D1)
     ((J * d - J * f + J + c + k - 1) / D1) ((f - d) / D1) ((J * f + c * f + d * k - f) / D1) ((f - k) / (f - 1))
     (D2 / k) (1 / k) (J / k) ((J * m + b * k + c * m - m) / D2) ((b - m) / D2) ((J * b - J * m + D2) / D2)
@@ -560,7 +560,7 @@ private theorem Chart.caseI (hB : c ≤ 1 - J * b) (hX : (J + c) * (f - 1) - (1 
     have : J * b < J * 1 := by linarith [C.g]
     exact lt_of_mul_lt_mul_left this C.J0.le
   refine Loc.of_comp (σ := ![3, 4, 0, 1, 2, 5, 6]) (by decide) ?_
-  refine bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert _ ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2]
+  refine bipyramidApexEdgeAtNarrowVertexLocally _ ![U 3, U 4, U 0, U 1, U 2] ![V 3, V 4, V 0, V 1, V 2]
     (rename C.a3 _ (by decide)) (rename C.a4 _ (by decide))
     (rename C.b3 _ (by decide)) (rename C.b4 _ (by decide)) (rename C.b0 _ (by decide)) (rename C.b2 _ (by decide)) ?_ ?_ ?_
   · change 0 ≤ det3 (y 5 - y 3) (y 6 - y 3) (y 4 - y 3) * det3 (y 5 - y 3) (y 6 - y 3) (y 0 - y 3)
@@ -627,7 +627,7 @@ private theorem Chart.caseII (hB : c ≤ 1 - J * b) (hu : 1 < f) (hw : 1 < k) (h
     linarith
   have D1' := D10.ne'; have D2' := D20.ne'; have Dp' := Dp0.ne'; have K' := K0.ne'
   refine Loc.of_comp (σ := ![2, 3, 4, 0, 1, 5, 6]) (by decide) ?_
-  refine bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert _ ![U 2, U 3, U 4, U 0, U 1] ![V 2, V 3, V 4, V 0, V 1]
+  refine bipyPentagonShadowAlongApexEdgeLocally _ ![U 2, U 3, U 4, U 0, U 1] ![V 2, V 3, V 4, V 0, V 1]
     (D1 / Dp) b' ((J * f + c * f + d * k - f) / Dp) ((J * d + c) / D1) (c / D1) ((c * f + d * k) / D1)
     ((c * f + d * (J + k - 1) - b * (k - 1 + J - J * f) - m * (c + J * d)) / D1) ((b * (J + k - 1) + c * m) / D1)
     ((1 - J) * (b * f - d * m) / D1) h
@@ -823,7 +823,7 @@ private theorem Chart.caseIII (hB : c ≤ 1 - J * b) (hu : 1 < f) (hw : 1 < k) (
     linarith
   have D1' := D10.ne'; have D2' := D20.ne'; have R' := R0.ne'
   refine Loc.of_comp (σ := ![3, 2, 1, 0, 4, 6, 5]) (by decide) ?_
-  refine bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert _
+  refine bipyramidOutlineNextToApexEdge35Locally _
     (D2 / Rr) (D1 / Rr) (Dp / Rr) ((b * k + m * (J + c - 1)) / D2) ((b * (J + k - 1) + c * m) / D2) ((D2 + J * (b - m)) / D2)
     (k / D2) (c / D2) (J / D2) ?_ ?_ ?_ ?_ ?_ (div_pos k0 D20) (div_pos c0 D20)
     (div_pos (add_pos (mul_pos b0 (by linarith)) (mul_pos c0 m0)) D20) (div_pos J0 D20) (div_pos Dp0 R0) ?_ ?_ ?_ ?_ ?_ ?_ ?_
@@ -945,7 +945,7 @@ private theorem Chart.caseIV (hB : c ≤ 1 - J * b) (hw : 1 < k) (hX : (J + c) *
         = -((c + J * d) * (f - m) + (b - d) * (1 - J - k + J * f)) := by ring
     linarith
   refine Loc.of_comp (σ := ![4, 0, 1, 2, 3, 5, 6]) (by decide) ?_
-  refine bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert _ ![U 4, U 0, U 1, U 2, U 3] ![V 4, V 0, V 1, V 2, V 3]
+  refine bipyViewsFromNeighborsToApexesLocally _ ![U 4, U 0, U 1, U 2, U 3] ![V 4, V 0, V 1, V 2, V 3]
     (rename C.a4 _ (by decide)) (rename C.a0 _ (by decide)) (rename C.a1 _ (by decide)) (rename C.a2 _ (by decide)) (rename C.a3 _ (by decide))
     (rename C.b4 _ (by decide)) (rename C.b0 _ (by decide)) (rename C.b1 _ (by decide)) (rename C.b2 _ (by decide)) (rename C.b3 _ (by decide))
     ?_ ?_ ?_ ?_ (Or.inr (Or.inr ?_))

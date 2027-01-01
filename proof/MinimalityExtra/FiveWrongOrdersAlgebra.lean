@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Inequalities for a bipyramid over a pentagon
 
-The inequalities for `BipyramidWithWrongOrdersIsLocallyRupert`, if all five vertices are balanced, in terms of nine positive numbers. The vertex `3` is the origin, and `p`, `e`, `q` are the vertices `5`, `4`, `6`.
+The inequalities for `BipyramidWithWrongOrdersLocally`, if all five vertices are balanced, in terms of nine positive numbers. The vertex `3` is the origin, and `p`, `e`, `q` are the vertices `5`, `4`, `6`.
 The other vertices are `0 = J p + c e + k q`, `1 = i p - d e + f q` and `a 2 = p - b e + m q`. The normals are scaled such that one product is `1`.
 
 - `Nums`: The numbers and the conditions for the faces. The normals of `015`, `016`, `125`, `126`, `045`, `046` are `(1, t, G)`, `(H, s, 1)`, `(1, u₁, G₁)`, `(H₁, r₁, 1)`, `(1, 1, G₄)`, `(H₄, 1, 1)`.

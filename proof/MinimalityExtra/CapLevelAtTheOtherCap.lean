@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.CapNotBeyondTheMiddleCorner
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # A tetrahedron with three caps: the view through the third cap, at the level of the second

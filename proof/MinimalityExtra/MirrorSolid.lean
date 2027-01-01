@@ -481,7 +481,7 @@ theorem hasInwardMotion_of_mirror (hx : ConvexIndependent ℝ x) {n : ℝ³} {h 
     simp only [innerSL_apply_apply, inner_neg_left, this, hv] at key
     linarith
 
-theorem mirrorWithThreeVerticesIsLocallyRupert (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ)
+theorem mirrorWithThreeVerticesLocally (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ)
     (hx : ConvexIndependent ℝ x) (hn : ‖n‖ = 1)
     (h0 : ⟪n, x 0⟫ = h) (h1 : ⟪n, x 1⟫ = h) (h2 : ⟪n, x 2⟫ = h)
     (h4 : x 4 = x 3 - (2 * (⟪n, x 3⟫ - h)) • n) (h6 : x 6 = x 5 - (2 * (⟪n, x 5⟫ - h)) • n)
@@ -489,8 +489,8 @@ theorem mirrorWithThreeVerticesIsLocallyRupert (x : Fin 7 → ℝ³) (n : ℝ³)
     IsLocallyRupert (univ.image x) :=
   (hasInwardMotion_of_mirror hx hn h0 h1 h2 h4 h6 hm).isLocallyRupert
 
-theorem _root_.MinimalityExtra.mirrorWithThreeVerticesIsLocallyRupert :
-    MinimalityExtra.MirrorWithThreeVerticesIsLocallyRupert :=
-  _root_.MinimalityExtra.MirrorThree.mirrorWithThreeVerticesIsLocallyRupert
+theorem _root_.MinimalityExtra.mirrorWithThreeVerticesLocally :
+    MinimalityExtra.MirrorWithThreeVerticesLocally :=
+  _root_.MinimalityExtra.MirrorThree.mirrorWithThreeVerticesLocally
 
 end MinimalityExtra.MirrorThree

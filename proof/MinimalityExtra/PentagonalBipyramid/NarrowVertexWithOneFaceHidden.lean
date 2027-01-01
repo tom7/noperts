@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexWithNoVisibleSide
 public import MinimalityExtra.PentagonalBipyramid.TwoSeenApexFaces
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 @[expose] public section
 
@@ -331,7 +332,7 @@ theorem lemmaV (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) ≤ N.d * (
       linear_combination N.d * L.e1 + N.c * L.e2
     have := mul_pos (sub_pos.2 H1) (add_pos (mul_pos L.c0 L.i0) (mul_pos L.d0 L.J0))
     linarith
-  refine bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2
+  refine bipyramidOutlineNextToApexEdge51Locally x N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2
     L.J0 L.J1 Jc L.d0 L.k0 L.m0 L.i0 (by linarith) L.L0 e side o ?_ (by linarith)
   have h1 := mul_nonpos_of_nonneg_of_nonpos L.k0.le (show N.b * (1 - N.i) - N.d * (N.a - 1) ≤ 0 by linarith)
   have h2 := mul_pos (show 0 < N.J + N.c - 1 by linarith) (show 0 < N.f * (N.a - 1) - N.m * (1 - N.i) by linarith)

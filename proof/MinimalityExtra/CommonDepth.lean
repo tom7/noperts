@@ -7,7 +7,7 @@ public import MinimalityExtra.SidePlane
 /-!
 # Two parallel faces with parallel tangents at a common depth
 
-Proof of `ParallelTangentsAtACommonDepthIsLocallyRupert`. The views are tilted a little from a direction parallel to the faces. The outline
+Proof of `ParallelTangentsAtCommonDepthLocally`. The views are tilted a little from a direction parallel to the faces. The outline
 then contains one chain of each face.
 
 - `hasInwardMotion_of_support` is a general criterion for such views. The motion is a turn about the normal `n` of the faces, and a much smaller turn that moves the point `v` up by an
@@ -646,7 +646,7 @@ theorem normalized {F G : Finset ℝ³} {n u b P Q : ℝ³} {o : ℝ} (hnu : ⟪
       rw [hG0 v h'] at h; norm_num at h
     have mG : ∀ v ∈ F ∪ G, ⟪n, v⟫ = 0 → v ∈ G := fun v hv h => (mem_union.1 hv).resolve_left fun h' => by
       rw [hF1 v h'] at h; norm_num at h
-    refine MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert (F ∪ G) n u b f₁ f₂ g₁ g₂ p q o ⟪b, P⟫ hnu
+    refine MinimalityExtra.endsOnTwoSidesOfAPlaneLocally (F ∪ G) n u b f₁ f₂ g₁ g₂ p q o ⟪b, P⟫ hnu
       (fun v hv => (mem_union.1 hv).symm.imp (hG0 v) (hF1 v)) ⟨mem_union_left _ hf₁, hF1 _ hf₁⟩ ⟨mem_union_left _ hf₂, hF1 _ hf₂⟩
       ⟨mem_union_right _ hg₁, hG0 _ hg₁⟩ ⟨mem_union_right _ hg₂, hG0 _ hg₂⟩ (fun v hv h => ?_) (fun v hv h => ?_) hbn hbu (hPb _ hf₁) (hPb _ hf₂)
       (hne ▸ hQb _ hg₁) (hne ▸ hQb _ hg₂) ⟨mem_union_left _ hp, hF1 _ hp⟩ hp' ⟨mem_union_right _ hq, hG0 _ hq⟩ (hne ▸ hq')
@@ -740,7 +740,7 @@ theorem parallelTangents_aux {F G : Finset ℝ³} {n l m p q : ℝ³} {a b c : �
   · simp only [exists_mem_image, inner_neg_left, e4, neg_inj, neg_lt_neg_iff]
     exact fun h => (heq h.symm).symm
 
-theorem parallelTangentsAtACommonDepthIsLocallyRupert : ParallelTangentsAtACommonDepthIsLocallyRupert := by
+theorem parallelTangentsAtCommonDepthLocally : ParallelTangentsAtCommonDepthLocally := by
   intro F G n l m p q a b c hab hF hG hnl hFr hFl hGr hGl hmn hp hq hpc hqc hpm hqm heq
   rcases lt_or_gt_of_ne hab with h | h
   · rw [union_comm]

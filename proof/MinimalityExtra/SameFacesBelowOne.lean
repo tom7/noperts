@@ -2,15 +2,16 @@ module
 
 public import MinimalityExtra.AcuteBase
 public import MinimalityExtra
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # The right-angled solid has the same faces, if the coordinates are below one
 
-- `guard`: the condition of `AltitudeForCoordinatesBelowOneAtAnyMetric` holds for one of the two faces at the tip next to an edge. This is a computation with four numbers.
+- `guard`: the condition of `AltitudeBelowOneAtAnyMetric` holds for one of the two faces at the tip next to an edge. This is a computation with four numbers.
 - `altitude`: the altitude in this face.
 - `row`: the same inequality in the coordinates of the right-angled point `O`.
 - `Right`, `Right.diagonal`, `Right.positive`: the signs of these coordinates.
-- `rightAngledSolidHasTheSameFacesForCoordinatesBelowOne`: the faces.
+- `rightAngledSolidHasSameFacesBelowOne`: the faces.
 -/
 
 @[expose] public section
@@ -78,8 +79,8 @@ theorem altitude (h : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0
   obtain ⟨t, f, g, H⟩ := exists_solid (MinimalityExtra.AcuteBase.nine_of_ten h) hq
   obtain ⟨R, P, -⟩ := tip_signs H
   obtain ⟨n1, n2, n3⟩ := normal H j
-  refine altitudeForCoordinatesBelowOneAtAnyMetric x q h hq B hN i j hij _ _ rfl n1 ?_
-  have p := piercingNumberAndSideForCoordinatesBelowOne x q _ _ h hq (fun _ => rfl) (fun _ => rfl) B hN j i hij.symm
+  refine altitudeBelowOneAtAnyMetric x q h hq B hN i j hij _ _ rfl n1 ?_
+  have p := piercingNumberAndSideBelowOne x q _ _ h hq (fun _ => rfl) (fun _ => rfl) B hN j i hij.symm
   have ne : ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i ≠ 0 := by
     refine sub_ne_zero.2 ?_
     revert hij; fin_cases i <;> fin_cases j <;> intro hij <;> first | exact absurd rfl hij | exact H.injective.ne (by decide)
@@ -256,7 +257,7 @@ theorem right_of_not {O : ℝ³} {τ : Fin 3 → ℝ} (h : ∀ s ∈ ({{1, 2, 6}
   · exact ⟨k, j, hik, hjk.symm, hij, key k j hik hjk.symm hij c⟩
 
 set_option maxRecDepth 4000 in
-theorem _root_.MinimalityExtra.rightAngledSolidHasTheSameFacesForCoordinatesBelowOne : RightAngledSolidHasTheSameFacesForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.rightAngledSolidHasSameFacesBelowOne : RightAngledSolidHasSameFacesBelowOne := by
   intro x O τ q r h hq B hN hr hv τ0 F0 ha
   have H := right_of_not h hq B hN hr hv τ0 F0 ha
   have T := at_right_tip hr H.W0 ha H.positive
@@ -275,7 +276,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidHasTheSameFacesForCoordinatesBelo
     exact RightAngledComparison.replace hm h6 fun j hj => a.trans_le (RightAngledComparison.le_of_mem hm hj _)
 
 /-- All conditions of the theorem can hold together, for a solid near the SeptopertM18 with a lower tip. Here `t l = 1 / 1000`. -/
-theorem exampleLowerTip_conditions (h : SolidsAroundSeptopertClassicAreNotLocallyRupert) :
+theorem exampleLowerTip_conditions (h : SolidsNearClassicAreNotLocally) :
     (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal RightAngledComparison.exampleLowerTip s m) ∧
     (∃ q : Fin 3 → Fin 3 → ℝ, (∀ i, ![RightAngledComparison.exampleLowerTip 3, RightAngledComparison.exampleLowerTip 4, RightAngledComparison.exampleLowerTip 5] i - RightAngledComparison.exampleLowerTip 6 =
       ∑ j, q i j • (![RightAngledComparison.exampleLowerTip 0, RightAngledComparison.exampleLowerTip 1, RightAngledComparison.exampleLowerTip 2] j - RightAngledComparison.exampleLowerTip 6)) ∧ ∀ i l, i ≠ l → q i l < 1) ∧

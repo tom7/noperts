@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoRowFaces
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # Six vertices and a tip: two views parallel to the plane of `I, J, K` and five rows
@@ -432,8 +433,8 @@ namespace MinimalityExtra
 
 open TiePair TwoRowStar
 
-theorem sixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert :
-    SixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert := by
+theorem sixTipWithTwoViewsAndFiveRowsLocally :
+    SixTipWithTwoViewsAndFiveRowsLocally := by
   intro P a u b v p q c₁ c₂ c₃ r₀ r₁ hP u0 v0 p0 q0 u1 v1 p1 q1 pq au bv c10 c20 c30 csum IYZ JXZ IX JY hI hJ
   have e : ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2] =
       fun i => pt ⟨a, b, u, v, p, q, c₁, c₂, c₃⟩ P i := by

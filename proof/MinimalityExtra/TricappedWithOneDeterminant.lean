@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TricappedSweepViews
 public import MinimalityExtra.NextToAHubEdge
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # One determinant for a tetrahedron with three caps
@@ -181,7 +182,7 @@ theorem cap_angle_row (hS : Solid x) (F : Frame x d b e f g) (S : Sizes d b) (hN
     have h01 : (0 : Fin 7) ≠ 3 := by decide
     have h12 : (3 : Fin 7) ≠ 5 := by decide
     have h20 : (5 : Fin 7) ≠ 0 := by decide
-    exact absurd (triangularShadowIsLocallyRupert _ (triangular V0 hS.injective h01 h12 h20 (edge s036 s035 0 3) (edge s235 s035 3 5) (edge s025 s035 5 0))) hN
+    exact absurd (triangularShadowLocally _ (triangular V0 hS.injective h01 h12 h20 (edge s036 s035 0 3) (edge s235 s035 3 5) (edge s025 s035 5 0))) hN
 
 /-- The inequalities for the products that the proof uses. -/
 structure Rows (x : Fin 7 → ℝ³) (d : Fin 7 → ℝ) (b : Fin 7 → Fin 7 → ℝ) : Prop where
@@ -555,7 +556,7 @@ theorem frame (hS : Solid x) (F : Frame x d b e f g) (S : Sizes d b) (hN : ¬ Is
   · refine r124.imp (fun h => K.p124 ?_) (fun h => K.n124 ?_) <;> rw [sum] <;> linarith
   · exact r4.imp (fun h => low (sub_pos.1 h)) fun h => low (sub_pos.1 h)
 
-theorem _root_.MinimalityExtra.tricappedWithOneDeterminantIsLocallyRupert : MinimalityExtra.TricappedWithOneDeterminantIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithOneDeterminantLocally : MinimalityExtra.TricappedWithOneDeterminantLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h2 u1 c13 c23 n top side m M s det
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS

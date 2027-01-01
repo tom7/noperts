@@ -4,6 +4,7 @@ public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.TwoShears
 public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.RightAngledComparison
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A tip off the axis
@@ -15,10 +16,10 @@ The six vertices are the unit vectors `e₀`, `e₁`, `e₂` and the points `(d,
 - `six`: after a small tilt, one motion moves all six vertices strictly inside, except those that are strictly inside already.
 - `under_exchanged`: if `T 0 < T 1`, then the mirror image of `T` in the plane between `e₀` and `e₁` is strictly inside the shadow.
 - `under_tip`: a tip closer to `e₀` is itself strictly inside.
-- `tipOffTheAxisIsRupert`, `tipAwayFromTheApexIsLocallyRupert`, `nopertOverSixSymmetricVerticesIsSymmetric`: the theorems.
+- `tipOffTheAxisIsRupert`, `tipAwayFromTheApexLocally`, `nopertWithSymmetricBaseIsSymmetric`: the theorems.
 - `tipWithSmallNegativeCoordinatesIsRupert`: the exchange also works if coordinates of `T` are negative, within explicit
   bounds.
-- `nopertOverSixSymmetricVerticesHasItsTipOnTheAxis`: for a solid with the ten faces and positive normals of the type of the
+- `nopertOverSixSymmVerticesHasItsTipOnAxis`: for a solid with the ten faces and positive normals of the type of the
   Septopert, these bounds hold if one coordinate of the tip is negative.
 -/
 
@@ -466,7 +467,7 @@ theorem exists_b {d x : ℝ} (h0 : 0 < d) (h1 : d < x) (hd : d < 1) : ∃ b : �
 
 theorem isRupert {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hT : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (hne : ¬ (T 0 = T 1 ∧ T 1 = T 2)) : IsRupert (sol d x T) := by
   rcases wall_or h0 h1 with w | ⟨a, c⟩
-  · exact (everyTipBeyondTheEdgeWallIsLocallyRupert d x T h0 h1 w hT hs).isRupert
+  · exact (everyTipBeyondTheEdgeWallLocally d x T h0 h1 w hT hs).isRupert
   obtain ⟨b, b0, b1, hm, hq⟩ := exists_b h0 h1 a
   rcases lt_or_ge (T 0) (T 1) with k | k
   · exact isRupert_of_lt_of_nonneg b0 b1 h1 c hm hq hT hs k
@@ -504,7 +505,7 @@ theorem hidden_zero {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hd : d < 
 theorem isLocallyRupert {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hT : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (i : Fin 3) (hp : 0 < T i)
     (h : (d + x - 1) * (1 - T 0 - T 1 - T 2) < (1 + x - d) * T i) : IsLocallyRupert (sol d x T) := by
   rcases wall_or h0 h1 with w | ⟨a, c⟩
-  · exact everyTipBeyondTheEdgeWallIsLocallyRupert d x T h0 h1 w hT hs
+  · exact everyTipBeyondTheEdgeWallLocally d x T h0 h1 w hT hs
   fin_cases i
   · exact hidden_zero h0 h1 a c hT hs hp h
   · refine isLocallyRupert_turn (hidden_zero h0 h1 a c (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith) (by simpa using hp) ?_)
@@ -514,16 +515,16 @@ theorem isLocallyRupert {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hT : 
 
 theorem _root_.MinimalityExtra.tipOffTheAxisIsRupert : TipOffTheAxisIsRupert := fun _ _ _ h0 h1 hT hs hne => isRupert h0 h1 hT hs hne
 
-theorem _root_.MinimalityExtra.tipAwayFromTheApexIsLocallyRupert : TipAwayFromTheApexIsLocallyRupert := fun _ _ _ i h0 h1 hT hs hp h => isLocallyRupert h0 h1 hT hs i hp h
+theorem _root_.MinimalityExtra.tipAwayFromTheApexLocally : TipAwayFromTheApexLocally := fun _ _ _ i h0 h1 hT hs hp h => isLocallyRupert h0 h1 hT hs i hp h
 
-theorem _root_.MinimalityExtra.nopertOverSixSymmetricVerticesIsSymmetric : NopertOverSixSymmetricVerticesIsSymmetric := by
+theorem _root_.MinimalityExtra.nopertWithSymmetricBaseIsSymmetric : NopertWithSymmetricBaseIsSymmetric := by
   intro d x T h0 h1 hT hs hR
   have e : T 0 = T 1 ∧ T 1 = T 2 := by
     by_contra hne
     exact hR (isRupert h0 h1 hT hs hne)
   refine ⟨e.1, e.2, ?_, fun hp => ?_⟩
   · by_contra w
-    exact hR (everyTipBeyondTheEdgeWallIsLocallyRupert d x T h0 h1 (not_le.1 w) hT hs).isRupert
+    exact hR (everyTipBeyondTheEdgeWallLocally d x T h0 h1 (not_le.1 w) hT hs).isRupert
   · by_contra w
     refine hR (isLocallyRupert h0 h1 hT hs 0 hp ?_).isRupert
     rw [← e.2, ← e.1]
@@ -547,14 +548,14 @@ theorem image_seven (d x : ℝ) (T : ℝ³) :
 theorem _root_.MinimalityExtra.tipWithSmallNegativeCoordinatesIsRupert : TipWithSmallNegativeCoordinatesIsRupert :=
   fun _ _ _ _ hb hb1 hdx hxd hm hq hs hi hk hij h01 => isRupert_of_lt hb hb1 hdx hxd hm hq hs hi hk hij h01
 
-theorem _root_.MinimalityExtra.nopertOverSixSymmetricVerticesHasItsTipOnTheAxis :
-    NopertOverSixSymmetricVerticesHasItsTipOnTheAxis := by
+theorem _root_.MinimalityExtra.nopertOverSixSymmVerticesHasItsTipOnAxis :
+    NopertOverSixSymmVerticesHasItsTipOnAxis := by
   intro d x T y faces pos hs hR
   have hR' : ¬ IsRupert (sol d x T) := hR
   have e3 : ∀ i : Fin 3, ![y 0, y 1, y 2] i - 0 = EuclideanSpace.single i (1 : ℝ) := fun i => by
     rw [sub_zero]; fin_cases i <;> ext j <;> fin_cases j <;> simp [y, EuclideanSpace.single]
   have hNL : ¬ IsLocallyRupert (univ.image y) := fun h => hR' (by rw [← image_seven]; exact h.isRupert)
-  have B := boundsForAnArbitraryTipFromTheRightAngledTip y 0 (fun i => T i) (fun i l => if i = l then d else x) (fun _ => 2 * x + d - 1) (fun _ => 1)
+  have B := boundsForArbitraryTipFromRightAngledTip y 0 (fun i => T i) (fun i l => if i = l then d else x) (fun _ => 2 * x + d - 1) (fun _ => 1)
     faces pos hNL (fun i j h => by rw [e3, e3]; fin_cases i <;> fin_cases j <;> simp [EuclideanSpace.single, PiLp.inner_apply] at h ⊢)
     (by
       simp only [e3]
@@ -629,7 +630,7 @@ theorem _root_.MinimalityExtra.nopertOverSixSymmetricVerticesHasItsTipOnTheAxis 
       · simpa using (neg 2 1 0 (by decide) (by decide) n).1
       · have := (neg 2 0 1 (by decide) (by decide) n).2
         simp; linarith only [this]
-  have N := nopertOverSixSymmetricVerticesIsSymmetric d x T d0 (by linarith only [hd]) h0 hs hR
+  have N := nopertWithSymmetricBaseIsSymmetric d x T d0 (by linarith only [hd]) h0 hs hR
   exact ⟨N.1, N.2.1, h0 0, d0, hd, x1, N.2.2.1, N.2.2.2⟩
 
 end MinimalityExtra.OffAxisTip

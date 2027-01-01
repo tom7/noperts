@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.LevelOfACorner
 public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.TricappedViewThroughTheHub
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The eight inequalities of a tricapped tetrahedron with one close outer face
@@ -303,7 +304,7 @@ theorem eightRows {d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃�
     have T3 := T.rot.rot.swap
     refine hN ?_
     rw [← Minimality.LevelOfACorner.image_comp s23]
-    refine tricappedWithCapsInTheOtherOrderIsLocallyRupert (x ∘ s23) (d 1) (b 1 3) (b 1 2) (d 3) (b 3 1) (b 3 2) (d 2) (b 2 1) (b 2 3)
+    refine tricappedWithCapsInOtherOrderLocally (x ∘ s23) (d 1) (b 1 3) (b 1 2) (d 3) (b 3 1) (b 3 2) (d 2) (b 2 1) (b 2 3)
       hS.s23 (Minimality.LevelOfACorner.cap_numbers T3.ci :) (Minimality.LevelOfACorner.cap_numbers T3.cj :)
       (Minimality.LevelOfACorner.cap_numbers T3.ck :) h13 h2.le (Or.inl h2) ?_
     change ⟪x 2 - x 0, x 5⟫ < ⟪x 2 - x 0, x 4⟫

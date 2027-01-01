@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 /-!
 # The region of the symmetric Noperts with the faces of the Septopert
 
-Proofs of `SymmetricSeptopertHasFaces`, `OutsideSeptopertRegionIsLocallyRupert`, `SymmetricNopertsLieInRegion`, `SeptopertClassicIsInRegion` and
+Proofs of `SymmetricSeptopertHasFaces`, `OutsideSeptopertRegionLocally`, `SymmetricNopertsLieInRegion`, `SeptopertClassicIsInRegion` and
 `SeptopertRegionIsEnclosed`.
 
 * `mem_region` puts the walls together: `isLocallyRupert_cap`, `isLocallyRupert_cap_small`, `isLocallyRupert_cap_edge`, `isLocallyRupert_cap_face`.
@@ -223,7 +223,7 @@ where
     have := sub_ne_zero.2 h
     positivity
 
-theorem _root_.MinimalityExtra.outsideSeptopertRegionIsLocallyRupert : OutsideSeptopertRegionIsLocallyRupert :=
+theorem _root_.MinimalityExtra.outsideSeptopertRegionLocally : OutsideSeptopertRegionLocally :=
   fun _ _ _ h1 h2 hz hzx hn h => not_not.1 fun hL => h (mem_region_of_not h1 h2 hz hzx hn hL)
 
 theorem _root_.MinimalityExtra.symmetricNopertsLieInRegion : SymmetricNopertsLieInRegion := by
@@ -352,7 +352,7 @@ theorem exists_lt_one {X : Type*} [TopologicalSpace X] {R T : Set X} (hR : IsClo
 
 theorem _root_.MinimalityExtra.septopertRegionIsEnclosed : SeptopertRegionIsEnclosed := by
   have key : ∀ c ∈ shapes, c ∉ septopertRegion → IsLocallyRupert (Finset.univ.image (symmetricSeptopert c)) :=
-    fun ⟨x, z, m⟩ ⟨h1, h2, h3, h4, h5⟩ h => outsideSeptopertRegionIsLocallyRupert x z m h1 h2 h3 h4 h5 h
+    fun ⟨x, z, m⟩ ⟨h1, h2, h3, h4, h5⟩ h => outsideSeptopertRegionLocally x z m h1 h2 h3 h4 h5 h
   constructor
   · intro γ hγ h0 h1
     obtain ⟨t, ht, hT, hR⟩ := exists_lt_one isClosed_region isOpen_shapes region_subset_shapes hγ h0 h1
@@ -377,7 +377,7 @@ theorem isRupert_of_notMem {c : ℝ × ℝ × ℝ} (hc : c ∈ shapes) (h : c �
   · exact hC c hR fun h' => h ⟨hR, h'⟩
   · obtain ⟨x, z, m⟩ := c
     obtain ⟨h1, h2, h3, h4, h5⟩ := hc
-    exact IsLocallyRupert.isRupert (outsideSeptopertRegionIsLocallyRupert x z m h1 h2 h3 h4 h5 hR)
+    exact IsLocallyRupert.isRupert (outsideSeptopertRegionLocally x z m h1 h2 h3 h4 h5 hR)
 
 theorem exists_mem_of_not_isRupert {a : ℝ³} {p q : Fin 3 → ℝ³} (H : IsSymmetricSeptopertType a p q)
     (hL : ¬ IsRupert {a, p 0, p 1, p 2, q 0, q 1, q 2}) : ∃ c ∈ septopertRegion ∩ C, ∃ (s : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³), 0 < s ∧

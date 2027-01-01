@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.PentagonalBipyramid.TwoOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: two outlines next to the view from `3` to the apex `5`
 
-Proof of `BipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert`.
+Proof of `BipyramidVisibleFaceAtApexVertexLocally`.
 -/
 
 @[expose] public section
@@ -16,7 +17,7 @@ open Finset Filter
 namespace MinimalityExtra
 
 open PairsOfRows RingAndQuadrilateral SweepThroughAFace in
-theorem bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert : BipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert := by
+theorem bipyramidVisibleFaceAtApexVertexLocally : BipyramidVisibleFaceAtApexVertexLocally := by
   intro x a b m i d f J c k R H s0 s1 G N u v F I Lt I0 mb mF bs1 bs0 cs
   obtain ⟨U, V, W⟩ := Lt.ring
   obtain ⟨a0', a1', a2', a3', a4', b0', b1', b2', b3', b4', hm, hA, hB, c0, d0, iJ, J1⟩ := W

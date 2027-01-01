@@ -8,7 +8,7 @@ public import MinimalityExtra.OnlyLocal
 /-!
 # An edge with two rising faces
 
-Proofs of `EdgeWithQuadrilateralShadowIsLocallyRupert` and of the special case `EdgeWithTwoRisingFacesIsLocallyRupert`. We use coordinates with respect to `q - p`, `a - p` and `b - p`. A face that falls
+Proofs of `EdgeWithQuadrilateralShadowLocally` and of the special case `EdgeWithTwoRisingFacesLocally`. We use coordinates with respect to `q - p`, `a - p` and `b - p`. A face that falls
 along `pq` and a face that rises have a side in common, and a positive combination of them is a plane parallel to `pq` (`side_eq`). So the shadow is a
 quadrilateral with all other vertices inside (`exists_rep`). If `ab` passes above `pc`, one of two known theorems applies
 (`isLocallyRupert_of_inside`). Otherwise we exchange `p` and `q`.
@@ -148,7 +148,7 @@ theorem isLocallyRupert_of_inside {V : Finset ℝ³} {p q a b c : ℝ³} (hp : p
     ⟨s * Y, s * Z, mul_pos hs0 hY, mul_pos hs0 hZ, by linarith, rfl⟩
   obtain ⟨i1, i2⟩ := affineIndependent_four hli
   rcases lt_or_ge (s * -X) (1 - s) with h | h
-  · refine quadrilateralEdgeShadowIsLocallyRupert V p q a b c hp hq ha hb hc i1 ⟨_, hab, ?_⟩ ?_ hlev
+  · refine quadrilateralEdgeShadowLocally V p q a b c hp hq ha hb hc i1 ⟨_, hab, ?_⟩ ?_ hlev
     · have := mem_intrinsicInterior_four (c := p) (p := q) (q := c) (r := c) (show 0 < 1 - s - s * -X by linarith) ht
         (half_pos hs0) (half_pos hs0) (by ring)
       rw [show ({p, q, c, c} : Set ℝ³) = {p, q, c} by simp] at this
@@ -158,7 +158,7 @@ theorem isLocallyRupert_of_inside {V : Finset ℝ³} {p q a b c : ℝ³} (hp : p
     · intro v hv vp vq va vb vc
       obtain ⟨x, w₀, w₁, w₂, w₃, k0, k1, k2, k3, hw, e⟩ := inside v hv vp vq va vb vc
       exact ⟨x, e ▸ mem_intrinsicInterior_four k0 k1 k2 k3 hw⟩
-  · refine quadrilateralCornerIsLocallyRupert V q p a c b hq ha hc hb i2
+  · refine quadrilateralCornerLocally V q p a c b hq ha hc hb i2
       ⟨(1 - s) • q + s • c, ⟨1 - s, s, by linarith, hs0, by ring, rfl⟩, s * -X - (1 - s), by linarith, ?_⟩ ?_ ?_
     · convert hab using 1
       rw [hm]
@@ -207,7 +207,7 @@ theorem exists_rep {p q a b c v : ℝ³} {x y z X Y Z : ℝ} (hv : v = p + x •
   rw [hv, hC]
   module
 
-theorem _root_.MinimalityExtra.edgeWithTwoRisingFacesIsLocallyRupert : EdgeWithTwoRisingFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeWithTwoRisingFacesLocally : EdgeWithTwoRisingFacesLocally := by
   intro V p q a b c α β γ δ ε φ hp hq ha hb hc hnd ⟨αp, αq, αa, αv⟩ ⟨βp, βq, βb, βv⟩ ⟨γp, γa, γc, γv⟩ ⟨δp, δb, δc, δv⟩
     ⟨εa, εc, εv, εd⟩ ⟨φb, φc, φv, φd⟩ hlow hlev
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, and_true, not_false_eq_true] at hnd
@@ -279,7 +279,7 @@ theorem exists_par {V : Finset ℝ³} {p q a c : ℝ³} {γ ε : ℝ³ →ᵃ[�
     · have g' : ε v < 0 := h2.lt_of_ne fun g' => (h3 g g').elim va vc
       linarith [mul_neg_of_pos_of_neg a2 g', mul_nonpos_of_nonneg_of_nonpos a1.le h1]
 
-theorem _root_.MinimalityExtra.edgeWithQuadrilateralShadowIsLocallyRupert : EdgeWithQuadrilateralShadowIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeWithQuadrilateralShadowLocally : EdgeWithQuadrilateralShadowLocally := by
   intro V p q a b c α β γ δ ε φ hp hq ha hb hc hnd ⟨αp, αq, αa, αv⟩ ⟨βp, βq, βb, βv⟩ hγ hε hac hδ hφ hbc hlow hhigh hlev
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, and_true, not_false_eq_true] at hnd
   obtain ⟨⟨npq, npa, npb, npc⟩, ⟨nqa, nqb, nqc⟩, ⟨nab, nac⟩, nbc⟩ := hnd

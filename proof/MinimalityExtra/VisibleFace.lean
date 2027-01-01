@@ -1,6 +1,8 @@
 module
 
 public import MinimalityExtra.OneLargeCoefficient
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # One coefficient that is not smaller than one: a face is visible
@@ -732,16 +734,16 @@ theorem _root_.MinimalityExtra.faceNextToALargeCoefficientIsVisible : FaceNextTo
   intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt1 alt2 alt3 hN
   exact visible hp (shape_of S) hH hr hN hij hjk hik q1 B alt1 alt2 alt3
 
-theorem _root_.MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip : HeightsForOneLargeCoefficientAtARightAngledTip := by
+theorem _root_.MinimalityExtra.heightsForOneLargeCoeffAtRightAngledTip : HeightsForOneLargeCoeffAtRightAngledTip := by
   intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt hN
   exact heights_inner hp (shape_of S) hH hr hN hij hjk hik q1 B alt (guard hp (shape_of S) hH hr hN hij hjk hik q1 B alt)
 
 /-! ## Examples -/
 
-/-- The matrix `larger` satisfies all conditions of `heightsForOneLargeCoefficientAtARightAngledTip` on the coefficients. -/
+/-- The matrix `larger` satisfies all conditions of `heightsForOneLargeCoeffAtRightAngledTip` on the coefficients. -/
 theorem larger_heights {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hN : ¬ IsLocallyRupert (tipAndTwoTriangles p larger)) :
     ⟪p 0, ∑ m, larger 0 m • p m - p 1⟫ < ⟪∑ m, larger 2 m • p m, ∑ m, larger 0 m • p m - p 1⟫ ∧ ⟪∑ m, larger 0 m • p m, ∑ m, larger 0 m • p m - p 1⟫ ≤ ⟪∑ m, larger 2 m • p m, ∑ m, larger 0 m • p m - p 1⟫ := by
-  refine heightsForOneLargeCoefficientAtARightAngledTip p larger _ _ _ 0 1 2 hp larger_faces larger_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ hN
+  refine heightsForOneLargeCoeffAtRightAngledTip p larger _ _ _ 0 1 2 hp larger_faces larger_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ hN
   · norm_num [larger]
   · intro l m h h'; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | (norm_num [larger]; done) | (norm_num at h')
   · intro l m h; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [larger]

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.RowsOfABipyramidOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: a second cancellation with one pentagonal view
@@ -11,7 +12,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `cancel`: the six scalar rows contradict each other.
 - `rows_apdq`, `rows_bpdq`, `row_cdeaq`: the rows from the five views.
 
-Proof of `BipyramidWithASecondPentagonViewIsLocallyRupert`; the rows of an outline are in `MinimalityExtra.RowsOfABipyramidOutline`.
+Proof of `BipyramidWithSecondPentagonViewLocally`; the rows of an outline are in `MinimalityExtra.RowsOfABipyramidOutline`.
 -/
 
 @[expose] public section
@@ -344,7 +345,7 @@ theorem solid (W : Ring x U V a b m i d f J c k) {y : ℝ} (es : s * (c * (1 - i
 end SecondPentagonView
 
 open SecondPentagonView StoppedWall in
-theorem bipyramidWithASecondPentagonViewIsLocallyRupert : BipyramidWithASecondPentagonViewIsLocallyRupert := by
+theorem bipyramidWithSecondPentagonViewLocally : BipyramidWithSecondPentagonViewLocally := by
   intro x U V a b m i d f J c k s R H s0 G N n y U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 es hR hH hJ hG hN hn b1 rs y0 yR yb u1 u2 v1 v2 Nv hD main A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) es hR hH hJ hG hN hn b1 rs y0 yR yb u1 u2 v1 v2 Nv hD main
@@ -366,7 +367,7 @@ private theorem bipyramidWithASecondPentagonViewExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithASecondPentagonViewIsLocallyRupert x
+  refine bipyramidWithSecondPentagonViewLocally x
     ![!₂[1601 / 1600, 161 / 1600, 1], !₂[1, -(67567 / 1670000), 1333 / 1670], !₂[0, -(1 / 5), -1], !₂[0, 0, -1], !₂[1, 1, 0]]
     ![!₂[1399 / 1400, 141 / 1400, 1], !₂[963 / 1300, -(7 / 2600), 1], !₂[-1, -(1 / 100), 0], !₂[-1, 0, 0], !₂[1 / 10, 1, 1]]
     (2101 / 100) 100 20 (2 / 5) 1 (701 / 1000) (1 / 2) (1 / 2) (9 / 20) (161 / 1600) (1601 / 1600) (1399 / 1400) (141 / 1400) (1333 / 1670) (963 / 1300) (11101 / 10100) (9 / 1000)

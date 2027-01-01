@@ -3828,7 +3828,7 @@ theorem unsat : ∀ ρ : Nat → Bool, ¬ ∀ c ∈ rules.map (Rule.clause type)
   chunksM_sound 12 _ [steps] ⟨by decide +kernel, trivial⟩ (by decide +kernel)
 
 /-- Every solid with these faces in general position is locally Rupert. -/
-theorem locallyRupert : GenericSolidsAreLocallyRupert faces :=
+theorem locallyRupert : GenericSolidsLocally faces :=
   genericSolids_of_cert faces type rules (by decide +kernel) (by decide) (by decide +kernel) (by decide +kernel) unsat
 
 end Minimality.SignCert.T52

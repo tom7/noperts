@@ -7,6 +7,7 @@ public import MinimalityExtra.EdgeShadow
 public import Minimality.Oct9Gale
 public import Minimality.UnimodalCert
 public import Minimality.Planes
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 @[expose] public section
 
@@ -614,7 +615,7 @@ theorem hasInwardMotion_of_tiltCert_or_hidden (V : Finset ℝ³) (w : ℝ³) (hw
     exacts [hpos h0, hpos h1, hpos h2, hpos h3]
   · exact isInwardAt_of_mem_interior (mem_interior_shadow hR hRw hs) _
 
-theorem _root_.MinimalityExtra.newVertexInFreeZoneIsLocallyRupert : NewVertexInFreeZoneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.newVertexInFreeZoneLocally : NewVertexInFreeZoneLocally := by
   classical
   rintro P v ⟨u, ⟨ω, τ, hc⟩, s, hs⟩
   obtain ⟨y, hy⟩ : P.Nonempty := by

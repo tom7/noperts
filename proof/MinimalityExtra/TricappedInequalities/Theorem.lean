@@ -14,10 +14,10 @@ open scoped RealInnerProductSpace
 
 namespace MinimalityExtra
 
-theorem tricappedTetrahedronIsLocallyRupert : TricappedTetrahedronIsLocallyRupert :=
+theorem tricappedTetrahedronLocally : TricappedTetrahedronLocally :=
   TricappedInequalities.isLocallyRupert_of_tricapped TricappedInnerShapeInequalities.cornerOne
 
-theorem sevenVertexNopertIsACappedOctahedron : SevenVertexNopertIsACappedOctahedron := fun vs hc hi hn =>
-  (sevenVertexNopertHasOneOfTwoTypes vs hc hi hn).resolve_left fun h => hn (tricappedTetrahedronIsLocallyRupert vs h).isRupert
+theorem sevenVertexNopertIsACappedOctahedron : SevenVertexNopertIsACappedOctahedron := fun vs hc hN =>
+  (sevenVertexNopertHasOneOfTwoTypes vs hc hN).resolve_left fun h => hN.2 (tricappedTetrahedronLocally vs h).isRupert
 
 end MinimalityExtra

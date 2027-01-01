@@ -2,17 +2,19 @@ module
 
 public import MinimalityExtra.TricappedEdgeViewPencil
 public import MinimalityExtra.CapNotBeyondTheMiddleCorner
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # Two products of opposite sign along a second edge at the hub
 
-The solid and the numbers of the caps are those of `TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert`. Let `l`, `m`, `w` be the
+The solid and the numbers of the caps are those of `TricappedPositiveProductHubEdgeLocally`. Let `l`, `m`, `w` be the
 vectors from the hub to `1`, `2`, `3`, and `L`, `M`, `W` the vectors from the hub to the caps `5`, `6`, `4`. Let `'` be the projection
 perpendicular to `m`. If `L'·M' > 0 > L'·W'`, then the solid is locally Rupert. The same holds with `w` in place of `m` and with `M` and
 `W` exchanged.
 
-Proof of `TricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert` and
-`TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert`.
+Proof of `TricappedMixedSignsHubEdge2Locally` and
+`TricappedMixedSignsHubEdge3Locally`.
 
 `locallyRupert_of_high` is the geometric step for both. It has no condition on the scalar products of the edges at the hub, except one
 inequality for the view.
@@ -594,7 +596,7 @@ private theorem high_of_row (l i k : ℝ³) (T q : ℝ) (r : 0 ≤ ⟪i, l - (1 
 
 /-- Both `b₁₂` and `b₁₃` are larger than `d₁ - 1`.
 
-Why: If `1 < d₁`, then `TricappedWithSteepCapIsLocallyRupert` gives `(d₁ - b₁₃) b₃₁ + d₁ b₃₂ ≤ b₃₁`. -/
+Why: If `1 < d₁`, then `TricappedWithSteepCapLocally` gives `(d₁ - b₁₃) b₃₁ + d₁ b₃₂ ≤ b₃₁`. -/
 private theorem above (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) (hS : Solid x)
     (n1 : IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃) (n2 : IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃)
     (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c2 : 1 ≤ d₂) (c3 : 1 ≤ d₃) (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁)
@@ -615,7 +617,7 @@ private theorem above (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b
   have b320 : 0 < b₃₂ := a9 ▸ Tn.ck.b1
   have k : (d₁ - b₁₃) * b₃₁ + d₁ * b₃₂ ≤ b₃₁ := by
     by_contra c
-    exact hN (tricappedWithSteepCapIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 h12 h13 h23 d11 c2 c3
+    exact hN (tricappedWithSteepCapLocally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 h12 h13 h23 d11 c2 c3
       (not_le.1 c))
   have p12 : d₁ * d₂ < b₁₂ * b₂₁ := by rw [a1, a2, a4, a5]; exact Tn.ij
   have p23 : d₂ * d₃ < b₂₃ * b₃₂ := by rw [a4, a6, a7, a9]; exact Tn.jk
@@ -766,12 +768,12 @@ end MinimalityExtra.TricappedHubEdgeTwoProducts
 
 namespace MinimalityExtra
 
-theorem tricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert :
-    TricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert :=
+theorem tricappedMixedSignsHubEdge2Locally :
+    TricappedMixedSignsHubEdge2Locally :=
   TricappedHubEdgeTwoProducts.locallyRupert_along_m
 
-theorem tricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert :
-    TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert :=
+theorem tricappedMixedSignsHubEdge3Locally :
+    TricappedMixedSignsHubEdge3Locally :=
   TricappedHubEdgeTwoProducts.locallyRupert_along_w
 
 end MinimalityExtra

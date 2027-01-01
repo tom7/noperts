@@ -291,7 +291,7 @@ theorem core {x : Fin 7 → ℝ³} {m₀ m₁ m₂ m₃ m₄ k₀ k₁ : ℝ³} 
     rw [s, zero_mul] at i1; exact absurd i1 (lt_irrefl _)
   · exact start (-u) h.neg (by rw [inner_neg_right]; linarith)
 
-theorem _root_.MinimalityExtra.selfPolarApexIsLocallyRupert : SelfPolarApexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.selfPolarApexLocally : SelfPolarApexLocally := by
   intro x u i r hn ho hg hg' h
   have R : ∀ i : Fin 5, let π := rot (i + 2)
       ({0, 1, 5} : Finset (Fin 7)).map π.toEmbedding = {r i, r (i + 1), 5} ∧ ({1, 2, 5} : Finset (Fin 7)).map π.toEmbedding = {r (i + 1), r (i + 1 + 1), 5} ∧

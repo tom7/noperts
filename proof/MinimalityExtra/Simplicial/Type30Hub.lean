@@ -50,7 +50,7 @@ theorem isLocallyRupert_type30 {x : Fin 7 → ℝ³} (h : HasType 0 x) {e a b : 
       intro t l hl i hi j
       have := hl (π i) (by simpa using hi) (π j)
       simpa using this
-    have := rightHubEdgeIsLocallyRupert (x ∘ π) m m' (tr _ _ (by simpa [h0, h1, h4] using hm))
+    have := rightHubEdgeLocally (x ∘ π) m m' (tr _ _ (by simpa [h0, h1, h4] using hm))
       (tr _ _ (by simpa [h0, h1, h6] using hm')) hang (fun t htt => ?_)
     · rwa [← image_image, image_univ_equiv] at this
     · obtain ⟨f, hf, hft⟩ := ht t htt

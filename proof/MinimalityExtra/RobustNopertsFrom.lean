@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.NearShell
 public import MinimalityExtra.VertexSplitting
+public import Nopert
 
 /-!
 # Robust Noperts with every number of vertices from `n` on
@@ -47,7 +48,10 @@ is a vertex of the convex hull. -/
 theorem robustNopertsFrom_of_far_near {n R : ℕ} {v : Fin n → ℝ³} (hr : RigidToFirstOrder v) (far : FitsOnlyWithin v R)
     (near : ∀ Ri ∈ specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ specialOrthogonalGroup (Fin 3) ℝ, ∀ o,
       (3 * (R : ℝ) ^ 2 - 1) / ((R : ℝ) ^ 2 + 1) ≤ (Roᵀ * Ri).trace → ShadowFits v Ri o Ro → Ri = Ro)
-    (vert : ∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) : RobustNopertsFrom n :=
-  rigidNopertGivesAllLargerNumbers n v hr (fun Ri hRi Ro hRo o hf => near Ri hRi Ro hRo o (far Ri hRi Ro hRo o hf) hf) vert
+    (vert : ∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) : RobustNopertsFrom n := fun N hN => by
+  obtain ⟨w, ε, hε, h⟩ := rigidNopertGivesAllLargerNumbers n v hr
+    (fun Ri hRi Ro hRo o hf => near Ri hRi Ro hRo o (far Ri hRi Ro hRo o hf) hf) vert N hN
+  refine ⟨w, ε, hε, fun x hx => ⟨(h x hx).1, ?_⟩⟩
+  simpa [isNopert_iff] using (h x hx).2
 
 end MinimalityExtra

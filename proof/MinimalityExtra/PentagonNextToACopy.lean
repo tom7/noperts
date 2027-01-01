@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.ContactSlide
 public import MinimalityExtra.CyclicTriangle
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # A pentagon next to a copy of the solid

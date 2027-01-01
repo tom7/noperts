@@ -10,7 +10,7 @@ public import MinimalityExtra.SelectedLabelWithoutAnOutline
 The vertices are the ring `0 … 4` and the apexes `5`, `6`; `p`, `e`, `g` are the vectors from `3` to `5`, `4`, `6`. Three views are used: two with
 the outline `1 5 3 6` and one with the outline `0 5 2 6`. In each of them the view of one of the other two or their difference is a combination of
 "front minus back" of the two diagonals. The three products cancel identically, so no metric makes all three positive. Proof of
-`BipyramidWithThreeViewsThatCancelIsLocallyRupert`.
+`BipyramidWithThreeViewsThatCancelLocally`.
 -/
 
 @[expose] public section

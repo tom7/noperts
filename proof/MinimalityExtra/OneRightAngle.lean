@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.TipPiercing
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # One right angle at the tip forces three
 
-Proofs of `ProductsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable`, `OneRightAngleAtTheTipForcesThree` and `AnglesAtTheTipAreAllRightOrAllObtuse`. The solid is the one of `MinimalityExtra/TipPiercing.lean`.
+Proofs of `ProductsAtTipOfNotLocallyAreComparable`, `OneRightAngleAtTheTipForcesThree` and `AnglesAtTheTipAreAllRightOrAllObtuse`. The solid is the one of `MinimalityExtra/TipPiercing.lean`.
 
 - `Solid.slide_aux`: the view along `(x 0 - x 6) - r (x 2 - x 6)`, tilted away from `x 1`. The outline is the tip, `x 1`, `x 3`, `x 2`.
 - `Solid.comparable`: the inequality for the products at the tip.
@@ -95,7 +96,7 @@ theorem Solid.right_all (H : Solid x q t f g) (b01 : 0 < ⟪g 0, x 1 - x 6⟫) (
   have c : 0 ≤ ⟪x 0 - x 6, x 2 - x 6⟫ := H.swap.right b01 b21 (not_swap hN) (h.trans_eq (real_inner_comm _ _))
   exact ⟨le_antisymm a.1 h, le_antisymm a.2 c, le_antisymm b (H.right b10 b20 hN h)⟩
 
-theorem _root_.MinimalityExtra.productsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable : ProductsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable := by
+theorem _root_.MinimalityExtra.productsAtTipOfNotLocallyAreComparable : ProductsAtTipOfNotLocallyAreComparable := by
   intro x m₁ m₂ r h hm₁ hm₂ p₁ p₂ hN hr r1 r2
   have h' : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m := by
     simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq] at h ⊢

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexNumbers
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A narrow vertex: the faces at the apices seen from the neighbor are not both hidden, and `125` is not visible
@@ -299,14 +300,14 @@ theorem NarrowB.visible (R : N.Ring x U V) (L : N.Label) (mb : N.m < N.b) (ck : 
     rw [h.e045, one_mul]
     linarith [mul_lt_of_lt_one_right c0 L.s11, L.R1]
   have mF : N.m * F < N.b := (mul_lt_of_lt_one_right L.m0 Fk).trans mb
-  exact bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h I0 mb mF L.mb z (.inl H0)
+  exact bipyramidVisibleFaceAtApexVertexLocally x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h I0 mb mF L.mb z (.inl H0)
 
 /-- **An apex edge at a narrow vertex**: `M > 0`. -/
 theorem NarrowB.apexEdge (R : N.Ring x U V) (L : N.Label) (nar : N.m < N.a - 1 + N.b) (ck : N.c + N.k < 1)
     (M : 0 < N.b * (1 - N.f) + N.d * (N.m - N.a)) : Loc x := by
   let σ : Fin 7 → Fin 7 := ![4, 3, 2, 1, 0, 5, 6]
   have hσ : Function.Injective σ := by decide
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (σ i)) ![U 3, U 2, 0, 0, 0] ![V 3, V 2, V 1, 0, V 4]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (σ i)) ![U 3, U 2, 0, 0, 0] ![V 3, V 2, V 1, 0, V 4]
     (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide))
     (rename R.b4 σ (by decide)) ?_ ?_ ?_)
   · change 0 ≤ det3 (x 5 - x 4) (x 6 - x 4) (x 3 - x 4) * det3 (x 5 - x 4) (x 6 - x 4) (x 2 - x 4)
@@ -340,7 +341,7 @@ theorem NarrowB.apexEdgeAtTwo (R : N.Ring x U V) (L : N.Label) (am : N.a < N.m) 
   have g3 : ⟪U 3, x 6 - x 3⟫ < 0 := by simpa using face_lt R.a3 6 3
   have p3 : ⟪U 3, x 5 - x 3⟫ = 0 := by simpa using face_eq R.a3 5 3
   have e3 : ⟪U 3, x 4 - x 3⟫ = 0 := by simpa using face_eq R.a3 4 3
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (σ i)) ![V 2, V 1, 0, 0, 0] ![U 2, U 1, U 0, 0, U 3]
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (σ i)) ![V 2, V 1, 0, 0, 0] ![U 2, U 1, U 0, 0, U 3]
     (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a0 σ (by decide))
     (rename R.a3 σ (by decide)) ?_ ?_ ?_)
   · change 0 ≤ det3 (x 6 - x 3) (x 5 - x 3) (x 2 - x 3) * det3 (x 6 - x 3) (x 5 - x 3) (x 1 - x 3)
@@ -381,7 +382,7 @@ theorem NarrowB.neighbors (R : N.Ring x U V) (L : N.Label) (nar : N.m < N.a - 1 
   have g3 : ⟪U 3, x 6 - x 3⟫ < 0 := by simpa using face_lt R.a3 6 3
   have p3 : ⟪U 3, x 5 - x 3⟫ = 0 := by simpa using face_eq R.a3 5 3
   have e3 : ⟪U 3, x 4 - x 3⟫ = 0 := by simpa using face_eq R.a3 4 3
-  refine Loc.of_comp hσ (bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert (fun i => x (σ i)) ![U 2, U 1, U 0, U 4, U 3] ![V 2, V 1, V 0, V 4, V 3]
+  refine Loc.of_comp hσ (bipyViewsFromNeighborsToApexesLocally (fun i => x (σ i)) ![U 2, U 1, U 0, U 4, U 3] ![V 2, V 1, V 0, V 4, V 3]
     (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a0 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a3 σ (by decide))
     (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b3 σ (by decide))
     ?_ ?_ ?_ ?_ (.inr (.inr ?_)))
@@ -512,7 +513,7 @@ theorem NarrowB.outline (R : N.Ring x U V) (L : N.Label) (A : N.AltB) (mb : N.m 
   have c := coords R.hm R.hA R.hB
   have n := ne R.hm
   simp only [sub_sub_sub_cancel_right, zero_sub, neg_sub] at c n
-  refine Loc.of_comp hσ (bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert (fun i => x (σ i)) a' D' m'
+  refine Loc.of_comp hσ (bipyramidOutlineNextToApexEdge35Locally (fun i => x (σ i)) a' D' m'
     ((N.b * N.k + N.c * N.m) / N.b) ((N.b * (N.J + N.k - 1) - N.c * (N.a - 1 - N.m)) / N.b) ((N.b * N.J + N.c) / N.b)
     (N.m / N.b) ((N.a + N.b - N.m - 1) / N.b) (1 / N.b) c.1 c.2.1 c.2.2 ?_ a'1 (div_pos m0 b0) (div_pos (by linarith) b0)
     (div_pos E' b0) (one_div_pos.2 b0) m'0 mb' ?_ ?_ ?_ ?_ ?_ ?_)
@@ -638,7 +639,7 @@ theorem NarrowB.ringQuad (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) �
   have D1 : 0 < N.c * (1 - N.i) + N.d * (1 - N.J) := add_pos (mul_pos c0 (sub_pos.2 L.i1)) (mul_pos d0 (sub_pos.2 L.J1))
   have Q : 0 < N.J * N.d + N.c * N.i := add_pos (mul_pos J0 d0) (mul_pos c0 i0)
   have e0 : N.s0 * (N.J * N.d + N.c * N.i) = N.i * (1 - N.k) - N.J * (1 - N.f) := by linear_combination N.i * L.e1 - N.J * L.e2
-  refine bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2 F
+  refine bipyramidWithRingAndQuadrilateralLocally x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2 F
     L.a0 L.b0 L.i0 L.d0 L.f0 J0 c0 L.k0 L.i1 L.J1 ?_ ?_ K (by linarith) side (by linarith) (by linarith)
   · linarith [L.es, mul_pos L.s10 D1]
   · rw [← L.es, ← e0]
@@ -708,7 +709,7 @@ theorem NarrowB.parallel (R : N.Ring x U V) (L : N.Label) (mb : N.m < N.b) (a1 :
     have a0' := a0.ne'
     rw [ma] at e
     rw [e]; match_scalars <;> field_simp <;> ring
-  refine Loc.of_comp hσ (bipyramidWithParallelFacesIsLocallyRupert (fun i => x (σ i)) ![V 0, V 1, V 2, V 3, V 4] ![U 0, U 1, U 2, U 3, U 4]
+  refine Loc.of_comp hσ (bipyramidWithParallelFacesLocally (fun i => x (σ i)) ![V 0, V 1, V 2, V 3, V 4] ![U 0, U 1, U 2, U 3, U 4]
     N.k N.c N.J N.d N.i (N.b / N.a) (1 / N.a)
     (rename R.b0 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b4 σ (by decide))
     (rename R.a0 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a4 σ (by decide))

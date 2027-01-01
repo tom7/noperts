@@ -21,8 +21,8 @@ open Finset Minimality
 
 namespace Minimality.EdgeShadow
 
-theorem _root_.MinimalityExtra.twoFacesWithACommonVertexIsLocallyRupert :
-    MinimalityExtra.TwoFacesWithACommonVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoFacesWithACommonVertexLocally :
+    MinimalityExtra.TwoFacesWithACommonVertexLocally := by
   intro V φ ψ c hci hc φc ψc hV hφ hψ hex
   obtain ⟨a, ha, b, hb, hS⟩ := TriangularAt.of_twoFaces hc hV hφ hψ
   -- the direction of the line
@@ -162,8 +162,8 @@ theorem hasInwardMotion_of_threeFaces {V : Finset ℝ³} {φ₀ φ₁ φ₂ : �
     fun v hv h => ⟨hs v hv h, hl v hv h⟩
   exact hS.hasInwardMotion_of_corner hci m₀ hd h₀.2.1 h₀.2.2 d₁ d₂ ha hb fun he => hex ⟨_, hd, d₁, d₂, he⟩
 
-theorem _root_.MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert :
-    MinimalityExtra.ThreeFacesWithAllVerticesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.threeFacesWithAllVerticesLocally :
+    MinimalityExtra.ThreeFacesWithAllVerticesLocally := by
   rintro V φ hci hV ⟨x, hx, i, hi⟩ ⟨y, hy, j, hj⟩ ⟨o, ho⟩ hex
   have e01 : (0 : ZMod 3) + 1 = 1 := rfl
   have e02 : (0 : ZMod 3) + 2 = 2 := rfl

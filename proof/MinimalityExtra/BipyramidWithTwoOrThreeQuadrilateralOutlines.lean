@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.BipyramidWithTwoScalarTests
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: two tests with two or three quadrilateral outlines
@@ -305,8 +306,8 @@ theorem combineForces {p q g : ℝ³} (Δ : det3 p q g ≠ 0) {a b m s0 H ell B0
 end FlatOutlines
 
 open FlatOutlines StoppedWall in
-theorem bipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert :
-    BipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert := by
+theorem bipyTwoQuadOutlsNearlyFlatVertexLocally :
+    BipyTwoQuadOutlsNearlyFlatVertexLocally := by
   intro y U V a b m i d f J c k s1 R H s0 N ell B0 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es hR hHA hH hN hl ck n0 mb uR u4 B00 w4B w0 w0B w6 front
     lpos main A
   have W0 : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -405,8 +406,8 @@ theorem bipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert
   exact FlatOutlines.combineFlat o0 ap (by linarith : 0 < 1 + ell) B00 lpos Δ0 main' hr1 R2 (nonneg_of_mul_nonneg_right r3 ap)
 
 open FlatOutlines StoppedWall in
-theorem bipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert :
-    BipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert := by
+theorem bipyramidThreeQuadOutlinesNonnegLocally :
+    BipyramidThreeQuadOutlinesNonnegLocally := by
   intro y U V a b m i d f J c k s1 R H s0 G N ell B0 Z be de al a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es hR hHA hH hG hN hl hZ ck s00 n0 H0 sb sH
     ma mb uR u4 v4 v1 B00 w4 w4B w6 front hbe hde hal al0 ga0 E0 A
   have W0 : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -465,7 +466,7 @@ local macro "vec" : tactic => `(tactic| (
 
 /-- A shape with `B` next to `Q`, for the first test. -/
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A ((![!₂[(821941/2000000), (418/625), (2945143/5000000)], !₂[(351/10000000), (-3/1000000), (199993/200000)], !₂[(1000000/1765217), (-1245000/1765217), (1530435/3530434)], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]] : Fin 7 → ℝ³) j)) :=
-  bipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert _ ![!₂[(6687783590858/6687782922085), (47943568/33438914610425), 1], !₂[1, (1693843/4979816517390), (829969336566/829969419565)], !₂[0, (-102029/166000), -1], !₂[0, 0, -1], !₂[1, 1, (-797705/5890286)]]
+  bipyTwoQuadOutlsNearlyFlatVertexLocally _ ![!₂[(6687783590858/6687782922085), (47943568/33438914610425), 1], !₂[1, (1693843/4979816517390), (829969336566/829969419565)], !₂[0, (-102029/166000), -1], !₂[0, 0, -1], !₂[1, 1, (-797705/5890286)]]
     ![!₂[(35201306/35296845), (293776/176484225), 1], !₂[(27050001/27133000), (-1999649/813990000), 1], !₂[-1, (-200/249), 0], !₂[-1, 0, 0], !₂[(-2578286/4109705), 1, 1]]
     (1765217/1000000) (249/200) (306087/400000) (351/10000000) (3/1000000) (199993/200000) (821941/2000000) (418/625) (2945143/5000000) (47943568/33438914610425) (6687783590858/6687782922085) (35201306/35296845) (293776/176484225) (27050001/27133000) (157741163133/206262880000) (164283031667/471222880000)
     (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face)
@@ -474,7 +475,7 @@ example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => 
 
 /-- A shape for the second test. -/
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A ((![!₂[(4/11), (23/35), (3/5)], !₂[(5/48), (-2/19), (10/11)], !₂[(16/31), (-1376/2635), (480/961)], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]] : Fin 7 → ℝ³) j)) :=
-  bipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert _ ![!₂[(231936/230221), (158403/2532431), 1], !₂[1, (1615/90088), (5337673/5405280)], !₂[0, (-1275/1333), -1], !₂[0, 0, -1], !₂[1, 1, (-8/231)]]
+  bipyramidThreeQuadOutlinesNonnegLocally _ ![!₂[(231936/230221), (158403/2532431), 1], !₂[1, (1615/90088), (5337673/5405280)], !₂[0, (-1275/1333), -1], !₂[0, 0, -1], !₂[1, 1, (-8/231)]]
     ![!₂[(7152/7495), (1330/16489), 1], !₂[(-133509/1705), (-854981/10912), 1], !₂[-1, (-85/86), 0], !₂[-1, 0, 0], !₂[(-99/140), 1, 1]]
     (31/16) (86/85) (30/31) (5/48) (2/19) (10/11) (4/11) (23/35) (3/5) (158403/2532431) (231936/230221) (7152/7495) (1330/16489) (5337673/5405280) (-133509/1705) (3248/52173) (52855/2136144) (4091/2380) (286195/507284) (255726379515/159333846128) (642370445509605089435/828858933476991994624)
     (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face)

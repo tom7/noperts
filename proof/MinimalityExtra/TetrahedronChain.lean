@@ -550,8 +550,8 @@ theorem _root_.MinimalityExtra.tetrahedronChainHasTriangularShadow : MinimalityE
       (Or.inr (by simp)) (Or.inl (by omega)))) <;>
   · rw [S.tet]; intro i; simp only [mem_insert, mem_singleton]; clear * - l hne; tauto
 
-theorem _root_.MinimalityExtra.tetrahedronChainIsLocallyRupert : MinimalityExtra.TetrahedronChainIsLocallyRupert := fun n x T h =>
-  MinimalityExtra.triangularShadowIsLocallyRupert _ (MinimalityExtra.tetrahedronChainHasTriangularShadow n x T h)
+theorem _root_.MinimalityExtra.tetrahedronChainLocally : MinimalityExtra.TetrahedronChainLocally := fun n x T h =>
+  MinimalityExtra.triangularShadowLocally _ (MinimalityExtra.tetrahedronChainHasTriangularShadow n x T h)
 
 /-! ### Chains with any number of vertices exist -/
 

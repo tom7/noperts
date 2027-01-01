@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.SideParallelToTwoFaces
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A side of a bipyramid that is parallel to faces at the opposite vertex
 
-Proofs of `BipyramidWithASideParallelToOneFaceIsLocallyRupert` and `BipyramidWithTwoParallelRingSidesIsLocallyRupert`.
+Proofs of `BipyramidSideParallelToOneFaceLocally` and `BipyramidWithTwoParallelRingSidesLocally`.
 With `d = x 2 - x 3`:
 
 - `near_quad`: the views next to `d` with a quadrilateral as outline, under strict or first-order signs.
@@ -735,16 +736,16 @@ namespace MinimalityExtra
 
 open PlaneThroughTwoEdges (outer_of)
 
-theorem bipyramidWithASideParallelToOneFaceIsLocallyRupert :
-    BipyramidWithASideParallelToOneFaceIsLocallyRupert := by
+theorem bipyramidSideParallelToOneFaceLocally :
+    BipyramidSideParallelToOneFaceLocally := by
   intro x U V t α β a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 k0 l0 k4 l4 t0 t1 e α1 A
   have W := TiedSides.Base.map (x := x) (U := U) (V := V) (t := t) (α := α) (β := β)
     ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, t0, t1, e⟩ A
   refine W.one ?_ ?_ ?_ ?_ α1 <;> simp only [← map_sub, EdgeViewOfABipyramid.adjoint_inner]
   exacts [k0, l0, k4, l4]
 
-theorem bipyramidWithTwoParallelRingSidesIsLocallyRupert :
-    BipyramidWithTwoParallelRingSidesIsLocallyRupert := by
+theorem bipyramidWithTwoParallelRingSidesLocally :
+    BipyramidWithTwoParallelRingSidesLocally := by
   intro x U V t α β a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 k0 l0 k4 l4 tp t1 e A
   have W := TiedSides.Base.map (x := x) (U := U) (V := V) (t := t) (α := α) (β := β)
     ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, tp.le, t1, e⟩ A
@@ -773,7 +774,7 @@ noncomputable def exV : Fin 5 → ℝ³ :=
   ![!₂[1, 4, 3], !₂[-1, 6, 12], !₂[-1, 0, 0], !₂[-15, 7, -14], !₂[10, 40, -13]]
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) :=
-  bipyramidWithASideParallelToOneFaceIsLocallyRupert ex exU exV (1/2) 2 (1/2)
+  bipyramidSideParallelToOneFaceLocally ex exU exV (1/2) 2 (1/2)
     (outer_of 1 (by simp only [exU]; face ex)) (outer_of 1 (by simp only [exU]; face ex))
     (outer_of 0 (by simp only [exU]; face ex)) (outer_of 5 (by simp only [exU]; face ex))
     (outer_of 10 (by simp only [exU]; face ex)) (outer_of 4 (by simp only [exV]; face ex))
@@ -795,7 +796,7 @@ noncomputable def exV' : Fin 5 → ℝ³ :=
   ![!₂[0, 1, 0], !₂[-1, 1, 2], !₂[-1, 0, 0], !₂[-3, 1, -2], !₂[0, 2, -1]]
 
 theorem ex'_isLocallyRupert : IsLocallyRupert (univ.image ex') :=
-  bipyramidWithTwoParallelRingSidesIsLocallyRupert ex' exU' exV' (1/2) 1 1
+  bipyramidWithTwoParallelRingSidesLocally ex' exU' exV' (1/2) 1 1
     (outer_of 1 (by simp only [exU']; face ex')) (outer_of 1 (by simp only [exU']; face ex'))
     (outer_of 0 (by simp only [exU']; face ex')) (outer_of 1 (by simp only [exU']; face ex'))
     (outer_of 2 (by simp only [exU']; face ex')) (outer_of 1 (by simp only [exV']; face ex'))

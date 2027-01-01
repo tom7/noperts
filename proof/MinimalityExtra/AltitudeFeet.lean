@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.AllAltitudes
 public import MinimalityExtra.ParallelTrianglesProducts
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Vertices over the feet of the altitudes
@@ -9,10 +10,10 @@ public import MinimalityExtra.ParallelTrianglesProducts
 The solid has the type of the Septopert with all ten faces, right angles at the tip `x 6`, and coordinates `q i l < 1` for `i ≠ l`.
 
 - `level_first`: a view next to the edge from `x 2` to `x 1`, for which the level of `x 0` separates the tip from the other corners of the outline. `level` is the same for all orders, without the last inequality.
-- `twoSignsAndOneProductForCoordinatesBelowOne`: `TwoSignsForCoordinatesBelowOne` with `≤` in the first inequality.
-- `products_eq`, `vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne`: the case where the sum of the piercing numbers is 1.
-- `corner_lt`, `isRupert_of_corner`, `oppositeRightAngledCornersAreRupertOrSymmetric`: The inner products of the edges to `x (3 + i)` and `x l` are equal for all `i ≠ l`.
-- `side_value`, `top_value`, `compare`, `verticesOverTheFeetOfTheAltitudesOfNopert`: The products with the normals are computed, if `x 3`, `x 4`, `x 5` are over the feet of the altitudes.
+- `twoSignsAndOneProductBelowOne`: `TwoSignsForCoordinatesBelowOne` with `≤` in the first inequality.
+- `products_eq`, `vertexOverFootOfAltitudeBelowOne`: the case where the sum of the piercing numbers is 1.
+- `corner_lt`, `isRupert_of_corner`, `oppositeRightCornersRupertOrSymmetric`: The inner products of the edges to `x (3 + i)` and `x l` are equal for all `i ≠ l`.
+- `side_value`, `top_value`, `compare`, `verticesOverFeetOfAltitudesOfNopert`: The products with the normals are computed, if `x 3`, `x 4`, `x 5` are over the feet of the altitudes.
 - `exampleCorners`, `exampleFeet`: two solids for which the older statement does not apply.
 -/
 
@@ -106,7 +107,7 @@ theorem level (H : Solid x q t f g) (hF : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 
   exact level_first (H.perm hij hjk hik) (top_perm hh i j k hij hjk hik) (hperp i j hij) (hperp i k hik) (hperp j k hjk) (W₀ := W i) (W₁ := W j) (W₂ := W k) ((real_inner_self_eq_norm_sq _).trans (hW i).symm)
     ((real_inner_self_eq_norm_sq _).trans (hW j).symm) ((real_inner_self_eq_norm_sq _).trans (hW k).symm) wi wk b hH (B j i hij.symm) k1 E X
 
-theorem _root_.MinimalityExtra.twoSignsAndOneProductForCoordinatesBelowOne : TwoSignsAndOneProductForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.twoSignsAndOneProductBelowOne : TwoSignsAndOneProductBelowOne := by
   intro x q W hF hq B hperp hW i j k hij hjk hik m n hm hn sm sn C
   rcases C with C | C
   · by_contra hN
@@ -134,13 +135,13 @@ theorem foot_product {Wj Wk cj ck a b : ℝ} (e : Wj * cj = Wk * ck) (w : 0 < Wj
   have := mul_le_mul_of_nonneg_left h (mul_pos w j0).le
   linarith [congrArg (b * cj * ·) e]
 
-theorem _root_.MinimalityExtra.vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne : VertexOverTheFootOfAnAltitudeForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.vertexOverFootOfAltitudeBelowOne : VertexOverFootOfAltitudeBelowOne := by
   intro x q R c hF hq hR hc B hperp one i j k hij hjk hik m n hm hn sm sn C
   by_contra hN
   obtain ⟨t, f, g, H⟩ := exists_solid (nine hF) hq
   have hc' : ∀ i, c i = q i i / (∑ j, q i j - 1) := fun i => by rw [hc, hR]
   have c0 : ∀ l, 0 < c l := fun l => by rw [hc']; exact div_pos (H.nums.pos l l) (H.nums.height l)
-  exact hN (twoSignsAndOneProductForCoordinatesBelowOne x q (fun l => ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) hF hq B hperp (fun _ => rfl) i j k hij hjk hik m n hm hn sm sn
+  exact hN (twoSignsAndOneProductBelowOne x q (fun l => ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) hF hq B hperp (fun _ => rfl) i j k hij hjk hik m n hm hn sm sn
     (.inl (foot_product (products_eq H hN B hc' hperp (fun _ => rfl) one hij hjk hik) (length_pos H (fun _ => rfl) j) (c0 j) (c0 k) C)))
 
 /-! ## Two opposite right-angled corners -/
@@ -206,7 +207,7 @@ theorem isRupert_of_corner {h₀ h₁ h₂ m : ℝ} (a0 : x 3 - x 6 = (h₀ - m)
     simp only [Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> exact Finset.mem_image_of_mem x (Finset.mem_univ _)
 
-theorem _root_.MinimalityExtra.oppositeRightAngledCornersAreRupertOrSymmetric : OppositeRightAngledCornersAreRupertOrSymmetric := by
+theorem _root_.MinimalityExtra.oppositeRightCornersRupertOrSymmetric : OppositeRightCornersRupertOrSymmetric := by
   intro x q W D hF hq B hperp hW hD
   obtain ⟨t, f, g, H⟩ := exists_solid (nine hF) hq
   have key : ¬ IsLocallyRupert (Finset.univ.image x) → ∀ i j, i ≠ j → q j i - q i i = q i j - q j j := fun hN i j hij => by
@@ -266,7 +267,7 @@ theorem compare {u v a b c d T : ℝ} (h1 : (1 - u) * c * T = a) (h2 : (1 - v) *
   have := mul_le_mul_of_nonneg_right (sub_le_sub_left k 1) (mul_pos (mul_pos c0 d0) T0).le
   linarith [congrArg (· * d) h1, congrArg (· * c) h2]
 
-theorem _root_.MinimalityExtra.verticesOverTheFeetOfTheAltitudesOfNopert : VerticesOverTheFeetOfTheAltitudesOfNopert := by
+theorem _root_.MinimalityExtra.verticesOverFeetOfAltitudesOfNopert : VerticesOverFeetOfAltitudesOfNopert := by
   intro x q R c s hF hq hR hc B hperp one feet hs hN
   obtain ⟨t, f, g, H⟩ := exists_solid (nine hF) hq
   obtain ⟨n, hn⟩ := hF {3, 4, 5} (by decide)
@@ -310,7 +311,7 @@ theorem _root_.MinimalityExtra.verticesOverTheFeetOfTheAltitudesOfNopert : Verti
     have o1 := compare v1 v2 (c0 j) (c0 k) (by linarith) h1
     have o2 := compare w1 w2 (c0 j) (c0 k) (by linarith) (by linarith)
     have d : ∀ y : ℝ³, ⟪y, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ = ⟪y, ![x 0, x 1, x 2] j - x 6⟫ - ⟪y, ![x 0, x 1, x 2] k - x 6⟫ := fun y => by rw [← inner_sub_right, sub_sub_sub_cancel_right]
-    exact hN (vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne x q R c hF hq hR hc B hperp one i j k hij hjk hik _ _ (side_normal H i) hh (by rw [d]; exact sub_pos.2 o1) (by rw [d]; exact sub_pos.2 o2) (feet i j k hij hjk hik).le)
+    exact hN (vertexOverFootOfAltitudeBelowOne x q R c hF hq hR hc B hperp one i j k hij hjk hik _ _ (side_normal H i) hh (by rw [d]; exact sub_pos.2 o1) (by rw [d]; exact sub_pos.2 o2) (feet i j k hij hjk hik).le)
   have third : ∀ j k : Fin 3, j ≠ k → ∃ i, i ≠ j ∧ i ≠ k := by decide
   have S : ∀ j k, c k ≤ c j → s k ≤ s j → c k = c j ∧ s k = s j := by
     intro j k h1 h2
@@ -414,14 +415,14 @@ theorem exampleCorners_lengths : ∀ l, (fun _ => 10000 : Fin 3 → ℝ) l = ‖
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
   fin_cases l <;> simp [exampleCorners] <;> norm_num
 
-/-- `TwoSignsAndOneProductForCoordinatesBelowOne` applies to the order `0`, `1`, `2`, with equality in the first inequality. -/
+/-- `TwoSignsAndOneProductBelowOne` applies to the order `0`, `1`, `2`, with equality in the first inequality. -/
 theorem exampleCorners_isLocallyRupert : IsLocallyRupert (Finset.univ.image exampleCorners) :=
-  twoSignsAndOneProductForCoordinatesBelowOne _ _ _ exampleCorners_faces exampleCorners_coordinates exampleCorners_below exampleCorners_perp exampleCorners_lengths 0 1 2 (by decide) (by decide) (by decide) _ _ (exampleCorners_side 0) exampleCorners_top
+  twoSignsAndOneProductBelowOne _ _ _ exampleCorners_faces exampleCorners_coordinates exampleCorners_below exampleCorners_perp exampleCorners_lengths 0 1 2 (by decide) (by decide) (by decide) _ _ (exampleCorners_side 0) exampleCorners_top
     (by simp [exampleCorners, PiLp.inner_apply, Fin.sum_univ_three]; norm_num) (by simp [exampleCorners, PiLp.inner_apply, Fin.sum_univ_three]; norm_num) (.inl (by simp [exampleCornersCoordinates]))
 
-/-- The same solid satisfies the hypotheses of `OppositeRightAngledCornersAreRupertOrSymmetric`, with `D = 7500`. -/
+/-- The same solid satisfies the hypotheses of `OppositeRightCornersRupertOrSymmetric`, with `D = 7500`. -/
 theorem exampleCorners_isLocallyRupert' : IsLocallyRupert (Finset.univ.image exampleCorners) :=
-  (oppositeRightAngledCornersAreRupertOrSymmetric _ _ _ 7500 exampleCorners_faces exampleCorners_coordinates exampleCorners_below exampleCorners_perp exampleCorners_lengths (fun i l h => by
+  (oppositeRightCornersRupertOrSymmetric _ _ _ 7500 exampleCorners_faces exampleCorners_coordinates exampleCorners_below exampleCorners_perp exampleCorners_lengths (fun i l h => by
     fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | (simp [exampleCornersCoordinates]; norm_num))).1 ⟨0, 1, by decide, by simp [exampleCornersCoordinates]; norm_num⟩
 
 /-- The lengths of the edges at the tip are 14, 15, 16. The sum of the piercing numbers is 1, and `x 3`, `x 4`, `x 5` are over the feet of the altitudes of the triangle `x 0`, `x 1`, `x 2`. The conditions of `TwoSignsForCoordinatesBelowOne` fail for all six orders. -/
@@ -484,16 +485,16 @@ theorem exampleFeet_piercing : ∀ i, exampleFeetPiercing i = exampleFeetCoordin
 theorem exampleFeet_sum : ∑ l, exampleFeetPiercing l = 1 := by
   rw [Fin.sum_univ_three]; simp [exampleFeetPiercing]; norm_num
 
-/-- `VertexOverTheFootOfAnAltitudeForCoordinatesBelowOne` applies to the order `0`, `2`, `1`. -/
+/-- `VertexOverFootOfAltitudeBelowOne` applies to the order `0`, `2`, `1`. -/
 theorem exampleFeet_isLocallyRupert : IsLocallyRupert (Finset.univ.image exampleFeet) :=
-  vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne _ _ _ _ exampleFeet_faces exampleFeet_coordinates exampleFeet_heights exampleFeet_piercing exampleFeet_below exampleFeet_perp exampleFeet_sum 0 2 1 (by decide) (by decide) (by decide) _ _
+  vertexOverFootOfAltitudeBelowOne _ _ _ _ exampleFeet_faces exampleFeet_coordinates exampleFeet_heights exampleFeet_piercing exampleFeet_below exampleFeet_perp exampleFeet_sum 0 2 1 (by decide) (by decide) (by decide) _ _
     (exampleFeet_side 0) exampleFeet_top (by simp [exampleFeet, PiLp.inner_apply, Fin.sum_univ_three]; norm_num) (by simp [exampleFeet, PiLp.inner_apply, Fin.sum_univ_three]; norm_num)
     (by simp [exampleFeetCoordinates, exampleFeetPiercing]; norm_num)
 
-/-- The solid satisfies all other hypotheses of `VerticesOverTheFeetOfTheAltitudesOfNopert`, also the one in the last part, with `D = 11 / 5`. But the piercing numbers are not equal. So this is a second proof that it is locally Rupert. -/
+/-- The solid satisfies all other hypotheses of `VerticesOverFeetOfAltitudesOfNopert`, also the one in the last part, with `D = 11 / 5`. But the piercing numbers are not equal. So this is a second proof that it is locally Rupert. -/
 theorem exampleFeet_isLocallyRupert' : IsLocallyRupert (Finset.univ.image exampleFeet) := by
   by_contra hN
-  have k := ((verticesOverTheFeetOfTheAltitudesOfNopert _ _ _ _ _ exampleFeet_faces exampleFeet_coordinates exampleFeet_heights exampleFeet_piercing exampleFeet_below exampleFeet_perp exampleFeet_sum (fun i j k hij hjk hik => by
+  have k := ((verticesOverFeetOfAltitudesOfNopert _ _ _ _ _ exampleFeet_faces exampleFeet_coordinates exampleFeet_heights exampleFeet_piercing exampleFeet_below exampleFeet_perp exampleFeet_sum (fun i j k hij hjk hik => by
     fin_cases i <;> fin_cases j <;> fin_cases k <;> first | exact absurd rfl hij | exact absurd rfl hjk | exact absurd rfl hik | (simp [exampleFeetCoordinates, exampleFeetPiercing]; norm_num)) (fun _ => rfl) hN).2.2 ⟨11 / 5, fun i l h => by
       fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | (simp [exampleFeetCoordinates, exampleFeetPiercing]; norm_num)⟩).1.1
   simp [exampleFeetPiercing] at k

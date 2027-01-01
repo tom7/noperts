@@ -4,12 +4,13 @@ public import MinimalityExtra
 public import MinimalityExtra.AcuteBase
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.HeightsAlongABaseEdge
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Rows at a base edge of a solid with coordinates below one
 
-Proofs of `BaseEdgePiercingForCoordinatesBelowOne`, `TwoAnglesAtABaseEdgeForCoordinatesBelowOne` and
-`TwoLinearRowsAtABaseEdgeForCoordinatesBelowOne`.
+Proofs of `BaseEdgePiercingForCoordinatesBelowOne`, `TwoAnglesAtBaseEdgeBelowOne` and
+`TwoLinearRowsAtBaseEdgeBelowOne`.
 -/
 
 @[expose] public section
@@ -279,7 +280,7 @@ private theorem perm_normal (x : Fin 7 → ℝ³) {i j k : Fin 3} (hij : i ≠ j
   rw [e]
   exact relabel h _ (key i j k hij hjk hik l)
 
-theorem two_angles : TwoAnglesAtABaseEdgeForCoordinatesBelowOne := by
+theorem two_angles : TwoAnglesAtBaseEdgeBelowOne := by
   intro x q ten hq B hN i j k hij hjk hik P Q R X hP hQ hR hX m h hm hh mP mE hE
   subst hP hQ hR hX
   have e2 : ∀ l n, ![x 0, x 1, x 2] l - ![x 0, x 1, x 2] n = (![x 0, x 1, x 2] l - x 6) - (![x 0, x 1, x 2] n - x 6) := fun l n => (sub_sub_sub_cancel_right _ _ _).symm
@@ -400,7 +401,7 @@ private theorem rows {x' b G A C s u w : ℝ} (x0 : 0 < x') (b0 : 0 < b) (A0 : 0
     linear_combination this
   exact ⟨key _ _ signs.1 h1, key _ _ signs.2 h2⟩
 
-theorem two_rows : TwoLinearRowsAtABaseEdgeForCoordinatesBelowOne := by
+theorem two_rows : TwoLinearRowsAtBaseEdgeBelowOne := by
   intro x q ten hq B hN i j k hij hjk hik P Q R hP hQ hR m h hm hh mP mE hE G hG
   have two := two_angles x q ten hq B hN i j k hij hjk hik P Q R _ hP hQ hR rfl m h hm hh mP mE hE
   subst hP hQ hR
@@ -422,7 +423,7 @@ theorem two_rows : TwoLinearRowsAtABaseEdgeForCoordinatesBelowOne := by
     rw [hq l, sum_inner]
     simp only [real_inner_smul_left]
     exact RightAngledTipBounds.sum_three (fun n => q l n * ⟪![x 0, x 1, x 2] n - x 6, w⟫) hij hjk hik
-  have alt := fun a b (hab : a ≠ b) => altitudeForCoordinatesBelowOneAtAnyMetric x q ten hq B hN a b hab
+  have alt := fun a b (hab : a ≠ b) => altitudeBelowOneAtAnyMetric x q ten hq B hN a b hab
   have pos := H.pos
   have qpos : ∀ l n, 0 < q l n := fun l n => H.nums.pos l n
   have altI := alt i j hij
@@ -510,7 +511,7 @@ theorem base_edge_piercing : BaseEdgePiercingForCoordinatesBelowOne := by
   by_contra hN
   have three := BaseEdgeHeights.three_heights_along x q ten hq B hN i j k hij hjk hik _ rfl m h hm hh mE hhE
   have e2 : ∀ l n, ![x 0, x 1, x 2] l - ![x 0, x 1, x 2] n = (![x 0, x 1, x 2] l - x 6) - (![x 0, x 1, x 2] n - x 6) := fun l n => (sub_sub_sub_cancel_right _ _ _).symm
-  have piv := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun i => ∑ j, q i j - 1) c (nine_of_ten ten) hq (fun _ => rfl) hc B hN i k j hik hjk.symm hij _ rfl
+  have piv := viewThroughTwoPiercingPointsBelowOne x q (fun i => ∑ j, q i j - 1) c (nine_of_ten ten) hq (fun _ => rfl) hc B hN i k j hik hjk.symm hij _ rfl
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten ten) hq
   have Gij : ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ ≤ 0 := no_acute_perm hij hjk hik H hh hN B
   have len : 0 < ⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] j - x 6⟫ :=

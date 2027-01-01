@@ -567,7 +567,7 @@ theorem chord (M : Model x L) (S : Shape L) (hN : ¬ IsLocallyRupert (univ.image
 theorem level_le (M : Model x L) (S : Shape L) (d1 : 1 < L.d1) (hN : ¬ IsLocallyRupert (univ.image x)) :
     L.d1 * L.b32 ≤ (1 + L.b13 - L.d1) * L.b31 := by
   by_contra k
-  refine hN (tricappedWithSteepCapIsLocallyRupert x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.h12 S.h13 S.h23 d1 S.d2 S.d3.le ?_)
+  refine hN (tricappedWithSteepCapLocally x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.h12 S.h13 S.h23 d1 S.d2 S.d3.le ?_)
   linarith [not_le.1 k]
 
 /-- The excess is zero if the sides are parallel. -/
@@ -592,7 +592,7 @@ theorem isLocallyRupert_of_inner (h5 : CapFive) (h2 : CornerTwo) (h4 : CapFour) 
   have lev := level_le M S d1 hN
   have low : L.d2 ≤ L.b12 * (L.b21 + L.b23 - L.d2) := by
     by_contra k
-    exact hN (tricappedWithACapBelowASlopeIsLocallyRupert x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.d1 S.d2 S.d3.le S.h12 S.h13 S.h23 (not_le.1 k))
+    exact hN (tricappedWithCapBelowSlopeLocally x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.d1 S.d2 S.d3.le S.h12 S.h13 S.h23 (not_le.1 k))
   obtain ⟨c, hc, -, par, wrong⟩ | ⟨-, fl, -⟩ := exists_wrong_comparison M S d2 hN
   swap
   · exact absurd I (not_lt.2 fl)

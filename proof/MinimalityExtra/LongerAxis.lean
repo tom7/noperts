@@ -15,8 +15,8 @@ In the proof the longer axis has the number 0 and the length `1 + e`, the shorte
 * `Outline`: Bounds for the slopes of the three upper sides of the outer pentagon. `outline` proves them for the solids near the family.
 * `row_hidden`, `row_i`, `row_i_corner`, `row_j`, `row_k`: The tests for the four points of the inner copy that are not contacts. All terms of `row_i_corner` and of the right side in `row_j` have the factor `e`.
 * `isRupert_of_longer_axis`: The theorem for the axes 0, 1, 2.
-* `solidWithADominantLengthDifferenceIsRupert`: The theorem for any order of the axes, with errors up to 1/50 in the matrix.
-* `solidNearTheSeptopertWithALongerAxisIsRupert`, `septopertWithUnequalAxesIsRupert`: Two special cases.
+* `solidWithDominantLengthDifferenceRupert`: The theorem for any order of the axes, with errors up to 1/50 in the matrix.
+* `solidNearSeptopertWithLongerAxisRupert`, `septopertWithUnequalAxesIsRupert`: Two special cases.
 * `Example.isRupert`, `Example.wide_isRupert`: The SeptopertM7 with the lengths 1.01, 1, 0.99, and a solid with the same lengths at the distance 1/50 from the family.
 -/
 
@@ -395,8 +395,8 @@ open SlideCore (exists_perm exists_third solid_eq solid_perm)
 theorem solid_zero (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) : ({0, p 0, p 1, p 2} ∪ univ.image fun i => ∑ j, q i j • p j) = solid p q 0 := by
   rw [← solid_eq, zero_smul]
 
-/-- `SolidWithADominantLengthDifferenceIsRupert` is true. -/
-theorem solidWithADominantLengthDifferenceIsRupert : SolidWithADominantLengthDifferenceIsRupert := by
+/-- `SolidWithDominantLengthDifferenceRupert` is true. -/
+theorem solidWithDominantLengthDifferenceRupert : SolidWithDominantLengthDifferenceRupert := by
   intro p q z x L i j k hij hjk hik hL h1 h2 hp t1 t2 t3 hq oa ob oc j0 j1
   rw [solid_zero]
   obtain ⟨π, rfl, rfl, rfl⟩ := exists_perm hij hjk hik
@@ -429,8 +429,8 @@ theorem solidWithADominantLengthDifferenceIsRupert : SolidWithADominantLengthDif
     simp only [EmbeddingLike.apply_eq_iff_eq]
     rw [mul_div_cancel₀ _ hm.ne']
 
-/-- `SolidNearTheSeptopertWithALongerAxisIsRupert` is true. -/
-theorem solidNearTheSeptopertWithALongerAxisIsRupert : SolidNearTheSeptopertWithALongerAxisIsRupert := by
+/-- `SolidNearSeptopertWithLongerAxisRupert` is true. -/
+theorem solidNearSeptopertWithLongerAxisRupert : SolidNearSeptopertWithLongerAxisRupert := by
   intro p q z x L i j k hij hjk hik hL h1 h2 hp t1 t2 t3 hq hodd
   have si := Equiv.swap_apply_left i k
   have sk := Equiv.swap_apply_right i k
@@ -446,7 +446,7 @@ theorem solidNearTheSeptopertWithALongerAxisIsRupert : SolidNearTheSeptopertWith
   -- the mean of the two entries, times the difference of the lengths
   have m1 := mul_le_mul_of_nonneg_left (by linarith : 3 / 2 ≤ q j i + q j k) (sub_pos.2 hL).le
   have m2 := mul_le_mul_of_nonneg_left (by linarith : q j i + q j k ≤ 2) (sub_pos.2 hL).le
-  refine solidWithADominantLengthDifferenceIsRupert p q z x L i j k hij hjk hik hL h1 h2 hp t1 t2 t3 (fun a b => (hq a b).trans (by norm_num)) ?_ ?_ ?_ ?_ ?_
+  refine solidWithDominantLengthDifferenceRupert p q z x L i j k hij hjk hik hL h1 h2 hp t1 t2 t3 (fun a b => (hq a b).trans (by norm_num)) ?_ ?_ ?_ ?_ ?_
   · simpa only [si] using hodd i i
   · simpa only [si, sk] using hodd i k
   · simpa only [si, sj] using hodd i j
@@ -465,7 +465,7 @@ theorem septopertWithUnequalAxesIsRupert : SeptopertWithUnequalAxesIsRupert := b
   have hik : i ≠ k := by rintro rfl; exact lt_irrefl _ hlt
   obtain ⟨j, hkj, hij⟩ := exists_third i k
   have h1 := hL i k
-  refine solidNearTheSeptopertWithALongerAxisIsRupert p (fun k l => if k = l then z else x) z x L i j k hij hkj.symm hik hlt h1 ?_ hp t1 t2 t3 (fun a b => by rw [sub_self, abs_zero]; norm_num) fun l m => ?_
+  refine solidNearSeptopertWithLongerAxisRupert p (fun k l => if k = l then z else x) z x L i j k hij hkj.symm hik hlt h1 ?_ hp t1 t2 t3 (fun a b => by rw [sub_self, abs_zero]; norm_num) fun l m => ?_
   · rw [abs_le]; constructor <;> linarith [hi j, hk j]
   · simp only [EmbeddingLike.apply_eq_iff_eq, sub_self, abs_zero, mul_zero]
     linarith
@@ -487,9 +487,9 @@ theorem isRupert : IsRupert ({0, L 0 • SlideCore.axis 0, L 1 • SlideCore.axi
 /-- The coordinates of the three lower vertices, in units of the axes. The errors are 1/50 on the diagonal. In the middle row, the exchange of the axes 0 and 2 changes the entries by 3/200, more than half of the relative difference 1/100 of the lengths. -/
 noncomputable def wide : Fin 3 → Fin 3 → ℝ := ![![59 / 200, 161 / 200, 153 / 200], ![153 / 200, 51 / 200, 156 / 200], ![153 / 200, 161 / 200, 59 / 200]]
 
-/-- An example for `SolidWithADominantLengthDifferenceIsRupert`, with `z = 55 / 200` and `x = 157 / 200`. -/
+/-- An example for `SolidWithDominantLengthDifferenceRupert`, with `z = 55 / 200` and `x = 157 / 200`. -/
 theorem wide_isRupert : IsRupert ({0, L 0 • SlideCore.axis 0, L 1 • SlideCore.axis 1, L 2 • SlideCore.axis 2} ∪ univ.image fun k => ∑ l, wide k l • L l • SlideCore.axis l) := by
-  refine MinimalityExtra.solidWithADominantLengthDifferenceIsRupert (fun i => L i • SlideCore.axis i) wide (55 / 200) (157 / 200) L 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
+  refine MinimalityExtra.solidWithDominantLengthDifferenceRupert (fun i => L i • SlideCore.axis i) wide (55 / 200) (157 / 200) L 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
   · norm_num [L]
   · norm_num [L]
   · norm_num [L]

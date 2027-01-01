@@ -7,7 +7,7 @@ public import MinimalityExtra.TouchingChords
 /-!
 # Two parallel faces at a largest ratio of the widths
 
-Proof of `TwoParallelFacesAtALargestRatioIsLocallyRupert`. We use the ends `IsEnd` of `MinimalityExtra.ParallelFaces`: `pT`, `pB` are the deepest and the shallowest vertex over
+Proof of `TwoParallelFacesAtLargestRatioLocally`. We use the ends `IsEnd` of `MinimalityExtra.ParallelFaces`: `pT`, `pB` are the deepest and the shallowest vertex over
 the right end of `F`, `qT`, `qB` over its left end, and `rT`, `rB`, `sT`, `sB` are the same for `G`.
 
 - `of_slope` treats parallel chords that are not perpendicular to the view. They can be on one line.
@@ -119,7 +119,7 @@ theorem of_weakChords {F G : Finset ℝ³} {n l pT pB qT qB rT rB sT sB : ℝ³}
     rcases m5 with h | h
     · exact mul_ne_zero h (real_inner_self_pos.2 hd).ne' e1.symm
     · exact mul_ne_zero h (real_inner_self_pos.2 hl).ne' e2.symm
-  refine touchingChordsIsLocallyRupert F G n l (μ • cross n l + κ • l) p q r s a b c t hab hF hG hnl ?_ ?_
+  refine touchingChordsLocally F G n l (μ • cross n l + κ • l) p q r s a b c t hab hF hG hnl ?_ ?_
     (endToward_subset _ _ hp') (endToward_subset _ _ hq') (endToward_subset _ _ hr') (endToward_subset _ _ hs')
     ?_ ?_ ?_ ?_ ?_ ?_ hmn ?_ ?_ ?_ ?_ (hflat.exists_ne hmn hm c)
   · rw [lp, lq]; exact h1
@@ -267,7 +267,7 @@ theorem of_level {F G : Finset ℝ³} {n l pT pB qT qB rT rB sT sB : ℝ³} {a b
     rw [inner_cross_neg, inner_cross_turn n l d x ε, ← hd, hd, inner_cross_cross hnl]; ring
   have less : ∀ {u v : ℝ}, u < v → ε * (⟪n, n⟫ * u) < ε * (⟪n, n⟫ * v) := fun h => mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left h hN) hε
   have hull : ∀ {H : Finset ℝ³} {x : ℝ³}, x ∈ H → x ∈ convexHull ℝ (H : Set ℝ³) := fun hx => subset_convexHull ℝ _ hx
-  refine touchingChordsIsLocallyRupert F G (-n) (l + ε • d) d pT qB rT sB (-a) (-b) Y (-Y + ε * (⟪n, n⟫ * t)) (fun h => hab (neg_injective h))
+  refine touchingChordsLocally F G (-n) (l + ε • d) d pT qB rT sB (-a) (-b) Y (-Y + ε * (⟪n, n⟫ * t)) (fun h => hab (neg_injective h))
     (fun x hx => by rw [inner_neg_left, hF x hx]) (fun x hx => by rw [inner_neg_left, hG x hx]) ?_ ?_ ?_
     (hull hp.memT) (hull hq.memB) (hull hr.memT) (hull hs.memB) ?_ ?_ ?_ ?_ ?_ ?_ ?_ yp.ge yq.ge yr.le ys.le hoff
   · rw [inner_neg_left, inner_add_right, real_inner_smul_right, hnl, hd, inner_left_cross]; ring
@@ -379,7 +379,7 @@ theorem of_flat_chords {F G : Finset ℝ³} {n l pT pB qT qB rT rB sT sB : ℝ³
     simp only [inner_neg_left, neg_inj] at this
     rw [ls, this, ← es, ← eq]; exact h
 
-theorem _root_.MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert : TwoParallelFacesAtALargestRatioIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoParallelFacesAtLargestRatioLocally : TwoParallelFacesAtLargestRatioLocally := by
   intro F G n l a b hV hab hF hG hnl wF wG hflat hloc hlev
   have hflat : NotFlat F G n := hflat
   obtain ⟨pT, pB, hp⟩ := exists_isEnd (nonempty_of_width wF) l (cross n l)
@@ -422,7 +422,7 @@ theorem _root_.MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert : 
     (sub_nonneg.1 (nonneg_of_mul_nonneg_left (b := ⟪l, pT⟫ - ⟪l, qB⟫) (by linarith) wF)) hlev
 
 /-- The new theorem contains the old one. -/
-theorem withLargestRatio_of_atALargestRatio (h : TwoParallelFacesAtALargestRatioIsLocallyRupert) : TwoParallelFacesWithLargestRatioIsLocallyRupert := by
+theorem withLargestRatio_of_atALargestRatio (h : TwoParallelFacesAtLargestRatioLocally) : TwoParallelFacesWithLargestRatioLocally := by
   intro F G n l a b hV hab hF hG hnl wF wG hloc hno
   obtain ⟨pT, pB, hp⟩ := exists_isEnd (nonempty_of_width wF) l (cross n l)
   obtain ⟨qT, qB, hq⟩ := exists_isEnd (nonempty_of_width wF) (-l) (cross n l)

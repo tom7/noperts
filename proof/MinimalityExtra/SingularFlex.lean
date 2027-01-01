@@ -253,7 +253,7 @@ theorem criticalPair_symm {v : Fin n → ℝ³} {i j : Fin n} (h : IsCriticalPai
 
 theorem _root_.MinimalityExtra.criticalLengthsKeepNopert : CriticalLengthsKeepNopert := by
   intro n v hv
-  have := nonempty_of_spans hv.1
+  have := nonempty_of_spans hv.interior_nonempty
   by_contra hcon
   obtain ⟨w, Ri, Ro, o, hw, lw, hRi, hRo, hp⟩ := exists_passages hv
     (P := fun w => ∀ i j, IsCriticalPair v i j → dist (w i) (w j) = dist (v i) (v j)) hcon
@@ -573,7 +573,7 @@ theorem _root_.MinimalityExtra.separatedNopertIsNotIsolated : SeparatedNopertIsN
   have haS : a ∉ S := fun h => Finset.disjoint_left.1 hSA h ha
   have hac : a ≠ c := fun h => hcA (h ▸ ha)
   obtain ⟨p, e, he, hea, hec, heS⟩ := exists_line hv hS hac haS hcS
-  have hv0 := hiso.1.1
+  have hv0 := hiso.1.interior_nonempty
   revert hiso
   refine flexibleNopertIsNotIsolated n v fun ε hε => ?_
   -- turned families

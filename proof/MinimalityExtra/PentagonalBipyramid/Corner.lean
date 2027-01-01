@@ -7,7 +7,7 @@ public import MinimalityExtra.PentagonalBipyramid.Cases
 /-!
 # The corner case: a smaller region
 
-`BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert`, applied in the numbering `1 0 4 3 2 6 5`, closes the part `m ≤ b s0` of the case `Nums.LowFCorner`, and
+`BipyramidWithRingAndQuadrilateralLocally`, applied in the numbering `1 0 4 3 2 6 5`, closes the part `m ≤ b s0` of the case `Nums.LowFCorner`, and
 more. In this numbering most hypotheses of the theorem are, up to a positive factor, hypotheses of the case.
 -/
 
@@ -68,7 +68,7 @@ theorem J_ringAndQuadrilateral {N : Nums} (R : N.Ring x U V) (L : N.Label) (A : 
     subst hB hA
     refine ⟨?_, ?_, ?_⟩ <;> rw [hm] <;> match_scalars <;> field_simp <;> ring
   obtain ⟨v1, v2, v3⟩ := vec R.hm R.hA R.hB
-  refine Loc.of_comp hσ (bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert (fun i => x (σ i)) τ (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b)
+  refine Loc.of_comp hσ (bipyramidWithRingAndQuadrilateralLocally (fun i => x (σ i)) τ (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b)
     (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b) (N.i - N.d / N.b) v1 v2 v3 ?_ F (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
     ?_ (by positivity) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · change det3 (x 6 - x 3) (x 2 - x 3) (x 5 - x 3) ≠ 0

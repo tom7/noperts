@@ -342,7 +342,7 @@ theorem row_altitude (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
   have Gu : 0 < ⟪G, u⟫ := by
     rw [hu, inner_add_right, real_inner_smul_right, real_inner_smul_right]
     exact add_pos_of_nonneg_of_pos (mul_nonneg (add_nonneg Y0.le U0) n) (mul_pos (add_pos_of_pos_of_nonneg X0 U0) Gj)
-  have A := MinimalityExtra.altitudeForCoordinatesBelowOneAtAnyMetric x q faces hq B hN i j hij u G (by
+  have A := MinimalityExtra.altitudeBelowOneAtAnyMetric x q faces hq B hN i j hij u G (by
     rw [hu, hY, hX, hU]
     have e2 : ∀ l m, ![x 0, x 1, x 2] l - ![x 0, x 1, x 2] m = p l - p m := fun l m => by rw [hp, hp]; exact (sub_sub_sub_cancel_right _ _ _).symm
     simp only [e2, ← hp, inner_sub_right, real_inner_comm (p i) (p j)]

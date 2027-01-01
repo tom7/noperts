@@ -1,15 +1,16 @@
 module
 
 public import MinimalityExtra.WallsInTheOtherOrder
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid with three walls
 
-Proof of `BipyramidWithThreeWallsIsLocallyRupert`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
+Proof of `BipyramidWithThreeWallsLocally`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
 
 - `no_room`, `no_room_vectors`: The inequality at the end of the first step, for numbers and for vectors.
 - `Walls3`: The hypotheses, without the inequality for `p`, `q` and `l`. `Walls3.map`: They do not change under a linear bijection.
-- `Walls3.old`: The hypotheses of `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle` are satisfied, so the angle at `15` is at least 90 degrees.
+- `Walls3.old`: The hypotheses of `BipyTwoWallsInOtherOrderHasLargeAngle` are satisfied, so the angle at `15` is at least 90 degrees.
 - `Walls3.closer`, `Walls3.l_le_q`: From the walls it follows that `l ≤ q`.
 - `Walls3.row_c`, `Walls3.row_01`: One comparison of heights at the wall `c`, and one in the view along the side `01`.
 - `not_both`: The edge `26` passes in front of the diagonal `13`.
@@ -593,7 +594,7 @@ theorem walls3_of (a0 : IsOuterNormal x {0, 1, 5} (U 0)) (a1 : IsOuterNormal x {
   exact ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hab, hbc, hc, u3a, v0a, v3b, v3c, v4c, u4c, u2, v2, u3, h4, h0,
     by rw [hp, div_mul_cancel₀ _ (off a1 0 1).ne], by rw [hq, div_mul_cancel₀ _ (off a0 2 1).ne], by rw [hl, div_mul_cancel₀ _ v3c.ne]⟩
 
-theorem _root_.MinimalityExtra.bipyramidWithThreeWallsIsLocallyRupert : BipyramidWithThreeWallsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithThreeWallsLocally : BipyramidWithThreeWallsLocally := by
   intro x U V a b c a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 w hab hbc hc u3a v0a v3b v4c u4c u2 v2 u3 h4 h0 p q l h A
   have W := walls3_of a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hab hbc hc u3a v0a v3b v4c u4c u2 v2 u3 h4 h0 (p := p) (q := q) (l := l) rfl rfl rfl h
   have W' := W.map A

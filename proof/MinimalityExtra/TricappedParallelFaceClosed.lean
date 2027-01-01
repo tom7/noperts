@@ -3,11 +3,12 @@ module
 public import MinimalityExtra.TricappedParallelFaceElimination
 public import MinimalityExtra.TricappedTieOfTwoFacesClosed
 public import MinimalityExtra.FaceParallelToABaseEdge
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A tricapped tetrahedron with one parallel outer face and no close outer face is locally Rupert
 
-Proof of `TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert`. The three ties are covered by
+Proof of `TricappedFace2ParallelNoCloseLocally`. The three ties are covered by
 statements about a face that is parallel to an edge of the base, for the numberings `123`, `132` and `231` of the corners. In the other case
 the seven inequalities of `Minimality.ParallelFace.SevenRows` contradict each other.
 -/
@@ -21,8 +22,8 @@ namespace MinimalityExtra
 
 open Minimality.ParallelFace
 
-theorem tricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert :
-    TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert := by
+theorem tricappedFace2ParallelNoCloseLocally :
+    TricappedFace2ParallelNoCloseLocally := by
   intro x d₁ b₁₂ b₁₃ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c3 h12 h13 h23
   obtain ⟨L, hL⟩ : ∃ L : Letters, L = ⟨d₁, b₁₂, b₁₃, 1, b₂₁, b₂₃, d₃, b₃₁, b₃₂, ⟪x 1 - x 0, x 1 - x 0⟫, ⟪x 2 - x 0, x 2 - x 0⟫,
       ⟪x 3 - x 0, x 3 - x 0⟫, ⟪x 1 - x 0, x 2 - x 0⟫, ⟪x 1 - x 0, x 3 - x 0⟫, ⟪x 2 - x 0, x 3 - x 0⟫⟩ := ⟨_, rfl⟩
@@ -35,19 +36,19 @@ theorem tricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert :
   rcases h13.eq_or_lt with e13 | l13
   · have N := M.swap
     rw [← ic perm132]
-    refine tricappedWithTwoParallelFacesIsLocallyRupert (x ∘ perm132) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_ (Or.inl ?_)
+    refine tricappedWithTwoParallelFacesLocally (x ∘ perm132) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_ (Or.inl ?_)
     all_goals subst hL
     exacts [e13, rfl, h23]
   rcases h12.eq_or_lt with e12 | l12
-  · exact tricappedWithFaceParallelToABaseEdgeIsLocallyRupert x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS n1 n3 e12 (Or.inl c3.ne')
+  · exact tricappedFaceParallelToBaseEdgeLocally x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS n1 n3 e12 (Or.inl c3.ne')
   rcases h23.eq_or_lt with e23 | l23
   · have N := M.rot
     rw [← ic perm231]
     rcases c1.lt_or_eq with d11 | d11
-    · refine tricappedWithFaceParallelToABaseEdgeIsLocallyRupert (x ∘ perm231) _ _ _ _ _ _ N.solid N.k1 N.k3 ?_ (Or.inl ?_)
+    · refine tricappedFaceParallelToBaseEdgeLocally (x ∘ perm231) _ _ _ _ _ _ N.solid N.k1 N.k3 ?_ (Or.inl ?_)
       all_goals subst hL
       exacts [e23, d11.ne']
-    · refine tricappedWithTwoParallelFacesIsLocallyRupert (x ∘ perm231) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_ (Or.inl ?_)
+    · refine tricappedWithTwoParallelFacesLocally (x ∘ perm231) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_ (Or.inl ?_)
       all_goals subst hL
       exacts [e23, d11.symm, l13.le.trans d11.ge]
   by_contra hN

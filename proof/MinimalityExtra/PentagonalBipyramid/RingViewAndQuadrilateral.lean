@@ -1,12 +1,13 @@
 module
 
 public import MinimalityExtra.PentagonalBipyramid.TwoOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: a view of the ring and a view of a quadrilateral
 
-Proofs of `BipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert` and of its limit case
-`BipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert`.
+Proofs of `BipyramidWithRingViewAndQuadViewLocally` and of its limit case
+`BipyramidRingViewAndLimitQuadViewLocally`.
 -/
 
 @[expose] public section
@@ -140,7 +141,7 @@ end RingAndQuadrilateral
 
 open RingAndQuadrilateral SweepThroughAFace in
 open Minimality.TricappedViews (off off') in
-theorem bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert : BipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert := by
+theorem bipyramidWithRingViewAndQuadViewLocally : BipyramidWithRingViewAndQuadViewLocally := by
   intro x a b m i d f J c k R H s0 s1 G N u v F I t q Lt a1 delta km kf bs1 bs0 t0 Z X4 Y4 aG q0 r0 r1 r2 r4 A
   obtain ⟨U, V, W⟩ := Lt.ring
   obtain ⟨a0', a1', a2', a3', a4', b0', b1', b2', b3', b4', hm, hA, hB, c0, d0, iJ, J1⟩ := W
@@ -332,7 +333,7 @@ theorem bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert : BipyramidWi
     rw [ringEq j (1 + ε)]
     have := mul_nonpos_of_nonpos_of_nonneg (q2 j).le h.le
     exact le_of_eq_of_le (by ring) this
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 1 2 x ![0, 5, 2, 6] ![0, 1, 2, 3, 4] (view x (1 + ε) (-b) (m + t)) r inj4 inj5 O (fun j => ?_) rw0 mem A
+  refine twoOutlinesWithOppositeTurnsLocally 7 1 2 x ![0, 5, 2, 6] ![0, 1, 2, 3, 4] (view x (1 + ε) (-b) (m + t)) r inj4 inj5 O (fun j => ?_) rw0 mem A
   change 0 ≤ det3 (x (![0, 5, 2, 6] (j + 1)) - x (![0, 5, 2, 6] j)) (x (![0, 5, 2, 6] (j + 2)) - x (![0, 5, 2, 6] (j + 1))) (view x (1 + ε) (-b) (m + t)) *
     det3 (x (![0, 5, 2, 6] (j + 1)) - x (![0, 5, 2, 6] j)) (x (![0, 5, 2, 6] (j + 2)) - x (![0, 5, 2, 6] (j + 1))) r
   rw [quadEq j, hr, quadEq j, D2]
@@ -340,7 +341,7 @@ theorem bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert : BipyramidWi
 
 open RingAndQuadrilateral SweepThroughAFace in
 open Minimality.TricappedViews (off) in
-theorem bipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert : BipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert := by
+theorem bipyramidRingViewAndLimitQuadViewLocally : BipyramidRingViewAndLimitQuadViewLocally := by
   intro x a b m i d f J c k R H s0 s1 G N u v F I Lt a1 delta km kf bs1 bs0 X4 Y4 Z cb row
   obtain ⟨U, V, W⟩ := Lt.ring
   obtain ⟨a0', a1', a2', a3', a4', b0', b1', b2', b3', b4', hm, hA, hB, c0, d0, iJ, J1⟩ := W
@@ -380,7 +381,7 @@ theorem bipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert : Bipy
   have c1 : -(1 - J) + c / b ≤ 0 := by
     have : c / b ≤ 1 - J := by rw [div_le_iff₀ b0]; linarith
     linarith
-  exact bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert x a b m i d f J c k R H s0 s1 G N u v F I t 0 Lt
+  exact bipyramidWithRingViewAndQuadViewLocally x a b m i d f J c k R H s0 s1 G N u v F I t 0 Lt
     a1 delta km kf bs1 bs0 t0
     (add_pos_of_nonneg_of_pos (sub_nonneg.2 Z) (mul_pos t0 slope)) (by linarith) (by linarith) h3 le_rfl (by linarith) (by linarith) (by linarith) (by linarith)
 

@@ -2,12 +2,13 @@ module
 
 public import MinimalityExtra.TwoOutlinesAtAnEdge
 public import MinimalityExtra.EdgeMeetsPlane
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A tree of outlines for a bipyramid
 
-Proofs of `BipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert`, `BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert`,
-`BipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert` and `BipyramidWithAShortFourthCoordinateIsLocallyRupert`.
+Proofs of `BipyramidQuadrilateralAtRingEdgeLocally`, `BipyramidWithRingAndQuadrilateralLocally`,
+`BipyWithRingAndOutlineAtTwoApexesLocally` and `BipyramidShortFourthCoordinateLocally`.
 
 - `NegLex`, `cone`: A determinant with a side of an outline is a positive combination of the determinants for the two faces at this side.
 - `atRingEdge`: The edge `34`.
@@ -139,7 +140,7 @@ theorem atRingEdge {x : Fin 7 → ℝ³} {a b m i d f J c k : ℝ}
     simpa only [Finset.image_image, Function.comp_def] using this
   rw [img]
   have e0 : y ((![3, 4, 1, 5] : Fin 4 → Fin 6) 0) = x 3 := by simp [hy]
-  refine edgeThroughThePlaneOfItsShadowByDeterminants 6 y (x 4) ![3, 4, 1, 5] (if 0 < Δ then -1 else 1) le_rfl (by decide) (fun p q h1 h2 => ?_) ?_ A
+  refine edgeThroughPlaneItsShadowByDeterminants 6 y (x 4) ![3, 4, 1, 5] (if 0 < Δ then -1 else 1) le_rfl (by decide) (fun p q h1 h2 => ?_) ?_ A
   · have hs : (if 0 < Δ then -1 else 1) * Δ < (0:ℝ) := by
       split_ifs with h
       · simpa using h
@@ -1097,22 +1098,22 @@ theorem tree {x : Fin 7 → ℝ³} {σ a b m i d f J c k : ℝ} {v : ℝ³}
     linarith
   have pbc : k * (b * (1 - i) - d * (a - 1)) ≤ (J + c - 1) * (f * (a - 1) - m * (1 - i)) :=
     (mul_nonpos_of_nonneg_of_nonpos k0.le (by linarith)).trans (mul_nonneg (by linarith) (by linarith))
-  exact bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert x a b m i d f J c k h5 h0 h1 hΔ J0 J1 Jc d0 k0 m0 i0 iq L0 (by linarith) E (by linarith) pbc V
+  exact bipyramidOutlineNextToApexEdge51Locally x a b m i d f J c k h5 h0 h1 hΔ J0 J1 Jc d0 k0 m0 i0 iq L0 (by linarith) E (by linarith) pbc V
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert : BipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert :=
+theorem _root_.MinimalityExtra.bipyramidQuadrilateralAtRingEdgeLocally : BipyramidQuadrilateralAtRingEdgeLocally :=
   fun _ _ _ _ _ _ _ _ _ _ h5 h0 h1 hΔ a0 m0 J0 k0 i0 i1 d0 fd A1 A2 C1 C2 => atRingEdge h5 h0 h1 hΔ a0 m0 J0 k0 i0 i1 d0 fd A1 A2 C1 C2
 
-theorem _root_.MinimalityExtra.bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert : BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert :=
+theorem _root_.MinimalityExtra.bipyramidWithRingAndQuadrilateralLocally : BipyramidWithRingAndQuadrilateralLocally :=
   fun _ _ _ _ _ _ _ _ _ _ _ h5 h0 h1 hΔ F a0 b0 i0 d0 f0 J0 c0 k0 i1 J1 S1 S01 Kn Y0 E t V =>
     ringAndQuad h5 h0 h1 hΔ F a0 b0 i0 d0 f0 J0 c0 k0 i1 J1 S1 S01 Kn Y0 E t V
 
-theorem _root_.MinimalityExtra.bipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert : BipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert :=
+theorem _root_.MinimalityExtra.bipyWithRingAndOutlineAtTwoApexesLocally : BipyWithRingAndOutlineAtTwoApexesLocally :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ h5 h0 h1 hΔ F O a0 b0 m0 i0 d0 f0 J0 c0 k0 iJ J1 S1 S01 N0 T0 B1 B2 B3 Kn Jm E =>
     ringAndApexes h5 h0 h1 hΔ F O a0 b0 m0 i0 d0 f0 J0 c0 k0 iJ J1 S1 S01 N0 T0 B1 B2 B3 Kn Jm E
 
-theorem _root_.MinimalityExtra.bipyramidWithAShortFourthCoordinateIsLocallyRupert : BipyramidWithAShortFourthCoordinateIsLocallyRupert :=
+theorem _root_.MinimalityExtra.bipyramidShortFourthCoordinateLocally : BipyramidShortFourthCoordinateLocally :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ h5 h0 h1 hΔ F O a0 b0 m0 i0 d0 f0 J0 c0 k0 iJ J1 S1 S01 N0 T0 B1 B2 B3 Kn Jm =>
     tree h5 h0 h1 hΔ F O a0 b0 m0 i0 d0 f0 J0 c0 k0 iJ J1 S1 S01 N0 T0 B1 B2 B3 Kn Jm
 

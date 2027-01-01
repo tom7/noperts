@@ -6,12 +6,12 @@ public import MinimalityExtra.TwoFacesAtAPole
 /-!
 # An edge with a quadrilateral or pentagon shadow, and one more view
 
-Proofs of `QuadrilateralAtAnEdgeIsPerpendicular`, `QuadrilateralAtAnEdgeWithARowIsLocallyRupert`, `PentagonAtAnEdgeIsLocallyRupert` and `PentagonAtAnEdgeWithARowIsLocallyRupert`.
+Proofs of `QuadrilateralAtAnEdgeIsPerpendicular`, `QuadrilateralAtEdgeWithRowLocally`, `PentagonAtAnEdgeLocally` and `PentagonAtAnEdgeWithARowLocally`.
 
 - `near_edge`: Next to a view along an edge, each of the two ends can be the corner of the outline. (Any number of corners and points.)
 - `meet`: If the plane of `B`, `Q`, `E` meets the edge at `s`, then the segments `s Q` and `B E` meet in space.
 - `twoPeaks_iff`: when both pentagons at the edge have two peaks.
-- `twoFaces_of_pentagon`: `TwoFacesAtAPoleWithAnIntervalIsLocallyRupert` is a case of the pentagon at an edge.
+- `twoFaces_of_pentagon`: `TwoFacesAtPoleWithIntervalLocally` is a case of the pentagon at an edge.
 - `pentagon_example`, `square_isLocallyRupert`: examples that satisfy the hypotheses.
 -/
 
@@ -268,7 +268,7 @@ theorem _root_.MinimalityExtra.quadrilateralAtAnEdgeIsPerpendicular : Quadrilate
 theorem row_nonneg {m d : ℝ³} (h : ∀ u, RisesInView x u d → 0 < ⟪m, u⟫) (hr : r ∈ closure {u | RisesInView x u d}) : 0 ≤ ⟪m, r⟫ :=
   closure_minimal (t := {u | 0 ≤ ⟪m, u⟫}) (fun u hu => (h u hu).le) (isClosed_le continuous_const (by fun_prop)) hr
 
-theorem _root_.MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert : QuadrilateralAtAnEdgeWithARowIsLocallyRupert := by
+theorem _root_.MinimalityExtra.quadrilateralAtEdgeWithRowLocally : QuadrilateralAtEdgeWithRowLocally := by
   intro n x a r c hc h hs hr hd
   by_contra hL
   obtain ⟨k1, k2⟩ := quadrilateralAtAnEdgeIsPerpendicular n x a c hc h hs hL
@@ -315,9 +315,9 @@ theorem twoPeaks_iff {p q b c d e : ℝ} (pq : p < q) : TwoPeaksAtAnEdge p q b c
   · rintro (h | h | h | h) <;> constructor <;> grind
   · rintro ⟨h1 | h1 | h1 | h1 | h1, h2 | h2 | h2 | h2 | h2⟩ <;> grind
 
-theorem _root_.MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert : PentagonAtAnEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.pentagonAtAnEdgeLocally : PentagonAtAnEdgeLocally := by
   intro n x a c hc h H
-  refine leverInAnyDirectionIsLocallyRupert (n + 1) _ _ h.1 fun m m0 hm => ?_
+  refine leverInAnyDirectionLocally (n + 1) _ _ h.1 fun m m0 hm => ?_
   have pq : ⟪m, x (c 0)⟫ < ⟪m, a⟫ := by rw [inner_sub_right] at m0; linarith
   have e : ∀ b, ∀ i, ⟪m, (Fin.cons a x : Fin (n + 1) → ℝ³) (corner c b i)⟫ =
       (![⟪m, (Fin.cons a x : Fin (n + 1) → ℝ³) b⟫, ⟪m, x (c 1)⟫, ⟪m, x (c 2)⟫, ⟪m, x (c 3)⟫, ⟪m, x (c 4)⟫] : Fin 5 → ℝ) i := by
@@ -349,9 +349,9 @@ theorem not_beyond {p B Q E m : ℝ³} {σ : ℝ} (h1 : 0 < σ * det3 (B - p) (Q
     have := level β0 β1 δ0 δ1 e2 (s2.le.trans (le_min a1 a2)) (le_min a3 a4) (min_le_left ⟪m, B⟫ ⟪m, E⟫) (min_le_right _ _)
     linarith [le_min a1 a2]
 
-theorem _root_.MinimalityExtra.pentagonAtAnEdgeWithARowIsLocallyRupert : PentagonAtAnEdgeWithARowIsLocallyRupert := by
+theorem _root_.MinimalityExtra.pentagonAtAnEdgeWithARowLocally : PentagonAtAnEdgeWithARowLocally := by
   intro n x a r c f g h s k l hc ho p1 p2 f0 g0 h0 e1 hr s0 k0 l0 e2
-  refine pentagonAtAnEdgeIsLocallyRupert n x a c hc ho fun m m0 hm => ?_
+  refine pentagonAtAnEdgeLocally n x a c hc ho fun m m0 hm => ?_
   have r0 := row_nonneg hm hr
   obtain ⟨σ, hσ⟩ := exists_sign (by decide) hc ho
   have G := fun i j (h1 : j ≠ i) (h2 : j ≠ i + 1) => hσ i (c j) (hc.ne h1) (hc.ne h2)
@@ -457,8 +457,8 @@ theorem not_twoPeaks (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤
     have X2 : l + t + k * X ≤ 1 := le_of_mul_le_mul_right (by linarith) a0
     linarith [mul_pos (F X X0 X1 X2) a0]
 
-/-- `TwoFacesAtAPoleWithAnIntervalIsLocallyRupert` is a case of the pentagon at an edge. -/
-theorem twoFaces_of_pentagon (H : PentagonAtAnEdgeIsLocallyRupert) : TwoFacesAtAPoleWithAnIntervalIsLocallyRupert := by
+/-- `TwoFacesAtPoleWithIntervalLocally` is a case of the pentagon at an edge. -/
+theorem twoFaces_of_pentagon (H : PentagonAtAnEdgeLocally) : TwoFacesAtPoleWithIntervalLocally := by
   intro A D W m n r l t k u v h L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2 F
   have L := dual L
   have H' : Shape m n r l t k u v h := ⟨m0, m1, r0, r1, nr, l0, t0, k0, v0, h0, uv, e1, e2, q1, q2⟩
@@ -482,12 +482,12 @@ theorem mem_plane {B Q E : ℝ³} {β γ δ : ℝ} {s : ℝ³} (h : β + γ + δ
   obtain rfl : γ = 1 - β - δ := by linarith
   simp only [vsub_eq_sub, vadd_eq_add]; module
 
-/-- An example for `PentagonAtAnEdgeWithARowIsLocallyRupert`, with seven points and the row `W`. -/
+/-- An example for `PentagonAtAnEdgeWithARowLocally`, with seven points and the row `W`. -/
 theorem pentagon_example {A D W : ℝ³} (L : LinearIndependent ℝ ![A, D, W]) :
     IsLocallyRupert (univ.image (twoFacesAtAPole A D W (1 / 2) 1 (4 / 5) (3 / 5) (3 / 5) 1 (4 / 5) (4 / 5) (1 / 10))) := by
   have L := dual L
   have H : Shape (1 / 2) 1 (4 / 5) (3 / 5) (3 / 5) 1 (4 / 5) (4 / 5) (1 / 10) := by constructor <;> norm_num
-  refine pentagonAtAnEdgeWithARowIsLocallyRupert 6 _ 0 W ![0, 1, 2, 3, 4] (10 / 3) (40 / 9) (40 / 9) 8 2 8 (by decide) (outline_twoFaces L H)
+  refine pentagonAtAnEdgeWithARowLocally 6 _ 0 W ![0, 1, 2, 3, 4] (10 / 3) (40 / 9) (40 / 9) 8 2 8 (by decide) (outline_twoFaces L H)
     ⟨(59 / 80 : ℝ) • A, ⟨59 / 80, 21 / 80, by norm_num, by norm_num, by norm_num, by simp⟩, ?_⟩
     ⟨(11 / 14 : ℝ) • A, ⟨11 / 14, 3 / 14, by norm_num, by norm_num, by norm_num, by simp⟩, ?_⟩ (by norm_num) (by norm_num) (by norm_num) ?_ (row_twoFaces L H)
     (by norm_num) (by norm_num) (by norm_num) ?_
@@ -541,7 +541,7 @@ theorem square_row {X Y Z : ℝ³} (L : Dual X Y Z) :
 theorem square_isLocallyRupert {X Y Z : ℝ³} (L : LinearIndependent ℝ ![X, Y, Z]) : IsLocallyRupert (univ.image (Fin.cons ((2 : ℝ) • Z) (square X Y Z) : Fin 6 → ℝ³)) := by
   have L := dual L
   obtain ⟨h1, h2⟩ := square_shape L
-  refine quadrilateralAtAnEdgeWithARowIsLocallyRupert 5 (square X Y Z) _ _ ![0, 1, 2, 3] (by decide) h1 h2 (subset_closure (square_row L)) ?_
+  refine quadrilateralAtEdgeWithRowLocally 5 (square X Y Z) _ _ ![0, 1, 2, 3] (by decide) h1 h2 (subset_closure (square_row L)) ?_
   obtain ⟨σ, hσ⟩ := exists_sign (by decide) (by decide) h1
   have g := hσ 1 3 (by decide) (by decide)
   have g0 : S (square X Y Z) ((2 : ℝ) • Z - square X Y Z (![0, 1, 2, 3] 0)) 1 2 3 ≠ 0 := fun e => by

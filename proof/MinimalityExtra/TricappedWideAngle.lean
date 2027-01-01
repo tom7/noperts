@@ -67,7 +67,7 @@ theorem quadrants {V : Finset ℝ³} {a b u w : ℝ³} (ha : a ∈ V) (hb : b �
   have cw : ⟪c, w⟫ ≠ 0 := fun h0 => by
     have := W (v₀ - a); rw [h0, zero_mul] at this
     exact h₀ ((mul_eq_zero.1 this).resolve_left (mul_pos dd uu).ne')
-  refine hingeIsLocallyRupert V u a ((-⟪c, w⟫) • d) hu ⟨v₀, hv₀, fun h0 => ?_⟩ fun m m0 mu v hv hmax => ?_
+  refine hingeLocally V u a ((-⟪c, w⟫) • d) hu ⟨v₀, hv₀, fun h0 => ?_⟩ fun m m0 mu v hv hmax => ?_
   · have e : ⟪c, MinimalityExtra.cross ((-⟪c, w⟫) • d) (v₀ - a)⟫ = 0 := by rw [h0, inner_zero_right]
     have e1 : ⟪u, MinimalityExtra.cross ((-⟪c, w⟫) • d) (v₀ - a)⟫ = ⟪c, w⟫ * ⟪c, v₀ - a⟫ := by
       rw [hc]; simp only [inner3, cross_apply_zero, cross_apply_one, cross_apply_two]
@@ -336,8 +336,8 @@ theorem acute {a b c : ℝ³} (h : EuclideanGeometry.angle a b c < Real.pi / 2) 
   rw [EuclideanGeometry.angle, InnerProductGeometry.angle, Real.pi_div_two_le_arccos]
   exact div_nonpos_of_nonpos_of_nonneg hn (by positivity)
 
-theorem pentagonAcute : PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert := fun x u r hr h hl hh h2 h4 =>
-  pentagonWithLevelSideIsLocallyRupert x u r h hl hh (feet hr h hl h2 h4)
+theorem pentagonAcute : PentagonLevelSideAndAcuteAnglesLocally := fun x u r hr h hl hh h2 h4 =>
+  pentagonWithLevelSideLocally x u r h hl hh (feet hr h hl h2 h4)
 
 theorem wide (h : Solid x) (hL : ¬ IsLocallyRupert (univ.image x)) (h1 : ⟪u, x 1 - x 0⟫ = 0) (h2 : ⟪u, x 2 - x 0⟫ = 0)
     (ho : HasOutline x u ![1, 2, 5, 0, 6]) :
@@ -550,38 +550,10 @@ namespace MinimalityExtra
 
 open Minimality.WideAngle Minimality.TricappedViews
 
-theorem oppositeQuadrantsAtDiagonalIsLocallyRupert : OppositeQuadrantsAtDiagonalIsLocallyRupert :=
+theorem oppositeQuadrantsAtDiagonalLocally : OppositeQuadrantsAtDiagonalLocally :=
   fun _ _ _ _ _ ha hb hu du dw wu hoff h => quadrants ha hb hu du dw wu hoff fun v hv va vb ⟨_, m0, mu, hm⟩ =>
     (h v hv va vb).resolve_left fun ⟨_, ht⟩ => not_extreme ht m0 mu hm
 
-theorem pentagonWithLevelSideAndAcuteAnglesIsLocallyRupert : PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert := pentagonAcute
-
-theorem tricappedNopertsHaveAWideAngleInAPentagon : TricappedNopertsHaveAWideAngleInAPentagon := by
-  intro x h hL s hs
-  replace h : Solid x := h
-  have im : ∀ π : Equiv.Perm (Fin 7), ¬ IsLocallyRupert (univ.image (x ∘ π)) := fun π => by rwa [← image_image, image_univ_equiv]
-  simp only [mem_insert, mem_singleton] at hs
-  rcases hs with rfl | rfl | rfl
-  · exact fun u h1 h2 ho => wide h hL h1 h2 ho
-  · intro u h1 h2 ho
-    have ho' : HasOutline (x ∘ rot) u ![1, 2, 5, 0, 6] := outline_comp (r' := ![2, 3, 6, 0, 4]) ho (by decide +kernel)
-    exact wide (x := x ∘ rot) (h.comp rot (by decide +kernel)) (im rot) h1 h2 ho'
-  · intro u h1 h2 ho
-    have ho' : HasOutline (x ∘ Minimality.TricappedViews.s23) u ![1, 2, 5, 0, 6] := outline_comp (r' := ![1, 3, 5, 0, 4]) ho (by decide +kernel)
-    exact wide (x := x ∘ Minimality.TricappedViews.s23) h.s23 (im Minimality.TricappedViews.s23) h1 h2 ho'
-
-theorem tricappedNopertsHaveAWideAngleIfBaseIsHidden : TricappedNopertsHaveAWideAngleIfBaseIsHidden := by
-  intro x h hL s hs
-  replace h : Solid x := h
-  have im : ∀ π : Equiv.Perm (Fin 7), ¬ IsLocallyRupert (univ.image (x ∘ π)) := fun π => by rwa [← image_image, image_univ_equiv]
-  simp only [mem_insert, mem_singleton] at hs
-  rcases hs with rfl | rfl | rfl
-  · exact fun u m l n n' h1 h2 h4 hm hl hn hn' mu hc => wideHidden h hL h1 h2 h4 hm hl hn hn' mu hc
-  · intro u m l n n' h1 h2 h4 hm hl hn hn' mu hc
-    obtain ⟨j, j1, j2, hj⟩ := wideHidden (h.comp rot (by decide +kernel)) (im _) h1 h2 h4 (outer_perm rot hm) (outer_perm rot hl) (outer_perm rot hn) (outer_perm rot hn') mu hc
-    exact ⟨rot j, rot.injective.ne j1, rot.injective.ne j2, hj⟩
-  · intro u m l n n' h1 h2 h4 hm hl hn hn' mu hc
-    obtain ⟨j, j1, j2, hj⟩ := wideHidden h.s23 (im Minimality.TricappedViews.s23) h1 h2 h4 (outer_perm _ hm) (outer_perm _ hl) (outer_perm _ hn) (outer_perm _ hn') mu hc
-    exact ⟨Minimality.TricappedViews.s23 j, Minimality.TricappedViews.s23.injective.ne j1, Minimality.TricappedViews.s23.injective.ne j2, hj⟩
+theorem pentagonLevelSideAndAcuteAnglesLocally : PentagonLevelSideAndAcuteAnglesLocally := pentagonAcute
 
 end MinimalityExtra

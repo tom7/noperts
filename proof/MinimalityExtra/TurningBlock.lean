@@ -6,9 +6,9 @@ public import MinimalityExtra.LevelLine
 /-!
 # A block of deep corners that turns the outline by 180 degrees
 
-Proof of `TurningBlockIsLocallyRupert`. Lower a level from the deepest corner of the block. The corners below the level are consecutive.
+Proof of `TurningBlockLocally`. Lower a level from the deepest corner of the block. The corners below the level are consecutive.
 At the beginning the two edges that the level meets go apart, and when the whole block is below the level, they do not (`turn_le`). When this
-changes, the level is at a corner, and this corner is a farthest one from the edge on the other side. So `LevelLineOfRimIsLocallyRupert` applies.
+changes, the level is at a corner, and this corner is a farthest one from the edge on the other side. So `LevelLineOfRimLocally` applies.
 -/
 
 @[expose] public section
@@ -144,7 +144,7 @@ theorem turn_le {c d : ℕ} (hk : 3 ≤ k) (hbk : b < k) (hyk : y k = y 0) (hV :
     rw [A0, C0, mul_zero, mul_zero, add_zero] at this
     exact hm (inner_self_eq_zero.1 ((mul_eq_zero.1 this).resolve_left hD.ne'))
 
-theorem _root_.MinimalityExtra.turningBlockIsLocallyRupert : TurningBlockIsLocallyRupert := by
+theorem _root_.MinimalityExtra.turningBlockLocally : TurningBlockLocally := by
   intro V u m σ k b q c d y hk hbk hper hV hinj hsup hdeep hq hqb hrise hfall hne hm hmu hc hcb hd hdb hcd
   classical
   have hyk : y k = y 0 := by simpa using hper 0
@@ -175,7 +175,7 @@ theorem _root_.MinimalityExtra.turningBlockIsLocallyRupert : TurningBlockIsLocal
       have := hdeep 1 le_rfl (by omega) k hbk le_rfl
       simp at this
     exact hne i j h1 h2 h3 (mul_left_cancel₀ hσ h)
-  have rim := fun (T a : ℕ) (σ' : ℝ) (ha : 1 ≤ a) (hak : a + 1 < k) (hT : T < k) => levelLineOfRimIsLocallyRupert V u σ' k a (fun n => y (T + n)) ha hak
+  have rim := fun (T a : ℕ) (σ' : ℝ) (ha : 1 ≤ a) (hak : a + 1 < k) (hT : T < k) => levelLineOfRimLocally V u σ' k a (fun n => y (T + n)) ha hak
     (by simpa using hper T)
     (fun i hi => by
       rcases lt_or_ge (T + i) k with h | h

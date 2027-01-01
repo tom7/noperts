@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.BipyramidWithTwoScalarTests
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: two quadrilateral views near an apex
@@ -244,7 +245,7 @@ theorem combine {p q g : ℝ³} (Δ : det3 p q g ≠ 0) {a b m J c k s0 τ t M a
 end NearApexViews
 
 open NearApexViews StoppedWall in
-theorem bipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert : BipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert := by
+theorem bipyramidTwoQuadViewsAtNearApexLocally : BipyramidTwoQuadViewsAtNearApexLocally := by
   intro y U V a b m i d f J c k s0 τ t M al be lam E a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es hτ ht hM Jc s00 n0 mb τ0 tt M0 lam0 hE E0 ED l2 l4 A
   have W0 : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   have W := W0.map A

@@ -219,7 +219,7 @@ theorem opens {x : Fin n → ℝ³} {u : ℝ³} {r : Fin (k + 3) → Fin n} {c :
   obtain ⟨i, -, hi⟩ := exists_mem_notMem_of_card_lt_card (s := {0, c}) (t := (univ : Finset (Fin (k + 3)))) (by
     rw [card_univ, Fintype.card_fin]; exact card_le_two.trans_lt (by omega))
   simp only [mem_insert, mem_singleton, not_or] at hi
-  refine hingeIsLocallyRupert _ v (x (r 0)) ((-s) • d) v0 ⟨x (r i), by simp, fun h0 => ?_⟩ fun m m0 mv y hy hmax => ?_
+  refine hingeLocally _ v (x (r 0)) ((-s) • d) v0 ⟨x (r i), by simp, fun h0 => ?_⟩ fun m m0 mv y hy hmax => ?_
   · have := axis u (x (r i) - x (r 0))
     rw [h0, inner_zero_right] at this
     exact left_ne_zero_of_mul (sides i hi.1 hi.2).ne (by linarith)
@@ -245,7 +245,7 @@ namespace MinimalityExtra
 theorem HasOutline.neg {n k : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {r : Fin (k + 1) → Fin n} (h : HasOutline x u r) : HasOutline x (-u) r :=
   ⟨neg_ne_zero.2 h.1, fun i => (h.2 i).imp fun m hm => ⟨by rw [inner_neg_right, hm.1, neg_zero], hm.2⟩⟩
 
-theorem shadowWithLevelChordIsLocallyRupert : ShadowWithLevelChordIsLocallyRupert := by
+theorem shadowWithLevelChordLocally : ShadowWithLevelChordLocally := by
   intro n k x u r c hr h hl h1 h2 h3
   have mid : ⟪u, x (r c) - x (r 0)⟫ * ⟪x (r c) - x (r 0), x (r (c + 1)) - x (r c)⟫ = 0 := by rw [hl, zero_mul]
   rcases h3 with ⟨h3, h4⟩ | ⟨h3, h4⟩

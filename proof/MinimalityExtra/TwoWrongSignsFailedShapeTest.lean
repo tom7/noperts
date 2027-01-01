@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.TwoWrongSignsFourthShearCase
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two wrong signs for the type of the Septopert: a failed shape test and a second corner
 
-Proof of `LocallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner`. The solid is an octahedron with a cap, with the numbers of
+Proof of `LocallyTwoSignsFailedShapeTest`. The solid is an octahedron with a cap, with the numbers of
 `OneOfTwoFacesIsSeenAlongItsChord`. Let `K'` be the normal of the face at `x (3 + k)`. Where the third inequality of `ShapeTestForTwoWrongSigns` fails and
 `⟪K', x (3 + k) - x j⟫ ≤ 0`, the second corner at `i k`, `⟪X - Y, X - K⟫ ≤ 0`, alone is impossible.
 
@@ -614,7 +615,7 @@ theorem no_outline_impossible (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fins
     linear_combination out + k1 + k2
   have low : ∀ a b c : Fin 3, a ≠ b → b ≠ c → a ≠ c → q a a + q a b < 1 →
       0 ≤ ⟪G b, P x a⟫ ∨ 0 < ⟪G b, (q b a + q b c - 1) • P x a + q b b • P x b⟫ → False := fun a b c h1 h2 h3 s h =>
-    hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b c h1 h2 h3 s (G b) (S.normal b) h)
+    hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b c h1 h2 h3 s (G b) (S.normal b) h)
   have M1a : 1 ≤ q i i + q i k := not_lt.1 fun s => low i k j hik hjk.symm hij s (.inl ki)
   have M1e : 1 ≤ q j j + q j k := not_lt.1 fun s => low j k i hjk hik.symm hij.symm s (.inl kj)
   have M1 : q j j ≤ (q j i + q j k - 1) * -⟪G j, P x k⟫ := by
@@ -637,7 +638,7 @@ theorem no_outline_impossible (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fins
   have ci : c i = q i i / (q i i + q i j + q i k - 1) := by rw [hc, ← eRi]
   have ck : c k = q k k / (q k i + q k j + q k k - 1) := by rw [hc, ← eRk]
   have cpos : ∀ l, 0 < q l l / (∑ m, q l m - 1) := fun l => div_pos (N.pos l l) (N.height l)
-  have view := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) c (nine_of_ten S.faces) S.coord
+  have view := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) (fun l => by rw [hc]) S.below hN i k j hik hjk.symm hij _ rfl
   have Cj : q j j / (∑ m, q j m - 1) < 1 := by
     rw [eRj]
@@ -655,7 +656,7 @@ theorem no_outline_impossible (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fins
   obtain ⟨G', hG'⟩ : ∃ G', G' = (q j j + q j k - 1) / q j i := ⟨_, rfl⟩
   have eG : G' * q j i = q j j + q j k - 1 := by rw [hG', div_mul_cancel₀ _ (N.pos j i).ne']
   have cj0 := cpos j
-  have R1 := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
+  have R1 := (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
       (fun l => q l l / (∑ m, q l m - 1)) (fun _ => rfl) (G k) (G j) (S.normal k) (S.normal j) G' (.inr ⟨kj, eG.ge⟩)
       kk ((1 - q j j / (∑ m, q j m - 1)) / (q j j / (∑ m, q j m - 1)))
       (.inl (le_of_eq (by
@@ -692,8 +693,8 @@ theorem no_outline_impossible (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fins
 
 /-! ## The statement -/
 
-theorem _root_.MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner :
-    MinimalityExtra.LocallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner := by
+theorem _root_.MinimalityExtra.locallyTwoSignsFailedShapeTest :
+    MinimalityExtra.LocallyTwoSignsFailedShapeTest := by
   intro x q hF hq below i j k hij hjk hik g h k' hg hh hk gk hk' ki kj out T C
   by_contra hN
   obtain ⟨n, ni, nj, nk⟩ : ∃ n : Fin 3 → ℝ³, n i = g ∧ n j = h ∧ n k = k' :=

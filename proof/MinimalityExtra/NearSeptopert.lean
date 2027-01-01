@@ -104,7 +104,7 @@ theorem isLocallyRupert_cap_small {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ
   have h4 : 0 < (1 - g) ^ 2 * (1 + 2 * g) := mul_pos (pow_pos (by linarith) 2) hg'
   have hd : Minimality.det3 (p 0) (p 1) (p 2) ≠ 0 := by
     intro h0; rw [h0] at h3; linarith only [h3, h4]
-  refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := p 0 + p 1 + p 2)
+  refine triangularShadowLocally _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := p 0 + p 1 + p 2)
     (hm 1) (hm 2) (hm 3) ?_ ?_)
   · change Minimality.det3 (a + s • p 1 - (a + s • p 0)) (a + s • p 2 - (a + s • p 0)) (p 0 + p 1 + p 2) ≠ 0
     have e : Minimality.det3 (a + s • p 1 - (a + s • p 0)) (a + s • p 2 - (a + s • p 0)) (p 0 + p 1 + p 2) =

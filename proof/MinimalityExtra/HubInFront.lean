@@ -4,15 +4,16 @@ public import MinimalityExtra
 public import MinimalityExtra.OuterFaceOrder
 public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.LevelLine
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Views of a tetrahedron with three caps in which the hub is in front
 
-Proofs of `HeightsNextToALowCap`, `ThreeHeightsOfAHexagon`, `TwoCornersKeepTheirOrder` and `ViewAlongAHubFaceIsLocallyRupert`.
+Proofs of `HeightsNextToALowCap`, `ThreeHeightsOfAHexagon`, `TwoCornersKeepTheirOrder` and `ViewAlongAHubFaceLocally`.
 
 The direction `u` has the coordinates `-y₁`, `-y₂`, `-y₃` with respect to the edges from the hub to the base. `Frame.signs`: The ten faces are visible or hidden according to the signs of ten linear functions of `y` (`Hub`).
 * `lift`: The equation for the heights of a cap and the base. `low_cap`, `two_low_caps`, `between`: the first theorem.
-* `level`: `LevelLineOfRimIsLocallyRupert` for an outline without orientation.
+* `level`: `LevelLineOfRimLocally` for an outline without orientation.
 * `hexagon_peak`, `pentagon_peak`: The cap `4` is a peak.
 * `pentagon_level`: The pentagon is good if `1` is lower than `3`, and `3` is farther than `1`.
 -/
@@ -262,7 +263,7 @@ theorem pentagon_outline (hS : Solid x) (F : Frame x d b e f g) (h : HubAt d b e
 /-! ### The level line, without orientation -/
 
 open Fin.NatCast in
-/-- `LevelLineOfRimIsLocallyRupert` for an outline `r 0, …, r k`. The corners `r 1, …, r a` are above `r 0`, and `r (a + 1), …, r k` are below. The function `g` on the screen is constant on the side from `r a` to `r (a + 1)`. -/
+/-- `LevelLineOfRimLocally` for an outline `r 0, …, r k`. The corners `r 1, …, r a` are above `r 0`, and `r (a + 1), …, r k` are below. The function `g` on the screen is constant on the side from `r a` to `r (a + 1)`. -/
 theorem level {n k a : ℕ} {x : Fin n → ℝ³} {u g : ℝ³} {r : Fin (k + 1) → Fin n} (hr : Function.Injective r) (h : HasOutline x u r) (a1 : 1 ≤ a) (ak : a < k)
     (up : ∀ i : ℕ, 1 ≤ i → i ≤ a → ⟪u, x (r 0)⟫ < ⟪u, x (r i)⟫) (dn : ∀ i : ℕ, a < i → i ≤ k → ⟪u, x (r i)⟫ < ⟪u, x (r 0)⟫)
     (g0 : ⟪g, u⟫ = 0) (gd : ⟪g, x (r (a + 1 : ℕ)) - x (r a)⟫ = 0) (gT : 0 < ⟪g, x (r 0) - x (r a)⟫)
@@ -294,7 +295,7 @@ theorem level {n k a : ℕ} {x : Fin n → ℝ³} {u g : ℝ³} {r : Fin (k + 1)
         simp [LeverPentagon.S, hij, MinimalityExtra.det3] at this
       · have := hw i (r j) (hr.ne (Ne.symm hne)) (hr.ne h1)
         simp [LeverPentagon.S, hij, MinimalityExtra.det3] at this
-    refine levelLineOfRimIsLocallyRupert _ w σ (k + 1) a (fun i => x (r (i : Fin (k + 1)))) a1 (by omega) (by simp) (fun i _ => mem_image_of_mem _ (mem_univ _))
+    refine levelLineOfRimLocally _ w σ (k + 1) a (fun i => x (r (i : Fin (k + 1)))) a1 (by omega) (by simp) (fun i _ => mem_image_of_mem _ (mem_univ _))
       (fun i hi j hj hij => cast_inj i hi j hj (inj hij)) (fun i _ v hv v1 v2 => ?_) (fun i i1 i2 => by simpa using u1 i i1 i2) (fun i i1 i2 => by simpa using u2 i i1 i2) ?_ ?_
     · obtain ⟨j, -, rfl⟩ := mem_image.1 hv
       have := hw i j (fun e => v1 (by rw [e])) (fun e => v2 (by rw [e]; push_cast; rfl))
@@ -695,7 +696,7 @@ theorem _root_.MinimalityExtra.twoCornersKeepTheirOrder : TwoCornersKeepTheirOrd
   · refine lt_of_coeff F h.hub h.lo h.hi ?_
     rwa [← F.coeff4 h4 s4, ← (F.coeff5 h5 s5).2.1]
 
-theorem _root_.MinimalityExtra.viewAlongAHubFaceIsLocallyRupert : ViewAlongAHubFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewAlongAHubFaceLocally : ViewAlongAHubFaceLocally := by
   intro x u b₂ b₃ d' D' c₁ c₂ e' E' h hm a4 a5 h5 s5 h4 s4 hT hb
   obtain ⟨m, hm, m0⟩ := hm
   have hS : Solid x := fun t ht => by

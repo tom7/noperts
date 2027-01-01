@@ -4,6 +4,7 @@ public import MinimalityExtra.AltitudeExcess
 public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.RowsAtABaseEdge
 public import MinimalityExtra.HeightsAlongABaseEdge
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # One normal of the wrong sign, and the top not higher at the second end of a base edge
@@ -210,7 +211,7 @@ theorem normalized (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
   -- three sums of two coordinates are at least `1`
   have two : ∀ a b c : Fin 3, a ≠ b → b ≠ c → a ≠ c → 0 < ⟪G b, p a⟫ → 1 ≤ q a a + q a b := fun a b c hab hbc hac n => by
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q faces hq below a b c hab hbc hac (not_le.1 s) (G b) (hG b) (.inl (by rw [← hp]; exact n.le)))
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q faces hq below a b c hab hbc hac (not_le.1 s) (G b) (hG b) (.inl (by rw [← hp]; exact n.le)))
   have si := two i j k hij hjk hik nji
   have sj := two j i k hij.symm hik hjk nij
   have sk := two k j i hjk.symm hij.symm hik.symm njk

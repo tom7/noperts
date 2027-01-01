@@ -3,6 +3,7 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.ContactPassage
 public import MinimalityExtra.ContactSlide
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two copies with one common corner and opposite tilts
@@ -22,7 +23,7 @@ open SlideCore (area)
 
 /-! ## The proofs -/
 
-theorem _root_.MinimalityExtra.twoScreensWithOneContactPointGiveAPassage : TwoScreensWithOneContactPointGiveAPassage := by
+theorem _root_.MinimalityExtra.twoScreensWithOneContactPointGivePassage : TwoScreensWithOneContactPointGivePassage := by
   intro V P Q hPQ g hg b s hs hne h
   obtain ⟨M, hM, hgM⟩ := MinimalityExtra.ContactPassage.exists_matrix hg
   set K := convexHull ℝ ((fun y : ℝ³ => P *ᵥ y.ofLp) '' (V : Set ℝ³)) with hK
@@ -68,9 +69,9 @@ theorem products_of_opposite_tilts (H : Matrix (Fin 2) (Fin 3) ℝ) (n : Fin 3 �
   simp only [Matrix.mul_apply, transpose_apply, Matrix.sub_apply, Matrix.add_apply, vecMulVec_apply, Fin.sum_univ_three]
   linear_combination (-2 * d b) * h' a + (-2 * d a) * h' b
 
-theorem _root_.MinimalityExtra.twoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage : TwoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage := by
+theorem _root_.MinimalityExtra.oppositeTiltsOneContactPassage : OppositeTiltsOneContactPassage := by
   intro V H n d h g hg b s K hs hne hin
-  exact twoScreensWithOneContactPointGiveAPassage V _ _ (products_of_opposite_tilts H n d h) g hg b s hs hne hin
+  exact twoScreensWithOneContactPointGivePassage V _ _ (products_of_opposite_tilts H n d h) g hg b s hs hne hin
 
 /-- The picture of a point with the coordinates `x`, for the screen with the sign `σ` and the axes in the order `e`. -/
 def tiltPic (L : Fin 3 → ℝ) (α β h s σ : ℝ) (e : Fin 3 → Fin 3) (x : Fin 3 → ℝ) : Fin 2 → ℝ :=
@@ -144,7 +145,7 @@ theorem screens (p : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 
     exact products_of_opposite_tilts H n d hHn
   exact ⟨P, Q, hPQ, hP, hQ⟩
 
-theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether : RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether := by
+theorem _root_.MinimalityExtra.rightAngledSolidRupertTiltsTipsTogether : RightAngledSolidRupertTiltsTipsTogether := by
   intro p q L π i k j hik hkj hij hL hp t α β h s pic out inn c side hyp
   set V : Finset ℝ³ := {∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m with hVdef
   let X (x : Fin 3 → ℝ) : ℝ³ := ∑ l, x l • p l
@@ -171,7 +172,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTip
     rw [e]; exact hx m
   have shift : ∀ x, Q *ᵥ (X x).ofLp + (pic (-1) ![i, k, j] t - pic 1 (π ∘ ![i, k, j]) t) = pic (-1) ![i, k, j] t + inn x := fun x => by
     rw [hQ]; simp only [inn]; abel
-  refine twoScreensWithOneContactPointGiveAPassage V P Q hPQ id isometry_id (pic (-1) ![i, k, j] t - pic 1 (π ∘ ![i, k, j]) t)
+  refine twoScreensWithOneContactPointGivePassage V P Q hPQ id isometry_id (pic (-1) ![i, k, j] t - pic 1 (π ∘ ![i, k, j]) t)
     (pic (-1) ![i, k, j] t) (hKm t hmemT) ⟨_, inside _ fun m => (hyp m 0).1⟩ fun y hy => ?_
   rw [← hK, id]
   rcases mem_union.1 hy with hy | hy
@@ -190,7 +191,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTip
     rw [shift]
     exact inside _ fun m => (hyp m l).2
 
-theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift : RightAngledSolidIsRupertByOppositeTiltsWithAShift := by
+theorem _root_.MinimalityExtra.rightSolidRupertByOppositeTiltsWithShift : RightSolidRupertByOppositeTiltsWithShift := by
   intro p q L π i k j hik hkj hij hL hp t α β h s c pic out inn o side hyp
   set V : Finset ℝ³ := {∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m with hVdef
   let X (x : Fin 3 → ℝ) : ℝ³ := ∑ l, x l • p l
@@ -214,7 +215,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift
     rw [hQ]
     exact ContactSlide.mem_interior_of_path (convex_convexHull ℝ _) (v := fun m => out (o m)) (fun m => hKm _ (hc m)) rfl hx
   have iT := inside t fun m => (hyp m).1
-  refine twoScreensWithOneContactPointGiveAPassage V P Q hPQ id isometry_id c (out t) (hKm t hmemT) ⟨_, iT⟩ fun y hy => .inl ?_
+  refine twoScreensWithOneContactPointGivePassage V P Q hPQ id isometry_id c (out t) (hKm t hmemT) ⟨_, iT⟩ fun y hy => .inl ?_
   rw [← hK, id]
   rcases mem_union.1 hy with hy | hy
   · simp only [mem_insert, mem_singleton] at hy
@@ -236,10 +237,10 @@ theorem axes (L : Fin 3 → ℝ) (a b : Fin 3) : ⟪(EuclideanSpace.single a (L 
   · subst h; simp [sq]
   · simp [EuclideanSpace.inner_single_left, h]
 
-theorem _root_.MinimalityExtra.twoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts : TwoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts := by
+theorem _root_.MinimalityExtra.unequalAxesRightAngledSolidsTiltsRupert : UnequalAxesRightAngledSolidsTiltsRupert := by
   constructor
   · rw [solid_eq]
-    refine rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether _ _ ![1016396 / 1000000, 983611 / 1000000, 988347 / 1000000] (Equiv.swap 2 1) 2 0 1
+    refine rightAngledSolidRupertTiltsTipsTogether _ _ ![1016396 / 1000000, 983611 / 1000000, 988347 / 1000000] (Equiv.swap 2 1) 2 0 1
       (by decide) (by decide) (by decide) (fun l => by fin_cases l <;> norm_num) (axes _) 0 (2 / 5) (13 / 20)
       (2 * (988347 / 983611 - 1) / (988347 / 983611 + 1)) (2 * (988347 / 983611 - 1) / (988347 / 983611 + 1) / 5) fun m l => ?_
     have e1 : Equiv.swap (2 : Fin 3) 1 2 = 1 := by decide
@@ -247,7 +248,7 @@ theorem _root_.MinimalityExtra.twoRightAngledSolidsWithUnequalAxesAreRupertByOpp
     have e3 : Equiv.swap (2 : Fin 3) 1 1 = 2 := by decide
     fin_cases m <;> fin_cases l <;> norm_num [e1, e2, e3, Pi.single_apply, Fin.ext_iff]
   · rw [solid_eq]
-    refine rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether _ _ ![991927 / 1000000, 990954 / 1000000, 1016902 / 1000000] (Equiv.swap 0 1) 0 2 1
+    refine rightAngledSolidRupertTiltsTipsTogether _ _ ![991927 / 1000000, 990954 / 1000000, 1016902 / 1000000] (Equiv.swap 0 1) 0 2 1
       (by decide) (by decide) (by decide) (fun l => by fin_cases l <;> norm_num) (axes _) 0 (2 / 5) (13 / 20)
       (2 * (991927 / 990954 - 1) / (991927 / 990954 + 1)) (2 * (991927 / 990954 - 1) / (991927 / 990954 + 1) / 5) fun m l => ?_
     have e1 : Equiv.swap (0 : Fin 3) 1 2 = 2 := by decide

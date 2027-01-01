@@ -50,7 +50,7 @@ theorem isLocallyRupert_capSolid {c e₀ e₁ e₂ : ℝ³} {x z : ℝ} (hdet : 
   have hmem : ∀ i, c + capSolid x z e₀ e₁ e₂ i ∈ Finset.univ.image fun i => c + capSolid x z e₀ e₁ e₂ i := fun i =>
     Finset.mem_image_of_mem _ (Finset.mem_univ i)
   have hc : c + capSolid x z e₀ e₁ e₂ 0 = c := add_zero c
-  refine acuteCornerIsLocallyRupert _ c d p q r (by have := hmem 0; rwa [hc] at this) (hp ▸ hmem 1) (hq ▸ hmem 6) (hr ▸ hmem 2)
+  refine acuteCornerLocally _ c d p q r (by have := hmem 0; rwa [hc] at this) (hp ▸ hmem 1) (hq ▸ hmem 6) (hr ▸ hmem 2)
     ?_ ?_ ?_ (by rwa [ep, er, ed])
   · refine Minimality.affineIndependent_of_det3 ?_
     rwa [ep, er, ed]

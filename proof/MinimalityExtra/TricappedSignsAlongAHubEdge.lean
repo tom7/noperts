@@ -4,6 +4,8 @@ public import MinimalityExtra.TricappedHubEdgeTwoProducts
 public import MinimalityExtra.TricappedSweepViews
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.PathInTheBasePlane
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # Forced signs along an edge at the hub, for a tetrahedron with three caps
@@ -17,7 +19,7 @@ projection perpendicular to `w`, and let `C = w - L` and `a = (C·v) C - (C·C) 
 * `signs_along_the_third_hub_edge`: `L'·M' < 0` and `L'·W' ≤ 0`.
 * `inner_altitude_pos`: `w·a > 0`.
 * `inner_altitude_neg`: if `1 < d₁`, then `(l - s m + (s - e₁) w)·a < 0`, where `e₁ = 1 - 1 / d₁`.
-* `tricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge`: the statement of `MinimalityExtra.lean` for the two signs.
+* `tricappedTwoSignsHubEdge3`: the statement of `MinimalityExtra.lean` for the two signs.
 -/
 
 @[expose] public section
@@ -561,7 +563,7 @@ theorem signs_along_the_third_hub_edge (hS : Solid x) (n1 : IsCapWithNumbers x 1
       ⟪x 5 - x 0, x 4 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ ≤ ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 4 - x 0, x 3 - x 0⟫ := by
   suffices first : ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ < ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 6 - x 0, x 3 - x 0⟫ by
     refine ⟨first, not_lt.1 fun pos => hN ?_⟩
-    exact tricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS
+    exact tricappedMixedSignsHubEdge3Locally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS
       n1 n2 n3 c2 c3 h12 h13 h23 pos first
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   have H := F.T
@@ -654,7 +656,7 @@ theorem signs_along_the_third_hub_edge (hS : Solid x) (n1 : IsCapWithNumbers x 1
   have eW : x 4 - x 0 = (1 / R) • ((α + T) • m + (β - t) • w + (1 : ℝ) • N) := by
     rw [v4]; simp only [vec, hN']; module
   have R0 := K.R0
-  refine hN (tricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS
+  refine hN (tricappedMixedSignsHubEdge2Locally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS
     n1 n2 n3 c2 c3 h12 h13 h23 ?_ ?_)
   · rw [← hm, eL, eM]
     simp only [real_inner_smul_left, real_inner_smul_right, prod, qm]
@@ -953,7 +955,7 @@ theorem inner_altitude_neg (hS : Solid x) (n1 : IsCapWithNumbers x 1 2 3 5 d₁ 
       ⟪x 3 - x 5, x 4 - x 5⟫ • (x 3 - x 5) - ⟪x 3 - x 5, x 3 - x 5⟫ • (x 4 - x 5)⟫ < 0 := by
   have sign := (signs_along_the_third_hub_edge hS n1 n2 n3 c2 c3 h12 h13 h23 hN).2
   have steep : (d₁ - b₁₃) * b₃₁ + d₁ * b₃₂ ≤ b₃₁ := not_lt.1 fun h =>
-    hN (tricappedWithSteepCapIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 h12 h13 h23 c1 c2 c3 h)
+    hN (tricappedWithSteepCapLocally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 h12 h13 h23 c1 c2 c3 h)
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   have H := F.T
   obtain ⟨a1, a2, a3⟩ := numbers H n1
@@ -1188,7 +1190,7 @@ end MinimalityExtra.TricappedSignsAlongAHubEdge
 
 namespace MinimalityExtra
 
-theorem tricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge : TricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge :=
+theorem tricappedTwoSignsHubEdge3 : TricappedTwoSignsHubEdge3 :=
   fun _ _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c2 c3 h12 h13 h23 hN =>
     TricappedSignsAlongAHubEdge.signs_along_the_third_hub_edge hS n1 n2 n3 c2 c3 h12 h13 h23 hN
 

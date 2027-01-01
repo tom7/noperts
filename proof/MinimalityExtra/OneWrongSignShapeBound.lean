@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.OneWrongSignTwoViews
 public import MinimalityExtra.RowsOfAQuadrilateralView
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # One wrong sign for the type of the Septopert: shape inequalities for the view at the wrong sign
@@ -270,7 +271,7 @@ theorem shape_facts {u v w x l k t g o a b h₁ h₂ h₃ : ℝ} (u0 : 0 < u) (v
   have h := mul_lt_mul_of_pos_left uo g0
   linear_combination h + yg
 
-/-- The numbers of `shape_facts` for the solid of the example in `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality`. -/
+/-- The numbers of `shape_facts` for the solid of the example in `LocallyForViewAtWrongSignSharpShapeBound`. -/
 example : (1 / 19 : ℝ) < 1 ∧ (5 / 8 : ℝ) < 19 / 16 * (15 / 11) ∧ (0 : ℝ) ≤ 11 / 19 * (1 + 15 / 11 - 1 / 11) - 1 ∧
     (5 / 8 : ℝ) * (-1 / 7) + 19 / 16 * (1 / 11 - 15 / 11 * (-1 / 7)) = 19 / 16 + 1 / 16 - 1 ∧
     (2 / 19 : ℝ) + 1 * (-1 / 7) + (1 / 11 - 15 / 11 * (-1 / 7)) < 1 + 1 / 19 ∧
@@ -375,7 +376,7 @@ theorem facts (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)
   have two : ∀ a b d : Fin 3, a ≠ b → b ≠ d → a ≠ d → 0 ≤ ⟪G b, P x a⟫ → 1 ≤ q a a + q a b := by
     intro a b d h1 h2 h3 n
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b d h1 h2 h3 (not_le.1 s) (G b) (S.normal b) (.inl n))
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b d h1 h2 h3 (not_le.1 s) (G b) (S.normal b) (.inl n))
   have Pij := two i j k hij hjk hik ji
   have Pik := two i k j hik hjk.symm hij ki
   have Pkj := two k j i hjk.symm hij.symm hik.symm jk
@@ -654,9 +655,9 @@ theorem rows (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x))
   have cj1 : 0 < 1 - c j := by linarith only [csum, ci, ck]
   have ck1 : 0 < 1 - c k := by linarith only [csum, ci, cj]
   -- the two views through piercing points
-  have vI := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
+  have vI := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN i j k hij hjk hik _ rfl
-  have vJ := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
+  have vJ := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN j i k hij.symm hik hjk _ rfl
   change ⟪P x i, c i • P x i + c j • P x j + (1 - c i - c j) • P x k⟫ ≤ ⟪P x k, c i • P x i + c j • P x j + (1 - c i - c j) • P x k⟫ at vI
   change ⟪P x j, c j • P x j + c i • P x i + (1 - c j - c i) • P x k⟫ ≤ ⟪P x k, c j • P x j + c i • P x i + (1 - c j - c i) • P x k⟫ at vJ
@@ -665,7 +666,7 @@ theorem rows (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x))
       0 < 1 - c a → c b ≤ 1 →
       -⟪P x b, P x d⟫ + c a / (1 - c a) * (-⟪P x a, P x d⟫ + Γ * -⟪P x a, P x b⟫) ≤ Γ * ⟪P x b, P x b⟫ := by
     intro a b d hab hbd had Γ sign le a1 b1
-    exact (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN a b d hab hbd had (P x) (fun _ => rfl)
+    exact (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN a b d hab hbd had (P x) (fun _ => rfl)
       c cv (G a) (G b) (S.normal a) (S.normal b) Γ (.inl ⟨sign, le⟩) (c a / (1 - c a)) ((1 - c b) / c b)
       (.inl (div_mul_cancel₀ _ a1.ne').le) (div_nonneg (sub_nonneg.2 b1) (cpos b).le) (.inl (div_mul_cancel₀ _ (cpos b).ne').ge)).1
   have Rk := cut hjk.symm hij.symm hik.symm Q jk (by rw [hQ, div_mul_cancel₀ _ qki.ne']) ck1 (by linarith only [cj1])
@@ -803,7 +804,7 @@ theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.im
     (ij : ⟪G i, P x j⟫ ≤ 0) (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫) (kj : 0 ≤ ⟪G k, P x j⟫)
     (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
     (V : ⟪TwoShears.Q x k - P x i, TwoShears.Q x i - P x j⟫ ≤ 0)
-    (shape : SharpShapeInequalityForTheViewAtAWrongSign q i j k) : False := by
+    (shape : SharpShapeBoundForViewAtWrongSign q i j k) : False := by
   obtain ⟨u, hu⟩ : ∃ u, u = q i i / q i k := ⟨_, rfl⟩
   obtain ⟨v, hv⟩ : ∃ v, v = (1 - q i j) / q i k := ⟨_, rfl⟩
   obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
@@ -833,7 +834,7 @@ theorem view_contra_row (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.uni
     (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
     (V : ⟪TwoShears.Q x k - P x i, TwoShears.Q x i - P x j⟫ ≤ 0)
     {c : ℝ} (c0 : 0 < c) (N1 : 0 ≤ ⟪P x k - c • P x i, TwoShears.Q x k - P x j⟫)
-    (shape : SharpShapeInequalityWithARowForTheViewAtAWrongSign q i j k c) : False := by
+    (shape : SharpShapeBoundWithRowForViewAtWrongSign q i j k c) : False := by
   obtain ⟨u, hu⟩ : ∃ u, u = q i i / q i k := ⟨_, rfl⟩
   obtain ⟨v, hv⟩ : ∃ v, v = (1 - q i j) / q i k := ⟨_, rfl⟩
   obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
@@ -880,7 +881,7 @@ theorem sharp_of_small (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ
     (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
     (small : (1 + q k j / q k k) * (q i i / q i k) * (1 + (q k k + q k j - 1) / q k i)
         ≤ (1 - (1 - q k i) / q k k) * ((1 - q i j) / q i k + q j j / (q j i + q j k - 1))) :
-    SharpShapeInequalityForTheViewAtAWrongSign q i j k := by
+    SharpShapeBoundForViewAtWrongSign q i j k := by
   intro u v p t g o Q α β δ s r C hu hv hp ht hg ho hQ hα hβ hδ hs hr hC
   obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
   have M := numbers S hN hij hjk hik ij ji jk ki kj h hh side hu hv hX hp ht hg ho hQ hα hβ hδ
@@ -951,15 +952,15 @@ theorem side_of {x : Fin 7 → ℝ³} {W : ℝ³} {j k : Fin 3} (side : ⟪W, ![
   rw [inner_sub_right] at h
   linarith only [h]
 
-theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASharpShapeInequality :
-    LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality := by
+theorem _root_.MinimalityExtra.locallyForViewAtWrongSignSharpShapeBound :
+    LocallyForViewAtWrongSignSharpShapeBound := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side V shape
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
   exact view_contra S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side)
     (by rw [Q_sub_P, Q_sub_P]; exact V) shape
 
-theorem _root_.MinimalityExtra.locallyRupertForASharpShapeInequalityAtAWrongSign : LocallyRupertForASharpShapeInequalityAtAWrongSign := by
+theorem _root_.MinimalityExtra.locallyForSharpShapeBoundAtWrongSign : LocallyForSharpShapeBoundAtWrongSign := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side other shape
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
@@ -970,8 +971,8 @@ theorem _root_.MinimalityExtra.locallyRupertForASharpShapeInequalityAtAWrongSign
     rw [Q_sub_P, e] at V
     exact not_lt.2 V other
 
-theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow :
-    LocallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow := by
+theorem _root_.MinimalityExtra.locallyWrongSignSharpBoundRow :
+    LocallyWrongSignSharpBoundRow := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side V Hk c c0 cF cH shape
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
@@ -993,7 +994,7 @@ theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASharpShapeIn
   exact view_contra_row S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side)
     (by rw [Q_sub_P, Q_sub_P]; exact V) c0 (by rw [Q_sub_P]; exact N1) shape
 
-theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASmallCoordinate : LocallyRupertForAViewAtAWrongSignAndASmallCoordinate := by
+theorem _root_.MinimalityExtra.locallyForViewAtWrongSignSmallCoordinate : LocallyForViewAtWrongSignSmallCoordinate := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side V small
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
@@ -1066,7 +1067,7 @@ theorem shapeExample_entries (i l : Fin 3) (h : i ≠ l) : shapeExampleq i l < 1
   | (simp [shapeExampleq]; norm_num)
 
 /-- The left side of the sharp shape inequality of the example is `321877 / 436696`, so the inequality holds. -/
-theorem shapeExample_shape : SharpShapeInequalityForTheViewAtAWrongSign shapeExampleq 0 1 2 := by
+theorem shapeExample_shape : SharpShapeBoundForViewAtWrongSign shapeExampleq 0 1 2 := by
   intro u v p t g o Q α β δ s r C hu hv hp ht hg ho hQ hα hβ hδ hs hr hC
   simp [shapeExampleq] at hu hv hp ht hg ho hQ hα hβ
   norm_num at hu hv hp ht hg ho hQ hα hβ
@@ -1074,32 +1075,32 @@ theorem shapeExample_shape : SharpShapeInequalityForTheViewAtAWrongSign shapeExa
   norm_num [min_def, max_def]
 
 /-- The sharp shape inequality with the row also holds for the example, with `c = 1 / 6`. -/
-theorem shapeExample_row : SharpShapeInequalityWithARowForTheViewAtAWrongSign shapeExampleq 0 1 2 (1 / 6) := by
+theorem shapeExample_row : SharpShapeBoundWithRowForViewAtWrongSign shapeExampleq 0 1 2 (1 / 6) := by
   intro u v p t g o Q α β δ s r C Ck Bk hu hv hp ht hg ho hQ hα hβ hδ hs hr hC hCk hBk
   simp [shapeExampleq] at hu hv hp ht hg ho hQ hα hβ
   norm_num at hu hv hp ht hg ho hQ hα hβ
   subst hBk hCk hC hr hs hδ hu hv hp ht hg ho hQ hα hβ
   norm_num [min_def, max_def]
 
-/-- All hypotheses of `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow` hold, with `i = 0`, `j = 1`, `k = 2`, `c = 1 / 6`. -/
+/-- All hypotheses of `LocallyWrongSignSharpBoundRow` hold, with `i = 0`, `j = 1`, `k = 2`, `c = 1 / 6`. -/
 example : IsLocallyRupert (Finset.univ.image shapeExample) := by
-  refine locallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow shapeExample shapeExampleq shapeExample_faces
+  refine locallyWrongSignSharpBoundRow shapeExample shapeExampleq shapeExample_faces
     shapeExample_coordinates shapeExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ _ (shapeExample_normals 0)
     (shapeExample_normals 1) (shapeExample_normals 2) shapeExample_far ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (1 / 6) (by norm_num) ?_ ?_ shapeExample_row
   all_goals simp [shapeExample, shapeExampleG, shapeExampleW, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
 
-/-- All hypotheses of `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality` hold, with `i = 0`, `j = 1`, `k = 2`. -/
+/-- All hypotheses of `LocallyForViewAtWrongSignSharpShapeBound` hold, with `i = 0`, `j = 1`, `k = 2`. -/
 example : IsLocallyRupert (Finset.univ.image shapeExample) := by
-  refine locallyRupertForAViewAtAWrongSignAndASharpShapeInequality shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
+  refine locallyForViewAtWrongSignSharpShapeBound shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
     shapeExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ _ (shapeExample_normals 0) (shapeExample_normals 1)
     (shapeExample_normals 2) shapeExample_far ?_ ?_ ?_ ?_ ?_ ?_ ?_ shapeExample_shape
   all_goals simp [shapeExample, shapeExampleG, shapeExampleW, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
 
-/-- They also satisfy the hypotheses of `LocallyRupertForASharpShapeInequalityAtAWrongSign`. -/
+/-- They also satisfy the hypotheses of `LocallyForSharpShapeBoundAtWrongSign`. -/
 example : IsLocallyRupert (Finset.univ.image shapeExample) := by
-  refine locallyRupertForASharpShapeInequalityAtAWrongSign shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
+  refine locallyForSharpShapeBoundAtWrongSign shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
     shapeExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ _ (shapeExample_normals 0) (shapeExample_normals 1)
     (shapeExample_normals 2) shapeExample_far ?_ ?_ ?_ ?_ ?_ ?_ ?_ shapeExample_shape
   all_goals simp [shapeExample, shapeExampleG, shapeExampleW, PiLp.inner_apply, Fin.sum_univ_three]

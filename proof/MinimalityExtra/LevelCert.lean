@@ -806,7 +806,7 @@ def levelCertOK (T : CombType) (rules : List LevelRule) : Bool :=
 /-- **A certificate closes a combinatorial type, with level lines.** -/
 theorem unlevelSolids_of_cert {F V : ℕ} (I : Fin F → Finset (Fin V)) (T : CombType) (rules : List LevelRule)
     (hI : T.hasFaces I) (h3 : 3 ≤ F) (hT : T.ok = true) (hok : levelCertOK T rules = true)
-    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (LevelRule.clause T), SatCl ρ cl) : UnlevelSolidsAreLocallyRupert I := by
+    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (LevelRule.clause T), SatCl ρ cl) : UnlevelSolidsLocally I := by
   intro p a hS ⟨g1, g2⟩ g3
   obtain ⟨rfl, rfl, hI⟩ := hI
   choose N hN using fun f => Minimality.exists_normal_of_affine (a f)

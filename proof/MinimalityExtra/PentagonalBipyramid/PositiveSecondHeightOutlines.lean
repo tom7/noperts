@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.PositiveSecondHeightCases
 public import MinimalityExtra.TwoOutlinesAtAnEdge
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # The letter of the face `126` positive: everything but one condition on numbers
@@ -223,7 +224,7 @@ private theorem outline51 {y : Fin 7 → ℝ³} (hm : y 5 - y 3 = a • (y 2 - y
     have h5 : b * (J * (b * f - d * m)) ≤ b * ((c + k - 1) * (f * (a - 1) - m * (1 - i))) := by linarith
     exact le_of_mul_le_mul_left h5 b0
   have m1 : m ≠ 0 := m0.ne'
-  have key := bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert (fun j => y (Equiv.swap (5 : Fin 7) 6 j)) (a / m) (b / m) (1 / m) f d i k c J
+  have key := bipyramidOutlineNextToApexEdge51Locally (fun j => y (Equiv.swap (5 : Fin 7) 6 j)) (a / m) (b / m) (1 / m) f d i k c J
   have s5 : Equiv.swap (5 : Fin 7) 6 5 = 6 := Equiv.swap_apply_left _ _
   have s6 : Equiv.swap (5 : Fin 7) 6 6 = 5 := Equiv.swap_apply_right _ _
   have so : ∀ j : Fin 7, j ≠ 5 → j ≠ 6 → Equiv.swap (5 : Fin 7) 6 j = j := fun j h h' => Equiv.swap_apply_of_ne_of_ne h h'

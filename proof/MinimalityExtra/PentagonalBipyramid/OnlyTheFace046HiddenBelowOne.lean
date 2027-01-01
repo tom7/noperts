@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.PentagonalBipyramid.OnlyTheFace046HiddenAboveOne
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 @[expose] public section
 
@@ -291,7 +292,7 @@ private theorem noExcess (R : N.Ring x U V) (F : Below N) (K : 0 < N.K) (A : N.J
     rw [diff R 0 4]; simp [cp, ce, cg]
   have h10 : x 1 - x 0 = view x (N.i - N.J) (-N.d - N.c) (N.f - N.k) := by
     rw [diff R 1 0]; simp [cp, ce, cg]
-  refine Loc.of_comp hσ (bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert _ ![V 3, V 4, V 0, V 1, V 2] ![U 3, U 4, U 0, U 1, U 2]
+  refine Loc.of_comp hσ (bipyViewsFromNeighborsToApexesLocally _ ![V 3, V 4, V 0, V 1, V 2] ![U 3, U 4, U 0, U 1, U 2]
     (LoneHiddenFace.normal_comp hσ R.b3 (by decide)) (LoneHiddenFace.normal_comp hσ R.b4 (by decide)) (LoneHiddenFace.normal_comp hσ R.b0 (by decide)) (LoneHiddenFace.normal_comp hσ R.b1 (by decide))
     (LoneHiddenFace.normal_comp hσ R.b2 (by decide)) (LoneHiddenFace.normal_comp hσ R.a3 (by decide)) (LoneHiddenFace.normal_comp hσ R.a4 (by decide)) (LoneHiddenFace.normal_comp hσ R.a0 (by decide))
     (LoneHiddenFace.normal_comp hσ R.a1 (by decide)) (LoneHiddenFace.normal_comp hσ R.a2 (by decide)) ?_ ?_ ?_ ?_ ?_)
@@ -446,7 +447,7 @@ private theorem visible (R : N.Ring x U V) (L : N.Label) (F : Below N) {v : ℝ}
       have e2 : 1 - k' - c' = (1 - N.b) / N.a := by rw [hk', hc']; field_simp; ring
       rw [e2]; exact div_pos (by linarith) a0
     exact pos_of_mul_pos_right (e ▸ show 0 < 1 - k' - c' * s0 by linarith) J'0.le
-  refine Loc.of_comp hσ (bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert _ a' b' m' N.i d' N.f J₁ c' k' Rv H s0 s1 G Nv u v' Fv I Lt
+  refine Loc.of_comp hσ (bipyramidVisibleFaceAtApexVertexLocally _ a' b' m' N.i d' N.f J₁ c' k' Rv H s0 s1 G Nv u v' Fv I Lt
     (by rw [I']; linarith) ?_ ?_ ?_ z (.inl H0))
   · rw [hm', hb']; exact div_lt_div_of_pos_right (by linarith) J0
   · exact (mul_nonpos_of_nonneg_of_nonpos m'0.le F0).trans_lt b'0
@@ -592,7 +593,7 @@ private theorem pentagon (R : N.Ring x U V) (L : N.Label) (F : Below N) (K : 0 <
   set h' := (t + η) / N.k with hh'
   have h'0 : 0 < h' := div_pos (by linarith) k0
   have h'1 : h' ≤ 1 := by rw [hh', div_le_one k0]; linarith
-  refine Loc.of_comp hσ (bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert _ ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
+  refine Loc.of_comp hσ (bipyPentagonShadowAlongApexEdgeLocally _ ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
     a' b' m' i' d' f' J₁ c' k₁ h'
     (LoneHiddenFace.normal_comp hσ R.b1 (by decide)) (LoneHiddenFace.normal_comp hσ R.b2 (by decide)) (LoneHiddenFace.normal_comp hσ R.b3 (by decide)) (LoneHiddenFace.normal_comp hσ R.b4 (by decide))
     (LoneHiddenFace.normal_comp hσ R.b0 (by decide)) (LoneHiddenFace.normal_comp hσ R.a1 (by decide)) (LoneHiddenFace.normal_comp hσ R.a2 (by decide)) (LoneHiddenFace.normal_comp hσ R.a3 (by decide))
@@ -797,7 +798,7 @@ private theorem behind (R : N.Ring x U V) (L : N.Label) (F : Below N) (K : 0 < N
   have d62 := dq 6 0 0 1 (by unfold view; module)
   have d52 := dq 5 1 0 0 (by unfold view; module)
   have d42 := dq 4 0 1 0 (by unfold view; module)
-  refine Loc.of_comp hσ (bipyramidWithAViewBehindAVertexIsLocallyRupert _ ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
+  refine Loc.of_comp hσ (bipyramidWithViewBehindVertexLocally _ ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
     N.s1 N.a N.b N.m N.i N.d N.f h κ ρ
     (LoneHiddenFace.normal_comp hσ R.b2 (by decide)) (LoneHiddenFace.normal_comp hσ R.b3 (by decide)) (LoneHiddenFace.normal_comp hσ R.b4 (by decide)) (LoneHiddenFace.normal_comp hσ R.b0 (by decide))
     (LoneHiddenFace.normal_comp hσ R.b1 (by decide)) (LoneHiddenFace.normal_comp hσ R.a2 (by decide)) (LoneHiddenFace.normal_comp hσ R.a3 (by decide)) (LoneHiddenFace.normal_comp hσ R.a4 (by decide))

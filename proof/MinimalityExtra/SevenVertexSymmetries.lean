@@ -313,7 +313,7 @@ theorem _root_.MinimalityExtra.sevenVertexNopertSymmetries : MinimalityExtra.Sev
   intro V hcard hsol hL
   by_cases hne : ∃ g : ℝ³ → ℝ³, Isometry g ∧ (∀ v ∈ V, g v ∈ V) ∧ ∃ v ∈ V, g v ≠ v
   · obtain ⟨g, hg, h1, h2⟩ := hne
-    obtain ⟨x, hinj, rfl, H⟩ := symmetricSevenVertexNopertIsCappedOctahedron V hg.affineIsometryOfStrictConvexSpace hcard
+    obtain ⟨x, hinj, rfl, H⟩ := symmSevenVertexNopertIsCappedOctahedron V hg.affineIsometryOfStrictConvexSpace hcard
       hsol hL h1 h2
     obtain ⟨h3, h4⟩ := symmetries_of_faces H hinj
     exact ⟨h3, x 6, mem_image_of_mem x (mem_univ _), h4⟩

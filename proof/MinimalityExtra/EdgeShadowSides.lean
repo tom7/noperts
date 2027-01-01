@@ -393,7 +393,7 @@ theorem prism_of_hasSide {V : Finset ℝ³} {φ : ZMod 3 → ℝ³ →ᵃ[ℝ] �
     change _ = det3 (x 0 - x 2) (x 1 - x 2) (v - x 2) * det3 (x 0 - x 2) (x 1 - x 2) d
     refine congrArg₂ (· * ·) ?_ ?_ <;> · simp only [det3_expand, PiLp.sub_apply]; ring
 
-theorem _root_.MinimalityExtra.threeParallelFacesIsLocallyRupert : MinimalityExtra.ThreeParallelFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.threeParallelFacesLocally : MinimalityExtra.ThreeParallelFacesLocally := by
   rintro V φ hci hV ⟨x, hx, i, hi⟩ ⟨y, hy, j, hj⟩ ⟨d, hd, hφ⟩ hex
   simp only [det_eq_det3] at hi hj
   apply HasInwardMotion.isLocallyRupert
@@ -497,7 +497,7 @@ theorem _root_.MinimalityExtra.threeParallelFacesIsLocallyRupert : MinimalityExt
     rcases tri i l with rfl | rfl | rfl
     exacts [absurd rfl hl, rfl, h1.symm]
 
-theorem _root_.MinimalityExtra.threeFacesWithSidesIsLocallyRupert : MinimalityExtra.ThreeFacesWithSidesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.threeFacesWithSidesLocally : MinimalityExtra.ThreeFacesWithSidesLocally := by
   intro V m φ n c a hci hc hV hcom hneg hpos hex hex'
   choose N hN using fun i => exists_gradient (φ i)
   have lt : ∀ {i v}, v ∈ V → φ i v ≠ 0 → φ i v < 0 := fun hv h => lt_of_le_of_ne (hc.nonpos _ _ hv) h
@@ -543,7 +543,7 @@ theorem _root_.MinimalityExtra.threeFacesWithSidesIsLocallyRupert : MinimalityEx
   by_cases hL : Function.Injective L
   · have hsurj := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simp [ZMod.card])).1 hL
     obtain ⟨o, ho⟩ := hsurj fun i => -φ (a i) 0
-    refine threeFacesWithAllVerticesIsLocallyRupert V (fun i => φ (a i)) hci (fun v hv => ⟨fun i => hc.nonpos _ v hv, hV v hv⟩)
+    refine threeFacesWithAllVerticesLocally V (fun i => φ (a i)) hci (fun v hv => ⟨fun i => hc.nonpos _ v hv, hV v hv⟩)
       hs hs' ⟨o, fun i => ?_⟩ hex
     have h1 : (φ (a i)).linear o = -φ (a i) 0 := congrFun ho i
     have h2 := linear_sub_eq (φ (a i)) o 0
@@ -553,7 +553,7 @@ theorem _root_.MinimalityExtra.threeFacesWithSidesIsLocallyRupert : MinimalityEx
   · rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff] at hL
     push Not at hL
     obtain ⟨d, hd, hd0⟩ := hL
-    exact threeParallelFacesIsLocallyRupert V (fun i => φ (a i)) hci (fun v hv i => hc.nonpos _ v hv) hs hs'
+    exact threeParallelFacesLocally V (fun i => φ (a i)) hci (fun v hv i => hc.nonpos _ v hv) hs hs'
       ⟨d, hd0, fun i => congrFun (LinearMap.mem_ker.1 hd) i⟩ hex'
 
 end Minimality.EdgeShadow

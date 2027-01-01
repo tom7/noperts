@@ -11,7 +11,7 @@ The solid is the hull of `T`, `S`, `R` in the plane and of the two chords `(±b,
 `trapezoid`: if the lines `T B` and `S A` meet on the side of the edge `T S` (`0 < det2 (B - T) (A - S)`), then the solid is locally Rupert.
 `parallel`: this is also true if they are parallel.
 
-Why: In the first case there is a direction in the plane such that `B` is the lowest and `A` is the highest point. This is a high chord (`HighChordIsLocallyRupert`). In the second case
+Why: In the first case there is a direction in the plane such that `B` is the lowest and `A` is the highest point. This is a high chord (`HighChordLocally`). In the second case
 look nearly along `T B`. The outline consists of the four ends of the chords and of `T` (or of `S`), and the heights increase from `T` over `(-b, B)` and `(-a, A)` to `(a, A)`.
 -/
 

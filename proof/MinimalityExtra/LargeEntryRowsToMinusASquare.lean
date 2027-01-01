@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.LargeCoordinates
 public import MinimalityExtra.SixVertices
 public import MinimalityExtra.TipBelow
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A tip and two triangles: rows that add up to minus a square
@@ -16,8 +17,8 @@ The outlines used are: `p 0, p 1, A 0, A 1` and `p 0, p 1, p 2, A 1` at the two 
 - `sum_three`, `sum_upper`, `sum_lower`: the three sums of rows.
 - `of_frame`: the computation in the coordinates of the basis `w`.
 - `isLocallyRupert_of_largeEntry`: the numbering `0`, `1`, `2`.
-- `locallyRupertByRowsThatAddUpToMinusASquare`: every numbering.
-- `locallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare`: the case `1 ≤ e i j` with `e i k`, `e j i` smaller than `1`.
+- `locallyByRowsThatAddUpToMinusSquare`: every numbering.
+- `locallyOneBigCoordByMinusSquareRows`: the case `1 ≤ e i j` with `e i k`, `e j i` smaller than `1`.
 -/
 
 @[expose] public section
@@ -591,7 +592,7 @@ theorem isLocallyRupert_of_largeEntry {p : Fin 3 → ℝ³} {q b : Fin 3 → Fin
 
 /-! ## Every numbering -/
 
-theorem _root_.MinimalityExtra.locallyRupertByRowsThatAddUpToMinusASquare : LocallyRupertByRowsThatAddUpToMinusASquare := by
+theorem _root_.MinimalityExtra.locallyByRowsThatAddUpToMinusSquare : LocallyByRowsThatAddUpToMinusSquare := by
   intro p q b c H hp S hh hc i j k hij hjk hik e h02 h10 q01 q02 v12 n2 tie
   obtain ⟨π, rfl, rfl, rfl⟩ := exists_perm hij hjk hik
   have E : ∀ l m : Fin 3, SixVertices.coef (fun a b => q (π a) (π b)) (c ∘ π) l m = e (π l) (π m) := fun l m => by
@@ -603,8 +604,8 @@ theorem _root_.MinimalityExtra.locallyRupertByRowsThatAddUpToMinusASquare : Loca
   · exact (Equiv.sum_comp π fun m => H m * q (π l) m).trans (hh (π l)).2
   · exact (Equiv.sum_comp π c).trans_lt hc
 
-theorem _root_.MinimalityExtra.locallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare :
-    LocallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare := by
+theorem _root_.MinimalityExtra.locallyOneBigCoordByMinusSquareRows :
+    LocallyOneBigCoordByMinusSquareRows := by
   intro p q b c H hp S hh hc i j k hij hjk hik e h01 h02 h10 q02 n2
   have S' := shape_of S
   have pos : ∀ l m : Fin 3, l ≠ m → 0 < e l m := fun l m h => by
@@ -617,7 +618,7 @@ theorem _root_.MinimalityExtra.locallyRupertForOneCoordinateAtLeastOneByRowsThat
     linarith
   have v : e j k * (1 - e i j) < e i k * (1 - e j i) :=
     (mul_nonpos_of_nonneg_of_nonpos (pos j k hjk).le (by linarith)).trans_lt (mul_pos (pos i k hik) (by linarith))
-  exact locallyRupertByRowsThatAddUpToMinusASquare p q b c H hp S hh hc i j k hij hjk hik h02 h10 q01 q02 v.le n2 (.inl v)
+  exact locallyByRowsThatAddUpToMinusSquare p q b c H hp S hh hc i j k hij hjk hik h02 h10 q01 q02 v.le n2 (.inl v)
 
 /-! ## Three examples -/
 

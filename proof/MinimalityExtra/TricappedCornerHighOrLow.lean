@@ -3,6 +3,8 @@ module
 public import MinimalityExtra.TricappedLevelViewComparisons
 public import MinimalityExtra.TricappedLevelViewInequalities
 public import MinimalityExtra.TricappedLevelViews
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
@@ -23,7 +25,7 @@ open Finset MinimalityExtra Minimality.TricappedViews Minimality.TricappedInterv
 
 namespace Minimality.LevelCornerViews
 
-/-- The solid of `TricappedWithCapsInTheOtherOrderIsLocallyRupert`, with the numbers of the caps written in the letters. -/
+/-- The solid of `TricappedWithCapsInOtherOrderLocally`, with the numbers of the caps written in the letters. -/
 def Solid7 (x : Fin 7 → ℝ³) (dl dm dw a bb c p q u : ℝ) : Prop :=
   (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) ∧
@@ -47,7 +49,7 @@ theorem ordered (h : Solid7 x dl dm dw a bb c p q u) (R : Range dl dm dw a bb c 
     0 < ⟪x 2 - x 0, x 3 - x 0⟫ ∧ ⟪x 2 - x 0, x 3 - x 0⟫ < ⟪x 3 - x 0, x 3 - x 0⟫ := by
   obtain ⟨hS, k1, k2, k3⟩ := h
   obtain ⟨dl0, dm0, -, -, -, a0⟩ := basic R
-  have o := tricappedNopertsHaveOrderedProductsWithACorner x _ _ _ _ _ _ _ _ _ hS k1 k2 k3 (by nlinarith [R.a1]) (by nlinarith [R.c1])
+  have o := tricappedNopertOrderedProducts x _ _ _ _ _ _ _ _ _ hS k1 k2 k3 (by nlinarith [R.a1]) (by nlinarith [R.c1])
     (by
       rcases R.dw1.eq_or_lt with e | e
       · refine Or.inr ⟨e, ?_, R.dm1⟩
@@ -441,7 +443,7 @@ example : IsLocallyRupert (univ.image (exSolid !₂[1 / 5, 1, 1 / 2] !₂[0, 0, 
 
 end Minimality.LevelCornerViews
 
-theorem _root_.MinimalityExtra.tricappedWithMiddleCornerHighOrLowIsLocallyRupert : MinimalityExtra.TricappedWithMiddleCornerHighOrLowIsLocallyRupert :=
+theorem _root_.MinimalityExtra.tricappedMiddleCornerHighOrLowLocally : MinimalityExtra.TricappedMiddleCornerHighOrLowLocally :=
   fun x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS k1 k2 k3 h12 h13 h23 h3 tie one two cases =>
   Minimality.LevelCornerViews.isLocallyRupert_of_corner_high_or_low x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS k1 k2 k3 h12 h13 h23 h3 tie one two
     (Or.inr cases)

@@ -7,7 +7,7 @@ public import MinimalityExtra.TricappedShearAndRotation
 /-!
 # Inward motions for outlines with six corners
 
-Proof of `HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert`, and two further tests. Any solid with a known outline:
+Proof of `HexagonsWithFourContactsLocally`, and two further tests. Any solid with a known outline:
 
 * `inwardMotion_of_outline`, `inwardMotion_of_covectors`: an inward motion from the velocities seen perpendicular to the view, at both ends of
   every side.
@@ -411,8 +411,8 @@ end Minimality.TricappedRows
 
 namespace MinimalityExtra
 
-theorem hexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert :
-    HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert :=
+theorem hexagonsWithFourContactsLocally :
+    HexagonsWithFourContactsLocally :=
   fun _ _ _ _ _ _ _ _ _ _ _ hr hO hx cu ZT ZB indep cA cB lA MJ wJ wC LC WN WE lE =>
     have k : ∀ {u c m d v : ℝ³}, 0 < ⟪d, v - m⟫ - ⟪c, d⟫ * ⟪u, v - m⟫ → 0 < ThreeCapMotion.comparison u c 0 m d v 1 := fun h => by
       simpa only [ThreeCapMotion.comparison, one_mul, inner_zero_left, add_zero] using h

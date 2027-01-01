@@ -131,8 +131,8 @@ theorem hasInwardMotion_of_supportingPlane {V : Finset ℝ³} {φ ψ χ : ℝ³ 
   · rw [real_inner_smul_right, inner_sub_left, mul_sub]
     refine sub_pos.2 (lt_of_le_of_ne (low p hp φp ψp) fun h => hh (mul_left_cancel₀ hτ h).symm)
 
-theorem _root_.MinimalityExtra.faceAndFarthestVertexIsLocallyRupert :
-    MinimalityExtra.FaceAndFarthestVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.faceAndFarthestVertexLocally :
+    MinimalityExtra.FaceAndFarthestVertexLocally := by
   intro V φ ψ χ₁ χ₂ v w c α β₁ β₂ hci hV hv hw hc φv ψv v1 v2 φw w1 w2 φc ψc hvw h1 h2 hcomb hex
   apply HasInwardMotion.isLocallyRupert
   have hα : α * ψ w = φ v := by have := hcomb w; rw [φw, w1, w2] at this; linarith
@@ -250,8 +250,8 @@ theorem exists_edge {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {v w₀ c
         · exact hε x hx h
       simpa [mul_add] using this
 
-theorem _root_.MinimalityExtra.oneFaceWithNeighborsIsLocallyRupert :
-    MinimalityExtra.OneFaceWithNeighborsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.oneFaceWithNeighborsLocally :
+    MinimalityExtra.OneFaceWithNeighborsLocally := by
   classical
   rintro V φ hci hφ ⟨v, hv, φv, far, ψ, hψ, ⟨x₀, hx₀, ψx₀⟩, ψv, ⟨c, hc, φc, ψc⟩, hedge, hex⟩
   apply HasInwardMotion.isLocallyRupert
@@ -354,14 +354,14 @@ theorem eq_of_isEdge {V : Finset ℝ³} {v w : ℝ³} {χ : ZMod 3 → ℝ³ →
   have := hκ (y 0) y0 (fun h => by rw [h, v0] at a0; exact lt_irrefl _ a0) (Ne.symm hne)
   linarith [mul_neg_of_pos_of_neg r0 this]
 
-theorem _root_.MinimalityExtra.oneFaceAndDegreeThreeIsLocallyRupert :
-    MinimalityExtra.OneFaceAndDegreeThreeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.oneFaceAndDegreeThreeLocally :
+    MinimalityExtra.OneFaceAndDegreeThreeLocally := by
   classical
   rintro V φ hci hφ ⟨x, hx, φx⟩ H
   obtain ⟨v, hv, far⟩ := exists_min_image V φ ⟨x, hx⟩
   have φv : φ v ≠ 0 := ((far x hx).trans_lt (lt_of_le_of_ne (hφ x hx) φx)).ne
   obtain ⟨χ, y, h, hc, hy, hex⟩ := H v hv φv
-  refine MinimalityExtra.oneFaceWithNeighborsIsLocallyRupert V φ hci hφ ⟨v, hv, φv, far, χ 0, (h.2 0).1,
+  refine MinimalityExtra.oneFaceWithNeighborsLocally V φ hci hφ ⟨v, hv, φv, far, χ 0, (h.2 0).1,
     ⟨y 0, (h.2 0).2.2.1, (h.2 0).2.2.2.1.ne⟩, (h.2 0).2.1, hc, fun w he hw => ?_, fun w he hw => ?_⟩
   · rw [eq_of_isEdge h he hw]; exact hy
   · rw [eq_of_isEdge h he hw]; exact hex

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.FourWalls
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # Heights in the views in the plane of a face

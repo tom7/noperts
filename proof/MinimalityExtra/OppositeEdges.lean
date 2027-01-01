@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.RightAngledComparison
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # Opposite edges of a solid that is not locally Rupert
@@ -10,9 +11,9 @@ The solid has the type of the Septopert, with the tip `6`. We look along the edg
 
 - `row_of`: the inequality for one edge, if the tip is lower than `2`. Only two conditions on the coordinates and one product of a normal are used.
 - `row_of_strict`: the same with a bound for the product of two edges at the tip.
-- `oppositeEdgesOfSolidThatIsNotLocallyRupert`: the bound is `RightAngledComparison.strict`, and the six orders are `TipPiercing.six_of`.
+- `oppositeEdgesOfNotLocally`: the bound is `RightAngledComparison.strict`, and the six orders are `TipPiercing.six_of`.
 - `one_order`: for each vertex of the base, the two edges form no acute angle for at least one order of the other two.
-- `oppositeEdgesAtARightAngledTipFormNoAcuteAngle`: right angles and equal lengths at the tip.
+- `oppositeEdgesAtRightTipFormNoAcuteAngle`: right angles and equal lengths at the tip.
 -/
 
 @[expose] public section
@@ -41,7 +42,7 @@ theorem tip_up (H : Solid x q t f g) (h1 : q 1 0 ≤ 1) : 0 ≤ ⟪t 0, x 4 - x 
 theorem row_of (H : Solid x q t f g) {n : ℝ³} (h : IsOuterNormal x {3, 4, 5} n) (h1 : q 1 0 ≤ 1) (h2 : 1 ≤ q 1 1 + q 1 0) (b : 0 ≤ ⟪g 1, x 2 - x 6⟫) (h3 : 0 < ⟪x 2 - x 6, x 4 - x 0⟫)
     (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : ⟪x 4 - x 5, x 4 - x 0⟫ ≤ 0 ∨ ⟪x 5 - x 1, x 4 - x 0⟫ ≤ 0 := by
   by_contra! k
-  refine hN (oppositeEdgesAtAnAcuteAngleAreLocallyRupert x (g 1) (t 0) (f 0) ?_ H.g1 H.t0 H.f0 k.2 k.1 (side_up H h1 h2 b) (fun _ => h3) fun l => absurd (tip_up H h1) l.not_ge)
+  refine hN (oppositeEdgesAtAcuteAngleLocally x (g 1) (t 0) (f 0) ?_ H.g1 H.t0 H.f0 k.2 k.1 (side_up H h1 h2 b) (fun _ => h3) fun l => absurd (tip_up H h1) l.not_ge)
   simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
   exact ⟨⟨_, H.t1⟩, ⟨_, H.t2⟩, ⟨_, H.f1⟩, ⟨_, H.f2⟩, ⟨_, H.g0⟩, ⟨_, H.g2⟩, _, h⟩
 
@@ -90,7 +91,7 @@ theorem row (H : Solid x q t f g) (P : Pos x g) (h : Top x) : ⟪x 4 - x 5, x 4 
   have k : -⟪x 2 - x 6, x 1 - x 6⟫ * (q 2 0 + q 2 1 - 1) < q 2 2 * ⟪x 2 - x 6, x 2 - x 6⟫ := RightAngledComparison.strict H.cycle.cycle P.cycle.cycle (not_cycle (not_cycle hN))
   exact row_of_strict H hn l.le s P.b12.le (H.tips P hN).2.1 k hN
 
-theorem _root_.MinimalityExtra.oppositeEdgesOfSolidThatIsNotLocallyRupert : OppositeEdgesOfSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.oppositeEdgesOfNotLocally : OppositeEdgesOfNotLocally := by
   intro x h hp hN i j k hij hjk hik
   have h' : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m := fun s hs =>
     h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; clear * - hs; tauto)
@@ -109,8 +110,8 @@ theorem one_order (h : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {
     (hp : ∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) (hN : ¬ IsLocallyRupert (Finset.univ.image x))
     {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
     ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ ≤ 0 ∨ ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ ≤ 0 := by
-  rcases oppositeEdgesOfSolidThatIsNotLocallyRupert x h hp hN i j k hij hjk hik with a | a
-  · refine .inr ((oppositeEdgesOfSolidThatIsNotLocallyRupert x h hp hN i k j hik hjk.symm hij).resolve_left (two_angles (fun e => ?_) a).not_ge)
+  rcases oppositeEdgesOfNotLocally x h hp hN i j k hij hjk hik with a | a
+  · refine .inr ((oppositeEdgesOfNotLocally x h hp hN i k j hik hjk.symm hij).resolve_left (two_angles (fun e => ?_) a).not_ge)
     obtain ⟨m0, h0⟩ := h {0, 4, 5} (by decide)
     obtain ⟨m1, h1⟩ := h {1, 3, 5} (by decide)
     have n1 : x 3 ≠ x 4 := fun e => (less h1 (i := 1) (j := 4) (by decide) (by decide)).ne (e ▸ same h1 (i := 1) (j := 3) (by decide) (by decide))
@@ -126,21 +127,21 @@ theorem one_order (h : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {
     | exact n3 e.symm
   · exact .inl a
 
-theorem _root_.MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle : OppositeEdgesAtARightAngledTipFormNoAcuteAngle := fun x L h hp hr hL hN i j k hij hjk hik =>
-  (oppositeEdgesOfSolidThatIsNotLocallyRupert x h hp hN i j k hij hjk hik).resolve_left (sixProductsOfRightAngledSolidThatIsNotLocallyRupert x L h hp hr hL hN j k i hjk hik.symm hij.symm).not_ge
+theorem _root_.MinimalityExtra.oppositeEdgesAtRightTipFormNoAcuteAngle : OppositeEdgesAtRightTipFormNoAcuteAngle := fun x L h hp hr hL hN i j k hij hjk hik =>
+  (oppositeEdgesOfNotLocally x h hp hN i j k hij hjk hik).resolve_left (sixProductsOfRightNotLocally x L h hp hr hL hN j k i hjk hik.symm hij.symm).not_ge
 
 /-! ## Examples -/
 
-/-- The products for the symmetric solids of `EveryTipBeyondTheEdgeWallIsLocallyRupert`: The first one is not negative, and the second one is the edge wall. -/
+/-- The products for the symmetric solids of `EveryTipBeyondTheEdgeWallLocally`: The first one is not negative, and the second one is the edge wall. -/
 theorem pts_products (d x a b c : ℝ) : ⟪EdgeWall.pts d x a b c 4 - EdgeWall.pts d x a b c 5, EdgeWall.pts d x a b c 4 - EdgeWall.pts d x a b c 0⟫ = (x - d) ^ 2 ∧
     ⟪EdgeWall.pts d x a b c 5 - EdgeWall.pts d x a b c 1, EdgeWall.pts d x a b c 4 - EdgeWall.pts d x a b c 0⟫ = x ^ 2 + 2 * d * x - x - d := by
   constructor <;> simp [EdgeWall.pts, PiLp.inner_apply, Fin.sum_univ_three] <;> ring
 
 /-- The conditions of both theorems can hold together, for the SeptopertM18. -/
-theorem exampleM18_products (h : RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+theorem exampleM18_products (h : RightSolidsAroundSeptM18AreNotLocally) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
     ⟪![RightAngledTipBounds.exampleM18 3, RightAngledTipBounds.exampleM18 4, RightAngledTipBounds.exampleM18 5] k - ![RightAngledTipBounds.exampleM18 0, RightAngledTipBounds.exampleM18 1, RightAngledTipBounds.exampleM18 2] j,
       ![RightAngledTipBounds.exampleM18 3, RightAngledTipBounds.exampleM18 4, RightAngledTipBounds.exampleM18 5] j - ![RightAngledTipBounds.exampleM18 0, RightAngledTipBounds.exampleM18 1, RightAngledTipBounds.exampleM18 2] i⟫ ≤ 0 :=
   have c := RightAngledTipBounds.exampleM18_conditions
-  oppositeEdgesAtARightAngledTipFormNoAcuteAngle _ 1 c.1 c.2.1 c.2.2.1 c.2.2.2 (RightAngledTipBounds.exampleM18_not_isLocallyRupert h) i j k hij hjk hik
+  oppositeEdgesAtRightTipFormNoAcuteAngle _ 1 c.1 c.2.1 c.2.2.1 c.2.2.2 (RightAngledTipBounds.exampleM18_not_isLocallyRupert h) i j k hij hjk hik
 
 end MinimalityExtra.OppositeEdges

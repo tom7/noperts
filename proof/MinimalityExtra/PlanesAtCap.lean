@@ -77,6 +77,6 @@ theorem isLocallyRupert_of_planesAtCap {V : Finset ℝ³} {a x y z w : ℝ³} {f
     (kx : k x = 0) (ky : k y = 0) (kz : k z = 0) (hV : ∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ a → k v < 0) (ka : 0 < k a)
     (hf : f a < 0 ∨ ∀ v ∈ V, k v < 0 → f v < 0) (hg : g a < 0 ∨ ∀ v ∈ V, k v < 0 → g v < 0) (hh : h a < 0 ∨ ∀ v ∈ V, k v < 0 → h v < 0)
     (fw : f w = 0) (gw : g w = 0) (hw : h w = 0) (kw : k w < 0) : IsLocallyRupert V :=
-  triangularShadowIsLocallyRupert V (planesAtCapMeetHasTriangularShadow V a x y z w f g h k H ha kx ky kz hV ka hf hg hh fw gw hw kw)
+  triangularShadowLocally V (planesAtCapMeetHasTriangularShadow V a x y z w f g h k H ha kx ky kz hV ka hf hg hh fw gw hw kw)
 
 end Minimality.PlanesAtCap

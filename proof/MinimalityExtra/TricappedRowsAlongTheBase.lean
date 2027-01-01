@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.TricappedCapDirectionRows
 public import MinimalityExtra.PathInTheBasePlane
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
@@ -161,7 +163,7 @@ end Minimality.TricappedRows
 
 open Minimality.TricappedRows Minimality.PathInTheBasePlane
 
-theorem MinimalityExtra.tricappedWithRowsAlongTheBaseIsLocallyRupert : TricappedWithRowsAlongTheBaseIsLocallyRupert := by
+theorem MinimalityExtra.tricappedWithRowsAlongBaseLocally : TricappedWithRowsAlongBaseLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ p q s t h he hS n1 n2 n3 c1 c2 c3 h12 h13 h23 ep eq es et eh hhe ν A B c
   replace hS : Solid x := hS
   let L : Letters := ⟨d₁, b₁₂, b₁₃, d₂, b₂₁, b₂₃, d₃, b₃₁, b₃₂, ⟪x 1 - x 0, x 1 - x 0⟫, ⟪x 2 - x 0, x 2 - x 0⟫, ⟪x 3 - x 0, x 3 - x 0⟫,
@@ -169,7 +171,7 @@ theorem MinimalityExtra.tricappedWithRowsAlongTheBaseIsLocallyRupert : Tricapped
   have M : Model x L := ⟨hS.injective, hS, n1, n2, n3, rfl, rfl, rfl, rfl, rfl, rfl⟩
   by_contra hN
   have hB : d₁ + d₃ - 1 < b₃₂ → (1 + b₃₂ - d₃ - d₁) * (L.g11 - L.g13) ≤ (b₃₂ - b₁₂) * (L.g12 - L.g13) := fun g =>
-    not_lt.1 fun l => hN (tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 h12.le h13.le h23.le
+    not_lt.1 fun l => hN (tricappedWithCornerAtLevelOfHubLocally x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 h12.le h13.le h23.le
       (Or.inr ⟨by linarith, g⟩) l)
   refine hN (isLocallyRupert_of_shape (L := L) (fun S G R => ?_) M c1 c2 c3 h12 h13 h23)
   have P := S.pos
@@ -238,7 +240,7 @@ theorem ex30_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (un
     intro i hi j
     simp only [e]
     exact hm i hi j
-  exact tricappedWithRowsAlongTheBaseIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (9933 / 10000) (8548 / 10000) (9444 / 10000) (1632 / 10000) (2495 / 10000)
+  exact tricappedWithRowsAlongBaseLocally _ _ _ _ _ _ _ _ _ _ (9933 / 10000) (8548 / 10000) (9444 / 10000) (1632 / 10000) (2495 / 10000)
     (85252653 / 28424676653) solid (lin n1) (lin n2) (lin n3) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inr ⟨by norm_num, by norm_num⟩) (Or.inr (by norm_num))
 

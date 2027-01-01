@@ -91,7 +91,7 @@ theorem pair (W : StoppedWall.Ring x U V a b m i d f J c k) {n l : ℕ} {r : Fin
     refine mem_closure_of_tendsto t (lim.mono fun τ h => ⟨h.1, fun j => ?_⟩)
     rw [prod]
     exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (h.2 j)
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 n l x r r' _ _ inj inj' O (fun j => ?_) w0 mem A
+  refine twoOutlinesWithOppositeTurnsLocally 7 n l x r r' _ _ inj inj' O (fun j => ?_) w0 mem A
   change 0 ≤ det3 (x (r (j + 1)) - x (r j)) (x (r (j + 2)) - x (r (j + 1))) (view x vp ve vg) *
     det3 (x (r (j + 1)) - x (r j)) (x (r (j + 2)) - x (r (j + 1))) (view x wp we wg)
   rw [prod]

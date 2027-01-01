@@ -6,7 +6,7 @@ public import MinimalityExtra.CubeNormalForm
 /-!
 # Every combinatorial cube is locally Rupert
 
-`MinimalityExtra.combinatorialCubeIsLocallyRupert`. There is no condition on the position.
+`MinimalityExtra.combinatorialCubeLocally`. There is no condition on the position.
 
 1. If some view shows exactly one face, this is `Cube.oneFace`. Otherwise the determinants of three normals have the weak signs of
    the normal form `WP`, up to the names and a mirror image (`Cube.sg`, `Cube.rupert`).
@@ -424,8 +424,8 @@ theorem Cube.rupert (C : Cube V v a b c) : IsLocallyRupert V := by
 
 end
 
-theorem _root_.MinimalityExtra.combinatorialCubeIsLocallyRupert :
-    MinimalityExtra.CombinatorialCubeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.combinatorialCubeLocally :
+    MinimalityExtra.CombinatorialCubeLocally := by
   intro v a b c h
   have nrm : ∀ f : ℝ³ →ᵃ[ℝ] ℝ, ∃ N : ℝ³, ∀ y z, f y - f z = ⟪N, y - z⟫ := exists_normal_of_affine
   choose A A1 using fun s => nrm (a s)

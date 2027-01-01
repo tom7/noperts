@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # Right angles at the tip: a seventh test, and bounds for the piercing numbers
 
-Proofs of `TwoSidesWithACommonCornerSlideNextToARightAngledTip`, `SixProductsOfRightAngledSolidThatIsNotLocallyRupert` and `PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert`.
+Proofs of `TwoSidesCommonCornerSlideNextToRightTip`, `SixProductsOfRightNotLocally` and `PiercingNumbersOfRightNotLocally`.
 
 - `price`, `case1`, `case2`: the inequalities for the six products. `test`: the test with `r = 3 / 5` succeeds if the smallest piercing number is at most `.22`.
 - `side_left`: a side of the outline, given by the normals of its two faces, has all vertices on its left.
@@ -345,7 +346,7 @@ theorem corner_aux (H : Solid x q t f g) (P : Pos x g) (hD : 0 < det3 (x 0 - x 6
   have X0 : 0 < q 1 0 - u * (q 1 0 + q 1 1 + q 1 2 - 1) := by
     have a := mul_lt_mul_of_pos_left h0 R1
     exact (mul_pos_iff_of_pos_right R0).1 (by linarith)
-  refine anySlidingSidesNextToAViewIsLocallyRupert _ 4 (fun m => x ((![0, 1, 2, 4] : Fin 4 → Fin 7) m)) (comb (edges x) ![u, 1 - u, 0]) (x 2 - x 6) (0 : Fin 4) (1 : Fin 4) (-1) (by decide)
+  refine anySlidingSidesNextToViewLocally _ 4 (fun m => x ((![0, 1, 2, 4] : Fin 4 → Fin 7) m)) (comb (edges x) ![u, 1 - u, 0]) (x 2 - x 6) (0 : Fin 4) (1 : Fin 4) (-1) (by decide)
     (fun m => hV.mem _ ((by decide : ∀ m : Fin 4, (![0, 1, 2, 4] : Fin 4 → Fin 7) m ≠ 6) m)) ?_ ⟨?_, ?_⟩
   · change ∀ m : Fin 4, _
     intro m
@@ -414,7 +415,7 @@ theorem sum_three (a : Fin 3 → ℝ) {i j k : Fin 3} (hij : i ≠ j) (hjk : j �
   obtain ⟨σ, rfl, rfl, rfl⟩ := exists_perm i j k hij hjk hik
   exact (Equiv.sum_comp σ a).symm.trans (Fin.sum_univ_three _)
 
-theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip : TwoSidesWithACommonCornerSlideWithAnotherTip := by
+theorem _root_.MinimalityExtra.twoSidesCommonCornerSlideAnotherTip : TwoSidesCommonCornerSlideAnotherTip := by
   intro x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT V hV hV'
   refine Opens.between (x := x) ?_ hV hV'
   by_contra hN
@@ -437,8 +438,8 @@ theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip : Tw
   · fin_cases j <;> exact inj.ne (by decide)
   · fin_cases k <;> exact inj.ne (by decide)
 
-theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip : TwoSidesWithACommonCornerSlideNextToARightAngledTip := fun x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT =>
-  twoSidesWithACommonCornerSlideWithAnotherTip x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT _ (image_between x).1 (image_between x).2
+theorem _root_.MinimalityExtra.twoSidesCommonCornerSlideNextToRightTip : TwoSidesCommonCornerSlideNextToRightTip := fun x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT =>
+  twoSidesCommonCornerSlideAnotherTip x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT _ (image_between x).1 (image_between x).2
 
 /-! ## Two piercing numbers -/
 
@@ -752,7 +753,7 @@ theorem nine (h : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2,
     ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m :=
   fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
 
-theorem _root_.MinimalityExtra.sixProductsOfRightAngledSolidThatIsNotLocallyRupert : SixProductsOfRightAngledSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.sixProductsOfRightNotLocally : SixProductsOfRightNotLocally := by
   intro x L h hp hperp hL hN i j k hij hjk hik
   obtain ⟨m, hm⟩ := h {3, 4, 5} (by decide)
   obtain ⟨q, hq⟩ := exists_coordinates (x := x) fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
@@ -793,7 +794,7 @@ theorem to_six {W R₀ R₁ p q α' α β y₀₀ y₀₁ y₀₂ y₁₀ y₁�
   · linarith only [mul_lt_mul_of_pos_left h3 (mul_pos hW (mul_pos R1 R1))]
   · linarith only [mul_lt_mul_of_pos_left h4 (mul_pos hW (mul_pos (mul_pos R0 R0) (mul_pos R1 R1)))]
 
-theorem _root_.MinimalityExtra.piercingNumbersOfRightAngledSolidThatIsNotLocallyRupert : PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.piercingNumbersOfRightNotLocally : PiercingNumbersOfRightNotLocally := by
   intro x q R c L h hq hR hc hp hperp hL hN
   obtain ⟨m, hm⟩ := h {3, 4, 5} (by decide)
   obtain ⟨τ, f, g, H⟩ := exists_solid (nine h) hq
@@ -846,7 +847,7 @@ local macro "face" y:ident a:term:max b:term:max c:term:max h:term:max : tactic 
   refine normal_of_values $a $b $c $h fun j => ?_
   fin_cases j <;> simp [$y:ident, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num))
 
-/-- An example for `TwoSidesWithACommonCornerSlideNextToARightAngledTip`: The piercing numbers are `5 / 14`, `1 / 3` and `7 / 23`. Their sum is less than `1`. -/
+/-- An example for `TwoSidesCommonCornerSlideNextToRightTip`: The piercing numbers are `5 / 14`, `1 / 3` and `7 / 23`. Their sum is less than `1`. -/
 noncomputable def exampleCorner : Fin 7 → ℝ³ :=
   ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[3 / 10, 77 / 100, 77 / 100], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 1 / 4], !₂[0, 0, 0]]
 
@@ -855,7 +856,7 @@ noncomputable def exampleCornerCoordinates : Fin 3 → Fin 3 → ℝ := ![![3 / 
 
 /-- All conditions are true for `exampleCorner` and `u = 17 / 50`. -/
 theorem exampleCorner_isLocallyRupert : IsLocallyRupert (Finset.univ.image exampleCorner) := by
-  refine twoSidesWithACommonCornerSlideNextToARightAngledTip exampleCorner exampleCornerCoordinates ?_ ?_ ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) (fun _ => 1) ![21 / 25, 6 / 7, 23 / 28] 3 (17 / 50) ?_ ?_ (by norm_num)
+  refine twoSidesCommonCornerSlideNextToRightTip exampleCorner exampleCornerCoordinates ?_ ?_ ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) (fun _ => 1) ![21 / 25, 6 / 7, 23 / 28] 3 (17 / 50) ?_ ?_ (by norm_num)
     (by norm_num) (by norm_num) ?_ ?_ ?_
   · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -902,7 +903,7 @@ theorem exampleCorner_isLocallyRupert : IsLocallyRupert (Finset.univ.image examp
 noncomputable def exampleM18 : Fin 7 → ℝ³ :=
   ![!₂[-1, 0, 0], !₂[0, -1, 0], !₂[0, 0, -1], !₂[-(22 / 81), -(64 / 81), -(64 / 81)], !₂[-(64 / 81), -(22 / 81), -(64 / 81)], !₂[-(64 / 81), -(64 / 81), -(22 / 81)], !₂[0, 0, 0]]
 
-/-- The SeptopertM18 satisfies all conditions of `SixProductsOfRightAngledSolidThatIsNotLocallyRupert` except for the last one, which is `RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert`. -/
+/-- The SeptopertM18 satisfies all conditions of `SixProductsOfRightNotLocally` except for the last one, which is `RightSolidsAroundSeptM18AreNotLocally`. -/
 theorem exampleM18_conditions :
     (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal exampleM18 t m) ∧
     (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal exampleM18 t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, exampleM18 i - exampleM18 6⟫) ∧
@@ -943,8 +944,8 @@ theorem exampleM18_conditions :
   · intro l
     fin_cases l <;> simp [exampleM18, EuclideanSpace.norm_eq, Fin.sum_univ_three]
 
-/-- So the conditions of `SixProductsOfRightAngledSolidThatIsNotLocallyRupert` can hold together. -/
-theorem exampleM18_not_isLocallyRupert (h : RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert) : ¬ IsLocallyRupert (Finset.univ.image exampleM18) := by
+/-- So the conditions of `SixProductsOfRightNotLocally` can hold together. -/
+theorem exampleM18_not_isLocallyRupert (h : RightSolidsAroundSeptM18AreNotLocally) : ¬ IsLocallyRupert (Finset.univ.image exampleM18) := by
   have k := h.1 (64 / 81) (22 / 81) h.2
   have e := image_comp (x := (![0, !₂[-1, 0, 0], !₂[0, -1, 0], !₂[0, 0, -1], !₂[-(22 / 81), -(64 / 81), -(64 / 81)], !₂[-(64 / 81), -(22 / 81), -(64 / 81)], !₂[-(64 / 81), -(64 / 81), -(22 / 81)]] : Fin 7 → ℝ³))
     ![1, 2, 3, 4, 5, 6, 0] (by decide)

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.ExchangedAxes
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A right-angled solid is Rupert by an exchange of the axes in which the outer copy shows its tip
@@ -12,7 +13,7 @@ outline of the outer copy, and the corner of the outline at the vertex on the si
 * `Inner.eventually`: The quadrilateral conditions are open.
 * `isRupert_of_shownTip`: The passage.
 * `rightAngledSolidIsRupertByShowingTheTip`: With the faces of the type of the Septopert.
-* `rightAngledSolidWithEntriesInABoxIsRupert`: For coordinates in a small box, a bound on two differences against the two lengths.
+* `rightAngledSolidWithEntriesInBoxRupert`: For coordinates in a small box, a bound on two differences against the two lengths.
 * `ShownTipExample.isRupert`: An example, with all faces.
 -/
 
@@ -336,8 +337,8 @@ theorem _root_.ExchangedAxes.corner_of_box {x y z h U V : ℝ} (hx : 19 / 25 ≤
       have b : 0 < x * (1 - V) := mul_pos (by linarith) (by linarith)
       linarith
 
-/-- `RightAngledSolidWithEntriesInABoxIsRupert` is true. -/
-theorem rightAngledSolidWithEntriesInABoxIsRupert : RightAngledSolidWithEntriesInABoxIsRupert := by
+/-- `RightAngledSolidWithEntriesInBoxRupert` is true. -/
+theorem rightAngledSolidWithEntriesInBoxRupert : RightAngledSolidWithEntriesInBoxRupert := by
   intro p q L i j k hij hjk hik hL hp off dg lt dU dV
   obtain ⟨π, hπ⟩ : ∃ π : Equiv.Perm (Fin 3), π = Equiv.swap j k := ⟨_, rfl⟩
   have ei : π i = i := hπ ▸ Equiv.swap_apply_of_ne_of_ne hij hik

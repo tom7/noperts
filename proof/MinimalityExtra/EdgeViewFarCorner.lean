@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.EdgeViewLevelLine
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # A corner that sticks out, next to a view along an edge
 
-Proofs of `EdgeViewWithAFarCornerIsLocallyRupert` and `ParallelTrianglesWithPerpendicularSidesAreLocallyRupert`.
+Proofs of `EdgeViewWithAFarCornerLocally` and `ParTrianglesPerpendicularSidesLocally`.
 
 The seven points are the tip `x 6`, the ends `x 0`, `x 1`, `x 2` of the three edges at the tip, perpendicular to each other, and three points with the coordinates `q 0`, `q 1`, `q 2` in this basis. The view is `(e, -(1 + t e), 1)`, with a small `e > 0`.
 
@@ -425,7 +426,7 @@ theorem shape (hF : ∀ s ∈ Faces, ∃ m, IsOuterNormal x s m) (hq : Coordinat
     h1 := h1
     key := key }
 
-theorem _root_.MinimalityExtra.edgeViewWithAFarCornerIsLocallyRupert : EdgeViewWithAFarCornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeViewWithAFarCornerLocally : EdgeViewWithAFarCornerLocally := by
   intro x q hF hq hp i j k hij hjk hik W hW x1 xd a b h0 h1 key
   obtain ⟨_, _, _, S⟩ := exists_solid hF hq
   have W0 (l : Fin 3) : 0 < W l := by
@@ -450,7 +451,7 @@ local macro "normal" : tactic => `(tactic| (intro i hi j; fin_cases i <;> fin_ca
 
 /-- An example without symmetry, for the order `0`, `1`, `2`. The corner `(31, 11, 21)` sticks out. -/
 example : IsLocallyRupert (univ.image ![!₂[(30 : ℝ), 0, 0], !₂[0, 30, 0], !₂[0, 0, 30], !₂[11, 21, 31], !₂[31, 11, 21], !₂[21, 31, 10], !₂[0, 0, 0]]) := by
-  refine edgeViewWithAFarCornerIsLocallyRupert _ ![![11 / 30, 21 / 30, 31 / 30], ![31 / 30, 11 / 30, 21 / 30], ![21 / 30, 31 / 30, 10 / 30]] (fun t ht => ?_) (fun i => ?_) (fun i j hij => ?_) 0 1 2 (by decide) (by decide) (by decide)
+  refine edgeViewWithAFarCornerLocally _ ![![11 / 30, 21 / 30, 31 / 30], ![31 / 30, 11 / 30, 21 / 30], ![21 / 30, 31 / 30, 10 / 30]] (fun t ht => ?_) (fun i => ?_) (fun i j hij => ?_) 0 1 2 (by decide) (by decide) (by decide)
     ![30 ^ 2, 30 ^ 2, 30 ^ 2] (fun l => ?_) ?_ ?_ ?_ (.inl ?_) ?_ ?_ ?_
   · simp only [mem_insert, mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -571,7 +572,7 @@ theorem family {p : Fin 3 → ℝ³} {c : Fin 3 → ℝ} {s R L : ℝ} (hp : ∀
     convert fam_shape (W := fun l => ‖p (![2, 0, 1] l)‖ ^ 2) (hc 2) (hc 0) (hc 1) (by linarith) (by linarith) hR hs (hW 2) (hW 0) (hW 1) hi using 1
     rw [hq]; ext m n; fin_cases m <;> fin_cases n <;> rfl
 
-theorem _root_.MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert : ParallelTrianglesWithPerpendicularSidesAreLocallyRupert := by
+theorem _root_.MinimalityExtra.parTrianglesPerpendicularSidesLocally : ParTrianglesPerpendicularSidesLocally := by
   intro p c s R hp hc h1 hs hW hR L
   have c0 := hc 0
   have c1 := hc 1
@@ -585,7 +586,7 @@ theorem _root_.MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocally
 
 /-- The example: an integer solid with a third turn. -/
 example : IsLocallyRupert {0, !₂[(30 : ℝ), 0, 0], !₂[0, 30, 0], !₂[0, 0, 30], !₂[11, 21, 31], !₂[31, 11, 21], !₂[21, 31, 11]} := by
-  have h := parallelTrianglesWithPerpendicularSidesAreLocallyRupert ![!₂[(30 : ℝ), 0, 0], !₂[0, 30, 0], !₂[0, 0, 30]] ![1 / 3, 1 / 3, 1 / 3] 300 (11 / 10)
+  have h := parTrianglesPerpendicularSidesLocally ![!₂[(30 : ℝ), 0, 0], !₂[0, 30, 0], !₂[0, 0, 30]] ![1 / 3, 1 / 3, 1 / 3] 300 (11 / 10)
     (fun i j hij => by fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | simp [PiLp.inner_apply, Fin.sum_univ_three])
     (fun i => by fin_cases i <;> norm_num) (by norm_num) (by norm_num) (fun i => by fin_cases i <;> norm_num [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]) (by norm_num)
   convert h using 1

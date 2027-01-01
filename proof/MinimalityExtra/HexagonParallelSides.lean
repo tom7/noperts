@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.AnEdgeAndOneMoreView
 public import MinimalityExtra.HexagonContactLine
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
@@ -19,8 +20,8 @@ motion has one free line `α + β Z` in the height `Z = ⟪u, v - L⟫`.
   the hub on the side `wM` of the shadow.
 
 The first two theorems prove the statements
-`HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert` and
-`HexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert` of `MinimalityExtra.lean`.
+`HexagonalParallelSidesUnequalArcsLocally` and
+`HexagonalSeparatingFarthestCornerLocally` of `MinimalityExtra.lean`.
 -/
 
 open scoped RealInnerProductSpace Topology
@@ -37,7 +38,7 @@ noncomputable def row (u C L : ℝ³) (α β s : ℝ) (S v : ℝ³) : ℝ :=
 theorem outline_shift {n : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {r : Fin 6 → Fin n} (h : HasOutline x u r) : HasOutline x u fun i => r (i + 1) :=
   ⟨h.1, fun i => h.2 (i + 1)⟩
 
-/-- `HexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert` for the side `wL`. -/
+/-- `HexagonsWithTwoContactsOnASideLocally` for the side `wL`. -/
 theorem of_rows {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} {u l M w L m W : ℝ³} {α β s : ℝ} (hr : Function.Injective r)
     (hO : HasOutline x u r) (hx : (fun i => x (r i)) = ![m, L, w, M, l, W])
     (h1 : 0 < row u (w - L) L α β s (w - M) w) (h2 : 0 < row u (w - L) L α β s (w - M) M)
@@ -45,7 +46,7 @@ theorem of_rows {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} {u l M w L
     (h5 : 0 < row u (w - L) L α β s (l - W) l) (h6 : 0 < row u (w - L) L α β s (l - W) W)
     (h7 : 0 < row u (w - L) L α β s (W - m) W) (h8 : 0 < row u (w - L) L α β s (W - m) m)
     (h9 : 0 < row u (w - L) L α β s (m - L) m) (h10 : 0 < row u (w - L) L α β s (m - L) L) : IsLocallyRupert (univ.image x) := by
-  refine hexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert n x (fun i => r (i + 1)) u W l M w L m α β s
+  refine hexagonsWithTwoContactsOnASideLocally n x (fun i => r (i + 1)) u W l M w L m α β s
     (fun i j h => add_right_cancel (hr h)) (outline_shift hO) ?_ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
   have p : ∀ i, x (r i) = ![m, L, w, M, l, W] i := fun i => congrFun hx i
   funext i
@@ -382,8 +383,8 @@ end MinimalityExtra.SeparatedHeights
 
 namespace MinimalityExtra
 
-theorem hexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert :
-    HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert := by
+theorem hexagonalParallelSidesUnequalArcsLocally :
+    HexagonalParallelSidesUnequalArcsLocally := by
   intro n x r u l M w L m W τ hr hx pos neg n2 n4 n5 lW zL zm zW zl zM zw
   refine SeparatedHeights.isLocallyRupert_of_parallel_sides hr hx (Metric.nhds_basis_ball.frequently_iff.2 fun ε hε => ?_)
     (Metric.nhds_basis_ball.frequently_iff.2 fun ε hε => ?_) n2 n4 n5 lW zL zm zW zl zM zw
@@ -392,8 +393,8 @@ theorem hexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocally
   · obtain ⟨v, hv, h⟩ := neg ε hε
     exact ⟨v, mem_ball_iff_norm.2 hv, h⟩
 
-theorem hexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert :
-    HexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert :=
+theorem hexagonalSeparatingFarthestCornerLocally :
+    HexagonalSeparatingFarthestCornerLocally :=
   fun _ _ _ _ _ hr hO k0 k5 _ up down high low => SeparatedHeights.isLocallyRupert_of_farthest_vertex hr hO k0 k5 up down high low
 
 end MinimalityExtra

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import Minimality.SixClass
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # Solids with at most six vertices are locally Rupert

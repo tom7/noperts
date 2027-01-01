@@ -6,6 +6,7 @@ public import MinimalityExtra.OneLabelViews
 public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.ThreeViewsOfQuadrilaterals
 public import MinimalityExtra.PairsOfQuadrilateralViews
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: three views that cancel, with a far view of one outline
@@ -16,7 +17,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `bpdq`: the outline `B P D Q` in the views next to `s g - e`: a direction of the cone of the diagonal `BD` rises.
 - `three_views`: the theorem for one solid.
 
-Proof of `BipyramidWithAViewBeyondTheBoundIsLocallyRupert`.
+Proof of `BipyramidWithViewBeyondBoundLocally`.
 -/
 
 @[expose] public section
@@ -482,7 +483,7 @@ private theorem three_views (W : Ring x U V a b m i d f J c k) {X Z Wb q : ℝ}
 end ViewsBeyondABound
 
 open ViewsBeyondABound StoppedWall in
-theorem bipyramidWithAViewBeyondTheBoundIsLocallyRupert : BipyramidWithAViewBeyondTheBoundIsLocallyRupert := by
+theorem bipyramidWithViewBeyondBoundLocally : BipyramidWithViewBeyondBoundLocally := by
   intro x U V a b m i d f J c k s H s0 G u N v X Z Wb q U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 es e1 e2 hG hu hN hv La mb vs Δ A0 A4 A9
     xb zr p5 p1 p6 p4 p9 hW hq far A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -511,7 +512,7 @@ private theorem na8 : IsOuterNormal xa {3, 4, 6} (Va 3) := by face
 private theorem na9 : IsOuterNormal xa {0, 4, 6} (Va 4) := by face
 
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (xa j)) := by
-  refine bipyramidWithAViewBeyondTheBoundIsLocallyRupert xa Ua Va (11/2) 8 4 (1/5) (3/5) (5/4) (1/2) 3 (1/5) (31/180) (-3/10) (19/60) (37/76) (-97/304) (-29/10) (-11/20) (3/20) (3/2) (5/8) (1/10)
+  refine bipyramidWithViewBeyondBoundLocally xa Ua Va (11/2) 8 4 (1/5) (3/5) (5/4) (1/2) 3 (1/5) (31/180) (-3/10) (19/60) (37/76) (-97/304) (-29/10) (-11/20) (3/20) (3/2) (5/8) (1/10)
     na0 na1 na2 na3 na4 na5 na6 na7 na8 na9 ?_ ?_ ?_
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)

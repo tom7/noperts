@@ -192,7 +192,7 @@ theorem isLocallyRupert_of_claim (R : N.Ring x U V) (L : N.Label) (am : N.m ≤ 
       rw [e, e', hs', X1]
       linarith
     rcases am.lt_or_eq with lt | eq
-    · refine bipyramidWithAShortEdgeTestIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+    · refine bipyramidWithShortEdgeTestLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
         (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b)
         (N.i - N.d / N.b) s (1 / N.H) F0 F1 F2 F3 F4 G0 G1 G2 G3 G4 v1 v2 v3 d'0 hij hJ1 es' s0 bs' ((one_lt_div m0).2 lt) Jc' Jm' K' R' last T'
         (.inr ?_) (.inl test)
@@ -201,7 +201,7 @@ theorem isLocallyRupert_of_claim (R : N.Ring x U V) (L : N.Label) (am : N.m ≤ 
       have e' : N.m * N.H * (1 / N.H) = N.m := by field_simp
       rw [e, e', hs']; exact Sm
     · have f1 := tie eq
-      refine bipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+      refine bipyramidHeightTestAtShortEdgeLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
         (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b)
         (N.i - N.d / N.b) s (1 / N.H) F0 F1 F2 F3 F4 G0 G1 G2 G3 G4 v1 v2 v3 c'0 d'0 hij hJ1 es' R' s0 bs' ?_ Jm' Jc' ?_ K' last T' test
       · refine le_of_mul_le_mul_left ?_ (mul_pos m0 H0)
@@ -373,7 +373,7 @@ theorem isLocallyRupert_of_claim (R : N.Ring x U V) (L : N.Label) (am : N.m ≤ 
         exact this.le
       · rw [hQ, hT]
         exact Sw
-    refine bipyramidWithASweepThroughAFaceIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+    refine bipyramidWithSweepThroughFaceLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
       (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b)
       (N.i - N.d / N.b) s (1 / N.H) F0 F1 F2 F3 F4 G0 G1 G2 G3 G4 v1 v2 v3 d'0 hij hJ1 es' s0 bs' b1' Jc' Jm' K' R' ?_ ?_ ?_
     · have JR : (1 - (N.f - N.d * N.m / N.b)) * (1 / N.H) = N.i - N.d / N.b + N.d * N.a / N.b * s := by
@@ -481,7 +481,7 @@ theorem isLocallyRupert_of_far (R : N.Ring x U V) (L : N.Label) (am : N.m ≤ N.
   have G2 := EdgeViewOfABipyramid.rename R.a3 σ (t' := {2, 3, 6}) (by decide)
   have G3 := EdgeViewOfABipyramid.rename R.a2 σ (t' := {3, 4, 6}) (by decide)
   have G4 := EdgeViewOfABipyramid.rename R.a1 σ (t' := {0, 4, 6}) (by decide)
-  exact Loc.of_comp hσ (bipyramidWithTwoViewsOnALineIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  exact Loc.of_comp hσ (bipyramidWithTwoViewsOnLineLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b)
     (N.i - N.d / N.b) F0 F1 F2 F3 F4 G0 G1 G2 G3 G4 v1 v2 v3 c'0 d'0 hij hJ1 side wide ma il pos)
 

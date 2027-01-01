@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.SectionOfABipyramid
 public import MinimalityExtra.ThreeLargeEntries
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A side of a bipyramid that is parallel to two faces
@@ -577,8 +578,8 @@ theorem Ties.isLocallyRupert (W : Ties x U V t α β) : IsLocallyRupert (univ.im
   · rw [inner_sub_left] at h1; linarith [R.1]
   · rw [inner_sub_left] at h4; linarith [R.2.1]
 
-theorem _root_.MinimalityExtra.bipyramidWithASideParallelToTwoFacesIsLocallyRupert :
-    BipyramidWithASideParallelToTwoFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidSideParallelToTwoFacesLocally :
+    BipyramidSideParallelToTwoFacesLocally := by
   intro x U V t α β a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 k0 l4 l0 k4 t0 t1 e α1 β1 A
   exact Ties.isLocallyRupert (Ties.map
     ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, k0, l4, l0, k4, t0, t1, e, α1, β1⟩ A)
@@ -595,7 +596,7 @@ theorem pts_isLocallyRupert : IsLocallyRupert (univ.image pts) := by
       (∀ j : Fin 7, (j ∈ s → ⟪(!₂[a, b, c] : ℝ³), pts j⟫ = h) ∧
         (j ∉ s → ⟪(!₂[a, b, c] : ℝ³), pts j⟫ < h)) → IsOuterNormal pts s !₂[a, b, c] :=
     fun s a b c h H => PlaneThroughTwoEdges.outer_of h H
-  refine bipyramidWithASideParallelToTwoFacesIsLocallyRupert pts
+  refine bipyramidSideParallelToTwoFacesLocally pts
     ![!₂[0, 0, -1], !₂[-2, -3, -16], !₂[-11, -1, 5], !₂[-1, 1, 1], !₂[3, 12, -23]]
     ![!₂[3, 0, 4], !₂[9, -22, 1], !₂[-44, -4, 23], !₂[-10, 7, 25], !₂[11, 1, 16]]
     (31 / 129) 87 43 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) ?_

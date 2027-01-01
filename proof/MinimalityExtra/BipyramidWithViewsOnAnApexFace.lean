@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
 public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.LeverPentagon
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: views in the plane of a face at an apex
@@ -89,7 +90,7 @@ theorem pentagon (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (un
     have e : x 0 - x 6 = (x 0 - x 3) - (x 6 - x 3) := by abel
     rw [e, W.hA]; unfold view; module
   have e4 : x 4 - x 6 = view x 0 1 (-1) := by unfold view; module
-  refine hL (pentagonWithATriangleInFrontIsLocallyRupert 7 x _ ![6, 0, 5, 3, 4] (by decide) ho n ?_ ?_ ?_ ?_ ?_ (Or.inr (Or.inr (Or.inl ⟨?_, ?_⟩))))
+  refine hL (pentagonWithTriangleInFrontLocally 7 x _ ![6, 0, 5, 3, 4] (by decide) ho n ?_ ?_ ?_ ?_ ?_ (Or.inr (Or.inr (Or.inl ⟨?_, ?_⟩))))
   · rw [hn]; linarith [mul_pos t0 b0]
   · show ⟪n, x 5 - x 6⟫ = 0
     rw [e5, hn]; simp
@@ -377,7 +378,7 @@ theorem solid {ell : ℝ} (W : Ring x U V a b m i d f J c k) (Cs : Conditions a 
 end ViewsOnAnApexFace
 
 open ViewsOnAnApexFace in
-theorem bipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert : BipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert := by
+theorem bipyramidViewsInPlaneOfApexFaceLocally : BipyramidViewsInPlaneOfApexFaceLocally := by
   intro x U V a b m i d f J c k H s0 s1 R ell a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl s10 K ck mb uR w4 w0 front hs hh test A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) ⟨es, hR, hH1, hH2, hl, s10, K, ck, mb, uR, w4, w0, front, hs, hh⟩ test
@@ -392,7 +393,7 @@ local macro "vec" : tactic => `(tactic| (
 
 /-- A shape for the theorem: the hypotheses hold together. -/
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A ((![!₂[(1/5), (4/5), (9/10)], !₂[(1/11), (-2/11), (51/44)], !₂[(4/21), (-16/21), (2/3)], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]] : Fin 7 → ℝ³) j)) :=
-  bipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert _ ![!₂[1, (1/10), (4/5)], !₂[1, (-307/704), (63/88)], !₂[0, (-7/8), (-1)], !₂[0, 0, (-1)], !₂[1, 1, 0]]
+  bipyramidViewsInPlaneOfApexFaceLocally _ ![!₂[1, (1/10), (4/5)], !₂[1, (-307/704), (63/88)], !₂[0, (-7/8), (-1)], !₂[0, 0, (-1)], !₂[1, 1, 0]]
     ![!₂[(-1), (3/8), 1], !₂[(-1), (-1/3), (4/21)], !₂[(-1), (-1/4), 0], !₂[(-1), 0, 0], !₂[(-1), (2/7), (2/7)]]
     (21/4) (4) (7/2) (1/11) (2/11) (51/44) (1/5) (4/5) (9/10) (-1) (3/8) (1/8) (5/4) (1/7)
     (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face) (by face)

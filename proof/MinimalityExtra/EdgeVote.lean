@@ -13,7 +13,7 @@ of the points (not the lengths and angles) decide which of three cases holds: bo
 `q`, or both have acute angles at `p` and `q` (`edgeWithAQuadrilateralShadowOfANopert`). In the last case `a`, `b`, `c` have the same height, and
 four more inequalities follow (`EdgeVote.rows_of_level`).
 
-A triangle has at most one angle of at least 90 degrees, so two edges of a triangle cannot disagree (`twoEdgesThatDisagreeAreLocallyRupert`).
+A triangle has at most one angle of at least 90 degrees, so two edges of a triangle cannot disagree (`twoEdgesThatDisagreeLocally`).
 -/
 
 @[expose] public section
@@ -104,7 +104,7 @@ theorem edgeWithAQuadrilateralShadowOfANopert : EdgeWithAQuadrilateralShadowOfAN
   have flip : ∀ x : ℝ³, ⟪x, p - q⟫ = -⟪x, q - p⟫ := fun x => by rw [← inner_neg_right, neg_sub]
   have pq : 0 < ⟪q - p, q - p⟫ := real_inner_self_pos.2 fun h => hD (by rw [h]; simp [Minimality.det3])
   refine ⟨fun ht => ?_, fun ht => ?_, fun h0 h1 => ?_⟩
-  · have := mt (quadrilateralCornerIsLocallyRupert V p q a c b hp ha hc hb hi
+  · have := mt (quadrilateralCornerLocally V p q a c b hp ha hc hb hi
       ⟨(1 - m) • p + m • c, ⟨1 - m, m, by linarith, hm, by ring, rfl⟩, -t, by linarith, by rwa [neg_smul, sub_neg_eq_add]⟩ ?_) hR
     · simp only [min_lt_iff, lt_max_iff, not_or, not_lt] at this
       simp only [inner_sub_left a, inner_sub_left b, sub_nonpos]
@@ -117,7 +117,7 @@ theorem edgeWithAQuadrilateralShadowOfANopert : EdgeWithAQuadrilateralShadowOfAN
       have := hi.comp_embedding (Equiv.swap (0 : Fin 4) 3).toEmbedding
       convert this using 1
       ext i; fin_cases i <;> rfl
-    have := mt (quadrilateralCornerIsLocallyRupert V q p a c b hq ha hc hb hi'
+    have := mt (quadrilateralCornerLocally V q p a c b hq ha hc hb hi'
       ⟨(1 - m) • q + m • c, ⟨1 - m, m, by linarith, hm, by ring, rfl⟩, t - (1 - m), by linarith, by
         convert hy using 1; module⟩ ?_) hR
     · simp only [min_lt_iff, lt_max_iff, not_or, not_lt, flip, neg_le_neg_iff] at this
@@ -157,7 +157,7 @@ theorem edgeWithAQuadrilateralShadowOfANopert : EdgeWithAQuadrilateralShadowOfAN
     rw [← inv_smul_smul₀ hm.ne' (c - p), this]
     module
 
-theorem twoEdgesThatDisagreeAreLocallyRupert : TwoEdgesThatDisagreeAreLocallyRupert := by
+theorem twoEdgesThatDisagreeLocally : TwoEdgesThatDisagreeLocally := by
   intro V p q r b c b' c' m t m' t' h ht h'
   by_contra hR
   have h1 := ((edgeWithAQuadrilateralShadowOfANopert V p q r b c m t h hR).1 ht).1

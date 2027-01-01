@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TricappedLevelViews
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The first level view without a lower bound for the third coefficient

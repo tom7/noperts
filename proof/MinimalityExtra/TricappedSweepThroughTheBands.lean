@@ -1,6 +1,8 @@
 module
 
 public import MinimalityExtra.TricappedReverseSweep
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
@@ -15,7 +17,7 @@ The letters are those of `TricappedMasterRows` and `TricappedReverseSweep`. In t
 * `firstBand`: `max g τ * Y ≤ X` for `0 ≤ l ≤ min δ λ_W`. `lastBand`: `X ≤ min g τ * Y` for `λ_M ≤ l ≤ δ`.
 * `wholeSweep`: if `τ < g` then `g Y ≤ X` for `0 ≤ l ≤ δ`.
 * `remaining`: if `τ < g` and the solid is not locally Rupert, then `δ ≤ λ_M` and `g ≤ p + q - 1`.
-* `tricappedWithAHigherFirstChordIsLocallyRupert`: a condition on the shape alone.
+* `tricappedWithHigherFirstChordLocally`: a condition on the shape alone.
 -/
 
 open scoped RealInnerProductSpace Topology
@@ -524,7 +526,7 @@ namespace MinimalityExtra
 
 open Minimality.TricappedRows
 
-theorem tricappedWithAHigherFirstChordIsLocallyRupert : TricappedWithAHigherFirstChordIsLocallyRupert := by
+theorem tricappedWithHigherFirstChordLocally : TricappedWithHigherFirstChordLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 bb h
   replace hS : Solid x := hS
   obtain ⟨L, hL⟩ : ∃ L, L = lettersOf x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ := ⟨_, rfl⟩
@@ -563,7 +565,7 @@ namespace Minimality.TricappedRows
 /-- Every linear image of the solid `exE` is locally Rupert. Here `d₁ = 1`. -/
 example (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (exE i)) := by
   obtain ⟨n1, n2, n3⟩ := exE_numbers
-  exact tricappedWithAHigherFirstChordIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (image_solid exE_solid A) (image_numbers n1 A) (image_numbers n2 A)
+  exact tricappedWithHigherFirstChordLocally _ _ _ _ _ _ _ _ _ _ (image_solid exE_solid A) (image_numbers n1 A) (image_numbers n2 A)
     (image_numbers n3 A) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inl rfl)
 
 /-- A solid with `s = h = t = .9`, `p = .91`, `q = r = .95`, `d = 1.01, 1, 1.05`. -/
@@ -598,7 +600,7 @@ theorem exH_numbers : IsCapWithNumbers exH 1 2 3 5 (101 / 100) (9191 / 10000) (9
 /-- Every linear image of the solid `exH` is locally Rupert. Here `1 < d₁`. -/
 example (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (exH i)) := by
   obtain ⟨n1, n2, n3⟩ := exH_numbers
-  exact tricappedWithAHigherFirstChordIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (image_solid exH_solid A) (image_numbers n1 A) (image_numbers n2 A)
+  exact tricappedWithHigherFirstChordLocally _ _ _ _ _ _ _ _ _ _ (image_solid exH_solid A) (image_numbers n1 A) (image_numbers n2 A)
     (image_numbers n3 A) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num))
 
 end Minimality.TricappedRows

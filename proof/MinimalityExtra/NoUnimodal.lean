@@ -224,8 +224,8 @@ end NoUni
 namespace MinimalityExtra
 
 /-- **The converse of the unimodal criterion fails.** -/
-theorem existsFirstOrderPassageWithoutUnimodalView :
-    ExistsFirstOrderPassageWithoutUnimodalView := by
+theorem firstOrderPassageNoUnimodalView :
+    FirstOrderPassageNoUnimodalView := by
   refine ⟨NoUni.vx, NoUni.exposed, NoUni.face, ⟨NoUni.vw, NoUni.vω, NoUni.vτ, NoUni.vw_ne_zero, NoUni.tilt_all⟩, ?_⟩
   rintro ⟨u, k, hk, lab, h3, hinj, hrim, hz⟩
   exact NoUni.no_unimodal u k lab h3 hinj hrim hz

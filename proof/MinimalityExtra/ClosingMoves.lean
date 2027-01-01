@@ -196,8 +196,8 @@ theorem no_limit_of_closesFit {v d : Fin n → ℝ³} (hv : SpansNopert v) {t : 
 
 theorem _root_.MinimalityExtra.closingMoveKeepsNopert : ClosingMoveKeepsNopert := by
   intro n v d hv hr hF
-  have := nonempty_of_spans hv.1
-  obtain ⟨r, hr0, hint⟩ := VertexSplitting.exists_interior_nonempty hv.1
+  have := nonempty_of_spans hv.interior_nonempty
+  obtain ⟨r, hr0, hint⟩ := VertexSplitting.exists_interior_nonempty hv.interior_nonempty
   have lim : ∀ {t : ℕ → ℝ}, Tendsto t atTop (𝓝 0) → ∀ i, Tendsto (fun k => v i + t k • d i) atTop (𝓝 (v i)) := fun lt i => by
     simpa using (tendsto_const_nhds (x := v i)).add (lt.smul_const (d i))
   by_contra hcon
@@ -213,7 +213,7 @@ theorem _root_.MinimalityExtra.closingMoveKeepsNopert : ClosingMoveKeepsNopert :
   have pass : ∀ k, ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass (fun i => v i + t (k + N) • d i) Ri o Ro := by
     intro k
     by_contra hk
-    refine hbad (k + N) ⟨hint _ fun i => ?_, fun hR => hk (exists_pass_of_isRupert hR)⟩
+    refine hbad (k + N) ⟨not_coplanar_of_interior_range (hint _ fun i => ?_), fun hR => hk (exists_pass_of_isRupert hR)⟩
     rw [← dist_eq_norm]; exact hN _ (Nat.le_add_left _ _) i
   choose Ri hRi Ro hRo o hp using pass
   have lt' : Tendsto (fun k => t (k + N)) atTop (𝓝 0) := (tendsto_add_atTop_iff_nat N).2 lt

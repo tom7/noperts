@@ -591,7 +591,7 @@ private theorem alongEdge (R : N.Ring x U V) (L : N.Label) (F : Facts N) (e : 1 
   have uU2 := uneg FV0 (show N.H * wx + N.s0 * wy + 1 * wz ≤ 0 by linarith)
   have uU4 := upos FV2 V2w.le
   have uV4 := upos FU2 U2w.le
-  refine Loc.of_comp hσ (bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert _ ![V 1, V 0, V 4, V 3, V 2] ![U 1, U 0, U 4, U 3, U 2]
+  refine Loc.of_comp hσ (bipyramidWithViewAlongApexEdgeLocally _ ![V 1, V 0, V 4, V 3, V 2] ![U 1, U 0, U 4, U 3, U 2]
     (view x px py pz) n s
     (P _ R.b1 e1.1) (P _ R.b0 e1.2.1) (P _ R.b4 e1.2.2.1) (P _ R.b3 e1.2.2.2.1) (P _ R.b2 e1.2.2.2.2)
     (P _ R.a1 e2.1) (P _ R.a0 e2.2.1) (P _ R.a4 e2.2.2.1) (P _ R.a3 e2.2.2.2.1) (P _ R.a2 e2.2.2.2.2)
@@ -626,7 +626,7 @@ private theorem apexCore (R : N.Ring x U V) (L : N.Label) (A3 : N.b * (N.J + N.k
   have h2 : x 2 - x 3 = view x (1 / N.a) (-N.b / N.a) (N.m / N.a) := by
     have := from_three R 2
     simpa [cp, ce, cg] using this
-  refine Loc.of_comp hσ (bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun i => x (![1, 2, 3, 4, 0, 6, 5] i))
+  refine Loc.of_comp hσ (bipyramidApexEdgeAtNarrowVertexLocally (fun i => x (![1, 2, 3, 4, 0, 6, 5] i))
     ![V 1, V 2, 0, 0, 0] ![U 1, U 2, U 3, 0, U 0]
     (rename R.b1 _ (by decide)) (rename R.b2 _ (by decide)) (rename R.a1 _ (by decide)) (rename R.a2 _ (by decide))
     (rename R.a3 _ (by decide)) (rename R.a0 _ (by decide)) ?_ ?_ ?_)
@@ -709,7 +709,7 @@ private theorem shortB (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K : 0 < N
         N.J * (1 - N.H) + (1 - N.s0) * (N.c * (1 - N.i) - N.d * N.J) := by
       linear_combination (1 - N.i) * L.e1 + N.J * L.e2
     linarith
-  exact bipyramidWithAShortEdgeTestIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
+  exact bipyramidWithShortEdgeTestLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.d0 L.iJ L.J1 L.es L.s10 L.mb b1 F.Jc km
     K' hr A3' fd (Or.inl ma) (Or.inl test)
 
@@ -810,7 +810,7 @@ private theorem side (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K : 0 < N.K
     refine ⟨fun hj => (h _ m _).1 (e ▸ mem_image_of_mem _ hj), fun hj => (h _ m _).2 fun c => hj ?_⟩
     rw [← e, hσ.mem_finset_image] at c
     exact c
-  refine Loc.of_comp hσ (bipyramidWithASideAcrossAPlaneIsLocallyRupert _ ![V 1, V 0, V 4, V 3, V 2] ![U 1, U 0, U 4, U 3, U 2]
+  refine Loc.of_comp hσ (bipyramidWithSideAcrossPlaneLocally _ ![V 1, V 0, V 4, V 3, V 2] ![U 1, U 0, U 4, U 3, U 2]
     (P _ R.b1 e1.1) (P _ R.b0 e1.2.1) (P _ R.b4 e1.2.2.1) (P _ R.b3 e1.2.2.2.1) (P _ R.b2 e1.2.2.2.2)
     (P _ R.a1 e2.1) (P _ R.a0 e2.2.1) (P _ R.a4 e2.2.2.1) (P _ R.a3 e2.2.2.2.1) (P _ R.a2 e2.2.2.2.2)
     P1 P2 P3 P4 o)
@@ -837,7 +837,7 @@ private theorem flat (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K : 0 < N.K
     exact nonneg_of_mul_nonneg_right (show 0 ≤ N.k * (N.i - N.d) by linarith) L.k0
   rcases um.eq_or_lt with q | q
   · intro A
-    refine bipyramidWithOneLabelAndAShapeBoundIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1
+    refine bipyramidOneLabelAndShapeBoundLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es L.s10 L.mb K0
       (by linarith) ?_ (Or.inr F.f1) (by linarith) (by linarith) ?_ ?_ A
     · have := mul_le_mul_of_nonneg_left (show N.m - N.a + 1 ≤ 1 by linarith) L.i0.le

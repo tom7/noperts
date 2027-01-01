@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.ShearInThePentagon
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # A pivot motion in a quadrilateral

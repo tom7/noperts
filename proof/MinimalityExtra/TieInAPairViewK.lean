@@ -355,7 +355,7 @@ theorem view_chords (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (G : N.Good) (ha : N.a =
   have chords : ∀ (m' : ℝ³) (c : ℝ), ⟪m', n⟫ = 0 → c ≤ ⟪m', X⟫ → c ≤ ⟪m', pt N P 5⟫ → ⟪m', pt N P 2⟫ ≤ c → ⟪m', pt N P 4⟫ ≤ c →
       ⟪m', pt N P 0⟫ ≠ c → IsLocallyRupert (F' ∪ G' ∪ {pt N P 6}) := by
     intro m' c a1 a2 a3 a4 a5 a6
-    refine touchingChordsWithHiddenVerticesIsLocallyRupert F' G' {pt N P 6} n l m' X (pt N P 5) (pt N P 2) (pt N P 4)
+    refine touchingChordsWithHiddenVerticesLocally F' G' {pt N P 6} n l m' X (pt N P 5) (pt N P 2) (pt N P 4)
       (det3 (P 0) (P 1) (P 2)) 0 c (⟪n, n⟫ * t) hD Fn Gn ?_ ?_ ?_ Xh h5 h2 h4 (fun x hx => ?_) (fun x hx => ?_) ?_ ?_ ?_ ?_ a1 a2 a3 a4 a5
       ⟨pt N P 0, by simp [hG], a6⟩ fun v hv m'' m0 md => ?_
     · rw [hl]; simp [MinimalityExtra.cross, inner_three]; ring

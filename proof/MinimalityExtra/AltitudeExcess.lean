@@ -1,13 +1,14 @@
 module
 
 public import MinimalityExtra.AcuteBase
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Locally Rupert, if two coordinates have a sum below one
 
 The solid has the type of the Septopert with all ten faces, and `q i l < 1` for `i ≠ l`. If `q i i + q i j < 1` and a sign condition on one normal holds, then the solid is locally Rupert for all angles and lengths at the tip.
 
-- `locallyRupertForTwoCoordinatesWithSumBelowOne`: the theorem. It combines `altitudeForCoordinatesBelowOneAtAnyMetric` and `piercingNumberAndSideForCoordinatesBelowOne`.
+- `locallyForTwoCoordinatesWithSumBelowOne`: the theorem. It combines `altitudeBelowOneAtAnyMetric` and `piercingNumberAndSideBelowOne`.
 -/
 
 @[expose] public section
@@ -18,7 +19,7 @@ namespace MinimalityExtra.AcuteBase
 
 open TipPiercing Below
 
-theorem _root_.MinimalityExtra.locallyRupertForTwoCoordinatesWithSumBelowOne : LocallyRupertForTwoCoordinatesWithSumBelowOne := by
+theorem _root_.MinimalityExtra.locallyForTwoCoordinatesWithSumBelowOne : LocallyForTwoCoordinatesWithSumBelowOne := by
   intro x q h hq B i j k hij hjk hik hs m hm hg
   by_contra hN
   obtain ⟨n, hn⟩ := h {3, 4, 5} (by decide)
@@ -38,7 +39,7 @@ theorem _root_.MinimalityExtra.locallyRupertForTwoCoordinatesWithSumBelowOne : L
   -- the piercing number of `x (3 + j)` puts `u` far enough on the side of `p j`
   have N := H.nums
   have R := N.height j
-  have P := MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) h hq (fun _ => rfl) (fun _ => rfl) B hN j i hij.symm
+  have P := MinimalityExtra.piercingNumberAndSideBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) h hq (fun _ => rfl) (fun _ => rfl) B hN j i hij.symm
   have nn : ‖p j - p i‖ ^ 2 = α + β := by
     rw [hα, hβ, ← real_inner_self_eq_norm_sq]; simp only [inner_sub_left, inner_sub_right, real_inner_comm (p i) (p j)]; ring
   simp only [e', e2] at P
@@ -59,7 +60,7 @@ theorem _root_.MinimalityExtra.locallyRupertForTwoCoordinatesWithSumBelowOne : L
     · replace hg := hg.resolve_left a
       refine pos_of_mul_pos_right (a := q j i + q j k - 1) ?_ s0.le
       linarith only [mul_pos α0 hg, mul_le_mul_of_nonneg_right P' b0.le]
-  have A := MinimalityExtra.altitudeForCoordinatesBelowOneAtAnyMetric x q h hq B hN i j hij u m
+  have A := MinimalityExtra.altitudeBelowOneAtAnyMetric x q h hq B hN i j hij u m
     (by rw [hu, hα, hβ]; simp only [e', e2]) hm mu
   -- the two edges have the same height, and the third one is not above the tip
   have same : ⟪p j, u⟫ = ⟪p i, u⟫ := by
@@ -87,7 +88,7 @@ example : IsLocallyRupert (Finset.univ.image (![!₂[1, 0, 0], !₂[0, 1, 0], !�
   have h1 : IsOuterNormal ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[1/8, 11/24, 7/8], !₂[1/2, 1/12, 7/8], !₂[3/4, 11/12, 1/4], !₂[0, 0, 0]] {1, 3, 5} !₂[-1/10, 1, 19/30] := by
     intro i hi j
     fin_cases hi <;> fin_cases j <;> simp [PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-  refine locallyRupertForTwoCoordinatesWithSumBelowOne _ ![![1/8, 11/24, 7/8], ![1/2, 1/12, 7/8], ![3/4, 11/12, 1/4]] (fun t ht => ?_) (fun i => ?_) (fun i l h => ?_) 0 1 2 (by decide) (by decide) (by decide) (by norm_num) _ h1 (.inr ?_)
+  refine locallyForTwoCoordinatesWithSumBelowOne _ ![![1/8, 11/24, 7/8], ![1/2, 1/12, 7/8], ![3/4, 11/12, 1/4]] (fun t ht => ?_) (fun i => ?_) (fun i l h => ?_) 0 1 2 (by decide) (by decide) (by decide) (by norm_num) _ h1 (.inr ?_)
   · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · refine ⟨!₂[-1, 0, 0], fun i hi j => ?_⟩

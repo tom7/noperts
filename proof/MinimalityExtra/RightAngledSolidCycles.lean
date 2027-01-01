@@ -9,18 +9,20 @@ public import Rupert.Similarity
 public import MinimalityExtra.TwistedTriangles
 public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.RightAngledSolidTwoBumps
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Right-angled solids: cycles of arrows, cyclic coordinates, and what failure of two bumps implies
 
-* `rightAngledSolidWithACycleOfArrowsIsLocallyRupert`
-* `rightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert`
-* `rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert`
-* `rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert`
-* `rightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert`
-* `rightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily`
-* `equalLengthSolidThatIsNotRupertHasNestedRows`
-* `rightAngledSolidInABoxWithSimilarRowGapsIsRupert`
+* `rightAngledSolidWithCycleOfArrowsLocally`
+* `rightAngledSolidEqualRowSumsLocally`
+* `rightSolidWithPiercingSumAboveOneLocally`
+* `rightSolidEqualLengthsChiralLocally`
+* `cyclicRightAngledSolidOffFamilyRupert`
+* `cyclicRightNopertIsSymmetric`
+* `equalLengthSolidIsNotRupertHasNestedRows`
+* `rightSolidInBoxWithSimilarRowGapsRupert`
 -/
 
 @[expose] public section
@@ -32,11 +34,11 @@ namespace CyclicArrows
 
 open MinimalityExtra
 
-theorem _root_.MinimalityExtra.rightAngledSolidWithACycleOfArrowsIsLocallyRupert : RightAngledSolidWithACycleOfArrowsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightAngledSolidWithCycleOfArrowsLocally : RightAngledSolidWithCycleOfArrowsLocally := by
   intro p q b c H t S σ hp hq hH ho t0 ts hS hσ har
   obtain ⟨j, hj, hmax⟩ := S.exists_max_image (fun l => t l * ‖p l‖ ^ 2) hS
   obtain ⟨i, r, hij, hjk, hik, r0, r1, hc, hqj, hbb, hz, halt⟩ := har j hj
-  refine edgeDifferenceBelowRightAnglesIsLocallyRupert p q b c H t i j (σ j) r hp hq hH ho t0 ts hij hjk hik r0 r1 hc hqj hbb hz halt ?_
+  refine edgeDifferenceBelowRightAnglesLocally p q b c H t i j (σ j) r hp hq hH ho t0 ts hij hjk hik r0 r1 hc hqj hbb hz halt ?_
   have h1 : 0 ≤ t (σ j) * ‖p (σ j)‖ ^ 2 := mul_nonneg (t0 _) (sq_nonneg _)
   exact (mul_le_of_le_one_left h1 r1).trans (hmax _ (hσ j hj))
 
@@ -144,7 +146,7 @@ theorem normal_row (q : Fin 3 → Fin 3 → ℝ) (z s : ℝ) {i j k : Fin 3} (hi
   · linear_combination I
   · exact gap
 
-theorem _root_.MinimalityExtra.rightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert : RightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightAngledSolidEqualRowSumsLocally : RightAngledSolidEqualRowSumsLocally := by
   intro p q z s t i j k hp ho hij hjk hik z0 s1 hd hs hz h1 o1 o2 o3 l1 l2 l3 l4 l5 l6 t0 ts
   obtain ⟨bi, bi1, bij, bik, ei1, ei2, ei3, gi⟩ := normal_row q z s hij hjk hik z0 s1 hd hs hz
   obtain ⟨bj, bj1, bjk, bji, ej1, ej2, ej3, gj⟩ := normal_row q z s hjk hik.symm hij.symm z0 s1 hd hs hz
@@ -193,7 +195,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithEqualRowSumsAndCyclicLargerEn
     refine ⟨i, r, hij, hjk, hik, r0, r1.le, a1, h1 j i hij.symm, a2, by rw [hd]; exact a3, Or.inr ⟨?_, a4⟩⟩
     exact mul_lt_of_lt_one_left (one_div_pos.2 (by linarith)) r1
   let σ : Fin 3 → Fin 3 := fun a => if a = i then j else if a = j then k else i
-  refine rightAngledSolidWithACycleOfArrowsIsLocallyRupert p q b _ _ t univ σ hp face hH ho t0 ts ⟨i, mem_univ _⟩ (fun _ _ => mem_univ _) fun a _ => ?_
+  refine rightAngledSolidWithCycleOfArrowsLocally p q b _ _ t univ σ hp face hH ho t0 ts ⟨i, mem_univ _⟩ (fun _ _ => mem_univ _) fun a _ => ?_
   rcases mem a with rfl | rfl | rfl
   · have e : σ a = j := by simp [σ]
     rw [e]; exact arrow k a j hik.symm hij hjk.symm (by rw [hbk]; exact gk') l5 l6
@@ -202,7 +204,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithEqualRowSumsAndCyclicLargerEn
   · have e : σ a = i := by simp [σ, hik.symm, hjk.symm]
     rw [e]; exact arrow j a i hjk hik.symm hij.symm (by rw [hbj]; exact gj') l3 l4
 
-theorem _root_.MinimalityExtra.rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert : RightAngledSolidWithPiercingSumAboveOneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightSolidWithPiercingSumAboveOneLocally : RightSolidWithPiercingSumAboveOneLocally := by
   intro p q t li pos up low hc t0 ts
   obtain ⟨h, hh⟩ : ∃ h : Fin 3 → ℝ, ∀ a, h a = ∑ m, q a m - 1 := ⟨_, fun _ => rfl⟩
   simp only [← hh] at up low hc
@@ -224,7 +226,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithPiercingSumAboveOneIsLocallyR
     refine lt_of_mul_lt_mul_left ?_ (up l).le
     nlinarith
   have hD := MinimalityExtra.TwistedTriangles.det_ne li (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)
-  refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (a := p 0) (b := p 1) (c := p 2) (u := ∑ l, v l • p l)
+  refine triangularShadowLocally _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (a := p 0) (b := p 1) (c := p 2) (u := ∑ l, v l • p l)
     (by simp) (by simp) (by simp) ?_ ?_)
   · have e : Minimality.det3 (p 1 - p 0) (p 2 - p 0) (∑ l, v l • p l) = (v 0 + v 1 + v 2) * Minimality.det3 (p 0) (p 1) (p 2) := by
       simp only [Fin.sum_univ_three, Minimality.det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
@@ -245,10 +247,10 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithPiercingSumAboveOneIsLocallyR
       · linear_combination e - h a * vs
       · simp only [Fin.sum_univ_three]; module
 
-theorem _root_.MinimalityExtra.rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert : RightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightSolidEqualLengthsChiralLocally : RightSolidEqualLengthsChiralLocally := by
   intro p z x y t hp ho hn z0 zx zy hs ne t0 ts
   by_cases big : 1 ≤ x ∨ 1 ≤ y
-  · exact cyclicTriangleBelowRightAnglesIsLocallyRupert p z x y t hp ho t0 ts z0 zx zy big
+  · exact cyclicTriangleBelowRightAnglesLocally p z x y t hp ho t0 ts z0 zx zy big
   rw [not_or, not_le, not_le] at big
   obtain ⟨x1, y1⟩ := big
   obtain ⟨q, hq⟩ : ∃ q : Fin 3 → Fin 3 → ℝ, q = ![![z, x, y], ![y, z, x], ![x, y, z]] := ⟨_, rfl⟩
@@ -263,7 +265,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithEqualLengthsAndChiralCoordina
   have key : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → z < q j k → z < q k i → z < q i j → q i j < q i k → q j k < q j i → q k i < q k j →
       IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m) := by
     intro i j k hij hjk hik m1 m2 m3 o1 o2 o3
-    refine rightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert p q z _ t i j k hp ho hij hjk hik z0 hs hd hr hz h1 o1 o2 o3 ?_ ?_ ?_ ?_ ?_ ?_ t0 ts
+    refine rightAngledSolidEqualRowSumsLocally p q z _ t i j k hp ho hij hjk hik z0 hs hd hr hz h1 o1 o2 o3 ?_ ?_ ?_ ?_ ?_ ?_ t0 ts
     all_goals (simp only [W]; exact mul_lt_mul_of_pos_right (by assumption) E0)
   rcases lt_or_gt_of_ne ne with h | h
   · refine key 0 1 2 (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> subst hq <;> simpa
@@ -299,10 +301,10 @@ theorem image_points (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) :
   simp
   tauto
 
-theorem _root_.MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert : RightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert := by
+theorem _root_.MinimalityExtra.cyclicRightAngledSolidOffFamilyRupert : CyclicRightAngledSolidOffFamilyRupert := by
   intro p q L Lpos hp x hx hf hs c1 c2 c3 c4 hne t t0 ts
   by_cases hL : ∃ a b, L a ≠ L b
-  · exact rightAngledSolidWithCyclicCoordinatesIsRupert p q L Lpos hp x hx hf hs c1 c2 c3 c4 hL t t0 ts.le
+  · exact rightSolidWithCyclicCoordinatesRupert p q L Lpos hp x hx hf hs c1 c2 c3 c4 hL t t0 ts.le
   push Not at hL
   have eL : ∀ a b, ⟪p a, p b⟫ = if a = b then L 0 ^ 2 else 0 := fun a b => by rw [hp, hL a 0]
   have F := TwoBumps.faces_of_type hx hf hs
@@ -319,7 +321,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFa
     · simp [e2, e3, show (2 : Fin 3) + 1 = 0 from rfl, show (2 : Fin 3) + 2 = 1 from rfl]
   by_cases hd : ∃ a b, q a a ≠ q b b
   · by_cases hsum : 1 < q 0 1 + q 1 0
-    · refine rightAngledSolidWithEqualLengthsIsRupertByTwoBumps p q (L 0) |q 0 1 - q 1 0| (Lpos 0) eL x hx hf hs (fun a => ∑ m, q a m - 1) (fun a => by rw [Fin.sum_univ_three])
+    · refine rightSolidEqualLengthsRupertByTwoBumps p q (L 0) |q 0 1 - q 1 0| (Lpos 0) eL x hx hf hs (fun a => ∑ m, q a m - 1) (fun a => by rw [Fin.sum_univ_three])
         (fun a => by have := (off a).2; linarith) (fun a => (off a).1) ?_ t t0 ts.le
       obtain ⟨a, b, h⟩ := hd
       exact ⟨a, b, Or.inl h⟩
@@ -327,7 +329,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFa
     have big : ∀ a, 1 ≤ q a a / TwoBumps.height q a := fun a => (one_le_div (F.up a)).2 (by
       have := (off a).2; unfold TwoBumps.height; rw [Fin.sum_univ_three] at this; linarith)
     have eh : ∀ a, TwoBumps.height q a = ∑ m, q a m - 1 := fun a => by rw [Fin.sum_univ_three]; rfl
-    refine IsLocallyRupert.isRupert (rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert p q t li F.pos (fun a => eh a ▸ F.up a) (fun a l h => by rw [← eh, ← eh]; exact F.low a l h) ?_ t0 ts)
+    refine IsLocallyRupert.isRupert (rightSolidWithPiercingSumAboveOneLocally p q t li F.pos (fun a => eh a ▸ F.up a) (fun a l h => by rw [← eh, ← eh]; exact F.low a l h) ?_ t0 ts)
     simp only [← eh]
     rw [Fin.sum_univ_three]; linarith [big 0, big 1, big 2]
   push Not at hd
@@ -356,7 +358,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFa
   have zx : q 0 0 < q 0 1 := by
     have := low 2 (by decide); rwa [show q 2 0 = q 0 1 by rw [← c2, ← c1]] at this
   have zy : q 0 0 < q 1 0 := low 1 (by decide)
-  have := rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert p (q 0 0) (q 0 1) (q 1 0) t li ho
+  have := rightSolidEqualLengthsChiralLocally p (q 0 0) (q 0 1) (q 1 0) t li ho
     (fun l m => by
       have h := (eL l l).trans (by rw [ite_eq_left rfl, ← show ⟪p m, p m⟫ = L 0 ^ 2 by rw [eL, ite_eq_left rfl]])
       rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
@@ -421,7 +423,7 @@ theorem corner_bound {m M Δ u v U U' : ℝ} (_ : 0 ≤ m) (mu : m ≤ u) (mv : 
     rw [hΔ]; ring
   linarith
 
-theorem _root_.MinimalityExtra.equalLengthSolidThatIsNotRupertHasNestedRows : EqualLengthSolidThatIsNotRupertHasNestedRows := by
+theorem _root_.MinimalityExtra.equalLengthSolidIsNotRupertHasNestedRows : EqualLengthSolidIsNotRupertHasNestedRows := by
   intro p q ℓ ℓ0 hp x hx hf hs t t0 ts hN c S d hc hS hd
   have F := TwoBumps.faces_of_type hx hf hs
   have li := independent_of_lengths (L := fun _ => ℓ) (fun _ => ℓ0) hp
@@ -432,7 +434,7 @@ theorem _root_.MinimalityExtra.equalLengthSolidThatIsNotRupertHasNestedRows : Eq
   have cR : ∀ a, c a * R a = q a a := fun a => by rw [hc, ← eR]; exact div_mul_cancel₀ _ (R0 a).ne'
   have sumc : ∑ a, c a ≤ 1 := by
     by_contra h
-    refine hN (IsLocallyRupert.isRupert (rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert p q t li F.pos (fun a => eR a ▸ R0 a) (fun a l h => ?_) ?_ t0 ts))
+    refine hN (IsLocallyRupert.isRupert (rightSolidWithPiercingSumAboveOneLocally p q t li F.pos (fun a => eR a ▸ R0 a) (fun a l h => ?_) ?_ t0 ts))
     · rw [← eR, ← eR, hR, hR]; exact F.low a l h
     · simp only [← eR, ← cR, mul_div_assoc, div_self (R0 _).ne', mul_one]; exact not_le.1 h
   have c1 : ∀ a, c a < 1 := fun a => by
@@ -451,7 +453,7 @@ theorem _root_.MinimalityExtra.equalLengthSolidThatIsNotRupertHasNestedRows : Eq
       (q i j - R i * v j) * (R (π i) * v i - q (π i) (π i)) < (q (π i) (π j) - R (π i) * v j) * (R i * v i - q i i) →
       (q i k - R i * v k) * (R (π i) * v i - q (π i) (π i)) < (q (π i) (π k) - R (π i) * v k) * (R i * v i - q i i) → False := by
     intro π i j k hij hjk hik v hv vj vk a1 a2 a3 a4 a5 a6 a7 a8
-    exact hN (rightAngledSolidIsRupertByTwoBumpsOnATriangle p q (fun _ => ℓ) π i j k hij hjk hik (fun _ => ℓ0) hp x hx hf hs (fun _ => rfl) R v
+    exact hN (rightSolidRupertByTwoBumpsOnTriangle p q (fun _ => ℓ) π i j k hij hjk hik (fun _ => ℓ0) hp x hx hf hs (fun _ => rfl) R v
       (fun a => by rw [eR, Fin.sum_univ_three]) hv vj vk a1 a2 a3 a4 a5 a6 a7 a8 t t0 ts.le)
   -- close to the axis
   have origin : ∀ (π : Equiv.Perm (Fin 3)) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → q i j * S (π i) < q (π i) (π j) * S i → q i k * S (π i) < q (π i) (π k) * S i → False := by
@@ -766,7 +768,7 @@ theorem box_heights (q : Fin 3 → Fin 3 → ℝ) (off : ∀ a b, a ≠ b → 19
   have a3 := mul_le_mul (low (j + 2)) (off j _ n3).1 (by norm_num) (by linarith [low (j + 2)])
   linarith
 
-theorem _root_.MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert : RightAngledSolidInABoxWithSimilarRowGapsIsRupert := by
+theorem _root_.MinimalityExtra.rightSolidInBoxWithSimilarRowGapsRupert : RightSolidInBoxWithSimilarRowGapsRupert := by
   intro p q ℓ ℓ0 hp x hx hf hs off dg i j k hij hjk hik o1 o2 o3 gap t t0 ts
   by_contra hN
   obtain ⟨c, hc⟩ : ∃ c : Fin 3 → ℝ, ∀ a, c a = q a a / (∑ m, q a m - 1) := ⟨_, fun _ => rfl⟩
@@ -775,7 +777,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert 
   obtain ⟨R, hR⟩ : ∃ R : Fin 3 → ℝ, ∀ a, R a = ∑ m, q a m - 1 := ⟨_, fun _ => rfl⟩
   have li := independent_of_lengths (L := fun _ => ℓ) (fun _ => ℓ0) hp
   have ho : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0 := fun l m h => by rw [hp, ite_eq_right h]
-  obtain ⟨-, nest, rest⟩ := equalLengthSolidThatIsNotRupertHasNestedRows p q ℓ ℓ0 hp x hx hf hs t t0 ts hN c S d hc hS hd
+  obtain ⟨-, nest, rest⟩ := equalLengthSolidIsNotRupertHasNestedRows p q ℓ ℓ0 hp x hx hf hs t t0 ts hN c S d hc hS hd
   have q1 : ∀ a b, a ≠ b → q a b < 1 := fun a b h => by linarith [(off a b h).2]
   obtain ⟨spread, -⟩ := rest q1
   -- the bounds for the box
@@ -982,7 +984,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert 
       refine mul_lt_mul_of_pos_right ?_ (pow_pos ℓ0 2)
       rw [← r0q]; exact mul_lt_mul_of_pos_right h3 k0
   let σ : Fin 3 → Fin 3 := fun a => if a = i then j else if a = j then k else i
-  refine hN (IsLocallyRupert.isRupert (rightAngledSolidWithACycleOfArrowsIsLocallyRupert p q b c H t univ σ li face H1 ho t0 ts ⟨i, mem_univ _⟩ (fun _ _ => mem_univ _) fun a _ => ?_))
+  refine hN (IsLocallyRupert.isRupert (rightAngledSolidWithCycleOfArrowsLocally p q b c H t univ σ li face H1 ho t0 ts ⟨i, mem_univ _⟩ (fun _ _ => mem_univ _) fun a _ => ?_))
   rcases mem a with rfl | rfl | rfl
   · have e : σ a = j := by simp [σ]
     rw [e]; exact arrow k a j hik.symm hij hjk.symm o3 (by rw [hbk]; exact bkj0) (by rw [hbk]; exact gk)
@@ -1027,10 +1029,10 @@ theorem isRupert_of_standard {p : Fin 3 → ℝ³} {ℓ d x : ℝ} {t : Fin 3 �
   simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
   tauto
 
-theorem _root_.MinimalityExtra.rightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily : RightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily := by
+theorem _root_.MinimalityExtra.cyclicRightNopertIsSymmetric : CyclicRightNopertIsSymmetric := by
   intro p q L Lpos hp x hx hf hs c1 c2 c3 c4 t t0 ts hN
   have fam : ¬ ((∃ a b, L a ≠ L b) ∨ (∃ a b, q a a ≠ q b b) ∨ q 0 1 ≠ q 1 0) := fun h =>
-    hN (rightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert p q L Lpos hp x hx hf hs c1 c2 c3 c4 h t t0 ts)
+    hN (cyclicRightAngledSolidOffFamilyRupert p q L Lpos hp x hx hf hs c1 c2 c3 c4 h t t0 ts)
   simp only [not_or, not_exists, not_ne_iff] at fam
   obtain ⟨hL, hd, h10⟩ := fam
   have e12 : q 1 2 = q 0 1 := c1.symm
@@ -1056,7 +1058,7 @@ theorem _root_.MinimalityExtra.rightAngledSolidWithCyclicCoordinatesThatIsNotRup
     · rw [Fin.sum_univ_three, e02]
     · rw [Fin.sum_univ_three, e10, e12, hd 1 0]
     · rw [Fin.sum_univ_three, e20, e21, hd 2 0])
-  have T := nopertOverSixSymmetricVerticesIsSymmetric (q 0 0) (q 0 1) !₂[t 0, t 1, t 2] d0 dx
+  have T := nopertWithSymmetricBaseIsSymmetric (q 0 0) (q 0 1) !₂[t 0, t 1, t 2] d0 dx
     (fun i => by fin_cases i <;> exact t0 _) (by rw [Fin.sum_univ_three] at ts; exact ts) std
   obtain ⟨T1, T2, T3, T4⟩ := T
   have u1 : t 0 = t 1 := T1
@@ -1137,7 +1139,7 @@ theorem isRupert : IsRupert ({∑ l : Fin 3, (0 : ℝ) • p l, p 0, p 1, p 2} �
   have g : ∀ a : Fin 3, |q a (a + 1) - q a (a + 2)| = ![1 / 100, 11 / 1000, 3 / 250] a := fun a => by
     have e : (2 : Fin 3) + 1 = 0 ∧ (2 : Fin 3) + 2 = 1 ∧ (1 : Fin 3) + 2 = 0 ∧ (1 : Fin 3) + 1 = 2 := by decide
     fin_cases a <;> simp [q, e] <;> norm_num [abs_of_pos, abs_of_neg]
-  refine MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert p q 1 one_pos hp x rfl faces signs (fun a b h => ?_) (fun a => ?_)
+  refine MinimalityExtra.rightSolidInBoxWithSimilarRowGapsRupert p q 1 one_pos hp x rfl faces signs (fun a b h => ?_) (fun a => ?_)
     0 1 2 (by decide) (by decide) (by decide) (by norm_num [q]) (by norm_num [q]) (by norm_num [q]) (fun a b c => ?_) (fun _ => 0) (fun _ => le_rfl) (by simp)
   · fin_cases a <;> fin_cases b <;> first | exact (h rfl).elim | norm_num [q]
   · fin_cases a <;> norm_num [q]
@@ -1145,7 +1147,7 @@ theorem isRupert : IsRupert ({∑ l : Fin 3, (0 : ℝ) • p l, p 0, p 1, p 2} �
 
 /-- The hypotheses of the theorem on chiral coordinates can hold. -/
 example : IsLocallyRupert ({∑ l : Fin 3, (0 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, (![![2 / 7, 11 / 14, 4 / 5], ![4 / 5, 2 / 7, 11 / 14], ![11 / 14, 4 / 5, 2 / 7]] : Fin 3 → Fin 3 → ℝ) l m • p m) :=
-  MinimalityExtra.rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert p (2 / 7) (11 / 14) (4 / 5) (fun _ => 0)
+  MinimalityExtra.rightSolidEqualLengthsChiralLocally p (2 / 7) (11 / 14) (4 / 5) (fun _ => 0)
     (CyclicArrows.independent_of_lengths (L := fun _ => 1) (fun _ => one_pos) hp) (fun l m h => by rw [hp, ite_eq_right h])
     (fun l m => by simp [p]) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (fun _ => le_rfl) (by simp)
 

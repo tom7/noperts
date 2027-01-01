@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.RowsOfABipyramidOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: a cancellation with one pentagonal view
@@ -11,7 +12,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `cancel`: the five scalar rows contradict each other.
 - `rows_apdq`, `rows_bpeq`, `rows_bcdeq`: the rows from the four views.
 
-Proof of `BipyramidWithAPentagonViewIsLocallyRupert`; the rows of an outline are in `MinimalityExtra.RowsOfABipyramidOutline`.
+Proof of `BipyramidWithPentagonViewLocally`; the rows of an outline are in `MinimalityExtra.RowsOfABipyramidOutline`.
 -/
 
 @[expose] public section
@@ -268,7 +269,7 @@ theorem solid (W : Ring x U V a b m i d f J c k) {X Y : ℝ} (hG : G * (b * f - 
 end PentagonView
 
 open PentagonView StoppedWall in
-theorem bipyramidWithAPentagonViewIsLocallyRupert : BipyramidWithAPentagonViewIsLocallyRupert := by
+theorem bipyramidWithPentagonViewLocally : BipyramidWithPentagonViewLocally := by
   intro x U V a b m i d f J c k G N H s0 X Y U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 hG hN hH hJ lab fd hu rs turn hX tV0 tV4 tV1 Y0 uY vY FY main A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) hG hN hH hJ lab fd hu rs turn hX tV0 tV4 tV1 Y0 uY vY FY main
@@ -290,7 +291,7 @@ private theorem bipyramidWithAPentagonViewExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithAPentagonViewIsLocallyRupert x
+  refine bipyramidWithPentagonViewLocally x
     ![!₂[21 / 8, 5 / 16, 1], !₂[1, -(115 / 42), -(58 / 21)], !₂[0, -(3 / 4), -1], !₂[0, 0, -1], !₂[1, 1, -(1 / 2)]]
     ![!₂[6 / 19, 10 / 19, 1], !₂[-(71 / 8), -(25 / 16), 1], !₂[-1, -(1 / 6), 0], !₂[-1, 0, 0], !₂[0, 1, 1]]
     5 6 (9 / 2) (1 / 2) (11 / 5) 2 (3 / 4) (1 / 2) (1 / 2) (-(58 / 21)) (-(71 / 8)) (6 / 19) (10 / 19) 1 1

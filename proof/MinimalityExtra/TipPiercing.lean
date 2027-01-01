@@ -213,7 +213,7 @@ theorem rim_of {x : Fin 7 → ℝ³} {V : Finset ℝ³} {u v : ℝ³} (hx : Func
   choose F G S S' hF hG hS hd hFv hGv using hs
   have m1 : ∀ i, l i ∈ S i ∧ l i ∈ S' i := fun i => Finset.mem_inter.1 (by rw [hS]; simp)
   have m2 : ∀ i, l (i + 1) ∈ S i ∧ l (i + 1) ∈ S' i := fun i => Finset.mem_inter.1 (by rw [hS]; simp)
-  refine unimodalOutlineNextToAViewIsLocallyRupert _ u v k (fun i => x (l i)) F G hu hk (hx.comp hl)
+  refine unimodalOutlineNextToViewLocally _ u v k (fun i => x (l i)) F G hu hk (hx.comp hl)
     (fun i => ⟨hV.1 i, inner_eq (hF i) (m1 i).1 (m2 i).1, inner_eq (hG i) (m1 i).2 (m2 i).2, hd i⟩) ?_ hFv hGv hp
   intro i w hw
   rcases hV.2 w hw with ⟨j, rfl⟩ | ⟨h6, hw⟩
@@ -612,7 +612,7 @@ theorem Cap.triangle' (H : Cap x q t f)
     rw [one_smul] at this
     nth_rewrite 1 [this]
     module
-  refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := v₀ • (x 0 - x 6) + v₁ • (x 1 - x 6) + v₂ • (x 2 - x 6))
+  refine triangularShadowLocally _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := v₀ • (x 0 - x 6) + v₁ • (x 1 - x 6) + v₂ • (x 2 - x 6))
     (a := x 0) (b := x 1) (c := x 2) (hV.mem 0 (by decide)) (hV.mem 1 (by decide)) (hV.mem 2 (by decide)) ?_ ?_)
   · have : Minimality.det3 (x 1 - x 0) (x 2 - x 0) (v₀ • (x 0 - x 6) + v₁ • (x 1 - x 6) + v₂ • (x 2 - x 6)) = (v₀ + v₁ + v₂) * det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) := by
       rw [← det_eq]; simp only [det3, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]; ring

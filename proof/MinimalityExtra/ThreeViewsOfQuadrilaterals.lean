@@ -7,7 +7,7 @@ public import MinimalityExtra.ReciprocalViews
 
 For any finite set of points. If a direction is a combination of "front minus back" of the two diagonals of a quadrilateral outline, then
 it rises in this view (`rises_front`, `rises_back`). If in three suitable views the three directions cancel, then the solid is locally Rupert
-(`three`). Proof of `ThreeViewsThatCancelAreLocallyRupert`.
+(`three`). Proof of `ThreeViewsThatCancelLocally`.
 -/
 
 @[expose] public section
@@ -110,7 +110,7 @@ theorem rises_back (ho : HasOutline x u r) (hr : Function.Injective r) (l0 : 0 <
 /-- **The three views cancel.** `v`, `v'`, `T` are any three vectors that are not all equal. -/
 theorem three {v v' T : ℝ³} (h0 : RisesInView x (-T) (v' - v)) (h1 : RisesInView x v' (T - v)) (h2 : RisesInView x v (v' - T)) (ne : v' - v ≠ 0 ∨ T - v ≠ 0) :
     IsLocallyRupert (univ.image x) := by
-  refine viewsWithoutMetricAreLocallyRupert n 3 x ![-T, v', v] ![v' - v, T - v, v' - T] (fun i => ?_) (ne.elim (fun h => ⟨0, h⟩) fun h => ⟨1, h⟩) fun y => ?_
+  refine viewsWithoutMetricLocally n 3 x ![-T, v', v] ![v' - v, T - v, v' - T] (fun i => ?_) (ne.elim (fun h => ⟨0, h⟩) fun h => ⟨1, h⟩) fun y => ?_
   · fin_cases i
     exacts [h0, h1, h2]
   · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, inner_sub_left, inner_neg_left]

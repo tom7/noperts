@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.TricappedInequalities.OrdersAtOneView
 public import MinimalityExtra.TricappedEdgeViewPencil
 public import MinimalityExtra.CapLevelAndOneDeterminant
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
@@ -149,7 +150,7 @@ theorem product_along_edge (M : Model x L) (S : Shape L) (hN : ¬ IsLocallyRuper
     L.dot L.uM L.uL * L.g11 ≤ L.dot L.uL (1, 0, 0) * L.dot L.uM (1, 0, 0) := by
   have P := S.pos
   have k : ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 1 - x 0, x 1 - x 0⟫ ≤ ⟪x 5 - x 0, x 1 - x 0⟫ * ⟪x 6 - x 0, x 1 - x 0⟫ :=
-    not_lt.1 fun h => hN (tricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.d1 S.h12 S.h13 S.h23
+    not_lt.1 fun h => hN (tricappedPositiveProductHubEdgeLocally x _ _ _ _ _ _ _ _ _ M.solid M.k1 M.k2 M.k3 S.d1 S.h12 S.h13 S.h23
         h)
   have D := zero_lt_one.trans S.D2
   have a1 : ⟪x 5 - x 0, x 1 - x 0⟫ * L.lam = L.dot L.uL (1, 0, 0) := by

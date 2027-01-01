@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PiercingSum
 public import MinimalityExtra.PiercingSumLargeCertificates
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # The sum of the piercing numbers at a right-angled tip is larger than 3/4

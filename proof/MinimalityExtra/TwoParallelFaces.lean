@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.TwoParallelFacesNear
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A pentagonal bipyramid with two parallel faces that lie far apart
@@ -726,12 +727,12 @@ private theorem m_pos {x : Fin 7 → ℝ³} {n : ℝ³} {d f b m : ℝ} (h : IsO
 
 end TwoParallelFacesTall
 
-theorem bipyramidWithTwoFarParallelFacesIsLocallyRupert : BipyramidWithTwoFarParallelFacesIsLocallyRupert := by
+theorem bipyramidWithTwoFarParallelFacesLocally : BipyramidWithTwoFarParallelFacesLocally := by
   intro x U V J c k d f b m u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hA hB hC c0 d0 db df mf far jk L
   have S : TwoParallelFacesTall.Sol x U V J c k d f b m := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hA, hB, hC, c0, d0, db, df, mf, far, jk⟩
   exact TwoParallelFacesTall.main (S.map L)
 
-theorem bipyramidWithParallelFacesIsLocallyRupert : BipyramidWithParallelFacesIsLocallyRupert := by
+theorem bipyramidWithParallelFacesLocally : BipyramidWithParallelFacesLocally := by
   intro x U V J c k d f b m u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hA hB hC c0 d0 db df mb mf jk L
   rcases lt_or_ge f (m + 1) with h | h
   · exact TwoParallelFaces.near x U V J c k d f b m u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hA hB hC c0 d0 db df mb mf h jk L
@@ -742,7 +743,7 @@ theorem bipyramidWithParallelFacesIsLocallyRupert : BipyramidWithParallelFacesIs
         rw [div_lt_iff₀ b0, mul_comm m b]
         exact mul_lt_mul_of_pos_right db m0
       linarith
-    exact bipyramidWithTwoFarParallelFacesIsLocallyRupert x U V J c k d f b m u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hA hB hC c0 d0 db df mf far jk.le L
+    exact bipyramidWithTwoFarParallelFacesLocally x U V J c k d f b m u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hA hB hC c0 d0 db df mf far jk.le L
 
 /-! ### An example with faces that lie far apart -/
 
@@ -760,7 +761,7 @@ noncomputable def exV : Fin 5 → ℝ³ :=
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
   have face : ∀ (t : Finset (Fin 7)) (n : ℝ³) (c : ℝ), (∀ j, (j ∈ t → ⟪n, ex j⟫ = c) ∧ (j ∉ t → ⟪n, ex j⟫ < c)) → IsOuterNormal ex t n :=
     fun _ _ c h i hi j => by rw [(h i).1 hi]; exact h j
-  have H := bipyramidWithTwoFarParallelFacesIsLocallyRupert ex exU exV (1/10) 1 (1/2) (1/4) (3/2) (1/2) (1/8)
+  have H := bipyramidWithTwoFarParallelFacesLocally ex exU exV (1/10) 1 (1/2) (1/4) (3/2) (1/2) (1/8)
   have val : ∀ (n : ℝ³) (j : Fin 7), ⟪n, ex j⟫ = n 0 * ex j 0 + n 1 * ex j 1 + n 2 * ex j 2 := fun n j => by
     simp [PiLp.inner_apply, Fin.sum_univ_three, mul_comm]
   have := H (face _ _ 1 ?_) (face _ _ 1 ?_) (face _ _ 0 ?_) (face _ _ 0 ?_) (face _ _ 1 ?_) (face _ _ 1 ?_) (face _ _ 1 ?_)

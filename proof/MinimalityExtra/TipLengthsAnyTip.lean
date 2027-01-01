@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.RightAngledComparison
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # The lengths for an arbitrary tip
 
-- `triangleOnThreeAxesInANarrowSolidIsRupert`, `longTriangleOnThreeAxesIsRupert`: solids that contain a triangle with its corners on three perpendicular axes. The origin of the axes need not be in the solid.
+- `triangleOnThreeAxesInNarrowSolidRupert`, `longTriangleOnThreeAxesIsRupert`: solids that contain a triangle with its corners on three perpendicular axes. The origin of the axes need not be in the solid.
 - `lengthsForAnArbitraryTipOfANopert`: the type of the Septopert with an arbitrary tip, in the coordinates of the right-angled tip.
 -/
 
@@ -71,7 +72,7 @@ theorem short_numbers {m M N S a : ℝ} (m0 : 0 < m) (h : m ≤ M) (N0 : 0 < N) 
     linarith
   linarith [(div_lt_iff₀ S0).2 h7]
 
-theorem _root_.MinimalityExtra.triangleOnThreeAxesInANarrowSolidIsRupert : TriangleOnThreeAxesInANarrowSolidIsRupert := by
+theorem _root_.MinimalityExtra.triangleOnThreeAxesInNarrowSolidRupert : TriangleOnThreeAxesInNarrowSolidRupert := by
   intro V e L o a he hL hI hc i j k hij hjk hik h hV ha
   have m0 := hL k
   have M0 := hL j
@@ -236,9 +237,9 @@ theorem _root_.MinimalityExtra.lengthsForAnArbitraryTipOfANopert : LengthsForAnA
     · exact ⟨width_one T L0 hW hj, (mul_le_mul_of_nonneg_left (le_max_left _ _) r).trans c⟩
     · exact ⟨width_one T L0 hW hk, (mul_le_mul_of_nonneg_left (le_max_right _ _) r).trans c⟩
   · by_contra! c
-    exact hN (triangleOnThreeAxesInANarrowSolidIsRupert _ _ L O _ he L0 hI ends i j k hij hjk hik hkj (fun p hp w hw => ⟨width_one T L0 hW hk p hp w hw, width_one T L0 hW hi p hp w hw⟩) c)
+    exact hN (triangleOnThreeAxesInNarrowSolidRupert _ _ L O _ he L0 hI ends i j k hij hjk hik hkj (fun p hp w hw => ⟨width_one T L0 hW hk p hp w hw, width_one T L0 hW hi p hp w hw⟩) c)
   · by_contra! c
-    exact hN (triangleOnThreeAxesInANarrowSolidIsRupert _ _ L O _ he L0 hI ends i j k hij hjk hik hkj
+    exact hN (triangleOnThreeAxesInNarrowSolidRupert _ _ L O _ he L0 hI ends i j k hij hjk hik hkj
       (fun p hp w hw => ⟨width_one T L0 hW hk p hp w hw, width_le T L0 hW hi hM ⟨le_rfl, by linarith⟩ hqM p hp w hw⟩) c)
 
 end Tip

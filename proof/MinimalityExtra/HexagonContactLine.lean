@@ -16,8 +16,8 @@ open Finset Filter MinimalityExtra
 
 namespace MinimalityExtra
 
-theorem hexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert :
-    HexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert := by
+theorem hexagonsWithTwoContactsOnASideLocally :
+    HexagonsWithTwoContactsOnASideLocally := by
   intro n x r u l M w L m W α β s hr hO hx row t1 t2 t3 t4 t5 t6 t7 t8 t9 t10
   have p : ∀ i, x (r i) = ![m, L, w, M, l, W] i := fun i => congrFun hx i
   have D : det3 (L - m) (W - m) u ≠ 0 := by
@@ -69,8 +69,8 @@ theorem hexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert :
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   exacts [mB, LB, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10]
 
-theorem hexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert :
-    HexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert := by
+theorem hexagonalSideContactsTwoCornersLocally :
+    HexagonalSideContactsTwoCornersLocally := by
   intro n x r u l M w L m W s hr hO hx nS B D Q test t1 t2 t3 t4 t5 t6 t7 t8
   have D0 : D ≠ 0 := fun e => by simp only [test, e, zero_mul, lt_self_iff_false] at t1
   have n1 : nS (M - l) ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul D0)
@@ -104,7 +104,7 @@ theorem hexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert 
     (((((((((keep _ _ t1).and (keep _ _ t2)).and (keep _ _ t3)).and (keep _ _ t4)).and (keep _ _ t5)).and (keep _ _ t6)).and
       (keep _ _ t7)).and (keep _ _ t8)).and self_mem_nhdsWithin).exists
   replace ε0 : 0 < ε := ε0
-  exact hexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert n x r u l M w L m W (α ε) (β ε) s hr hO hx k1 (by
+  exact hexagonsWithTwoContactsOnASideLocally n x r u l M w L m W (α ε) (β ε) s hr hO hx k1 (by
     change 0 < row ε (L - w) w; rw [atw]; exact ε0) k2 k3 (by change 0 < row ε (M - l) M; rw [atM]; exact ε0) k4 k5 k6 k7 k8
 
 end MinimalityExtra
@@ -178,7 +178,7 @@ theorem outline_cell (M : Model x L) {a b c : ℝ} (h1 : 0 < L.d1 * b + L.b12 * 
   exacts [side n8 n3 p8 p3 2 5, side n8 n2 p8 p2 5 3, side n9 n4 p9 p4 3 6, side n9 n5 p9 p5 6 1, side n10 n7 p10 p7 1 4, side n10 n6 p10 p6 4 2]
 
 /-- **Contacts at both ends of the side `52` and at two more corners, in the whole cell.** The vertices are `l = x 1`, `M = x 6`, `w = x 3`,
-`L = x 5`, `m = x 2`, `W = x 4`; the tests are those of `HexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert`. -/
+`L = x 5`, `m = x 2`, `W = x 4`; the tests are those of `HexagonalSideContactsTwoCornersLocally`. -/
 theorem isLocallyRupert_of_contacts_cell (M : Model x L) {a b c s : ℝ} (h1 : 0 < L.d1 * b + L.b12 * a) (h2 : 0 < L.d1 * c + L.b13 * a)
     (h3 : 0 < L.d2 * a + L.b21 * b) (h4 : 0 < L.d2 * c + L.b23 * b) (h5 : 0 < L.d3 * a + L.b31 * c) (h6 : 0 < L.d3 * b + L.b32 * c)
     (o1 : a < L.d1 * (a + b + c)) (o2 : b < L.d2 * (a + b + c)) (o3 : c < L.d3 * (a + b + c)) {u : ℝ³} (hu : u = U x a b c) :
@@ -194,7 +194,7 @@ theorem isLocallyRupert_of_contacts_cell (M : Model x L) {a b c s : ℝ} (h1 : 0
   intro nS B D Q test t1 t2 t3 t4 t5 t6 t7 t8
   have O := outline_cell M h1 h2 h3 h4 h5 h6 o1 o2 o3
   rw [← hu] at O
-  exact MinimalityExtra.hexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert 7 x ![2, 5, 3, 6, 1, 4] u (x 1) (x 6) (x 3)
+  exact MinimalityExtra.hexagonalSideContactsTwoCornersLocally 7 x ![2, 5, 3, 6, 1, 4] u (x 1) (x 6) (x 3)
     (x 5) (x 2) (x 4) s (by decide) O (by ext i : 1; fin_cases i <;> rfl) t1 t2 t3 t4 t5 t6 t7 t8
 
 /-! ### Example: the hypotheses can be satisfied -/

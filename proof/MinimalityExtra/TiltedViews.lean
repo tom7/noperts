@@ -5,6 +5,7 @@ public import MinimalityExtra.BipyramidSweepRows
 public import MinimalityExtra.OneLabelViews
 public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.PairsOfQuadrilateralViews
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: views next to a quadrilateral view, tilted
@@ -18,8 +19,8 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `at_e`: the face signs at the view `e` and next to it.
 - `three_views`, `two_views`: the theorems for one solid.
 
-Proofs of `BipyramidWithThreeTiltedViewsIsLocallyRupert`, `BipyramidWithTwoTiltedViewsIsLocallyRupert` and
-`BipyramidWithCrossingDiagonalsIsLocallyRupert`.
+Proofs of `BipyramidWithThreeTiltedViewsLocally`, `BipyramidWithTwoTiltedViewsLocally` and
+`BipyramidWithCrossingDiagonalsLocally`.
 -/
 
 @[expose] public section
@@ -590,7 +591,7 @@ private theorem signs_map (A : ℝ³ ≃ₗ[ℝ] ℝ³) {w : ℝ³} :
 end TiltedViews
 
 open TiltedViews StoppedWall in
-theorem bipyramidWithThreeTiltedViewsIsLocallyRupert : BipyramidWithThreeTiltedViewsIsLocallyRupert := by
+theorem bipyramidWithThreeTiltedViewsLocally : BipyramidWithThreeTiltedViewsLocally := by
   intro x U V a b m i d f J c k px pz t X Z U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 lab fi fd hu hv S xi zf t0 X0 Xx Z0 Zz sum test Sv A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   have ew : (A (x 4) - A (x 3)) - px • (A (x 5) - A (x 3)) - pz • (A (x 6) - A (x 3)) = A ((x 4 - x 3) - px • (x 5 - x 3) - pz • (x 6 - x 3)) := by
@@ -608,7 +609,7 @@ theorem bipyramidWithThreeTiltedViewsIsLocallyRupert : BipyramidWithThreeTiltedV
   exact three_views (W.map A) lab fi fd hu hv S' xi zf t0 X0 Xx Z0 Zz sum test Sv'
 
 open TiltedViews StoppedWall in
-theorem bipyramidWithTwoTiltedViewsIsLocallyRupert : BipyramidWithTwoTiltedViewsIsLocallyRupert := by
+theorem bipyramidWithTwoTiltedViewsLocally : BipyramidWithTwoTiltedViewsLocally := by
   intro x U V a b m i d f J c k px pz X Z α β U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 lab fi fd S xz X0 Z0 Sy Sv hh cX cZ A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   have ew : (A (x 4) - A (x 3)) - px • (A (x 5) - A (x 3)) - pz • (A (x 6) - A (x 3)) = A ((x 4 - x 3) - px • (x 5 - x 3) - pz • (x 6 - x 3)) := by
@@ -627,7 +628,7 @@ theorem bipyramidWithTwoTiltedViewsIsLocallyRupert : BipyramidWithTwoTiltedViews
   exact two_views (W.map A) lab fi fd S' xz X0 Z0 Sy' Sv' hh cX cZ
 
 open TiltedViews StoppedWall in
-theorem bipyramidWithCrossingDiagonalsIsLocallyRupert : BipyramidWithCrossingDiagonalsIsLocallyRupert := by
+theorem bipyramidWithCrossingDiagonalsLocally : BipyramidWithCrossingDiagonalsLocally := by
   intro x U V a b m i d f J c k px pz U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 Δ0 ch S A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   have ew : (A (x 4) - A (x 3)) - px • (A (x 5) - A (x 3)) - pz • (A (x 6) - A (x 3)) = A ((x 4 - x 3) - px • (x 5 - x 3) - pz • (x 6 - x 3)) := by
@@ -692,7 +693,7 @@ private theorem nc8 : IsOuterNormal xc {3, 4, 6} (Vc 3) := by face xc Uc Vc
 private theorem nc9 : IsOuterNormal xc {0, 4, 6} (Vc 4) := by face xc Uc Vc
 
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (xa j)) := by
-  refine bipyramidWithThreeTiltedViewsIsLocallyRupert xa Ua Va (17/5) (21/10) (27/10) (2/5) (1/2) (19/20) (7/10) (13/10) (1/5) 0.45 1.25 0.5 0.05 0.1
+  refine bipyramidWithThreeTiltedViewsLocally xa Ua Va (17/5) (21/10) (27/10) (2/5) (1/2) (19/20) (7/10) (13/10) (1/5) 0.45 1.25 0.5 0.05 0.1
     na0 na1 na2 na3 na4 na5 na6 na7 na8 na9
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · ext l; fin_cases l <;> norm_num [xa]
@@ -701,7 +702,7 @@ example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fu
   all_goals norm_num [ShowsAPDQ, ShowsAPCQ, ShowsBPEQ, ShowsBPEQWeakly, xa, Ua, Va, PiLp.inner_apply, Fin.sum_univ_three]
 
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (xb j)) := by
-  refine bipyramidWithTwoTiltedViewsIsLocallyRupert xb Ub Vb (7/5) (29/10) (1/10) (3/10) (9/20) (21/20) (7/20) (13/20) (9/10) 0.7 1.4 0 0.1 0.05 0.05
+  refine bipyramidWithTwoTiltedViewsLocally xb Ub Vb (7/5) (29/10) (1/10) (3/10) (9/20) (21/20) (7/20) (13/20) (9/10) 0.7 1.4 0 0.1 0.05 0.05
     nb0 nb1 nb2 nb3 nb4 nb5 nb6 nb7 nb8 nb9
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · ext l; fin_cases l <;> norm_num [xb]
@@ -710,7 +711,7 @@ example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fu
   all_goals norm_num [ShowsAPDQ, ShowsAPCQ, ShowsBPEQ, ShowsBPEQWeakly, xb, Ub, Vb, PiLp.inner_apply, Fin.sum_univ_three]
 
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (xc j)) := by
-  refine bipyramidWithCrossingDiagonalsIsLocallyRupert xc Uc Vc (144/65) (29/10) (1/10) (3/10) (9/20) (21/20) (7/20) (13/20) (9/10) 0.7 1.4
+  refine bipyramidWithCrossingDiagonalsLocally xc Uc Vc (144/65) (29/10) (1/10) (3/10) (9/20) (21/20) (7/20) (13/20) (9/10) 0.7 1.4
     nc0 nc1 nc2 nc3 nc4 nc5 nc6 nc7 nc8 nc9
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · ext l; fin_cases l <;> norm_num [xc]

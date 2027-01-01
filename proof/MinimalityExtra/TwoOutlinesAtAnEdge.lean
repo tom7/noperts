@@ -2,12 +2,13 @@ module
 
 public import MinimalityExtra.PairOfOutlines
 public import MinimalityExtra.AnEdgeAndOneMoreView
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # Two outlines of a bipyramid, one of them at an apex edge
 
-Proof of `BipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert` and of `BipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert`, with
-`twoOutlinesWithOppositeTurnsAreLocallyRupert`.
+Proof of `BipyramidOutlineNextToApexEdge35Locally` and of `BipyramidOutlineNextToApexEdge51Locally`, with
+`twoOutlinesWithOppositeTurnsLocally`.
 
 - `strict1`, `strict2`: Strictness of an outline in the views next to a view. `two`: The two outlines for the points `o + L (K i)`.
 - `pts`, `coords`: The coordinates.
@@ -98,7 +99,7 @@ def Near {k : ℕ} (K : Fin 7 → ℝ³) (r : Fin (k + 1) → Fin 7) (u z : ℝ�
 
 /-! ### Two outlines in coordinates -/
 
-/-- `twoOutlinesWithOppositeTurnsAreLocallyRupert` for the points `o + L (K i)`. The first outline `r` is strict in the view `v`, the second one `r'` in the views `W t`, which converge to `w`. -/
+/-- `twoOutlinesWithOppositeTurnsLocally` for the points `o + L (K i)`. The first outline `r` is strict in the view `v`, the second one `r'` in the views `W t`, which converge to `w`. -/
 theorem two {x K : Fin 7 → ℝ³} {L : ℝ³ →ₗ[ℝ] ℝ³} {o : ℝ³} (hx : ∀ i, x i = o + L (K i))
     (hL : det3 (L !₂[1, 0, 0]) (L !₂[0, 1, 0]) (L !₂[0, 0, 1]) ≠ 0) {k l : ℕ} {r : Fin (k + 3) → Fin 7} {r' : Fin (l + 3) → Fin 7}
     (hr : Function.Injective r) (hr' : Function.Injective r') {v w : ℝ³} {s s' : ℝ} (v0 : v ≠ 0) (w0 : w ≠ 0)
@@ -137,7 +138,7 @@ theorem two {x K : Fin 7 → ℝ³} {L : ℝ³ →ₗ[ℝ] ℝ³} {o : ℝ³} (h
     have d : det3 (K (r (i + 1)) - K (r i)) (K (r (i + 2)) - K (r i)) v = turn K r i v := by
       simp only [turn, det3, PiLp.sub_apply]; ring
     rwa [d] at h
-  refine twoOutlinesWithOppositeTurnsAreLocallyRupert 7 k l x r r' (L v) (L w) hr hr' (out v0 hv) (fun i => ?_) (inj w w0) ?_
+  refine twoOutlinesWithOppositeTurnsLocally 7 k l x r r' (L v) (L w) hr hr' (out v0 hv) (fun i => ?_) (inj w w0) ?_
   · change 0 ≤ turn x r i (L v) * turn x r i (L w)
     rw [tx, tx]
     have s0 : s ≠ 0 := fun h => by have := pos i; simp [h] at this
@@ -653,12 +654,12 @@ end Edge51
 
 /-! ### The theorems and two solids -/
 
-theorem _root_.MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert :
-    BipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert :=
+theorem _root_.MinimalityExtra.bipyramidOutlineNextToApexEdge35Locally :
+    BipyramidOutlineNextToApexEdge35Locally :=
   fun _ _ _ _ _ _ _ _ _ _ h5 h0 h1 hΔ a1 J0 c0 d0 k0 m0 mb ck iq L0 q1 q3 q4 => atEdge35 a1 J0 c0 d0 k0 m0 mb ck iq L0 q1 q3 q4 h5 h0 h1 hΔ
 
-theorem _root_.MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert :
-    BipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert :=
+theorem _root_.MinimalityExtra.bipyramidOutlineNextToApexEdge51Locally :
+    BipyramidOutlineNextToApexEdge51Locally :=
   fun _ _ _ _ _ _ _ _ _ _ h5 h0 h1 hΔ J0 J1 F d0 k0 m0 i0 iq L0 t E r pbc bqc => atEdge51 J0 J1 F d0 k0 m0 i0 iq L0 t E r pbc bqc h5 h0 h1 hΔ
 
 /-- The coordinates of `pts` are the coordinates of the two theorems. -/

@@ -3,11 +3,12 @@ module
 public import MinimalityExtra.TricappedOneCloseFaceCombination
 public import MinimalityExtra.TricappedOneCloseFacePolynomial
 public import MinimalityExtra.TricappedTieOfTwoFacesClosed
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A tricapped tetrahedron with one close outer face is locally Rupert
 
-Proof of `TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert`.
+Proof of `TricappedFace2CloseFace3NotLocally`.
 
 `Nums.Dom.false_of_gram` needs `T W₀ < H I` or `0 < G₀`. One of the two is always true, because
 `F z (H I - T W₀) + s₀ (D + z) G₀ / a > 0` where `s₀ = t a - d - e > 0`. In the letters
@@ -417,14 +418,14 @@ namespace MinimalityExtra
 
 open Minimality.OneClose
 
-theorem tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert :
-    TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert := by
+theorem tricappedFace2CloseFace3NotLocally :
+    TricappedFace2CloseFace3NotLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h3 h2 h12 h13 h23
   by_cases h12' : b₁₂ + 1 < d₁ + d₃
   · by_contra hN
     have E := eightRows hS c1 c2 c3 h3 h2 h12 h12' h13 h23 hN
     exact E.shape.dom.false_of_gram (E.rows.gram E.shape E.A') (real_inner_self_pos.2 E.ne) E.shape.dom.condition
-  · exact tricappedWithTwoParallelFacesIsLocallyRupert x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3
+  · exact tricappedWithTwoParallelFacesLocally x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3
       (by linarith) (by linarith) (Or.inr (Or.inr ⟨h13, h23⟩))
 
 /-! The conditions on the numbers can hold together (with `D_i > 0` and `b_ij b_ji > d_i d_j`, which every such solid has). -/

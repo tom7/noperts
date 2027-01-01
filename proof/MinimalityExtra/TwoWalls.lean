@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.CrossingOnASegment
 public import MinimalityExtra.LevelSideInAFacePlane
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid with two walls

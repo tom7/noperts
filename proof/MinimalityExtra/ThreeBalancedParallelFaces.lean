@@ -138,7 +138,7 @@ theorem loc_of_parallel (H : Hyp x U V) (P : Order x U V) (par : U 1 = -(V 4)) :
         refine div_pos (mul_pos N.l0 (add_pos (sub_pos.2 rp) ?_)) D0
         exact div_pos (mul_pos (add_pos s0 q0) (sub_pos.2 a2)) two_pos
       linarith
-    have key' := bipyramidWithParallelFacesIsLocallyRupert (fun i => x (![3, 4, 0, 1, 2, 6, 5] i)) ![V 3, V 4, V 0, V 1, V 2]
+    have key' := bipyramidWithParallelFacesLocally (fun i => x (![3, 4, 0, 1, 2, 6, 5] i)) ![V 3, V 4, V 0, V 1, V 2]
       ![U 3, U 4, U 0, U 1, U 2] J cc kk d0' f b0' m
       (rename F.b3 _ (by decide)) (rename F.b4 _ (by decide)) (rename F.b0 _ (by decide)) (rename F.b1 _ (by decide)) (rename F.b2 _ (by decide))
       (rename F.a3 _ (by decide)) (rename F.a4 _ (by decide)) (rename F.a0 _ (by decide)) (rename F.a1 _ (by decide)) (rename F.a2 _ (by decide))
@@ -173,7 +173,7 @@ theorem loc_of_parallel (H : Hyp x U V) (P : Order x U V) (par : U 1 = -(V 4)) :
       have ef : f * (d0' / f) = d0' := by field_simp
       rw [e4, eM]
       match_scalars <;> field_simp <;> ring
-    have key' := bipyramidWithTwoParallelRingSidesIsLocallyRupert (fun i => x (![4, 0, 1, 2, 3, 6, 5] i)) ![V 4, V 0, V 1, V 2, V 3]
+    have key' := bipyramidWithTwoParallelRingSidesLocally (fun i => x (![4, 0, 1, 2, 3, 6, 5] i)) ![V 4, V 0, V 1, V 2, V 3]
       ![U 4, U 0, U 1, U 2, U 3] τ 1 f
       (rename F.b4 _ (by decide)) (rename F.b0 _ (by decide)) (rename F.b1 _ (by decide)) (rename F.b2 _ (by decide)) (rename F.b3 _ (by decide))
       (rename F.a4 _ (by decide)) (rename F.a0 _ (by decide)) (rename F.a1 _ (by decide)) (rename F.a2 _ (by decide)) (rename F.a3 _ (by decide))

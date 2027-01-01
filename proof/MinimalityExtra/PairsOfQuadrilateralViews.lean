@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.BipyramidSweepRows
 public import MinimalityExtra.OneLabelViews
 public import MinimalityExtra.ApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # Two quadrilateral views of a bipyramid over a pentagon: the proofs
@@ -476,7 +477,7 @@ private theorem tilted_main (W : Ring x U V a b m i d f J c k) (e1 : J * H + c *
 end RingEdgeViews
 
 open RingEdgeViews StoppedWall SweepThroughAFace in
-theorem bipyramidApicesAreAboveInTheViewsAlongARingEdge : BipyramidApicesAreAboveInTheViewsAlongARingEdge := by
+theorem bipyApicesAreAboveInViewsAlongRingEdge : BipyApicesAreAboveInViewsAlongRingEdge := by
   intro x U V a b m i d f J c k s1 G N z U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 es s10 hG hN un vn fd z0 zu zv zF hL
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   have e : view x 0 1 z = (x 4 - x 3) + z • (x 6 - x 3) := by simp [view]
@@ -484,19 +485,19 @@ theorem bipyramidApicesAreAboveInTheViewsAlongARingEdge : BipyramidApicesAreAbov
   exact cone W es s10 hG hN un vn fd z0 zu zv zF hL
 
 open RingEdgeViews StoppedWall in
-theorem bipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert : BipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert := by
+theorem bipyramidWithQuadViewInFacePlaneLocally : BipyramidWithQuadViewInFacePlaneLocally := by
   intro x U V a b m i d f J c k H s0 s1 F I G N t U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 hF hI hG hN un vn fd front
     t0 t1 tb sF sI sH sN k1 k2 A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact plane_main (W.map A) e1 e2 es s10 hF hI hG hN un vn fd front t0 t1 tb sF sI sH sN k1 k2
 
 open RingEdgeViews StoppedWall in
-theorem bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert : BipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert := by
+theorem bipyramidViewTiltedFromRingEdgeLocally : BipyramidViewTiltedFromRingEdgeLocally := by
   intro x U V a b m i d f J c k H s0 s1 G N z U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb hG hN un vn fd K0 z0 zu zv zF test A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact tilted_main (W.map A) e1 e2 es s10 mb hG hN un vn fd K0 z0 zu zv zF test
 
-/-- The inequalities of `BipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert` can hold together. -/
+/-- The inequalities of `BipyramidWithQuadViewInFacePlaneLocally` can hold together. -/
 example : let J : ℝ := 8/9; let c : ℝ := 10/9; let k : ℝ := 2/9; let i : ℝ := 7/9; let d : ℝ := 6/9; let f : ℝ := 5/9
     let a : ℝ := 251/9; let b : ℝ := 249/9; let m : ℝ := 205/9; let H : ℝ := 41/59; let s0 : ℝ := 17/118; let s1 : ℝ := 1/26
     let F : ℝ := -9/2; let I : ℝ := -3/8; let G : ℝ := -318/5; let N : ℝ := 240/563; let t : ℝ := 1
@@ -508,7 +509,7 @@ example : let J : ℝ := 8/9; let c : ℝ := 10/9; let k : ℝ := 2/9; let i : �
     1 - J ≤ k ∧ k ≤ 1 + J * (t * (m / b)) := by
   norm_num
 
-/-- The inequalities of `BipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert` can hold together. -/
+/-- The inequalities of `BipyramidViewTiltedFromRingEdgeLocally` can hold together. -/
 example : let J : ℝ := 50/112; let c : ℝ := 95/112; let k : ℝ := 60/112; let i : ℝ := 38/112; let d : ℝ := 18/112; let f : ℝ := 75/112
     let a : ℝ := 204/112; let b : ℝ := 112/112; let m : ℝ := 79/112; let H : ℝ := 4451/4510; let s0 : ℝ := 63/2255; let s1 : ℝ := 105/4073
     let G : ℝ := 3316/3489; let N : ℝ := 947/1120; let z : ℝ := 1/16

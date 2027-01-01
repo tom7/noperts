@@ -8,7 +8,7 @@ public import MinimalityExtra.FreeCorners
 /-!
 # Free views for two parallel faces, on the screen
 
-Here are the inequalities for the proof of `TwoParallelFacesInLevelPositionIsLocallyRupert`, and the step from them to a solid.
+Here are the inequalities for the proof of `TwoParallelFacesInLevelPositionLocally`, and the step from them to a solid.
 
 Coordinates: The face `A` is at the height `0`, and `B` is at the height `h`, with `H = h ^ 2`. We look along `(-t, s, h)`, so that the point `(X, Y, h)` of `B`
 is seen at `(X + t, Y - s)`. The face `A` has the single ends `(0, p)` and `(0, -q)` in the direction `Y`. The lower end of `B` is an edge at `Y = -e` that contains points

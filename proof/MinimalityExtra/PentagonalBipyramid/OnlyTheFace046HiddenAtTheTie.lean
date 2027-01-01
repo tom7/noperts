@@ -439,7 +439,7 @@ private theorem quad_case {y : Fin 7 → ℝ³} {p e g : ℝ³} {a m i d f c k �
     rw [inner_sub_right, real_inner_comm w, real_inner_comm u] at h
     rw [real_inner_smul_right, real_inner_smul_right]
     linarith only [h]
-  refine twoSidesOfAQuadrilateralShadowIsLocallyRupert (univ.image y) φ ψ α β (-σ • (t + ε • g)) hci
+  refine twoSidesOfQuadrilateralShadowLocally (univ.image y) φ ψ α β (-σ • (t + ε • g)) hci
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · rw [hφ, lin, inner_neg_left, p1]; ring
   · rw [hψ, lin, p1]; ring
@@ -987,7 +987,7 @@ private theorem parallel (R : N.Ring x U V) (L : N.Label) (b1 : N.b = 1) (Jc : N
     have := L.L0
     rw [b1, one_mul] at this
     linarith
-  have key := bipyramidWithParallelFacesIsLocallyRupert (fun j => x (σ j)) ![U 0, U 4, U 3, U 2, U 1] ![V 0, V 4, V 3, V 2, V 1]
+  have key := bipyramidWithParallelFacesLocally (fun j => x (σ j)) ![U 0, U 4, U 3, U 2, U 1] ![V 0, V 4, V 3, V 2, V 1]
     (N.i - N.d) (N.d * N.a) (N.f - N.d * N.m) (N.a * N.c) (N.k + N.c * N.m) N.a N.m
     (nc R.a0 (by rw [hσ]; decide)) (nc R.a4 (by rw [hσ]; decide)) (nc R.a3 (by rw [hσ]; decide)) (nc R.a2 (by rw [hσ]; decide))
     (nc R.a1 (by rw [hσ]; decide)) (nc R.b0 (by rw [hσ]; decide)) (nc R.b4 (by rw [hσ]; decide)) (nc R.b3 (by rw [hσ]; decide))
@@ -1022,7 +1022,7 @@ theorem tie (R : N.Ring x U V) (L : N.Label) (b1 : N.b = 1) (Jc : N.J + N.c = 1)
   · exact hx (TwoSeenApexFaces.of_ringEdge R L l u (v_neg R L b1 Jc Jm a1 u (by linarith [L.d0])))
   rcases le_or_gt 1 (N.J + N.k) with Jk | Jk
   · rcases le_or_gt N.m (N.a - 1) with ta | wide
-    · refine hx (bipyramidWithTwoViewsOnALineIsLocallyRupert_of_nonneg x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
+    · refine hx (bipyramidWithTwoViewsOnLineLocally_of_nonneg x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
         R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 ?_ Jk ta (by linarith) (le_of_lt K))
       have h : 0 < N.s1 * (N.c * (1 - N.i) + N.d * (1 - N.J)) :=
         mul_pos L.s10 (add_pos (mul_pos L.c0 (by linarith [L.iJ, L.J1])) (mul_pos L.d0 (sub_pos.2 L.J1)))

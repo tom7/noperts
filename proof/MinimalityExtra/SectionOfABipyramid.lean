@@ -2,17 +2,18 @@ module
 
 public import MinimalityExtra.PerpendicularSide
 public import MinimalityExtra.PentagonOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # The plane section of a bipyramid through a vertex and both apexes
 
-Proofs of `BipyramidWithASideAcrossAPlaneIsLocallyRupert` and `RegularPentagonalBipyramidIsLocallyRupert`.
+Proofs of `BipyramidWithSideAcrossPlaneLocally` and `RegularPentagonalBipyramidLocally`.
 
 - `Coords`: The plane of `0`, `5`, `6`. The origin is the point `M` where the side `23` crosses the plane, `d` is `0`, `p` is `5`, `mu • d - lam • p` is `6`, and `α • p + β • d` is the point `K` of the segment `14`. The views are `lam • p - a • d`.
 - `low_false`, `high_false`: If the angles at `5` and `6` are at least 90 degrees, then `K` is not below `0` and `M` in all these views, and not above them. This holds in every real inner product space. `end_a`, `end_b`, `end_c`: The three ends of the set of views.
 - `quadrilateral`: These coordinates from the signs of four normals.
 - `angle`: The angles at `5` and `6`.
-- `level`, `same_case`: The two cases of `PentagonNextToAPerpendicularSideHasTwoPeaks` do not change on an interval of views.
+- `level`, `same_case`: The two cases of `PentagonNextToPerpSideHasTwoPeaks` do not change on an interval of views.
 - `Perp.isLocallyRupert`: The side is perpendicular to the plane.
 - `reg_along`: The regular bipyramid.
 -/
@@ -280,7 +281,7 @@ theorem level (H : Bip x s 5 6 U V) (hu : ∀ i, 0 < ⟪U i, u⟫ ∧ ⟪V i, u�
     exacts [H.s0p.edge H.hx 6 H.a0 H.b0 (hu 0).1 (hu 0).2, H.s1p.edge H.hx 6 H.a1 H.b1 (hu 1).1 (hu 1).2, H.s2p.edge H.hx 6 H.a2 H.b2 (hu 2).1 (hu 2).2,
       H.s3p.edge H.hx 6 H.a3 H.b3 (hu 3).1 (hu 3).2, H.s4p.edge H.hx 6 H.a4 H.b4 (hu 4).1 (hu 4).2]
   have n : ∀ m : Fin 5, (![0, 1, 2, 3, 4] : Fin 5 → Fin 7) m ≠ (![0, 1, 2, 3, 4] : Fin 5 → Fin 7) (m + 1) := by decide
-  refine flatOutlineIsLocallyRupert 7 2 x u ![0, 1, 2, 3, 4] (by decide) (EdgeRow.outline_of_sign (σ := s) u0 fun m c c1 c2 => lt_of_lt_of_eq (left H.hx (n m) (E m) c c1 c2) ?_)
+  refine flatOutlineLocally 7 2 x u ![0, 1, 2, 3, 4] (by decide) (EdgeRow.outline_of_sign (σ := s) u0 fun m c c1 c2 => lt_of_lt_of_eq (left H.hx (n m) (E m) c c1 c2) ?_)
     (Minimality.coplanar_of_plane (N := u) (c := ⟪x 0, u⟫) u0 ?_)
   · simp only [LeverPentagon.S, det3, Minimality.det3_expand]
   · rintro _ ⟨i, rfl⟩
@@ -521,7 +522,7 @@ theorem Along.isLocallyRupert (W : Along x U V) : IsLocallyRupert (univ.image x)
   obtain ⟨h5, h6⟩ := W.perpendicular hL
   exact hL (Perp.isLocallyRupert ⟨W, h5, h6⟩)
 
-theorem _root_.MinimalityExtra.bipyramidWithASideAcrossAPlaneIsLocallyRupert : BipyramidWithASideAcrossAPlaneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithSideAcrossPlaneLocally : BipyramidWithSideAcrossPlaneLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 k0 l0 k4 l4 f A
   exact Along.isLocallyRupert (PerpendicularSide.Along.map ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, k0, l0, k4, l4, f⟩ A)
 
@@ -568,7 +569,7 @@ theorem reg_along {C S s h k : ℝ} (hC : 4 * (C * C) = 2 * C + 1) (C0 : 1 / 2 <
   all_goals simp [reg, nor, det3, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals first | positivity | nlinarith [mul_pos S0 S0, mul_pos (mul_pos S0 S0) (mul_pos (add_pos h0 k0) (add_pos h0 k0))]
 
-theorem _root_.MinimalityExtra.regularPentagonalBipyramidIsLocallyRupert : RegularPentagonalBipyramidIsLocallyRupert := by
+theorem _root_.MinimalityExtra.regularPentagonalBipyramidLocally : RegularPentagonalBipyramidLocally := by
   intro h k h0 k0 p A
   obtain ⟨C, eC⟩ : ∃ C, C = Real.cos (Real.pi / 5) := ⟨_, rfl⟩
   obtain ⟨S, eS⟩ : ∃ S, S = Real.sin (Real.pi / 5) := ⟨_, rfl⟩

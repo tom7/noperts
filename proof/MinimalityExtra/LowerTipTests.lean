@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.LowerTips
 public import MinimalityExtra
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Tests for tips below a right-angled point
@@ -841,12 +843,12 @@ theorem altitude_order (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : �
     rw [← hu]; exact ⟨D01, hA, low⟩
   · exact altitude_main V' rfl hD a0 a1 rfl (by rw [sm] at hc; exact hc) b1 b2 b3 H.1 H.2.1 H.2.2
 
-theorem _root_.MinimalityExtra.edgeDifferenceNextToRightAnglesIsLocallyRupert : EdgeDifferenceNextToRightAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeDifferenceNextToRightAnglesLocally : EdgeDifferenceNextToRightAnglesLocally := by
   intro p q b c H t i j k r hp hF hh hr ht hc0 hn0 hH0 hij hjk hik r0 r1 h0 h1 h2 hc hq g0 a4 e lev
   rw [← image_pt]
   exact level_order ⟨hp, shape_of hF, hh, ht, hc0, hn0, hH0⟩ hij hjk hik hr r0 r1 h0 h1 h2 hc hq g0 a4 e lev
 
-theorem _root_.MinimalityExtra.edgeDifferenceBelowRightAnglesIsLocallyRupert : EdgeDifferenceBelowRightAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeDifferenceBelowRightAnglesLocally : EdgeDifferenceBelowRightAnglesLocally := by
   intro p q b c H t i j k r hp hF hh hr h0 ht hij hjk hik r0 r1 hc hq g0 a4 e lev
   have V := Valid.of_nonneg hp (shape_of hF) hh h0 ht
   have lt1 : t i < 1 := (single_le_sum (fun l _ => h0 l) (mem_univ i)).trans_lt ht
@@ -856,12 +858,12 @@ theorem _root_.MinimalityExtra.edgeDifferenceBelowRightAnglesIsLocallyRupert : E
   rw [← image_pt]
   exact level_order V hij hjk hik hr r0 r1 lt1 (h0 j) (by linarith [mul_nonneg (sub_nonneg.2 r1) (h0 j)]) hc hq g0 a4 e lev
 
-theorem _root_.MinimalityExtra.weightedViewNextToTheTipIsLocallyRupert : WeightedViewNextToTheTipIsLocallyRupert := by
+theorem _root_.MinimalityExtra.weightedViewNextToTheTipLocally : WeightedViewNextToTheTipLocally := by
   intro p q b c H t i j k x y z v hp hF hh ht hc0 hn0 hH0 hij hjk hik x0 y0 z0 A u vi vj vk hk g0 m0 g1 u1 u2 tip
   rw [← image_pt]
   exact four_order ⟨hp, shape_of hF, hh, ht, hc0, hn0, hH0⟩ hij hjk hik x0 y0 z0 vi vj vk hk g0 m0 g1 u1 u2 tip
 
-theorem _root_.MinimalityExtra.weightedViewBelowRightAnglesIsLocallyRupert : WeightedViewBelowRightAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.weightedViewBelowRightAnglesLocally : WeightedViewBelowRightAnglesLocally := by
   intro p q b c H t i j k x y z v hp hF hh hr h0 ht hij hjk hik x0 y0 z0 A u vi vj vk hk g0 m0 g1 u1 u2
   have S := shape_of hF
   have a1 := mul_nonneg y0 (S.pos i i).le
@@ -880,12 +882,12 @@ theorem _root_.MinimalityExtra.weightedViewBelowRightAnglesIsLocallyRupert : Wei
   rw [← image_pt]
   exact four_order (.of_nonneg hp S hh h0 ht) hij hjk hik x0 y0 z0 vi vj vk hk g0 m0 g1 u1 u2 (.inr (tip_low hp hr h0 ht hij hjk hik (by linarith) vj0 hk))
 
-theorem _root_.MinimalityExtra.cyclicTriangleBelowRightAnglesIsLocallyRupert : CyclicTriangleBelowRightAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.cyclicTriangleBelowRightAnglesLocally : CyclicTriangleBelowRightAnglesLocally := by
   intro p d a b t hp hr h0 ht hd ha hb h
   have := cyclic_low_or hp hr h0 ht hd ha hb h
   rwa [image_pt] at this
 
-theorem _root_.MinimalityExtra.altitudeWithObtuseBaseIsLocallyRupert : AltitudeWithObtuseBaseIsLocallyRupert := by
+theorem _root_.MinimalityExtra.altitudeWithObtuseBaseLocally : AltitudeWithObtuseBaseLocally := by
   intro p q b c H i j k a hp hF hh hij hjk hik g1 g2 g3 ha b1 b2 b3 hq hA
   have := altitude_order hp (shape_of hF) hh hij hjk hik g1 g2 g3 ha b1 b2 b3 hq hA
   rw [image_pt] at this
@@ -929,31 +931,31 @@ theorem nine_faces : HasFacesAroundTheTip nine ![![1, 1 / 11, 1 / 11], ![1 / 11,
 theorem nine_top (l : Fin 3) : (1 / 2 : ℝ) < 1 ∧ ∑ m, 1 / 2 * nine l m = 1 := by
   fin_cases l <;> norm_num [nine, Fin.sum_univ_three]
 
-/-- The conditions of `EdgeDifferenceBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `EdgeDifferenceBelowRightAnglesLocally` can be satisfied. -/
 theorem seven_lower (hp : Orthonormal ℝ p) : IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, seven l m • p m) :=
-  MinimalityExtra.edgeDifferenceBelowRightAnglesIsLocallyRupert p _ _ _ (fun _ => 5 / 8) (fun _ => 1 / 4) 0 1 2 (3 / 10) hp.linearIndependent seven_faces seven_top (fun _ _ h => hp.2 h) (fun _ => by norm_num) (by norm_num) (by decide) (by decide) (by decide)
+  MinimalityExtra.edgeDifferenceBelowRightAnglesLocally p _ _ _ (fun _ => 5 / 8) (fun _ => 1 / 4) 0 1 2 (3 / 10) hp.linearIndependent seven_faces seven_top (fun _ _ h => hp.2 h) (fun _ => by norm_num) (by norm_num) (by decide) (by decide) (by decide)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num [seven]) (by norm_num) (by norm_num [seven, hp.1]) (.inl (by norm_num)) (by norm_num [hp.1])
 
-/-- The conditions of `EdgeDifferenceNextToRightAnglesIsLocallyRupert` can be satisfied with a negative coordinate. -/
+/-- The conditions of `EdgeDifferenceNextToRightAnglesLocally` can be satisfied with a negative coordinate. -/
 theorem seven_next (hp : Orthonormal ℝ p) : IsLocallyRupert ({∑ l, (![-(1 / 10), 1 / 10, 0] : Fin 3 → ℝ) l • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, seven l m • p m) := by
-  refine MinimalityExtra.edgeDifferenceNextToRightAnglesIsLocallyRupert p _ _ _ (fun _ => 5 / 8) _ 0 1 2 (3 / 10) hp.linearIndependent seven_faces seven_top (fun _ _ h => hp.2 h) (by norm_num [Fin.sum_univ_three]) (fun l => ?_) (fun l => ?_) ?_
+  refine MinimalityExtra.edgeDifferenceNextToRightAnglesLocally p _ _ _ (fun _ => 5 / 8) _ 0 1 2 (3 / 10) hp.linearIndependent seven_faces seven_top (fun _ _ h => hp.2 h) (by norm_num [Fin.sum_univ_three]) (fun l => ?_) (fun l => ?_) ?_
     (by decide) (by decide) (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num [seven]) (by norm_num) (by norm_num [seven, hp.1]) (.inl (by norm_num)) (by norm_num [hp.1])
   · fin_cases l <;> norm_num [Fin.sum_univ_three]
   · fin_cases l <;> norm_num [Fin.sum_univ_three]
   · norm_num [Fin.sum_univ_three]
 
-/-- The conditions of `WeightedViewBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `WeightedViewBelowRightAnglesLocally` can be satisfied. -/
 theorem nine_lower (hp : Orthonormal ℝ p) : IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, nine l m • p m) := by
   have hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0 := fun _ _ h => hp.2 h
-  refine MinimalityExtra.weightedViewBelowRightAnglesIsLocallyRupert p _ _ _ (fun _ => 1 / 2) (fun _ => 1 / 4) 0 1 2 0 1 0 ![1 / 5, 9 / 10, -(1 / 10)] hp.linearIndependent nine_faces nine_top hr (fun _ => by norm_num) (by norm_num)
+  refine MinimalityExtra.weightedViewBelowRightAnglesLocally p _ _ _ (fun _ => 1 / 2) (fun _ => 1 / 4) 0 1 2 0 1 0 ![1 / 5, 9 / 10, -(1 / 10)] hp.linearIndependent nine_faces nine_top hr (fun _ => by norm_num) (by norm_num)
     (by decide) (by decide) (by decide) le_rfl zero_le_one le_rfl (by norm_num [nine]) (by norm_num [nine]) (by norm_num [nine]) (by norm_num) (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three]) (.inl rfl) ?_ ?_
   · rw [inner_edge' hr]; change _ < ⟪dir p (nine 1), dir p _⟫; rw [inner_dir hr]; norm_num [nine, Fin.sum_univ_three, hp.1]
   · change ⟪dir p (nine 1), dir p _⟫ < ⟪dir p (nine 0), dir p _⟫; rw [inner_dir hr, inner_dir hr]; norm_num [nine, Fin.sum_univ_three, hp.1]
 
-/-- The conditions of `WeightedViewNextToTheTipIsLocallyRupert` can be satisfied with a negative coordinate. -/
+/-- The conditions of `WeightedViewNextToTheTipLocally` can be satisfied with a negative coordinate. -/
 theorem nine_next (hp : Orthonormal ℝ p) : IsLocallyRupert ({∑ l, (![-(1 / 10), 1 / 10, 0] : Fin 3 → ℝ) l • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, nine l m • p m) := by
   have hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0 := fun _ _ h => hp.2 h
-  refine MinimalityExtra.weightedViewNextToTheTipIsLocallyRupert p _ _ _ (fun _ => 1 / 2) _ 0 1 2 0 1 0 ![1 / 5, 9 / 10, -(1 / 10)] hp.linearIndependent nine_faces nine_top (by norm_num [Fin.sum_univ_three]) (fun l => ?_) (fun l => ?_) ?_
+  refine MinimalityExtra.weightedViewNextToTheTipLocally p _ _ _ (fun _ => 1 / 2) _ 0 1 2 0 1 0 ![1 / 5, 9 / 10, -(1 / 10)] hp.linearIndependent nine_faces nine_top (by norm_num [Fin.sum_univ_three]) (fun l => ?_) (fun l => ?_) ?_
     (by decide) (by decide) (by decide) le_rfl zero_le_one le_rfl (by norm_num [nine]) (by norm_num [nine]) (by norm_num [nine]) (by norm_num) (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three]) (.inl rfl) ?_ ?_ (.inr (.inl ?_))
   · fin_cases l <;> norm_num [Fin.sum_univ_three]
   · fin_cases l <;> norm_num [Fin.sum_univ_three]
@@ -962,14 +964,14 @@ theorem nine_next (hp : Orthonormal ℝ p) : IsLocallyRupert ({∑ l, (![-(1 / 1
   · change ⟪dir p (nine 1), dir p _⟫ < ⟪dir p (nine 0), dir p _⟫; rw [inner_dir hr, inner_dir hr]; norm_num [nine, Fin.sum_univ_three, hp.1]
   · rw [inner_edge' hr]; change ⟪dir p ![-(1 / 10), 1 / 10, 0], dir p _⟫ < _; rw [inner_dir hr]; norm_num [Fin.sum_univ_three, hp.1]
 
-/-- The conditions of `CyclicTriangleBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `CyclicTriangleBelowRightAnglesLocally` can be satisfied. -/
 theorem cyclic_lower (hp : Orthonormal ℝ p) : IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, (![![1 / 2, 1, 1], ![1, 1 / 2, 1], ![1, 1, 1 / 2]] : Fin 3 → Fin 3 → ℝ) l m • p m) :=
-  MinimalityExtra.cyclicTriangleBelowRightAnglesIsLocallyRupert p (1 / 2) 1 1 (fun _ => 1 / 4) hp.linearIndependent (fun _ _ h => hp.2 h) (fun _ => by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (.inl le_rfl)
+  MinimalityExtra.cyclicTriangleBelowRightAnglesLocally p (1 / 2) 1 1 (fun _ => 1 / 4) hp.linearIndependent (fun _ _ h => hp.2 h) (fun _ => by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (.inl le_rfl)
 
 /-- The edges of an example with a right angle in the base. -/
 noncomputable def wide : Fin 3 → ℝ³ := ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, -1, 1]]
 
-/-- The conditions of `AltitudeWithObtuseBaseIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `AltitudeWithObtuseBaseLocally` can be satisfied. -/
 theorem wide_isLocallyRupert : IsLocallyRupert (tipAndTwoTriangles wide seven) := by
   have hp : LinearIndependent ℝ wide := by
     rw [Fintype.linearIndependent_iff]
@@ -981,7 +983,7 @@ theorem wide_isLocallyRupert : IsLocallyRupert (tipAndTwoTriangles wide seven) :
     simp [wide, Fin.sum_univ_three] at e0 e1 e2
     intro i; fin_cases i
     exacts [e0, by simpa [e2] using e1, e2]
-  refine MinimalityExtra.altitudeWithObtuseBaseIsLocallyRupert wide seven _ _ (fun _ => 5 / 8) 0 1 2 (1 / 2) hp seven_faces seven_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num [seven]) ?_
+  refine MinimalityExtra.altitudeWithObtuseBaseLocally wide seven _ _ (fun _ => 5 / 8) 0 1 2 (1 / 2) hp seven_faces seven_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num [seven]) ?_
   · norm_num [wide, PiLp.inner_apply, Fin.sum_univ_three]
   · norm_num [wide, PiLp.inner_apply, Fin.sum_univ_three]
   · norm_num [wide, PiLp.inner_apply, Fin.sum_univ_three]

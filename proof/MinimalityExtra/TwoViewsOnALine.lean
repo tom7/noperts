@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.TiltedViews
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: two quadrilateral views on one line of views
 
-Proof of `BipyramidWithTwoViewsOnALineIsLocallyRupert`: face signs at a view `e - x p - z g` next to `x = min 1 (1 / b)`, and then the theorem on two tilted views
+Proof of `BipyramidWithTwoViewsOnLineLocally`: face signs at a view `e - x p - z g` next to `x = min 1 (1 / b)`, and then the theorem on two tilted views
 (`TiltedViews.two_views`).
 -/
 
@@ -207,13 +208,13 @@ private theorem two_views (W : Ring x U V a b m i d f J c k) (s : (1 - i) * k �
 end TwoViewsOnALine
 
 open TwoViewsOnALine StoppedWall in
-theorem bipyramidWithTwoViewsOnALineIsLocallyRupert : BipyramidWithTwoViewsOnALineIsLocallyRupert := by
+theorem bipyramidWithTwoViewsOnLineLocally : BipyramidWithTwoViewsOnLineLocally := by
   intro x U V a b m i d f J c k U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 s h0 ta L Q A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact two_views (W.map A) s h0 ta L Q
 
 /-- **The corollary** with `b (1 - i) ≥ d (a - 1)` in place of the last inequality. -/
-theorem bipyramidWithTwoViewsOnALineIsLocallyRupert_of_nonneg (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k : ℝ)
+theorem bipyramidWithTwoViewsOnLineLocally_of_nonneg (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k : ℝ)
     (U0 : IsOuterNormal x {0, 1, 5} (U 0)) (U1 : IsOuterNormal x {1, 2, 5} (U 1)) (U2 : IsOuterNormal x {2, 3, 5} (U 2))
     (U3 : IsOuterNormal x {3, 4, 5} (U 3)) (U4 : IsOuterNormal x {0, 4, 5} (U 4)) (V0 : IsOuterNormal x {0, 1, 6} (V 0))
     (V1 : IsOuterNormal x {1, 2, 6} (V 1)) (V2 : IsOuterNormal x {2, 3, 6} (V 2)) (V3 : IsOuterNormal x {3, 4, 6} (V 3))
@@ -223,7 +224,7 @@ theorem bipyramidWithTwoViewsOnALineIsLocallyRupert_of_nonneg (x : Fin 7 → ℝ
     (hB : x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3))
     (c0 : 0 < c) (d0 : 0 < d) (iJ : i < J) (J1 : J < 1) (s : (1 - i) * k ≤ (1 - J) * f) (h0 : 1 ≤ J + k) (ta : m ≤ a - 1)
     (L : i + f < 1 + d) (K : 0 ≤ b * (1 - i) - d * (a - 1)) (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (x j)) := by
-  refine bipyramidWithTwoViewsOnALineIsLocallyRupert x U V a b m i d f J c k U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 s h0 ta L ?_ A
+  refine bipyramidWithTwoViewsOnLineLocally x U V a b m i d f J c k U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 s h0 ta L ?_ A
   obtain ⟨a0, b0, m0, -, -, -, L0, -⟩ :=
     (⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩ : StoppedWall.Ring x U V a b m i d f J c k).pos
   have j0 : 0 < 1 - i := by linarith
@@ -264,7 +265,7 @@ private theorem na8 : IsOuterNormal xa {3, 4, 6} (Va 3) := by face
 private theorem na9 : IsOuterNormal xa {0, 4, 6} (Va 4) := by face
 
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (xa j)) := by
-  refine bipyramidWithTwoViewsOnALineIsLocallyRupert xa Ua Va (9/2) 6 (5/2) (1/10) (1/2) (97/100) (1/4) 1 (4/5)
+  refine bipyramidWithTwoViewsOnLineLocally xa Ua Va (9/2) 6 (5/2) (1/10) (1/2) (97/100) (1/4) 1 (4/5)
     na0 na1 na2 na3 na4 na5 na6 na7 na8 na9 ?_ ?_ ?_
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   all_goals

@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.PathInTheBasePlane
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Views in the plane of a face at the hub of a tetrahedron with three caps
 
-Proofs of `TricappedNopertsHaveOrderedProductsWithACorner` and `TricappedWithViewsAlongAHubFaceIsLocallyRupert`. The notation is that of `MinimalityExtra.HubInFront`: The numbers of the caps are `d` and `b`, and `e`, `f`, `g` are the coordinates of a view.
+Proofs of `TricappedNopertOrderedProducts` and `TricappedWithViewsAlongHubFaceLocally`. The notation is that of `MinimalityExtra.HubInFront`: The numbers of the caps are `d` and `b`, and `e`, `f`, `g` are the coordinates of a view.
 We look along `ray x y z = y m - l + z w`, where `l`, `m`, `w` are the vectors from the hub to `1`, `2`, `3`. For `z = b 1 3 / d 1` this is parallel to the face `025`.
 
 * `Cell`, `outline_six`, `outline_five`: The outlines `3 1 4 2 0 5` and `3 1 4 2 5`, for `z` on the two sides of this value.
@@ -459,7 +460,7 @@ theorem isLocallyRupert_of_end (hS : Solid x) (F : Frame x d b e f g) (c2 : IsCa
     (hu : u = ((d 1 - b 1 3) * d 2) • (x 2 - x 0) + (d 2 - 1) • (b 1 3 • (x 3 - x 0) - d 1 • (x 1 - x 0))) (h1 : ⟪x 3 - x 0, u⟫ < ⟪x 1 - x 0, u⟫) (h4 : ⟪x 3 - x 0, u⟫ < ⟪x 4 - x 0, u⟫) :
     IsLocallyRupert (univ.image x) := by
   by_contra hN
-  have h2 : 1 ≤ d 2 := not_lt.1 fun h => hN (tricappedWithTwoCloseOuterFacesIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inr (Or.inr ⟨h, h3⟩)))
+  have h2 : 1 ≤ d 2 := not_lt.1 fun h => hN (tricappedWithTwoCloseOuterFacesLocally x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inr (Or.inr ⟨h, h3⟩)))
   have d1 := F.T.ci.d0
   have d3 := F.T.ck.d0
   have b13 := F.T.ci.b1
@@ -481,7 +482,7 @@ theorem isLocallyRupert_of_end (hS : Solid x) (F : Frame x d b e f g) (c2 : IsCa
     by_contra hn
     have k1 := mul_pos d1 F.T.ck.b1
     have k2 := mul_nonneg (by linarith : 0 ≤ d 1 - 1 - b 1 3) F.T.ck.b0.le
-    exact hN (tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inl h3) (by linarith))
+    exact hN (tricappedUnimodalAtCornerLevelLocally x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inl h3) (by linarith))
   obtain ⟨N0, a0, U0, G0⟩ := products hS F hN h12 h23 (Or.inl h3) (Or.inl h13)
   have Z : ∀ t, 1 < t → 0 < ⟪x 3 - x 0, ray x t z⟫ := fun t t1 => by
     refine pos_of_mul_pos_right (a := d 1) ?_ d1.le
@@ -515,7 +516,7 @@ theorem isLocallyRupert_of_end (hS : Solid x) (F : Frame x d b e f g) (c2 : IsCa
     have q := mul_pos d1 p
     exact go t (lt_of_mul_lt_mul_left (by rw [ht]; exact h136) p.le) ht.le (lt_of_mul_lt_mul_left h1 q.le) (lt_of_mul_lt_mul_left h4 q.le)
 
-theorem _root_.MinimalityExtra.tricappedNopertsHaveOrderedProductsWithACorner : TricappedNopertsHaveOrderedProductsWithACorner := by
+theorem _root_.MinimalityExtra.tricappedNopertOrderedProducts : TricappedNopertOrderedProducts := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 ne hN g
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -524,7 +525,7 @@ theorem _root_.MinimalityExtra.tricappedNopertsHaveOrderedProductsWithACorner : 
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact products hS F hN h12 h23 h3 ne
 
-theorem _root_.MinimalityExtra.tricappedWithViewsAlongAHubFaceIsLocallyRupert : TricappedWithViewsAlongAHubFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithViewsAlongHubFaceLocally : TricappedWithViewsAlongHubFaceLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 hb h3 hq u h h1 h4
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -565,7 +566,7 @@ theorem ex_solid : Solid ex := by
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
   have v : ((2 - 5 / 4 : ℝ) * (5 / 4)) • (ex 2 - ex 0) + ((5 / 4 : ℝ) - 1) • ((5 / 4 : ℝ) • (ex 3 - ex 0) - (2 : ℝ) • (ex 1 - ex 0)) = !₂[11 / 8, 15 / 16, 5 / 8] := by
     ext l; fin_cases l <;> simp [ex] <;> norm_num
-  refine tricappedWithViewsAlongAHubFaceIsLocallyRupert ex 2 (7 / 4) (5 / 4) (5 / 4) (3 / 2) (1 / 2) (1 / 2) (33 / 2) 2 ex_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_
+  refine tricappedWithViewsAlongHubFaceLocally ex 2 (7 / 4) (5 / 4) (5 / 4) (3 / 2) (1 / 2) (1 / 2) (33 / 2) 2 ex_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_
   on_goal 4 => simp only [v, inner3]; norm_num [ex]
   on_goal 4 => simp only [v, inner3]; norm_num [ex]
   all_goals unfold IsCapWithNumbers; ext l; fin_cases l <;> norm_num [ex]

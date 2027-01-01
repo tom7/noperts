@@ -8,7 +8,7 @@ public import Mathlib.Dynamics.PeriodicPts.Defs
 /-!
 # Looking perpendicular to a plane
 
-Proof of `PlaneViewIsLocallyRupert` of `MinimalityExtra.lean`. Let `d i` be the depths of the corners, read
+Proof of `PlaneViewLocally` of `MinimalityExtra.lean`. Let `d i` be the depths of the corners, read
 cyclically, and let `p` be the peak and `q` the valley. Going from `p` forward to `q`, or backward to `q + 1`,
 the depths below the level `c` decrease (`forward`, `backward`). So the corners at the level `c` can be ordered
 such that every corner except `p`, `p + 1` has a higher neighbor (`exists_tieBreak`), and a tilt gives them
@@ -310,7 +310,7 @@ theorem hasInwardMotion_of_planeView {V : Finset ℝ³} {n : ℝ³} {c : ℝ} {k
         · exact absurd (h5 h4) (not_le.2 hx)
     · exact step i hi (fun e => absurd e hip) _
 
-theorem _root_.MinimalityExtra.planeViewIsLocallyRupert : PlaneViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.planeViewLocally : PlaneViewLocally := by
   intro V n c k _ r hk hinj hrV hrim hZ hA hB
   simp only [det3_eq] at hrim
   exact (hasInwardMotion_of_planeView hk hinj hrV hrim hZ hA hB).isLocallyRupert

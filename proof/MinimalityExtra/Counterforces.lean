@@ -8,13 +8,13 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 /-!
 # A motion that opens the shadow weakly
 
-Proofs of `MotionWithoutCounterforcesIsFree` and `MotionWithoutCounterforcesNextToAViewIsLocallyRupert`.
+Proofs of `MotionWithoutCounterforcesIsFree` and `NoCounterforcesNearViewLocally`.
 
 - `gordan`: If no nonzero forces are in balance, then some motion does positive work against all of them.
 - `exists_opening`: Add a small multiple of this motion to the motion that opens the shadow weakly.
 - `hasNoCounterforces_of_linearIndependent`: It is enough that the conditions with equality are linearly independent.
 - `no_turn`: A motion that keeps a corner `c` at rest and lets the side `ab` slide along itself has its axis on the screen and
-  perpendicular to `ab`, unless `c` is on the plane at `ab` (`heightAboveSide`). So this motion is the one of `ScreenAxisIsLocallyRupert`.
+  perpendicular to `ab`, unless `c` is on the plane at `ab` (`heightAboveSide`). So this motion is the one of `ScreenAxisLocally`.
 -/
 
 @[expose] public section
@@ -165,8 +165,8 @@ theorem _root_.MinimalityExtra.motionWithoutCounterforcesIsFree : MotionWithoutC
   have hf := SlidingSides.freeAt_of_outline hr hs hK hM
   exact ⟨hf, SidePlanes.isLocallyRupert_of_freeAt (by rintro rfl; exact hK (by simp [det3])) hf⟩
 
-theorem _root_.MinimalityExtra.motionWithoutCounterforcesNextToAViewIsLocallyRupert :
-    MotionWithoutCounterforcesNextToAViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.noCounterforcesNearViewLocally :
+    NoCounterforcesNearViewLocally := by
   intro V k _ r u w ω τ hr hs h hc
   obtain ⟨ω', τ', hM⟩ := exists_opening h hc
   have near : ∀ x y : ℝ³, 0 < det3 x y u → ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < det3 x y (u + t • w) := fun x y h0 => by

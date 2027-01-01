@@ -6,7 +6,7 @@ public import MinimalityExtra.LeverInAnyDirection
 /-!
 # Along an edge from a neighbor of the tip to the cap
 
-Proof of `EdgeToTheCapIsLocallyRupert`.
+Proof of `EdgeToTheCapLocally`.
 
 - `Face`, `edge`: A side of an outline is the common edge of a visible and a hidden face.
 - `quadrilateral`, `pentagon`: The outlines `e 0, q 2, q 0, q 1` and `0, e 1, q 2, q 1, e 2`.
@@ -123,7 +123,7 @@ theorem mem_closure_of_near {W Z : ℝ³} {s : Set ℝ³} (h : ∀ᶠ ε : ℝ i
 end EdgeToTheCap
 
 open EdgeToTheCap ReciprocalViews LeverInAnyDirection in
-theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
+theorem edgeToTheCapLocally : EdgeToTheCapLocally := by
   intro e q f g h a he hq ha hf hg hh u g12 f1u g2u o HV
   show IsLocallyRupert (univ.image (solid e q))
   have he' : LinearIndependent ℝ ![e 0, e 1, e 2] := by convert he using 1; ext i; fin_cases i <;> rfl
@@ -290,7 +290,7 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
       have := congrArg (fun y => ⟪c0, y⟫) k
       simp only [inner_sub_right, c0q, inner_zero_right] at this
       linarith only [v0, this]
-    refine leverInAnyDirectionIsLocallyRupert 7 _ _ d0 fun m _ hm => ?_
+    refine leverInAnyDirectionLocally 7 _ _ d0 fun m _ hm => ?_
     obtain ⟨m1, m2, m3⟩ := three (q 0) (right_mem_segment _ _ _) m hm
     refine ⟨2, ![6, 1, 5, 4, 2], by decide, near _ (q 1 - e 0) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_, 1, fun i i1 i2 => ?_⟩
     any_goals simp only [inner_sub_right, c0q, c1q, c2q, hc0.1, hc1.1, hc2.1]
@@ -315,7 +315,7 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
       have := congrArg (fun y => ⟪c1, y⟫) k
       simp only [inner_sub_right, c1q, hc1.1, inner_zero_right] at this
       linarith
-    refine leverInAnyDirectionIsLocallyRupert 7 _ _ d0 fun m _ hm => ?_
+    refine leverInAnyDirectionLocally 7 _ _ d0 fun m _ hm => ?_
     obtain ⟨m1, m2, m3⟩ := three (e 0) (left_mem_segment _ _ _) (-m) fun w hw => by
       have := hm (-w) (by simpa using hw.neg)
       rwa [inner_neg_left, ← inner_neg_right]
@@ -362,7 +362,7 @@ theorem edgeToTheCap_isLocallyRupert (e : Fin 3 → ℝ³) (he : LinearIndepende
   have q0 : q 0 = (1 / 5 : ℝ) • e 0 + (7 / 5 : ℝ) • e 1 + (8 / 5 : ℝ) • e 2 := rfl
   have q1 : q 1 = (4 / 5 : ℝ) • e 0 + (1 / 5 : ℝ) • e 1 + (7 / 5 : ℝ) • e 2 := rfl
   have q2 : q 2 = (4 / 5 : ℝ) • e 0 + (9 / 5 : ℝ) • e 1 + (1 / 5 : ℝ) • e 2 := rfl
-  refine edgeToTheCapIsLocallyRupert e q ![N (-10) 1 1, N 1 (-6) 1, N 1 1 (-8)] ![N 1 (3 / 31) (4 / 31), N (-30 / 31) 1 (-4 / 31), N (-11 / 27) (-10 / 27) 1]
+  refine edgeToTheCapLocally e q ![N (-10) 1 1, N 1 (-6) 1, N 1 1 (-8)] ![N 1 (3 / 31) (4 / 31), N (-30 / 31) 1 (-4 / 31), N (-11 / 27) (-10 / 27) 1]
     (N (110 / 181) (45 / 181) (60 / 181)) ![![1 / 5, 7 / 5, 8 / 5], ![4 / 5, 1 / 5, 7 / 5], ![4 / 5, 9 / 5, 1 / 5]] he ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (.inr ⟨?_, ?_⟩)
   · refine three ?_ ?_ ?_ <;> rw [Fin.sum_univ_three] <;> rfl
   · refine three (three ?_ ?_ ?_) (three ?_ ?_ ?_) (three ?_ ?_ ?_) <;> simp

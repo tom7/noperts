@@ -3,6 +3,8 @@ module
 public import MinimalityExtra.TricappedViewsAtTheLevelOfTwoCorners
 public import MinimalityExtra.TricappedRowsAlongTheBase
 public import MinimalityExtra.PathInTheBasePlane
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 @[expose] public section
 
@@ -20,7 +22,7 @@ noncomputable def lettersOf (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b�
 
 end Minimality.TricappedRows
 
-theorem MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert : TricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert := by
+theorem MinimalityExtra.tricappedSweepAtLevelOfTwoCornersLocally : TricappedSweepAtLevelOfTwoCornersLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ p q r s t k hS n1 n2 n3 c1 c2 c3 h12 h13 h23 ep eq er es et ek E α k1 k2
   replace hS : Solid x := hS
   let L : Letters := lettersOf x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂
@@ -91,7 +93,7 @@ theorem exE_numbers : IsCapWithNumbers exE 1 2 3 5 1 (4801 / 5000) (1431 / 2500)
 theorem exE_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (exE i)) := by
   obtain ⟨n1, n2, n3⟩ := exE_numbers
   have m : min (1 : ℝ) (1 * (1 - 553 / 625 + 553 / 625 * (19993 / 20000))) = 12496129 / 12500000 := by rw [min_eq_right] <;> norm_num
-  refine tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (4801 / 5000) (1431 / 2500) (19993 / 20000) (553 / 625) (1601 / 10000)
+  refine tricappedSweepAtLevelOfTwoCornersLocally _ _ _ _ _ _ _ _ _ _ (4801 / 5000) (1431 / 2500) (19993 / 20000) (553 / 625) (1601 / 10000)
     (1601 / 8404) (image_solid exE_solid A) (image_numbers n1 A) (image_numbers n2 A) (image_numbers n3 A) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
   rw [m]; norm_num
@@ -128,7 +130,7 @@ theorem exX_numbers : IsCapWithNumbers exX 1 2 3 5 (183 / 100) (91 / 50) (26 / 2
 theorem exX_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (exX i)) := by
   obtain ⟨n1, n2, n3⟩ := exX_numbers
   have m : min (1 : ℝ) (183 / 100 * (1 - 67 / 70 + 67 / 70 * (188 / 335))) = 1 := by rw [min_eq_left]; norm_num
-  refine tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert _ _ _ _ _ _ _ _ _ _ (182 / 183) (104 / 183) (188 / 335) (67 / 70) (1001 / 19830)
+  refine tricappedSweepAtLevelOfTwoCornersLocally _ _ _ _ _ _ _ _ _ _ (182 / 183) (104 / 183) (188 / 335) (67 / 70) (1001 / 19830)
     (190 / 1983) (image_solid exX_solid A) (image_numbers n1 A) (image_numbers n2 A) (image_numbers n3 A) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
   rw [m]; norm_num

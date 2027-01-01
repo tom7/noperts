@@ -5,7 +5,7 @@ public import MinimalityExtra.TricappedSideTurn
 /-!
 # The plane through the apexes and one vertex of a pentagonal bipyramid
 
-Proof of `PlaneThroughTwoEdgesAtSmallAnglesIsLocallyRupert`. All lemmas are symmetric in the two apexes `p` and `q`.
+Proof of `PlaneThroughTwoEdgesAtSmallAnglesLocally`. All lemmas are symmetric in the two apexes `p` and `q`.
 
 - `Bip.next`, `Bip.shape`: in a generic view with the sides `p 0` and `0 q`, the visible faces at `p` are the first ones of the faces `01p`, `12p`, `23p`, `34p`, and the same for `q`.
 - `Bip.unimodal`: such a view is unimodal, if the other part of the outline goes from `q` to `p` in the right direction.
@@ -607,7 +607,7 @@ theorem exists_bip (h : ∀ t ∈ ({{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, 
   exact ⟨s, ![A0, A1, A2, A3, A4], ![B0, B1, B2, B3, B4], hx, s0, .inl ⟨rfl, rfl⟩, a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, o0, o1, o2, o3, o4,
     o0.next 6 b0, o1.next 6 b1, o2.next 6 b2, o3.next 6 b3, o4.next 6 b4⟩
 
-theorem _root_.MinimalityExtra.planeThroughTwoEdgesAtSmallAnglesIsLocallyRupert : PlaneThroughTwoEdgesAtSmallAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.planeThroughTwoEdgesAtSmallAnglesLocally : PlaneThroughTwoEdgesAtSmallAnglesLocally := by
   intro x h hc he
   by_contra hL
   obtain ⟨s, A, B, H⟩ := exists_bip h
@@ -659,7 +659,7 @@ noncomputable def ex : Fin 7 → ℝ³ :=
 local macro "face" : tactic => `(tactic| (intro j; fin_cases j <;> simp [ex, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num))
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
-  refine planeThroughTwoEdgesAtSmallAnglesIsLocallyRupert ex ?_ ?_ ?_
+  refine planeThroughTwoEdgesAtSmallAnglesLocally ex ?_ ?_ ?_
   · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
     refine ⟨⟨!₂[3, 2, 3], outer_of 30 ?_⟩, ⟨!₂[-6, 17, 15], outer_of 150 ?_⟩, ⟨!₂[-49, 3, 41], outer_of 410 ?_⟩, ⟨!₂[-17, -93, 73], outer_of 730 ?_⟩, ⟨!₂[1, -1, 1], outer_of 10 ?_⟩, ⟨!₂[9, 8, -9], outer_of 90 ?_⟩, ⟨!₂[-12, 59, -45], outer_of 450 ?_⟩, ⟨!₂[-61, -13, -41], outer_of 410 ?_⟩, ⟨!₂[-63, -87, -73], outer_of 730 ?_⟩, !₂[9, -7, -9], outer_of 90 ?_⟩ <;> face
   · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]

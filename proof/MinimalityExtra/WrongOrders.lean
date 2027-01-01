@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.FiveWrongOrders
 public import MinimalityExtra.ThreeBalancedVertices
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Bipyramids over a pentagon with a wrong order at every balanced vertex
 
-Proof of `BipyramidWithWrongOrdersIsLocallyRupert`.
+Proof of `BipyramidWithWrongOrdersLocally`.
 
 - `ex1`, `ex3`, `ex5`: Examples with one, three and five balanced vertices.
 - `exP`: An example with five balanced vertices and two parallel faces without a common vertex (`exP_parallel`).
@@ -22,7 +23,7 @@ namespace MinimalityExtra.WrongOrders
 open EdgeViewOfABipyramid (rename)
 open PlaneThroughTwoEdges (outer_of)
 
-theorem _root_.MinimalityExtra.bipyramidWithWrongOrdersIsLocallyRupert : BipyramidWithWrongOrdersIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithWrongOrdersLocally : BipyramidWithWrongOrdersLocally := by
   intro x U V hU hV y o balanced hw hn
   have n : ∀ k, balanced k → _ := fun k B => And.intro (fun ⟨r, r0, h⟩ => (hn k B r r0).1 h : ¬ CentersOfABipyramid.Lab _ _ _ _ _ _) <|
     And.intro (fun ⟨r, r0, h⟩ => (hn k B r r0).2.1 h : ¬ CentersOfABipyramid.Lab _ _ _ _ _ _) <|
@@ -38,7 +39,7 @@ theorem ex1 (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i =>
   have F := OneBalancedVertex.ex_faces
   have B0 : ∀ k : Fin 5, ThreeBalancedVertices.Balanced OneBalancedVertex.ex k → k = 0 := fun k B => by
     fin_cases k <;> simp [ThreeBalancedVertices.Balanced, OneBalancedVertex.O, OneBalancedVertex.ex, det3] at B ⊢ <;> norm_num at B
-  refine bipyramidWithWrongOrdersIsLocallyRupert OneBalancedVertex.ex OneBalancedVertex.exU OneBalancedVertex.exV ?_ ?_ (fun k B => ?_) (fun k B => ?_) L
+  refine bipyramidWithWrongOrdersLocally OneBalancedVertex.ex OneBalancedVertex.exU OneBalancedVertex.exV ?_ ?_ (fun k B => ?_) (fun k B => ?_) L
   · intro i; fin_cases i
     exacts [rename F.a0 id (by decide), rename F.a1 id (by decide), rename F.a2 id (by decide), rename F.a3 id (by decide), rename F.a4 id (by decide)]
   · intro i; fin_cases i
@@ -52,7 +53,7 @@ section
 open ThreeBalancedVertices
 
 theorem ex3 (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  refine bipyramidWithWrongOrdersIsLocallyRupert ex exU exV exU_normal exV_normal ?_ ?_ L
+  refine bipyramidWithWrongOrdersLocally ex exU exV exU_normal exV_normal ?_ ?_ L
   · intro k B
     fin_cases k <;> simp [ex, det3] at B <;> norm_num at B <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
   · intro k B r r0
@@ -64,7 +65,7 @@ section
 open CentersOfABipyramid
 
 theorem ex5 (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  refine bipyramidWithWrongOrdersIsLocallyRupert ex exU exV exU_normal exV_normal ?_ ?_ L
+  refine bipyramidWithWrongOrdersLocally ex exU exV exU_normal exV_normal ?_ ?_ L
   · intro k _
     fin_cases k <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
   · intro k _ r r0
@@ -106,7 +107,7 @@ theorem exPV_normal : ∀ i : Fin 5, IsOuterNormal exP {Fin.castAdd 2 i, Fin.cas
   exacts [rename h0 id (by decide), rename h1 id (by decide), rename h2 id (by decide), rename h3 id (by decide), rename h4 id (by decide)]
 
 theorem exP_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exP i)) := by
-  refine bipyramidWithWrongOrdersIsLocallyRupert exP exPU exPV exPU_normal exPV_normal ?_ ?_ L
+  refine bipyramidWithWrongOrdersLocally exP exPU exPV exPU_normal exPV_normal ?_ ?_ L
   · intro k _
     fin_cases k <;> simp [exP, exPU, exPV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
   · intro k _ r r0

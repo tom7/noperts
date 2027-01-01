@@ -71,7 +71,7 @@ theorem faceA9 : IsOuterNormal xA {0, 4, 6} (VA 4) := by
   all_goals fin_cases j <;> simp [xA, UA, VA, PiLp.inner_apply, Fin.sum_univ_three] at hj ⊢ <;> norm_num
 
 theorem exampleA (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (xA j)) := by
-  exact bipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert xA UA VA
+  exact bipyTwoQuadraticBoundsAtApexEdgeLocally xA UA VA
     (7061 / 4000) (307 / 250) (153051 / 200000) (4623 / 125000000) (227 / 5000000) (199993 / 200000) (41097 / 100000) (33 / 50) (29451 / 50000) (10738717 / 634617627425) (330001820754 / 330001166261) (20879246 / 21533739) (3398893 / 179447825) (3803486253 / 4980400000) (-24902 / 41097) (449 / 61400000) (29116779 / 30700000) (61419243 / 61400000) (8783886253 / 8219400000) (449 / 58233558) (10458638764247 / 539499644257366479) (15314281256621900 / 179833214752455493)
     faceA0 faceA1 faceA2 faceA3 faceA4 faceA5 faceA6 faceA7 faceA8 faceA9
     (by simp [xA]; ext t; fin_cases t <;> simp <;> norm_num) (by simp [xA]; ext t; fin_cases t <;> simp <;> norm_num) (by simp [xA]; ext t; fin_cases t <;> simp <;> norm_num)
@@ -124,7 +124,7 @@ theorem faceB9 : IsOuterNormal xB {0, 4, 6} (VB 4) := by
   all_goals fin_cases j <;> simp [xB, UB, VB, PiLp.inner_apply, Fin.sum_univ_three] at hj ⊢ <;> norm_num
 
 theorem exampleB (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (xB j)) := by
-  refine bipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert xB UB VB
+  refine bipyPositivePolynomialAtApexEdgeLocally xB UB VB
     (31 / 16) (86 / 85) (30 / 31) (5 / 48) (2 / 19) (10 / 11) (4 / 11) (23 / 35) (3 / 5) (158403 / 2532431) (231936 / 230221) (7152 / 7495) (1330 / 16489) (3248 / 52173) (-99 / 140) (274609 / 16422560) (6709 / 6622) (57318 / 46655) (55421 / 73780)
     faceB0 faceB1 faceB2 faceB3 faceB4 faceB5 faceB6 faceB7 faceB8 faceB9
     (by simp [xB]; ext t; fin_cases t <;> simp <;> norm_num) (by simp [xB]; ext t; fin_cases t <;> simp <;> norm_num) (by simp [xB]; ext t; fin_cases t <;> simp <;> norm_num)

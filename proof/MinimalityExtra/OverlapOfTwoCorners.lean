@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoExtremeMetrics
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # The overlap of two directed corners for the type of the Septopert
@@ -16,7 +17,7 @@ positive at eight points and not negative on two rays, is positive on the region
 - `altitude_bounds`: the two bounds from an altitude.
 - `form`, `inner_form`: a product of two combinations of the edges at the tip.
 - `overlapOfTwoCorners`: the theorem for two arbitrary directed corners.
-- `overlapOfTwoDirectedCornersForOneWrongSign`: the two corners used with one wrong sign.
+- `overlapOfTwoDirectedCornersOneSign`: the two corners used with one wrong sign.
 - an example.
 -/
 
@@ -311,7 +312,7 @@ theorem overlapOfTwoCorners (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
       exact (altitude_bounds (N0.pos i j) L1 K0 v1 u1 w1 D alt le).1
   -- the view through two piercing points
   have pierce : ρ * L + (ρ - μ) * u + κ * (w - v) ≤ μ * M := by
-    have h := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m,
+    have h := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m,
         q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) nine hq
       (fun _ => rfl) (fun _ => rfl) B hN i k j hik hjk.symm hij _ rfl
     simp only [← hp', ← hρ, ← hκ] at h
@@ -336,8 +337,8 @@ theorem overlapOfTwoCorners (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
   linarith only [pos, h1, h2, h3]
 
 /-- **The overlap for one wrong sign.** -/
-theorem _root_.MinimalityExtra.overlapOfTwoDirectedCornersForOneWrongSign :
-    OverlapOfTwoDirectedCornersForOneWrongSign := by
+theorem _root_.MinimalityExtra.overlapOfTwoDirectedCornersOneSign :
+    OverlapOfTwoDirectedCornersOneSign := by
   intro x q faces hq B i j k hij hjk hik F N K hF hNn hK Ki Fk a b c r d e l s t ha hb hc hr hd he
       hl hs ht ab tc te Γ Δ ρ κ μ hΓ hΔ hρ hκ hμ
     shape1 shape2 prod hprod X Y Z W J hX hY hZ hW hJ D E B' C hD hE hB hC Φ hΦ test

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.OneWrongSignCorners
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Views at directed corners for the type of the Septopert
@@ -42,8 +43,8 @@ example : (0 : ℝ) < 1 * 1 + (1 - 1 / 2) * 0 - 1 / 2 * 0 :=
   height_aux (M := 1) (K := 1) (w := 0) one_pos le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- The height of a vertex next to the tip at a directed corner. -/
-theorem _root_.MinimalityExtra.heightAtADirectedCornerOfSolidThatIsNotLocallyRupert :
-    HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.heightAtDirectedCornerOfNotLocally :
+    HeightAtDirectedCornerOfNotLocally := by
   intro x q faces hq B hN i j k hij hjk hik
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten faces) hq
   obtain ⟨h, hh⟩ := faces {3, 4, 5} (by decide)
@@ -57,7 +58,7 @@ theorem _root_.MinimalityExtra.heightAtADirectedCornerOfSolidThatIsNotLocallyRup
   have t0 : 0 < q k k := H.nums.pos k k
   have hR : ∑ l, q k l - 1 = q k k + (q k i + q k j - 1) := by rw [sum_three' _ hij hjk hik]; ring
   have R0 : 0 < ∑ l, q k l - 1 := by rw [hR]; exact add_pos t0 sig
-  have side := piercingNumberAndSideForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) faces hq
+  have side := piercingNumberAndSideBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) faces hq
     (fun _ => rfl) (fun _ => rfl) B hN k j hjk.symm
   rw [div_mul_eq_mul_div, div_le_iff₀ R0, hR, ← real_inner_self_eq_norm_sq, ← sub_sub_sub_cancel_right (![x 0, x 1, x 2] k) (![x 0, x 1, x 2] j) (x 6),
     ← sub_sub_sub_cancel_right (![x 0, x 1, x 2] j) (![x 0, x 1, x 2] k) (x 6)] at side
@@ -75,7 +76,7 @@ theorem _root_.MinimalityExtra.heightAtADirectedCornerOfSolidThatIsNotLocallyRup
 theorem _root_.MinimalityExtra.locallyRupertForAViewAtADirectedCorner : LocallyRupertForAViewAtADirectedCorner := by
   intro x q faces hq B m o r hmo hmr hor g hg v hv guard h1 h2
   by_contra hN
-  have J := heightAtADirectedCornerOfSolidThatIsNotLocallyRupert x q faces hq B hN o r m hor hmr.symm hmo.symm
+  have J := heightAtDirectedCornerOfNotLocally x q faces hq B hN o r m hor hmr.symm hmo.symm
   rw [← hv] at J
   exact hN (second_corner x q faces hq r m o hmr.symm hmo hor.symm (B m o hmo) g hg v hv guard J h1 h2)
 
@@ -150,7 +151,7 @@ theorem exchange (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     (E : ⟪![x 3, x 4, x 5] k - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ ≤ 0)
     (S : ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ ≤ 0) : IsLocallyRupert (Finset.univ.image x) := by
   by_contra hN
-  have hR := heightAtADirectedCornerOfSolidThatIsNotLocallyRupert x q faces hq B hN j k i hjk hik.symm hij.symm
+  have hR := heightAtDirectedCornerOfNotLocally x q faces hq B hN j k i hjk hik.symm hij.symm
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten faces) hq
   obtain ⟨h, hh⟩ := faces {3, 4, 5} (by decide)
   have PQ := no_acute_perm hij hjk hik H hh hN B

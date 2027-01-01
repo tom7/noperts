@@ -21,7 +21,7 @@ theorem example_quadratic : ∀ v : ℝ, 0 ≤ v → v ≤ 13 / 5 * (5 / 31 - 5 
   intro v v0 vz
   nlinarith [sq_nonneg v]
 
-/-- The scalar hypotheses of `BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert`. -/
+/-- The scalar hypotheses of `BipyNegativeQuadraticAtShortEdgeLocally`. -/
 example : ∃ a b m i d f J c k s1 R H s0 p : ℝ, 0 < c ∧ 0 < d ∧ i < J ∧ J < 1 ∧
     s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k ∧ (1 - i) * R = f - d * s1 ∧
     J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ p * (b * (1 - i)) = d ∧
@@ -36,9 +36,9 @@ example : ∃ a b m i d f J c k s1 R H s0 p : ℝ, 0 < c ∧ 0 < d ∧ i < J ∧
 
 /-- A shape where the quadratic test fails but the lower bound decides. With all numbers in thousandths,
 `J, c, k, i, d, f, a, b, m = 463, 1134, 523, 308, 318, 696, 2299, 2119, 1099`. The scalar hypotheses of
-`BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert` hold, and no `v` in `[0, b (s₀ - s₁)]` satisfies `t (n - v) ≤ R ell (t + v)`, so
+`BipyramidQuadraticBeyondBoundLocally` hold, and no `v` in `[0, b (s₀ - s₁)]` satisfies `t (n - v) ≤ R ell (t + v)`, so
 the shape satisfies
-its condition and that of `BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert`. On the other hand, the inequality of the
+its condition and that of `BipyNoMetricShortEdgeFaceRowsLocally`. On the other hand, the inequality of the
 quadratic test is false at `v = 0`, and the
 system without the slack `σ`, the fourth inequality and the fifth has a solution (with `v = 0`, `l = 0`, `q = 0.1158`). -/
 example : ∃ a b m i d f J c k s1 R H s0 ell I ep lam kap de p : ℝ, 0 < c ∧ 0 < d ∧ i < J ∧ J < 1 ∧
@@ -67,7 +67,7 @@ example : ∃ a b m i d f J c k s1 R H s0 ell I ep lam kap de p : ℝ, 0 < c ∧
       (1 - 2115097 / 2119000) * (2299 / 1000 * (1158 / 10000))) / (56463 / 23150 * (2354503 / 2119000)), ?_⟩
     norm_num
 
-/-- A shape for `BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert` where the last inequality is needed. The letters `x, y,
+/-- A shape for `BipyNoMetricShortEdgeFaceRowsLocally` where the last inequality is needed. The letters `x, y,
 t, p, j, r = b J / c, b (1 - J) / c, b s₁, …` of this shape are
 `267/100, 157, 261/10000, 177/50000, 99/20000, 923/100000`, with `m - t = 453/10`, `a - 1 = 242/5` and `b = 177`. The scalar hypotheses hold, the system has no
 solution,

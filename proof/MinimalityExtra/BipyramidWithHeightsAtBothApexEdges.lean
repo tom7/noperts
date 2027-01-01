@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.BipyramidWithApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: the heights at both apex edges of one vertex
@@ -306,12 +307,12 @@ end MinimalityExtra.HeightsAtBothApexEdges
 
 namespace MinimalityExtra
 
-theorem bipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert : BipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert := by
+theorem bipyHeightsAtBothApexEdgesVertexLocally : BipyHeightsAtBothApexEdgesVertexLocally := by
   intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 K s01 ck A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact HeightsAtBothApexEdges.strict (W.map A) ⟨e1, e2, es, s10, mb, v1, K⟩ s01 ck
 
-theorem bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert : BipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert := by
+theorem bipyTwoApexEdgeHeightsFaceInViewLocally : BipyTwoApexEdgeHeightsFaceInViewLocally := by
   intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 K s01 ck mlt wide A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact HeightsAtBothApexEdges.closed (W.map A) ⟨e1, e2, es, s10, mb, v1, K⟩ s01 ck mlt wide

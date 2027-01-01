@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.AltitudeOrder
 public import MinimalityExtra.OppositeEdges
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # All altitudes

@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.TricappedCapDirectionRows
 public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.CapNotBeyondTheMiddleCorner
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
@@ -203,7 +204,7 @@ theorem sevenRows_of_not_locallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁�
     intro d11
     have k : (d₁ - b₁₃) * b₃₁ + d₁ * b₃₂ ≤ b₃₁ := by
       by_contra hc
-      exact hN (tricappedWithSteepCapIsLocallyRupert x d₁ b₁₂ b₁₃ 1 b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 h12 h13 h23 d11 le_rfl c3.le
+      exact hN (tricappedWithSteepCapLocally x d₁ b₁₂ b₁₃ 1 b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 h12 h13 h23 d11 le_rfl c3.le
         (not_le.1 hc))
     have b31 : 0 < b₃₁ := by have := P.b31; rwa [hL] at this
     have b32 : 0 < b₃₂ := by have := P.b32; rwa [hL] at this
@@ -261,7 +262,7 @@ theorem sevenRows_of_not_locallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁�
       have ic : univ.image (x ∘ perm132) = univ.image x := by
         rw [← Finset.image_image, Finset.image_univ_equiv]
       rw [← ic]
-      refine tricappedWithCapsInTheOtherOrderIsLocallyRupert (x ∘ perm132) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_
+      refine tricappedWithCapsInOtherOrderLocally (x ∘ perm132) _ _ _ _ _ _ _ _ _ N.solid N.k1 N.k2 N.k3 ?_ ?_
         (Or.inr ?_) (not_le.1 hc)
       · exact S.h13.le
       · exact e2.le

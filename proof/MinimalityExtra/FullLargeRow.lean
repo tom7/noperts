@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TipGoesDown
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 @[expose] public section
 
@@ -846,10 +847,10 @@ theorem only_row (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h
   exact full_row hp S hh hr h0 ht hij hjk hik q1 q2 (.inl ⟨q3, q4⟩)
     (.inr (.inr (.inr (.inr (q5.imp (small hij hjk hik) (small hjk.symm hij.symm hik.symm))))))
 
-theorem _root_.MinimalityExtra.fullLargeRowBelowRightAnglesIsLocallyRupert : FullLargeRowBelowRightAnglesIsLocallyRupert :=
+theorem _root_.MinimalityExtra.fullLargeRowBelowRightAnglesLocally : FullLargeRowBelowRightAnglesLocally :=
   fun _ _ _ _ _ _ _ _ _ hp S hH hr h0 ht hij hjk hik q1 q2 H1 H2 => full_row hp (shape_of S) hH hr h0 ht hij hjk hik q1 q2 H1 H2
 
-theorem _root_.MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert : RightAngledTipWithFullLargeRowIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightAngledTipWithFullLargeRowLocally : RightAngledTipWithFullLargeRowLocally := by
   intro p q b c H i j k hp S hH hr hij hjk hik q1 q2 a H1 H2
   have := full_row (t := fun _ => 0) hp (shape_of S) hH hr (fun _ => le_rfl) (by simp) hij hjk hik q1 q2 H1 H2
   simp only [zero_smul, sum_const_zero] at this
@@ -873,9 +874,9 @@ theorem outwardRow_faces : HasFacesAroundTheTip outwardRow ![![1, 2 / 11, -(1 / 
 theorem outwardRow_top (l : Fin 3) : (![16 / 39, 28 / 39, 16 / 39] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![16 / 39, 28 / 39, 16 / 39] : Fin 3 → ℝ) m * outwardRow l m = 1 := by
   fin_cases l <;> norm_num [outwardRow, Fin.sum_univ_three]
 
-/-- The conditions of `RightAngledTipWithFullLargeRowIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `RightAngledTipWithFullLargeRowLocally` can be satisfied. -/
 theorem outwardRow_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p outwardRow) :=
-  MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert p _ _ _ _ 0 1 2 hp outwardRow_faces outwardRow_top hr (by decide) (by decide) (by decide) (by norm_num [outwardRow]) (by norm_num [outwardRow])
+  MinimalityExtra.rightAngledTipWithFullLargeRowLocally p _ _ _ _ 0 1 2 hp outwardRow_faces outwardRow_top hr (by decide) (by decide) (by decide) (by norm_num [outwardRow]) (by norm_num [outwardRow])
     (.inl ⟨by norm_num [outwardRow], by norm_num [outwardRow]⟩) (.inr (.inr (.inl (by norm_num [outwardRow, Fin.sum_univ_three]))))
 
 /-- Only row `1` is large, and `a 0 2 < a 1 2` and `a 2 0 < a 1 0`. -/
@@ -894,9 +895,9 @@ theorem inwardRow_faces : HasFacesAroundTheTip inwardRow ![![1, 1 / 6, -(1 / 24)
 theorem inwardRow_top (l : Fin 3) : (![4 / 9, 4 / 9, 4 / 9] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![4 / 9, 4 / 9, 4 / 9] : Fin 3 → ℝ) m * inwardRow l m = 1 := by
   fin_cases l <;> norm_num [inwardRow, Fin.sum_univ_three]
 
-/-- The conditions of `RightAngledTipWithFullLargeRowIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `RightAngledTipWithFullLargeRowLocally` can be satisfied. -/
 theorem inwardRow_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p inwardRow) :=
-  MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert p _ _ _ _ 0 1 2 hp inwardRow_faces inwardRow_top hr (by decide) (by decide) (by decide) (by norm_num [inwardRow]) (by norm_num [inwardRow])
+  MinimalityExtra.rightAngledTipWithFullLargeRowLocally p _ _ _ _ 0 1 2 hp inwardRow_faces inwardRow_top hr (by decide) (by decide) (by decide) (by norm_num [inwardRow]) (by norm_num [inwardRow])
     (.inl ⟨by norm_num [inwardRow], by norm_num [inwardRow]⟩) (.inr (.inr (.inr (.inr (.inl (by norm_num [inwardRow, Fin.sum_univ_three]))))))
 
 /-- The tip is on the outline of the view, and `a 1 2 = a 0 2` and `a 2 0 < a 1 0`. -/
@@ -915,15 +916,15 @@ theorem tipView_faces : HasFacesAroundTheTip tipView ![![1, 0, 0], ![0, 1, 1 / 4
 theorem tipView_top (l : Fin 3) : (![2 / 5, 2 / 5, 1 / 2] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![2 / 5, 2 / 5, 1 / 2] : Fin 3 → ℝ) m * tipView l m = 1 := by
   fin_cases l <;> norm_num [tipView, Fin.sum_univ_three]
 
-/-- The conditions of `RightAngledTipWithFullLargeRowIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `RightAngledTipWithFullLargeRowLocally` can be satisfied. -/
 theorem tipView_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p tipView) :=
-  MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert p _ _ _ _ 0 1 2 hp tipView_faces tipView_top hr (by decide) (by decide) (by decide) (by norm_num [tipView]) (by norm_num [tipView])
+  MinimalityExtra.rightAngledTipWithFullLargeRowLocally p _ _ _ _ 0 1 2 hp tipView_faces tipView_top hr (by decide) (by decide) (by decide) (by norm_num [tipView]) (by norm_num [tipView])
     (.inl ⟨by norm_num [tipView], by norm_num [tipView]⟩) (.inl (by norm_num [tipView]))
 
-/-- The conditions of `FullLargeRowBelowRightAnglesIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `FullLargeRowBelowRightAnglesLocally` can be satisfied. -/
 theorem outwardRow_low (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) :
     IsLocallyRupert ({∑ l, (1 / 4 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, outwardRow l m • p m) :=
-  MinimalityExtra.fullLargeRowBelowRightAnglesIsLocallyRupert p _ _ _ _ (fun _ => 1 / 4) 0 1 2 hp outwardRow_faces outwardRow_top hr quarter quarter_sum (by decide) (by decide) (by decide)
+  MinimalityExtra.fullLargeRowBelowRightAnglesLocally p _ _ _ _ (fun _ => 1 / 4) 0 1 2 hp outwardRow_faces outwardRow_top hr quarter quarter_sum (by decide) (by decide) (by decide)
     (by norm_num [outwardRow]) (by norm_num [outwardRow]) (.inl ⟨by norm_num [outwardRow], by norm_num [outwardRow]⟩) (.inr (.inr (.inl (by norm_num [outwardRow, Fin.sum_univ_three]))))
 
 end MinimalityExtra.FullLargeRow

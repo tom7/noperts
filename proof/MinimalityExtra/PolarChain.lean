@@ -14,7 +14,7 @@ The polar solid about `c` is `{y | ⟪x i - c, y⟫ ≤ 1 for all i < n}`. It is
 
 The center lies in one of the tetrahedra. If it is strictly inside, two faces of this tetrahedron are faces of
 the solid. They give a plane section of the solid through the center that is a triangle, so the polar has a
-triangular shadow, and `triangularEdgeShadowIsLocallyRupert` applies (`isLocallyRupert_of_mem_tetrahedron`).
+triangular shadow, and `triangularEdgeShadowLocally` applies (`isLocallyRupert_of_mem_tetrahedron`).
 If the center is in a triangle shared by two tetrahedra, this triangle is the section, and the faces on its
 two sides decide which way to look.
 -/
@@ -67,7 +67,7 @@ private theorem one_side {V : Finset ℝ³} (hV : ConvexIndependent ℝ ((↑) :
     rw [F1, F3] at this
     field_simp
     linear_combination this - hS
-  refine MinimalityExtra.triangularEdgeShadowIsLocallyRupert V p q E F hp hq hE hF hV ?_ ?_ ?_
+  refine MinimalityExtra.triangularEdgeShadowLocally V p q E F hp hq hE hF hV ?_ ?_ ?_
   · rw [affineIndependent_iff_of_fintype]
     intro w hw hsum
     rw [univ.weightedVSub_eq_linear_combination hw] at hsum

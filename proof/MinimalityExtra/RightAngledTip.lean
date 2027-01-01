@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.TipPiercing
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # Two sides slide next to a right-angled tip
 
-Proofs of `TwoSidesSlideNextToARightAngledTip`, `SixTestsForRightAnglesAtTheTip`, `SixTestsWithAnotherTip` and `PointsOnThreeDiagonalsOfABoxAreLocallyRupert`.
+Proofs of `TwoSidesSlideNextToARightAngledTip`, `SixTestsForRightAnglesAtTheTip`, `SixTestsWithAnotherTip` and `PointsOnThreeDiagonalsOfBoxLocally`.
 
 The seven points are the tip `0`, the three edges `p 0`, `p 1`, `p 2`, perpendicular to each other, and three points with the coordinates `q 0`, `q 1`, `q 2` in this basis. The view is `p 0 + t p 1`, tilted a little toward `p 2`. The
 squares of the lengths of `p 0` and `p 1` are written as `t s` and `r s`. Then all conditions of `ThreefoldFace.isLocallyRupert_of_tilt` are polynomial identities.
@@ -393,7 +394,7 @@ theorem septopertM7_not_slides (r s : ℝ) : ¬ Slides (sym (2 / 7) (11 / 14)) r
 
 /-! ## Points on three diagonals of a box -/
 
-/-- The solid of `PointsOnThreeDiagonalsOfABoxAreLocallyRupert`. -/
+/-- The solid of `PointsOnThreeDiagonalsOfBoxLocally`. -/
 noncomputable def solid (a : ℝ³) (p : Fin 3 → ℝ³) (d : Fin 3 → ℝ) : Finset ℝ³ :=
   {a} ∪ Finset.univ.image (fun i => a + p i) ∪ Finset.univ.image fun i => a + (d i • p i + (1 - d i) • (∑ j, p j - p i))
 
@@ -591,7 +592,7 @@ theorem triangle (a : ℝ³) {p : Fin 3 → ℝ³} {d : Fin 3 → ℝ} (hD : det
   have e1 : a + comb p (cs (dq d) 1) = a + p 1 := by simp [comb, cs1]
   have e2 : a + comb p (cs (dq d) 2) = a + p 2 := by simp [comb, cs2]
   have m : ∀ i, a + comb p (cs (dq d) i) ∈ solid a p d := fun i => by rw [solid_eq]; exact Finset.mem_image_of_mem _ (Finset.mem_univ i)
-  refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := comb p v) (a := a + p 0) (b := a + p 1) (c := a + p 2) (e0 ▸ m 0) (e1 ▸ m 1) (e2 ▸ m 2) ?_ ?_)
+  refine triangularShadowLocally _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := comb p v) (a := a + p 0) (b := a + p 1) (c := a + p 2) (e0 ▸ m 0) (e1 ▸ m 1) (e2 ▸ m 2) ?_ ?_)
   · have : Minimality.det3 (a + p 1 - (a + p 0)) (a + p 2 - (a + p 0)) (comb p v) = (v 0 + v 1 + v 2) * det3 (p 0) (p 1) (p 2) := by
       rw [← det_eq]; simp only [comb, det3, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]; ring
     rw [this, hs, one_mul]; exact hD
@@ -634,7 +635,7 @@ theorem of_order (a : ℝ³) {p : Fin 3 → ℝ³} {d : Fin 3 → ℝ} (hp : ∀
   rw [solid_eq]
   exact (of_slides' a H ⟨ts.symm, rs.symm, rfl, h 0 1 (by decide), h 0 2 (by decide), h 1 2 (by decide)⟩).self
 
-theorem _root_.MinimalityExtra.pointsOnThreeDiagonalsOfABoxAreLocallyRupert : PointsOnThreeDiagonalsOfABoxAreLocallyRupert := by
+theorem _root_.MinimalityExtra.pointsOnThreeDiagonalsOfBoxLocally : PointsOnThreeDiagonalsOfBoxLocally := by
   intro a p d hp h hd
   change IsLocallyRupert (solid a p d)
   have W : ∀ i, 0 < ⟪p i, p i⟫ := fun i => real_inner_self_pos.2 (hp i)

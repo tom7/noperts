@@ -4,6 +4,7 @@ public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.RightAngledTip.SecondHeightHigh
 public import MinimalityExtra.RightAngledTip.Views
 public import MinimalityExtra.VisibleFace
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # Right angles at the tip, and exactly one coefficient that is equal to one
@@ -803,11 +804,11 @@ section Statements
 open MinimalityExtra.LargeCoordinates
 open MinimalityExtra.OneLargeCoefficient (equal equal_faces)
 
-theorem _root_.MinimalityExtra.viewCloseToAnEdgeAtACoefficientOneIsLocallyRupert : ViewCloseToAnEdgeAtACoefficientOneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewCloseToEdgeAtCoefficientOneLocally : ViewCloseToEdgeAtCoefficientOneLocally := by
   intro p q b c H i j k hp S hH hij hjk hik q1 d1 angle a a0 a1 g0 h0 A v low
   exact edge_view hp (shape_of S) hH hij hjk hik a0 a1 q1 d1 g0 h0 angle rfl (low _ (by simp)) (low _ (by simp [A])) (low _ (by simp [A]))
 
-theorem _root_.MinimalityExtra.aCoefficientOneAtARightAngledTipIsLocallyRupert : ACoefficientOneAtARightAngledTipIsLocallyRupert := by
+theorem _root_.MinimalityExtra.coefficientOneAtRightAngledTipLocally : CoefficientOneAtRightAngledTipLocally := by
   intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt
   exact isLocallyRupert hp (shape_of S) hH hr hij hjk hik q1 B alt
 
@@ -816,9 +817,9 @@ theorem _root_.MinimalityExtra.aCoefficientOneAtARightAngledTipIsLocallyRupert :
 theorem equal_top (l : Fin 3) : (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) m * equal l m = 1 := by
   fin_cases l <;> norm_num [equal, Fin.sum_univ_three]
 
-/-- An example for `viewCloseToAnEdgeAtACoefficientOneIsLocallyRupert`: three perpendicular edges of the lengths `1`, `2`, `1`. -/
+/-- An example for `viewCloseToEdgeAtCoefficientOneLocally`: three perpendicular edges of the lengths `1`, `2`, `1`. -/
 theorem equal_view {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then (![1, 4, 1] : Fin 3 → ℝ) l else 0) : IsLocallyRupert (tipAndTwoTriangles p equal) := by
-  refine viewCloseToAnEdgeAtACoefficientOneIsLocallyRupert p equal _ _ _ 0 2 1 hp equal_faces equal_top (by decide) (by decide) (by decide) ?_ ?_ ?_ 1 one_pos le_rfl ?_ ?_ fun X hX => ?_
+  refine viewCloseToEdgeAtCoefficientOneLocally p equal _ _ _ 0 2 1 hp equal_faces equal_top (by decide) (by decide) (by decide) ?_ ?_ ?_ 1 one_pos le_rfl ?_ ?_ fun X hX => ?_
   · norm_num [equal]
   · norm_num [equal]
   · norm_num [hr]
@@ -826,9 +827,9 @@ theorem equal_view {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : �
   · norm_num
   · rcases hX with rfl | rfl | rfl <;> simp only [Fin.sum_univ_three, one_smul, inner_sub_left, inner_add_right, real_inner_smul_right, hr] <;> norm_num [equal]
 
-/-- An example for `aCoefficientOneAtARightAngledTipIsLocallyRupert`: With right angles at the tip, the solid for the matrix `equal` is locally Rupert for all lengths of the three edges. -/
+/-- An example for `coefficientOneAtRightAngledTipLocally`: With right angles at the tip, the solid for the matrix `equal` is locally Rupert for all lengths of the three edges. -/
 theorem equal_isLocallyRupert {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p equal) := by
-  refine aCoefficientOneAtARightAngledTipIsLocallyRupert p equal _ _ _ 0 1 2 hp equal_faces equal_top hr (by decide) (by decide) (by decide) (by norm_num [equal]) (fun l m h h' => ?_) fun l m h => ?_
+  refine coefficientOneAtRightAngledTipLocally p equal _ _ _ 0 1 2 hp equal_faces equal_top hr (by decide) (by decide) (by decide) (by norm_num [equal]) (fun l m h h' => ?_) fun l m h => ?_
   · fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | (norm_num [equal]; done) | (norm_num at h')
   · fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [equal]
 

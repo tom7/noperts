@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.Simplicial.Nopert
 public import MinimalityExtra.Simplicial.Chain
+public import MinimalityExtra.SevenVertex.Statements1
+public import Nopert
 
 @[expose] public section
 
@@ -39,9 +41,9 @@ theorem types_of_isLocalNopert {V : Finset ℝ³} (hN : IsLocalNopert V) (hT : T
   · exact Or.inr (Or.inl (by unfold IsPentagonalBipyramid; convert hf using 1; decide))
   · exact Or.inr (Or.inr (by unfold IsCappedOctahedron; convert hf using 1; decide))
 
-theorem sevenVertexNopertTypes : SevenVertexNopertTypes := fun V hcard hsol hR =>
-  types_of_isLocalNopert ((isNopert_iff V).mpr ⟨hsol, hR⟩).isLocalNopert
-    (anySevenVertexNopertIsSimplicial V hcard hsol hR) hcard
+theorem sevenVertexNopertTypes : SevenVertexNopertTypes := fun V hcard hN =>
+  types_of_isLocalNopert hN.isLocalNopert
+    (anySevenVertexNopertIsSimplicial V hcard hN.interior_nonempty hN.2) hcard
 
 theorem sevenVertexLocalNopertTypes : SevenVertexLocalNopertTypes := by
   intro V hcard hsol hR

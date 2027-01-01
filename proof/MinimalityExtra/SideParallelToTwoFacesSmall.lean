@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.SideParallelToTwoFaces
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 @[expose] public section
 
@@ -11,7 +12,7 @@ The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `
 is parallel to the faces `015` and `046`. With `d = x 2 - x 3`, the plane of `0`, `5`, `6` meets
 the side `23` in `M = x 3 + t • d`, and `x 0 - M = α • (x 5 - M) + β • (x 6 - M)` with `α ≤ 1` and
 `β ≤ 1`. Then the solid is locally Rupert. The case `1 < α`, `1 < β` is
-`bipyramidWithASideParallelToTwoFacesIsLocallyRupert`.
+`bipyramidSideParallelToTwoFacesLocally`.
 
 Heights are taken in the view `d`. Three pentagonal outlines next to this view show that `0` is at
 least as high as `5` and `6`, or at most as high, and as high as one of them. Then the pentagon
@@ -743,8 +744,8 @@ theorem Cross.isLocallyRupert (W : Cross x U V t α β) (α1 : α ≤ 1) (β1 : 
 
 end SideParallelToTwoFacesSmall
 
-theorem bipyramidWithASideParallelToTwoFacesAndSmallCoefficientsIsLocallyRupert :
-    BipyramidWithASideParallelToTwoFacesAndSmallCoefficientsIsLocallyRupert := by
+theorem bipySideParToTwoFacesSmallCoeffsLocally :
+    BipySideParToTwoFacesSmallCoeffsLocally := by
   intro x U V t α β a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 k0 l4 l0 k4 t0 t1 e α1 β1 A
   exact SideParallelToTwoFacesSmall.Cross.isLocallyRupert
     (SideParallelToTwoFacesSmall.Cross.map
@@ -763,7 +764,7 @@ theorem pts_isLocallyRupert : IsLocallyRupert (univ.image pts) := by
       (∀ j : Fin 7, (j ∈ s → ⟪(!₂[a, b, c] : ℝ³), pts j⟫ = h) ∧
         (j ∉ s → ⟪(!₂[a, b, c] : ℝ³), pts j⟫ < h)) → IsOuterNormal pts s !₂[a, b, c] :=
     fun s a b c h H => PlaneThroughTwoEdges.outer_of h H
-  refine bipyramidWithASideParallelToTwoFacesAndSmallCoefficientsIsLocallyRupert pts
+  refine bipySideParToTwoFacesSmallCoeffsLocally pts
     ![!₂[0, 3, 1], !₂[12, 3, -7], !₂[0, 0, -1], !₂[-28, 7, -3], !₂[-4, 3, 1]]
     ![!₂[4, 1, 3], !₂[28, -3, 7], !₂[0, -1, 0], !₂[-12, -7, 3], !₂[0, 1, 3]]
     (1 / 2) (3 / 4) (3 / 4) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) ?_

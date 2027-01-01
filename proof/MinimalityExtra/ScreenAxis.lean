@@ -9,8 +9,8 @@ import Mathlib.Analysis.LocallyConvex.Separation
 
 Look at the solid along `u` and turn it a little about the line `o + ℝ n`, where `n` is a direction on the screen. If every
 vertex on the outline moves strictly into the shadow, except `o` and the lowest and highest vertices, then the solid is
-locally Rupert, up to a condition on the lowest and highest vertices (`screenAxisIsLocallyRupert`). The case where `n` is the normal of a
-face and `o` is the vertex farthest from it is `faceAxisIsLocallyRupert`.
+locally Rupert, up to a condition on the lowest and highest vertices (`screenAxisLocally`). The case where `n` is the normal of a
+face and `o` is the vertex farthest from it is `faceAxisLocally`.
 
 The motion is the turn plus `δ` times a second motion. The second motion moves a point `x` by `⟪b, x⟫ - β` in the direction `n`, where
 the plane `⟪b, x⟫ = β` contains the direction `n` and separates the lowest vertices from the highest ones
@@ -334,11 +334,11 @@ end Minimality.ScreenAxis
 
 namespace MinimalityExtra
 
-theorem screenAxisIsLocallyRupert : ScreenAxisIsLocallyRupert :=
+theorem screenAxisLocally : ScreenAxisLocally :=
   fun _ _ _ _ _ _ hu hflat hturn hlow htop hsep =>
     (Minimality.ScreenAxis.hasInwardMotion_of_screenAxis hu hflat hturn hlow htop hsep).isLocallyRupert
 
-theorem faceAxisIsLocallyRupert : FaceAxisIsLocallyRupert := by
+theorem faceAxisLocally : FaceAxisLocally := by
   intro V C u n T σ hu hT hfar hturn hlow hfoot
   -- there is a second vertex
   obtain ⟨v, hv, hvT⟩ : ∃ v ∈ V, v ≠ T := by
@@ -359,14 +359,14 @@ theorem faceAxisIsLocallyRupert : FaceAxisIsLocallyRupert := by
     exact (hmin v hv).not_gt (hfar v hv hvT)
   have hTn : ∀ y ∈ convexHull ℝ ((({T} : Finset ℝ³)) : Set ℝ³), y = T := fun y hy => by simpa using hy
   rcases le_total 0 σ with hσ | hσ
-  · refine screenAxisIsLocallyRupert V C {T} u n T hu ⟨v, hv, T, hT, (hfar v hv hvT).ne⟩
+  · refine screenAxisLocally V C {T} u n T hu ⟨v, hv, T, hT, (hfar v hv hvT).ne⟩
       (fun m hm hmn w hw hmax => (hturn m hm hmn w hw hmax).imp id fun h => ?_) hC
       (fun w hw hmax => Or.inl (hT' w hw hmax)) ?_
     · exact neg_of_mul_neg_right h hσ
     · rintro x hx y hy t rfl
       exact hfoot (-t) (by rwa [← hTn _ hy, neg_smul, add_neg_cancel_right])
   · -- the other sense: look from behind, and turn the picture upside down
-    refine screenAxisIsLocallyRupert V {T} C (-u) (-n) T (neg_ne_zero.2 hu)
+    refine screenAxisLocally V {T} C (-u) (-n) T (neg_ne_zero.2 hu)
       ⟨v, hv, T, hT, by simpa using (hfar v hv hvT).ne⟩ (fun m hm hmn w hw hmax => ?_)
       (fun w hw hmin => Or.inl (hT' w hw (by simpa using hmin)))
       (fun w hw hmax => by simpa using hC w hw (by simpa using hmax)) ?_

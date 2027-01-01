@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.TricappedViews
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Quadrilateral shadows of a bipyramid over a pentagon
@@ -168,7 +169,7 @@ theorem alternates_pos {x : Fin 7 → ℝ³} {u : ℝ³} {a b c d : Fin 7} (hx :
     intro F G i j h w hw
     obtain ⟨l, -, rfl⟩ := mem_image.1 hw
     exact ⟨(h l).1, (h l).2.1, fun h1 h2 => ((h l).2.2 h1 h2).imp (congrArg x) (congrArg x)⟩
-  refine hL (unimodalOutlineNextToAViewIsLocallyRupert _ u 0 4 (![x a, x b, x c, x d] : Fin 4 → ℝ³) (![F1, F2, F3, F4] : Fin 4 → ℝ³) (![G1, G2, G3, G4] : Fin 4 → ℝ³)
+  refine hL (unimodalOutlineNextToViewLocally _ u 0 4 (![x a, x b, x c, x d] : Fin 4 → ℝ³) (![F1, F2, F3, F4] : Fin 4 → ℝ³) (![G1, G2, G3, G4] : Fin 4 → ℝ³)
     hu le_rfl ?_ (zmod4 ⟨mem a, e1, f1, g1⟩ ⟨mem b, e2, f2, g2⟩ ⟨mem c, e3, f3, g3⟩ ⟨mem d, e4, f4, g4⟩) (zmod4 (hf k1) (hf k2) (hf k3) (hf k4))
     (zmod4 (.inl v1) (.inl v2) (.inl v3) (.inl v4)) (zmod4 (.inl w1) (.inl w2) (.inl w3) (.inl w4)) ?_)
   · have : (![x a, x b, x c, x d] : Fin 4 → ℝ³) = x ∘ ![a, b, c, d] := by ext i; fin_cases i <;> rfl

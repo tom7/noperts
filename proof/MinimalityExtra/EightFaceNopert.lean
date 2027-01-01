@@ -6,6 +6,7 @@ public import MinimalityExtra.NearShell
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.EightFaceNopertRigidViews
 public import MinimalityExtra.EightFaceNopertNearViews
+public import Nopert
 
 /-!
 # A Nopert with eight faces, given its far part
@@ -124,8 +125,12 @@ theorem nopertsWithEightFaces_of_far (far : FitsOnlyWithin vert 768) : NopertsWi
   have k := PlaneSolid.nopertsWithFaces (c := 1000) (by norm_num) den_pos ⟨below, meet, incident, nrm_injective⟩ toR_eq
     (isBounded_of_coords fun x hx => bounds x (by exact_mod_cast hx))
     (robust_of_far_near rigid_vert far near).2
+  obtain ⟨ε, hε, H⟩ := k
   rw [NopertsWithEightFaces, nrm_eq]
-  exact_mod_cast k
+  refine ⟨ε, by exact_mod_cast hε, fun n hn => ?_⟩
+  obtain ⟨inj, int, faces, vs, hull, hR⟩ := H n (by exact_mod_cast hn)
+  exact ⟨inj, by exact_mod_cast int, by exact_mod_cast faces, vs, by exact_mod_cast hull,
+    (isNopert_iff _).2 ⟨by exact_mod_cast hull ▸ int, hR⟩⟩
 
 end EightFaceNopert
 

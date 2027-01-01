@@ -7,6 +7,7 @@ public import MinimalityExtra.TricappedChordRow
 public import MinimalityExtra.TricappedMasterRows
 public import MinimalityExtra.ViewAlongAHubEdge
 public import MinimalityExtra.TricappedLevelViews
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 

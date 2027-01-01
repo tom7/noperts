@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.AcuteBase
 public import MinimalityExtra.LargeCoordinates
 public import MinimalityExtra.LevelLine
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ private theorem above_third (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i 
     mul_pos (add_pos (sub_pos.2 qik) (mul_pos (c0 k) R)) D
   nlinarith only [M, pos]
 
-theorem heights_along : HeightsAlongABaseEdgeForCoordinatesBelowOne := by
+theorem heights_along : HeightsAlongBaseEdgeBelowOne := by
   intro x q ten hq B hN i j k hij hjk hik E rfl
   obtain ⟨t, f, g, H⟩ := exists_solid (nine_of_ten ten) hq
   refine ⟨?_, above_third H B hN ten hq hij hjk hik⟩
@@ -112,7 +113,7 @@ private theorem level (hx : Function.Injective x) (u v : ℝ³) (σ : ℝ) (a : 
     IsLocallyRupert (Finset.univ.image x) := by
   obtain ⟨s, hs', up, down, d1, d2⟩ := ((eventually_all.2 fun i => LargeCoordinates.side_near (hs i)).and ev).exists
   have val : ∀ i < 5, (Nat.cast i : Fin 5).val = i := fun i hi => by rw [Fin.val_natCast, Nat.mod_eq_of_lt hi]
-  refine levelLineOfRimIsLocallyRupert _ (u + s • v) σ 5 a (fun i => x (l (Nat.cast i : Fin 5))) a1 a5 ?_ (fun i _ => Finset.mem_image_of_mem _ (Finset.mem_univ _)) (fun i hi j hj e => ?_) (fun i _ y hy h1 h2 => ?_)
+  refine levelLineOfRimLocally _ (u + s • v) σ 5 a (fun i => x (l (Nat.cast i : Fin 5))) a1 a5 ?_ (fun i _ => Finset.mem_image_of_mem _ (Finset.mem_univ _)) (fun i hi j hj e => ?_) (fun i _ y hy h1 h2 => ?_)
     (fun i h1 h2 => ?_) (fun i h1 h2 => ?_) ?_ ?_
   · simp only [Fin.natCast_self, Nat.cast_zero]
   · have := congrArg Fin.val (hl (hx e))
@@ -418,7 +419,7 @@ private theorem three_any (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal 
     (by simpa only [e, e', inner_neg_neg] using gE) (by simpa only [e, e', inner_neg_neg] using hE)
   simpa only [e, e', inner_neg_neg] using this
 
-theorem three_heights_along : ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne := by
+theorem three_heights_along : ThreeHeightsAlongBaseEdgeBelowOne := by
   intro x q ten hq B hN i j k hij hjk hik E rfl m h hm hh gE hE
   obtain ⟨m0, t, f, g, H, hgk⟩ := exists_solid_with (nine_of_ten ten) hq k hm
   have heights := heights_along x q ten hq B hN

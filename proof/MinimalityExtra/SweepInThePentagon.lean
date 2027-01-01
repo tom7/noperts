@@ -889,7 +889,7 @@ theorem oneWrong (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     exact mul_nonneg σ.le (hP ▸ Hi)
   -- the heights
   have P0 : 0 < ⟪P, V⟫ := by
-    rw [hP, hV]; exact heightAtADirectedCornerOfSolidThatIsNotLocallyRupert x q faces hq B hN k i j hik.symm hij hjk.symm
+    rw [hP, hV]; exact heightAtDirectedCornerOfNotLocally x q faces hq B hN k i j hik.symm hij hjk.symm
   have PQ : ⟪P, Q⟫ ≤ 0 := by rw [hP, hQ]; exact no_acute_perm hij hjk hik H hh hN B
   have PR : ⟪P, R⟫ ≤ 0 := by rw [hP, hR]; exact no_acute_perm hik hjk.symm hij H hh hN B
   have QR : ⟪Q, R⟫ ≤ 0 := by rw [hQ, hR]; exact no_acute_perm hjk hik.symm hij.symm H hh hN B
@@ -904,7 +904,7 @@ theorem oneWrong (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     rw [e, e, ← hP, ← hQ, ← hR, ← neg_sub P Q, ← neg_sub P R, inner_neg_neg] at this
     exact this
   have PQV : 0 < ⟪P - Q, V⟫ := by
-    have side := piercingNumberAndSideForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) faces hq
+    have side := piercingNumberAndSideBelowOne x q (fun l => ∑ m, q l m - 1) (fun l => q l l / (∑ m, q l m - 1)) faces hq
       (fun _ => rfl) (fun _ => rfl) B hN j i hij.symm
     have Rj : ∑ m, q j m - 1 = q j i + q j j + q j k - 1 := by rw [sum_three' _ hij hjk hik]
     have Rj0 : 0 < q j i + q j j + q j k - 1 := by linarith
@@ -1051,7 +1051,7 @@ theorem oneWrong (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     have mQ : ∀ l, m l j = ⟪n l, Q⟫ := fun l => by rw [hm, hQ]
     have mP : ∀ l, m l i = ⟪n l, P⟫ := fun l => by rw [hm, hP]
     have mR : ∀ l, m l k = ⟪n l, R⟫ := fun l => by rw [hm, hR]
-    have row := quadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert x q m nine hq mone mrow hN j k i hjk hik.symm hij.symm
+    have row := quadrilateralRowsNextToTipOfNotLocally x q m nine hq mone mrow hN j k i hjk hik.symm hij.symm
       (by rw [mQ]; exact nkj) (by rw [mQ]; exact nij) 0 (m i j) (Q - m i j • P) le_rfl (by rw [mQ]; exact nij.le)
       (by have := mul_neg_of_pos_of_neg nij nki; simp only [mQ, mP, sub_zero]; linarith) (by simp) (by rw [← hP, ← hQ, ← hR, zero_smul, sub_zero])
     rw [← hR, ← hY, mQ] at row

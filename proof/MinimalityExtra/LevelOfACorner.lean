@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.ViewAlongAHubEdge
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The level of a corner of the base of a tetrahedron with three caps
 
-Proofs of `TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. The notation is that of `MinimalityExtra.NextToAHubEdge`. We write `w = x 3 - x 0`, `y = x 3 - x 2`, and `r = turn x β` with `β = b 1 2 / d 1`. This is
+Proofs of `TricappedUnimodalAtCornerLevelLocally` and `TricappedWithAnAcuteAngleLocally`. The notation is that of `MinimalityExtra.NextToAHubEdge`. We write `w = x 3 - x 0`, `y = x 3 - x 2`, and `r = turn x β` with `β = b 1 2 / d 1`. This is
 the direction of the line in which the plane of `035` meets the plane of the base.
 
 * `outline_cap`, `outline_unimodal`: The outlines `0 6 3 5` and `4 0 3 1 2`, from the signs of the faces.
@@ -675,13 +676,13 @@ theorem image_comp (π : Equiv.Perm (Fin 7)) : univ.image (x ∘ π) = univ.imag
 theorem similar_132 (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 3 ≤ d 1) (h3 : d 2 < 1) (h : b 1 2 - b 3 2 ≤ (1 - d 3 / b 3 1) * (d 1 + b 3 1)) : IsLocallyRupert (univ.image x) := by
   have T := F.T.rot.rot.swap
   rw [← image_comp s23]
-  exact tricappedWithTwoSimilarCapsIsLocallyRupert (x ∘ s23) (d 1) (b 1 3) (b 1 2) (d 3) (b 3 1) (b 3 2) (d 2) (b 2 1) (b 2 3) hS.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h12 h3 h
+  exact tricappedWithTwoSimilarCapsLocally (x ∘ s23) (d 1) (b 1 3) (b 1 2) (d 3) (b 3 1) (b 3 2) (d 2) (b 2 1) (b 2 3) hS.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h12 h3 h
 
 /-- `isLocallyRupert_of_similar` for the numbering `2, 3, 1`. -/
 theorem similar_231 (hS : Solid x) (F : Frame x d b e f g) (h12 : b 2 3 ≤ d 2) (h3 : d 1 < 1) (h : b 2 1 - b 3 1 ≤ (1 - d 3 / b 3 2) * (d 2 + b 3 2)) : IsLocallyRupert (univ.image x) := by
   have T := F.T.rot.rot
   rw [← image_comp s12, ← image_comp s23]
-  exact tricappedWithTwoSimilarCapsIsLocallyRupert ((x ∘ s12) ∘ s23) (d 2) (b 2 3) (b 2 1) (d 3) (b 3 2) (b 3 1) (d 1) (b 1 2) (b 1 3) hS.s12.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h12 h3 h
+  exact tricappedWithTwoSimilarCapsLocally ((x ∘ s12) ∘ s23) (d 2) (b 2 3) (b 2 1) (d 3) (b 3 2) (b 3 1) (d 1) (b 1 2) (b 1 3) hS.s12.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h12 h3 h
 
 /-- The distance condition of `isLocallyRupert_of_angle` follows if the other criteria fail. -/
 theorem distance {d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ s : ℝ} (d30 : 0 < d₃) (b310 : 0 < b₃₁) (h31 : d₃ < b₃₁) (h32 : d₃ < b₃₂) (f23 : d₂ * d₃ < b₂₃ * b₃₂)
@@ -715,7 +716,7 @@ theorem _root_.MinimalityExtra.heightsInTheViewAlongTheEdgeToACap : HeightsInThe
   simp only [inner_sub_right] at a1 a2 a3 a4 ⊢
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-theorem _root_.MinimalityExtra.tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert : TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedUnimodalAtCornerLevelLocally : TricappedUnimodalAtCornerLevelLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -724,7 +725,7 @@ theorem _root_.MinimalityExtra.tricappedWithUnimodalViewAtTheLevelOfACornerIsLoc
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact isLocallyRupert_of_unimodal' hS F h12 h23 (h3.elim (fun h => h.le) fun h => h.1.le) (h3.imp_right fun h => h.2) h
 
-theorem _root_.MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert : TricappedWithAnAcuteAngleIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithAnAcuteAngleLocally : TricappedWithAnAcuteAngleLocally := by
   intro x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS c1 c3 h12 hd hl
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -739,7 +740,7 @@ theorem _root_.MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert : Tricap
 
 /-! ### Examples -/
 
-/-- An example for `TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. -/
+/-- An example for `TricappedUnimodalAtCornerLevelLocally` and `TricappedWithAnAcuteAngleLocally`. -/
 noncomputable def ex1 : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[4 / 15, 8 / 15, -1 / 15], !₂[-6 / 5, 1, 4 / 5], !₂[5 / 7, -4 / 7, 2 / 7]]
 
@@ -764,12 +765,12 @@ theorem ex1_solid : Solid ex1 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex1, inner3] <;> norm_num)
 
 theorem ex1_isLocallyRupert : IsLocallyRupert (univ.image ex1) := by
-  refine tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert ex1 3 (5 / 2) 2 1 (5 / 4) (1 / 2) (1 / 4) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
+  refine tricappedUnimodalAtCornerLevelLocally ex1 3 (5 / 2) 2 1 (5 / 4) (1 / 2) (1 / 4) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
   all_goals ext l; fin_cases l <;> norm_num [ex1]
 
 /-- The same solid, with the other theorem. -/
 theorem ex1_isLocallyRupert' : IsLocallyRupert (univ.image ex1) := by
-  refine tricappedWithAnAcuteAngleIsLocallyRupert ex1 3 (5 / 2) 2 (1 / 4) 1 2 ex1_solid ?_ ?_ (by norm_num) (by norm_num) (Or.inr ?_)
+  refine tricappedWithAnAcuteAngleLocally ex1 3 (5 / 2) 2 (1 / 4) 1 2 ex1_solid ?_ ?_ (by norm_num) (by norm_num) (Or.inr ?_)
   on_goal 3 => simp [ex1, inner3]
   all_goals ext l; fin_cases l <;> norm_num [ex1]
 
@@ -798,7 +799,7 @@ theorem ex2_solid : Solid ex2 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex2, inner3] <;> norm_num)
 
 theorem ex2_isLocallyRupert : IsLocallyRupert (univ.image ex2) := by
-  refine tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert ex2 3 (5 / 2) 2 1 (5 / 4) (1 / 2) 1 2 3 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
+  refine tricappedUnimodalAtCornerLevelLocally ex2 3 (5 / 2) 2 1 (5 / 4) (1 / 2) 1 2 3 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
   all_goals ext l; fin_cases l <;> norm_num [ex2]
 
 end Minimality.LevelOfACorner

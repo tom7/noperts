@@ -7,7 +7,7 @@ public import MinimalityExtra.QuadrilateralTwoSides
 /-!
 # Lemma Q for generic solids
 
-`LemmaQTwoDisjointFaces` is the special case of `TwoSidesOfAQuadrilateralShadowIsLocallyRupert` with a single vertex over each corner of the shadow.
+`LemmaQTwoDisjointFaces` is the special case of `TwoSidesOfQuadrilateralShadowLocally` with a single vertex over each corner of the shadow.
 -/
 
 open scoped RealInnerProductSpace
@@ -110,7 +110,7 @@ theorem lemmaQ_twoDisjointFaces : LemmaQTwoDisjointFaces := by
     · exact .inr ⟨k, k'⟩
     · exact (h.elim (fun h => k'.1.ne h.2) fun h => k'.2.ne h.2).elim
     all_goals exact (h.elim (fun h => k.1.ne h.1) fun h => k.2.ne h.1).elim
-  have T := twoSidesOfAQuadrilateralShadowIsLocallyRupert
+  have T := twoSidesOfQuadrilateralShadowLocally
   have res : IsLocallyRupert V := by
     simp only [real_inner_comm _ u] at hs
     rcases pos_and_pos_or_neg_and_neg_of_mul_pos hs with ⟨k1, k2⟩ | ⟨k1, k2⟩

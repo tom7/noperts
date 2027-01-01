@@ -2,16 +2,17 @@ module
 
 public import MinimalityExtra.OneBalancedVertex
 public import MinimalityExtra.EdgeMeetsPlane
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Two neighboring wide angles of a bipyramid over a pentagon
 
-Proofs of `BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert` and `BipyramidWithTwoWideAnglesIsLocallyRupert`. The pentagon is `A B C D E`, the apexes are `P`, `Q`. The notation is that of `OneBalancedVertex`. The angle at `B`, from `A` over `B` to `C`, is at least 180 degrees in the projection along `PQ`.
+Proofs of `BipyramidWithEdgeAtWideAngleLocally` and `BipyramidWithTwoWideAnglesLocally`. The pentagon is `A B C D E`, the apexes are `P`, `Q`. The notation is that of `OneBalancedVertex`. The angle at `B`, from `A` over `B` to `C`, is at least 180 degrees in the projection along `PQ`.
 
 - `Ring.signs`, `Ring.shadow`: The shadow along the edge `BC` is the quadrilateral `B P A Q`, if the plane through `PQ` parallel to `BC` does not separate `E` strictly from `BC`.
-- `Ring.meets`, `Ring.edge`: The plane of `A`, `P`, `Q` meets the edge `BC`. So `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` can be used.
+- `Ring.meets`, `Ring.edge`: The plane of `A`, `P`, `Q` meets the edge `BC`. So `EdgeThroughPlaneOfItsShadowLocally` can be used.
 - `cellE`, `viewB`: Otherwise there is a view with the outline around `E`, in the plane of `E`, `P`, `Q`, or a view with the outline around `B`, close to this plane.
-- `Good.missing`, `Faces.missing`: If `C` does not have an outline, then one of these outlines and the one around `A` satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`.
+- `Good.missing`, `Faces.missing`: If `C` does not have an outline, then one of these outlines and the one around `A` satisfy the conditions of `TwoQuadrilateralsCommonDiagonalLocally`.
 -/
 
 @[expose] public section
@@ -164,7 +165,7 @@ theorem Ring.meets (R : Ring A B C D E P Q a b c d e a' b' c' d' e') (q : 0 ≤ 
 /-- `B` is wide, and the plane through the axis parallel to `BC` does not separate `E` from `BC`. -/
 theorem Ring.edge (R : Ring A B C D E P Q a b c d e a' b' c' d' e') (q : 0 ≤ br P Q C (A - Q)) (h : 0 ≤ br P Q E (C - B)) (L : ℝ³ ≃ₗ[ℝ] ℝ³) :
     IsLocallyRupert (univ.image fun i => L ((Fin.cons C ![B, P, A, Q, D, E] : Fin 7 → ℝ³) i)) :=
-  edgeThroughThePlaneOfItsShadowIsLocallyRupert 6 ![B, P, A, Q, D, E] C ![0, 1, 2, 3] le_rfl (by decide) (Ring.shadow R q h) (Ring.meets R q) L
+  edgeThroughPlaneOfItsShadowLocally 6 ![B, P, A, Q, D, E] C ![0, 1, 2, 3] le_rfl (by decide) (Ring.shadow R q h) (Ring.meets R q) L
 
 /-! ### Views in the direction of `E` -/
 
@@ -342,7 +343,7 @@ theorem Faces.missing (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x
       rwa [O_swap 4 3, O_swap 4 2, neg_mul_neg]
     · rwa [cen_swap (by decide) (by decide)]
 
-theorem _root_.MinimalityExtra.bipyramidWithAnEdgeAtAWideAngleIsLocallyRupert : BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithEdgeAtWideAngleLocally : BipyramidWithEdgeAtWideAngleLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h0 h L
   have F : Faces x U V := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩
   -- the last condition, with `br`
@@ -360,7 +361,7 @@ theorem _root_.MinimalityExtra.bipyramidWithAnEdgeAtAWideAngleIsLocallyRupert : 
       change 0 ≤ det3 (x 6 - x 5) (x 1 - x 2) (x 4 - x 5) * det3 (x 6 - x 5) (x 1 - x 2) (x 1 - x 5)
       rwa [e, e, neg_mul_neg]
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoWideAnglesIsLocallyRupert : BipyramidWithTwoWideAnglesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithTwoWideAnglesLocally : BipyramidWithTwoWideAnglesLocally := by
   intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h1 h4 hn L
   have F : Faces x U V := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩
   by_cases n4 : ∃ u, Cen x 3 0 5 6 u
@@ -377,7 +378,7 @@ theorem _root_.MinimalityExtra.OneBalancedVertex.Faces.cell4 (F : Faces x U V) (
 
 local macro "face" d:ident : tactic => `(tactic| (intro j; fin_cases j <;> simp [$d:ident, PiLp.inner_apply, Fin.sum_univ_three, -inner_self_eq_norm_sq_to_K] <;> norm_num))
 
-/-- The hypotheses of `BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert` hold for this solid. -/
+/-- The hypotheses of `BipyramidWithEdgeAtWideAngleLocally` hold for this solid. -/
 noncomputable def exE : Fin 7 → ℝ³ :=
   ![!₂[0, 1, -2], !₂[-2, -1, 2], !₂[1, -2, 1], !₂[2, -2, 0], !₂[2, -1, 0], !₂[0, 0, 3], !₂[0, 0, -3]]
 
@@ -392,13 +393,13 @@ theorem exE_faces : Faces exE exEU exEV := by
 
 theorem exE_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exE i)) := by
   have F := exE_faces
-  refine bipyramidWithAnEdgeAtAWideAngleIsLocallyRupert exE exEU exEV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ L
+  refine bipyramidWithEdgeAtWideAngleLocally exE exEU exEV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ L
   · simp [exE, det3]
   · simp [exE, det3]; norm_num
 
-/-- The hypotheses of `BipyramidWithTwoWideAnglesIsLocallyRupert` hold for `ex`. -/
+/-- The hypotheses of `BipyramidWithTwoWideAnglesLocally` hold for `ex`. -/
 theorem ex_isLocallyRupert' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
   have F := ex_faces
-  exact bipyramidWithTwoWideAnglesIsLocallyRupert ex exU exV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ex_side1 ex_side4 (fun h => ex_no4 h.2) L
+  exact bipyramidWithTwoWideAnglesLocally ex exU exV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ex_side1 ex_side4 (fun h => ex_no4 h.2) L
 
 end MinimalityExtra.TwoWideAngles

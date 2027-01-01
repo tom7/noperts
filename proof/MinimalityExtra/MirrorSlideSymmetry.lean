@@ -11,7 +11,7 @@ The solid has the vertices `p 0`, `p 1`, `p 2` (perpendicular, of the same lengt
 
 * `isRupert_of_slideTest`: One slide, for any order of the axes. The inner copy is the mirror image, or the outer one is.
 * `eq_of_not_isRupert`: If the solid is not Rupert, then `q` does not change under the exchange of the axes 0 and 1.
-* `solidNearTheSeptopertWithoutAMirrorIsRupert`: The same for any two axes.
+* `solidNearSeptopertWithoutMirrorRupert`: The same for any two axes.
 * `nopertNearTheSeptopertIsInTheFamily`: If the solid is not Rupert, then the diagonal entries of `q` are equal, and so are the others.
 * `Example.isRupert`: A solid that satisfies all hypotheses, close to the SeptopertM7.
 -/
@@ -129,8 +129,8 @@ end SlideCore
 
 namespace MinimalityExtra
 
-/-- `SolidNearTheSeptopertWithoutAMirrorIsRupert` is true. -/
-theorem solidNearTheSeptopertWithoutAMirrorIsRupert : SolidNearTheSeptopertWithoutAMirrorIsRupert := by
+/-- `SolidNearSeptopertWithoutMirrorRupert` is true. -/
+theorem solidNearSeptopertWithoutMirrorRupert : SolidNearSeptopertWithoutMirrorRupert := by
   intro p q z x t L i j hL hp h0 h1 a b c hq hne
   rw [SlideCore.solid_eq]
   exact SlideCore.isRupert_of_exchange hL hp h0 h1 ⟨a, b, c⟩ hq hne
@@ -150,7 +150,7 @@ noncomputable def q : Fin 3 → Fin 3 → ℝ := ![![2 / 7, 11 / 14 + 1 / 200, 1
 
 /-- The SeptopertM7 with one changed entry is Rupert. So the hypotheses of the theorem can hold. -/
 theorem isRupert : IsRupert ({(0 : ℝ) • (axis 0 + axis 1 + axis 2), axis 0, axis 1, axis 2} ∪ univ.image fun i => ∑ j, q i j • axis j) := by
-  refine MinimalityExtra.solidNearTheSeptopertWithoutAMirrorIsRupert axis q (2 / 7) (11 / 14) 0 1 0 1 one_pos ?_ le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ⟨0, 1, ?_⟩
+  refine MinimalityExtra.solidNearSeptopertWithoutMirrorRupert axis q (2 / 7) (11 / 14) 0 1 0 1 one_pos ?_ le_rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ⟨0, 1, ?_⟩
   · intro i j; fin_cases i <;> fin_cases j <;> simp [axis, EuclideanSpace.inner_single_left]
   · intro i j; fin_cases i <;> fin_cases j <;> norm_num [q, abs_le]
   · rw [Equiv.swap_apply_left, Equiv.swap_apply_right]; norm_num [q]

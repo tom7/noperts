@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TwoRowFaces
 public import MinimalityExtra.LeverPentagon
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # Six vertices and a tip: two large coefficients and a view along the edge `I Z`
@@ -1007,8 +1008,8 @@ private theorem points (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) 
   funext i
   fin_cases i <;> simp [pt, vec, Nums.e]
 
-theorem sixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert :
-    SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert := by
+theorem sixTipTwoLargeAndViewAlongEdgeLocally :
+    SixTipTwoLargeAndViewAlongEdgeLocally := by
   intro P a u b v p q c₁ c₂ c₃ hP a0 b0 p0 q0 a1 b1 p1 q1 u1 v1 pq c10 c20 c30 csum IYZ JXZ xy vl low
   have hD : det3 (P 0) (P 1) (P 2) ≠ 0 :=
     DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)
@@ -1019,7 +1020,7 @@ theorem sixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyR
   exact large_along_IZ hD S a1 b1 p1 q1 u1 v1 IYZ JXZ xy vl low
 
 /-- **The other side of the first inequality: one comparison.** The points are as in
-`SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert`. Suppose that `a, b, p, q` are less than `1`, that
+`SixTipTwoLargeAndViewAlongEdgeLocally`. Suppose that `a, b, p, q` are less than `1`, that
 `p + q > 1`, `a + u > 1`, `v > 1`, `v (1 - a) < u`, and:
 * `q b (u - 1) ≥ (1 - p) a (v - 1)`;
 * `(1 - a) v ≥ (1 - b) u`.

@@ -5,6 +5,7 @@ public import MinimalityExtra.PentagonalBipyramid.MainCase
 public import MinimalityExtra.PentagonalBipyramid.NonpositiveHeight
 public import MinimalityExtra.PentagonalBipyramid.CornerCase
 public import MinimalityExtra.RingAgainstAQuadrilateral
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # The numbers of a bipyramid over a pentagon, and two hidden faces with a visible one
@@ -52,7 +53,7 @@ theorem exists_ring {a b m i d f J c k H s0 s1 : ℝ} (h : HasBipyramidNumbers x
 
 /-! ## An apex on the far side of a face -/
 
-/-- **`H ≤ 0`.** `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`, with a label at `3`: `J + k < 1` and the wide angle are free, as
+/-- **`H ≤ 0`.** `BipyramidWithApexOnFarSideOfFaceLocally`, with a label at `3`: `J + k < 1` and the wide angle are free, as
 otherwise `J_twoViewsAll` or `J_wideAngle` applies. The sign of `K` and the number `(b J + c) s0` are not used. -/
 theorem J_farSide {N : Nums} (R : N.Ring x U V) (L : N.Label) (front : N.b * N.s0 ≤ N.H + N.m) (delta : N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m))
     (km : N.k < N.J * N.m) (am : N.m ≤ N.a) (low : N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k)) (H0 : N.H ≤ 0) : Loc x := by
@@ -60,7 +61,7 @@ theorem J_farSide {N : Nums} (R : N.Ring x U V) (L : N.Label) (front : N.b * N.s
   · exact J_twoViewsAll R L Jk delta.le
   rcases le_or_gt (N.a * (N.i + N.f - N.d) + N.b) (1 + N.m) with wide | wide
   · exact J_wideAngle R L delta.le wide
-  exact bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0
+  exact bipyramidWithApexOnFarSideOfFaceLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.k0 L.i0 L.iJ L.J1 L.di L.L0 L.e1 L.e2 H0 (by linarith) delta km am low Jk (by linarith)
 
 /-! ## The face `125` is visible in the view from `3` to `6` -/

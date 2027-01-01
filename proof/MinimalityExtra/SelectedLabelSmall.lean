@@ -8,7 +8,7 @@ public import MinimalityExtra.CentersOfABipyramid
 # The selected label of a bipyramid over a pentagon with `b J + c ≤ 1`
 
 The solid and the nine numbers are those of `StoppedWall.Ring`. The main theorem is `selected_label_small_isLocallyRupert`: it is
-`BipyramidWithAViewBehindAVertexIsLocallyRupert`, with the vertices renamed, so it needs one inequality more than
+`BipyramidWithViewBehindVertexLocally`, with the vertices renamed, so it needs one inequality more than
 `b J + c ≤ 1`: the face `015` must be high enough, `d (a - 1) (c f + d k) ≤ (1 - i) b² ((1 - J) f - (1 - i) k)`.
 -/
 
@@ -203,7 +203,7 @@ private theorem second_side {a b m i d f v N t g s1 h : ℝ} (b0 : 0 < b) (b1 : 
 Suppose that there is no view in which the outline is `3 5 0 6`. Then the solid is locally Rupert.
 
 Why: by `view_around_four` the last assumption gives `J m ≤ k`. Then
-`BipyramidWithAViewBehindAVertexIsLocallyRupert` applies, with the vertices `2 3 4 0 1 6 5` and the two apexes exchanged. Its view
+`BipyramidWithViewBehindVertexLocally` applies, with the vertices `2 3 4 0 1 6 5` and the two apexes exchanged. Its view
 along a side is tilted by `max 0 ((b - m - (1 - c - k) / J) / a)`, and its last view is in the face `015`. -/
 theorem selected_label_small_isLocallyRupert (W : Ring y U V a b m i d f J c k)
     (e1 : J * H + c * s0 + k = 1) (e2 : i * H - d * s0 + f = 1)
@@ -369,7 +369,7 @@ theorem selected_label_small_isLocallyRupert (W : Ring y U V a b m i d f J c k)
     conv_rhs => rw [← h, Finset.image_image]
     rfl
   rw [← img]
-  refine bipyramidWithAViewBehindAVertexIsLocallyRupert (fun j => y (![2, 3, 4, 0, 1, 6, 5] j)) ![V 2, V 3, V 4, V 0, V 1]
+  refine bipyramidWithViewBehindVertexLocally (fun j => y (![2, 3, 4, 0, 1, 6, 5] j)) ![V 2, V 3, V 4, V 0, V 1]
     ![U 2, U 3, U 4, U 0, U 1] s1 a b m i d f h κ ρ
     (perm W.b2 (by decide)) (perm W.b3 (by decide)) (perm W.b4 (by decide)) (perm W.b0 (by decide)) (perm W.b1 (by decide))
     (perm W.a2 (by decide)) (perm W.a3 (by decide)) (perm W.a4 (by decide)) (perm W.a0 (by decide)) (perm W.a1 (by decide))

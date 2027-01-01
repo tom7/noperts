@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoWrongSignsThirdShearCase
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two wrong signs for the type of the Septopert: from the fourth case of the shear to the third
@@ -242,7 +243,7 @@ theorem fourth_to_third_of_solid (S : Normals x q G) (hN : ¬ IsLocallyRupert (F
     have cj0 : 0 < q j j / (∑ m, q j m - 1) := cpos j
     have cuts : ∀ B : ℝ, 0 ≤ B → 1 - q j j / (∑ m, q j m - 1) ≤ B * (q j j / (∑ m, q j m - 1)) →
         -⟪P x j, P x k⟫ + G2 * -⟪P x i, P x j⟫ ≤ B * (G2 * ⟪P x i, P x i⟫ - -⟪P x i, P x k⟫) := fun B B0 hB =>
-      (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN i j k hij hjk hik (P x) (fun _ => rfl)
+      (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN i j k hij hjk hik (P x) (fun _ => rfl)
         (fun l => q l l / (∑ m, q l m - 1)) (fun _ => rfl) (G i) (G j) (S.normal i) (S.normal j) G2 (.inl ⟨ji, eG2.ge⟩)
         0 B (.inl (by rw [zero_mul]; exact (cpos i).le)) B0 (.inl hB)).2
     exact nonneg_of_cuts (W := -⟪P x j, P x k⟫ + G2 * -⟪P x i, P x j⟫) cj0 (fun B B0 hB => by
@@ -252,7 +253,7 @@ theorem fourth_to_third_of_solid (S : Normals x q G) (hN : ¬ IsLocallyRupert (F
     have cj0 : 0 < q j j / (∑ m, q j m - 1) := cpos j
     have cuts : ∀ B : ℝ, 0 ≤ B → 1 - q j j / (∑ m, q j m - 1) ≤ B * (q j j / (∑ m, q j m - 1)) →
         -⟪P x j, P x i⟫ + G' * -⟪P x k, P x j⟫ ≤ B * (G' * ⟪P x k, P x k⟫ - -⟪P x k, P x i⟫) := fun B B0 hB =>
-      (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
+      (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
         (fun l => q l l / (∑ m, q l m - 1)) (fun _ => rfl) (G k) (G j) (S.normal k) (S.normal j) G' (.inr ⟨kj, eG.ge⟩)
         0 B (.inl (by rw [zero_mul]; exact (cpos k).le)) B0 (.inl hB)).2
     exact nonneg_of_cuts (W := -⟪P x j, P x i⟫ + G' * -⟪P x k, P x j⟫) cj0 (fun B B0 hB => by
@@ -276,7 +277,7 @@ theorem second_shear_impossible (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fi
 
 /-! ## The statement -/
 
-theorem _root_.MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest : LocallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest := by
+theorem _root_.MinimalityExtra.locallyTwoSignsThreeLowVerticesShapeTest : LocallyTwoSignsThreeLowVerticesShapeTest := by
   intro x q hF hq below i j k hij hjk hik g h k' hg hh hk gk hk' hi ki kj T D4 Q1 Q2
   by_contra hN
   obtain ⟨G, S, lei, lej, gej, gek⟩ := exists_normals_at hF hq below hij hjk hik hg hh hk

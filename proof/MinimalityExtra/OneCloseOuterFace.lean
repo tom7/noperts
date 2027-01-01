@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.FourViews
 public import MinimalityExtra.CapAgainstBase
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # A tetrahedron with three caps and one outer face close to the hub
 
-Proofs of `HeightsInFiveViewsOfTricappedNoperts`, `TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert`, `TricappedWithImpossibleProductsIsLocallyRupert` and `TricappedWithHiddenHubIsLocallyRupert`. The notation is that of `MinimalityExtra.HubInFront` and `MinimalityExtra.FourViews`:
+Proofs of `HeightsInFiveViewsOfTricappedNoperts`, `TricappedAcuteAngleBetweenTwoCapsLocally`, `TricappedWithImpossibleProductsLocally` and `TricappedWithHiddenHubLocally`. The notation is that of `MinimalityExtra.HubInFront` and `MinimalityExtra.FourViews`:
 The numbers of the caps are `d` and `b`, and `e`, `f`, `g` are the coordinates of a view. A view is `dir x p q r = p l + q m + r w`, where `l`, `m`, `w` are the vectors from the hub to `1`, `2`, `3`.
 
 * `Ranked`, `ranked`: The inequalities between the numbers of the caps, if the solid is not locally Rupert.
@@ -507,7 +508,7 @@ theorem _root_.MinimalityExtra.heightsInFiveViewsOfTricappedNoperts : HeightsInF
   exact ⟨(first hS F hN R (mul_div_cancel₀ _ F.T.cj.b0.ne') (mul_div_cancel₀ _ F.T.ck.b0.ne')).max_le_min, (second hS F hN R hz (by field_simp)).max_le_min, (third hS F hN R).max_le_min,
     fun y hy h => (fourth hS F hN R hz hy h).max_le_min, fun y h1 h2 h3 => (fifth hS F hN R hz h1 h2 h3).max_le_min⟩
 
-theorem _root_.MinimalityExtra.tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert : TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedAcuteAngleBetweenTwoCapsLocally : TricappedAcuteAngleBetweenTwoCapsLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 ne m s t h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -516,7 +517,7 @@ theorem _root_.MinimalityExtra.tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRup
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact isLocallyRupert_of_acute hS F h12 h23 h3 ne h
 
-theorem _root_.MinimalityExtra.tricappedWithImpossibleProductsIsLocallyRupert : TricappedWithImpossibleProductsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithImpossibleProductsLocally : TricappedWithImpossibleProductsLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 ne l m w L M W D₁ D₂ H
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -560,7 +561,7 @@ theorem _root_.MinimalityExtra.tricappedWithImpossibleProductsIsLocallyRupert : 
   · exact fun y hy h => (fourth hS F hN R hz hy h).table (z0 _) rfl rfl rfl
   · exact fun y h1 h2 h3 => (fifth hS F hN R hz h1 h2 h3).table rfl rfl rfl rfl
 
-theorem _root_.MinimalityExtra.tricappedWithHiddenHubIsLocallyRupert : TricappedWithHiddenHubIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithHiddenHubLocally : TricappedWithHiddenHubLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 y z h1 h2 h3 h4 u h k1 k2 k3
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -573,7 +574,7 @@ theorem _root_.MinimalityExtra.tricappedWithHiddenHubIsLocallyRupert : Tricapped
 
 /-! ### Examples -/
 
-/-- An example for `TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert`. -/
+/-- An example for `TricappedAcuteAngleBetweenTwoCapsLocally`. -/
 noncomputable def exA : Fin 7 → ℝ³ :=
   ![0, !₂[-1, -2, 2], !₂[0, -3, 1], !₂[0, 0, 3], !₂[-30 / 49, -114 / 49, 51 / 49], !₂[3 / 5, -2 / 5, 14 / 15], !₂[-2 / 3, 1 / 3, 16 / 9]]
 
@@ -602,10 +603,10 @@ theorem exA_numbers : IsCapWithNumbers exA 1 2 3 5 (9 / 8) 1 1 ∧ IsCapWithNumb
 
 theorem exA_isLocallyRupert : IsLocallyRupert (univ.image exA) := by
   obtain ⟨n1, n2, n3⟩ := exA_numbers
-  refine tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert exA _ _ _ _ _ _ _ _ _ exA_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) ?_
+  refine tricappedAcuteAngleBetweenTwoCapsLocally exA _ _ _ _ _ _ _ _ _ exA_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) ?_
   simp only [inner3]; norm_num [exA]
 
-/-- An example with `d 3 = 1`, for `TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert` and for the theorems in `MinimalityExtra.NineInequalities`. -/
+/-- An example with `d 3 = 1`, for `TricappedAcuteAngleBetweenTwoCapsLocally` and for the theorems in `MinimalityExtra.NineInequalities`. -/
 noncomputable def exW : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, -1], !₂[2, 3, -2], !₂[0, 0, 3], !₂[5 / 4, 3 / 4, -31 / 20], !₂[4 / 9, 2, 17 / 9], !₂[-1 / 4, -3 / 2, 1]]
 
@@ -634,10 +635,10 @@ theorem exW_numbers : IsCapWithNumbers exW 1 2 3 5 2 (3 / 2) (7 / 4) ∧ IsCapWi
 
 theorem exW_isLocallyRupert : IsLocallyRupert (univ.image exW) := by
   obtain ⟨n1, n2, n3⟩ := exW_numbers
-  refine tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) ?_
+  refine tricappedAcuteAngleBetweenTwoCapsLocally exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) ?_
   simp only [inner3]; norm_num [exW]
 
-/-- An example for `TricappedWithImpossibleProductsIsLocallyRupert`. -/
+/-- An example for `TricappedWithImpossibleProductsLocally`. -/
 noncomputable def exB : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[1 / 2, 1 / 3, -1 / 18], !₂[-8 / 13, 15 / 26, 15 / 26], !₂[9 / 7, -8 / 7, 2 / 7]]
 
@@ -664,10 +665,10 @@ theorem exB_solid : Solid exB := by
 theorem exB_numbers : IsCapWithNumbers exB 1 2 3 5 (4 / 3) (5 / 4) (5 / 4) ∧ IsCapWithNumbers exB 2 1 3 6 2 (9 / 4) (1 / 2) ∧ IsCapWithNumbers exB 3 1 2 4 (1 / 4) (9 / 4) (3 / 2) := by
   refine ⟨?_, ?_, ?_⟩ <;> · unfold IsCapWithNumbers; ext l; fin_cases l <;> norm_num [exB]
 
-/-- No table of products satisfies the inequalities for these numbers. This is the sum with the weights in `TricappedWithImpossibleProductsIsLocallyRupert`. -/
+/-- No table of products satisfies the inequalities for these numbers. This is the sum with the weights in `TricappedWithImpossibleProductsLocally`. -/
 theorem exB_isLocallyRupert : IsLocallyRupert (univ.image exB) := by
   obtain ⟨n1, n2, n3⟩ := exB_numbers
-  refine tricappedWithImpossibleProductsIsLocallyRupert exB _ _ _ _ _ _ _ _ _ exB_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) ?_
+  refine tricappedWithImpossibleProductsLocally exB _ _ _ _ _ _ _ _ _ exB_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) ?_
   rintro g sym B ⟨-, h1, -⟩ ⟨-, h2⟩ h3 - h4 h5 - - -
   replace h4 := le_min_iff.1 ((le_max_left _ _).trans h4)
   replace h5 := (le_min_iff.1 ((le_max_right _ _).trans h5)).2
@@ -677,7 +678,7 @@ theorem exB_isLocallyRupert : IsLocallyRupert (univ.image exB) := by
   have : (0 : ℝ) < 0 := by linear_combination h1 + 61 / 90 * h2 + 8 / 45 * h3 + 3 / 2 * h4 + 3 / 8 * h4' + 14 / 45 * h5
   exact this.false
 
-/-- An example for `TricappedWithHiddenHubIsLocallyRupert`. -/
+/-- An example for `TricappedWithHiddenHubLocally`. -/
 noncomputable def exH : Fin 7 → ℝ³ :=
   ![0, !₂[0, 1, 0], !₂[-4, 0, 1], !₂[0, 0, 2], !₂[-2, 2 / 7, 5 / 14], !₂[-4, -3 / 2, 2], !₂[4 / 3, 5 / 6, 0]]
 
@@ -708,7 +709,7 @@ theorem exH_isLocallyRupert : IsLocallyRupert (univ.image exH) := by
   obtain ⟨n1, n2, n3⟩ := exH_numbers
   have v : (3 : ℝ) • (exH 2 - exH 0) - (exH 1 - exH 0) + (3 : ℝ) • (exH 3 - exH 0) = !₂[-12, -1, 9] := by
     ext l; fin_cases l <;> simp [exH] <;> norm_num
-  refine tricappedWithHiddenHubIsLocallyRupert exH _ _ _ _ _ _ _ _ _ exH_solid n1 n2 n3 3 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
+  refine tricappedWithHiddenHubLocally exH _ _ _ _ _ _ _ _ _ exH_solid n1 n2 n3 3 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
   all_goals simp only [v, inner3]; norm_num [exH]
 
 end Minimality.OneCloseOuterFace

@@ -4,6 +4,8 @@ public import MinimalityExtra.PentagonalBipyramid.NarrowVertexWithOneFaceHidden
 public import MinimalityExtra.PentagonalBipyramid.PentagonShadowAndStoppedWall
 public import MinimalityExtra.ViewAlongAnEdgeToTheOtherApex
 public import MinimalityExtra.BipyramidWithAPlaneQuadrilateralOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements2
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 @[expose] public section
 
@@ -241,7 +243,7 @@ theorem heightShort (R : N.Ring x U V) (L : N.Label) (H0 : 0 < N.H) (r : N.m < N
     have e3 : N.b - N.b * N.k - N.c * N.m + N.c * N.a = N.b * (1 - N.k) - N.c * (N.m - N.a) := by ring
     rw [e, e', e'', e3]
     exact test0
-  refine bipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine bipyramidHeightTestAtShortEdgeLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b) (N.f - N.d * N.m / N.b) (N.d * N.a / N.b)
     (N.i - N.d / N.b) s (1 / N.H) F0 F1 F2 F3 F4 G0 G1 G2 G3 G4 v1 v2 v3 c'0 d'0 hij hJ1 es' R' s0 bs' ?_ Jm' Jc' ?_ K' last T' test
   · refine le_of_mul_le_mul_left ?_ (mul_pos m0 H0)
@@ -455,7 +457,7 @@ theorem sideFour (R : N.Ring x U V) (L : N.Label) (ck : N.c + N.k < 1) (ab : 1 +
     rw [← sub_sub_sub_cancel_right (x 1) (x 2) (x 3), inner_sub_right, B, valC R L]
     field_simp
   intro A
-  refine bipyramidWithASideAcrossAPlaneIsLocallyRupert (fun i => x (![4, 0, 1, 2, 3, 5, 6] i)) ![U 4, U 0, U 1, U 2, U 3]
+  refine bipyramidWithSideAcrossPlaneLocally (fun i => x (![4, 0, 1, 2, 3, 5, 6] i)) ![U 4, U 0, U 1, U 2, U 3]
     ![V 4, V 0, V 1, V 2, V 3] (rename R.a4 _ (by decide)) (rename R.a0 _ (by decide)) (rename R.a1 _ (by decide))
     (rename R.a2 _ (by decide)) (rename R.a3 _ (by decide)) (rename R.b4 _ (by decide)) (rename R.b0 _ (by decide))
     (rename R.b1 _ (by decide)) (rename R.b2 _ (by decide)) (rename R.b3 _ (by decide)) ?_ ?_ ?_ ?_ ?_ A |> fun h => ?_
@@ -553,7 +555,7 @@ theorem shadowTie (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) ≤ N.d 
     rw [V1p, ← ma, sub_self, zero_mul, sub_zero] at e126
     exact (mul_eq_zero.1 e126).resolve_left b0.ne'
   intro A
-  refine bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k h
+  refine bipyPentagonShadowAlongApexEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k h
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB c0 L.d0 L.iJ.le L.J1 kJ.le ?_ ?_ (.inr ?_) h0 h1.le ?_ A
   · have t : (N.k * N.a) * ⟪U 4, x 2 - x 3⟫ = ⟪U 4, x 5 - x 3⟫ * ((1 - N.b) * N.k + N.m * (1 - N.J - N.c)) := by
       have e := R.ev (U 4)
@@ -731,7 +733,7 @@ theorem lastCoplanar (R : N.Ring x U V) (L : N.Label) (H0 : 0 < N.H) (r : N.m < 
   let σ : Fin 7 → Fin 7 := ![1, 0, 4, 3, 2, 6, 5]
   have hσ : Function.Injective σ := by decide
   obtain ⟨v1, v2, v3⟩ := other_numbering (N := N) m0.ne' b0.ne' R.hm R.hA R.hB
-  refine Loc.of_comp hσ (bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1]
+  refine Loc.of_comp hσ (bipyWithRingVertexInPlaneOfApexesLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1]
     ![U 0, U 4, U 3, U 2, U 1] (N.b / N.m) (N.a / N.m) (1 / N.m) (N.k + N.c * N.m / N.b) (N.c * N.a / N.b) (N.J + N.c / N.b)
     (N.f - N.d * N.m / N.b) (N.d * N.a / N.b) (N.i - N.d / N.b)
     (EdgeViewOfABipyramid.rename R.b0 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide))
@@ -811,7 +813,7 @@ theorem lastParallel (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) ≤ N
     exact key R.hB
   let σ : Fin 7 → Fin 7 := ![1, 2, 3, 4, 0, 6, 5]
   have hσ : Function.Injective σ := by decide
-  exact Loc.of_comp hσ (bipyramidWithASideParallelToOneFaceIsLocallyRupert (fun i => x (σ i)) ![V 1, V 2, V 3, V 4, V 0]
+  exact Loc.of_comp hσ (bipyramidSideParallelToOneFaceLocally (fun i => x (σ i)) ![V 1, V 2, V 3, V 4, V 0]
     ![U 1, U 2, U 3, U 4, U 0] (1 - N.d / (N.i + N.f - 1)) N.f N.i
     (EdgeViewOfABipyramid.rename R.b1 σ (by decide)) (EdgeViewOfABipyramid.rename R.b2 σ (by decide))
     (EdgeViewOfABipyramid.rename R.b3 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide))
@@ -1018,7 +1020,7 @@ theorem lastMirror (R : N.Ring x U V) (L : N.Label) (H0 : 0 < N.H) (r : N.m < N.
       (N.b * D / E * (N.k + N.c * N.m / N.b + w * W / (N.b * D))) (1 / N.b + t * Q / N.b) (N.a * (N.i + N.f - 1 - N.d) / D)
       (N.m / N.b + t * W / N.b) (Q / D) (N.a * N.d / D) (W / D) ((N.a * N.f - N.m) / (N.a * (N.f - 1))) :=
     ⟨w1, w2, w3, div_pos (mul_pos a0 d0) D0, div_pos (mul_pos a0 (by linarith)) D0, iJ'', J1'', es'', s''0, bs'', m1, m2, d1⟩
-  exact Loc.of_comp hσ (bipyramidWithTwoMirrorLabelsIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1]
+  exact Loc.of_comp hσ (bipyramidWithTwoMirrorLabelsLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1]
     ![U 0, U 4, U 3, U 2, U 1] _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (EdgeViewOfABipyramid.rename R.b0 σ (by decide)) (EdgeViewOfABipyramid.rename R.b4 σ (by decide))
     (EdgeViewOfABipyramid.rename R.b3 σ (by decide)) (EdgeViewOfABipyramid.rename R.b2 σ (by decide))

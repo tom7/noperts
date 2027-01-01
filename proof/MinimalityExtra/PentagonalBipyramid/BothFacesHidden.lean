@@ -11,7 +11,7 @@ public import MinimalityExtra.TwoParallelFaces
 `bipyramid_locallyRupert_of_both_faces_hidden` joins the regions of `BothFacesHiddenLastRegion` with the tie where the faces `125` and `036` are parallel:
 `A₃ = c (a - 1 - m) - b (J + k - 1) < 0`, `E₁ = (J + c - 1) (f - 1) - k (i - d) = 0`, and the face `126` contains the direction
 of the view (`LA = J M + k - (1 - c) v = 0`). If `(1 - i) m < f (a - 1)`, the tie is `J_ringEdge`. Otherwise it is
-`BipyramidWithParallelFacesIsLocallyRupert` in the numbering `3 2 1 0 4` with the apexes exchanged.
+`BipyramidWithParallelFacesLocally` in the numbering `3 2 1 0 4` with the apexes exchanged.
 -/
 
 open scoped RealInnerProductSpace
@@ -184,7 +184,7 @@ private theorem tie_loc (R : N.Ring x U V) (L : N.Label) (mb : N.m ≤ N.b) (Jc 
     exact sub_pos.1 (pos_of_mul_neg_left p (sub_neg.2 h2).le)
   let σ : Fin 7 → Fin 7 := ![3, 2, 1, 0, 4, 6, 5]
   have hσ : Function.Injective σ := by decide
-  exact Loc.of_comp hσ (bipyramidWithParallelFacesIsLocallyRupert (fun i => x (σ i)) ![V 2, V 1, V 0, V 4, V 3]
+  exact Loc.of_comp hσ (bipyramidWithParallelFacesLocally (fun i => x (σ i)) ![V 2, V 1, V 0, V 4, V 3]
     ![U 2, U 1, U 0, U 4, U 3] _ _ _ d' f' b' m'
     (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide)) (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide))
     (rename R.b3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide)) (rename R.a0 σ (by decide))

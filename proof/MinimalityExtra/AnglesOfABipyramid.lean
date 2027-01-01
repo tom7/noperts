@@ -2,11 +2,13 @@ module
 
 public import MinimalityExtra.EdgeViewOfABipyramid
 public import MinimalityExtra.TwoWalls
+public import MinimalityExtra.PentagonalBipyramid.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The angles at a vertex of a bipyramid
 
-Proofs of `TwoAnglesFromThreeProducts`, `TwoAnglesAtAVertexOfABipyramid`, `BipyramidWithTwoWallsIsLocallyRupert` and `BipyramidWithTwoWallsAndALowCornerIsLocallyRupert`.
+Proofs of `TwoAnglesFromThreeProducts`, `TwoAnglesAtAVertexOfABipyramid`, `BipyramidWithTwoWallsLocally` and `BipyramidWithTwoWallsAndLowCornerLocally`.
 
 - `two_angles`: The angles between three vectors.
 - `Side`: The hypotheses about the views along `16`, `23` and `01`, with the names of the vertices of `EdgeViewOfABipyramid`: The pentagon is `0 4 3 2 1`, so the edges are `46`, `23` and `04`. `Side.map`: They do not change under a linear bijection.
@@ -544,7 +546,7 @@ theorem closed {a b t : ℝ} {d e : Fin 3 → ℝ} {U' V' : Fin 5 → ℝ³} (W 
     have : univ.image σ = univ := by decide
     conv_rhs => rw [← this, image_image]
     rfl
-  refine hL (im ▸ planeThroughTwoEdgesAtSmallAnglesIsLocallyRupert (fun i => x (σ i)) ?_ ?_ ?_)
+  refine hL (im ▸ planeThroughTwoEdgesAtSmallAnglesLocally (fun i => x (σ i)) ?_ ?_ ?_)
   · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
     exact ⟨⟨_, rename W.a1 σ (by decide)⟩, ⟨_, rename W.a2 σ (by decide)⟩, ⟨_, rename W.a3 σ (by decide)⟩, ⟨_, rename W.a4 σ (by decide)⟩, ⟨_, rename W.a0 σ (by decide)⟩,
       ⟨_, rename W.b1 σ (by decide)⟩, ⟨_, rename W.b2 σ (by decide)⟩, ⟨_, rename W.b3 σ (by decide)⟩, ⟨_, rename W.b4 σ (by decide)⟩, _, rename W.b0 σ (by decide)⟩
@@ -668,7 +670,7 @@ theorem same_side (H : Bip x s 5 6 U V) {c d : Fin 3 → ℝ} (hc : x 2 - x 1 = 
   have := mul_pos (mul_pos_of_neg_of_neg (coord3 H hd ds) c0) (mul_self_pos.2 (right_ne_zero_of_mul o))
   linarith
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoWallsIsLocallyRupert : BipyramidWithTwoWallsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithTwoWallsLocally : BipyramidWithTwoWallsLocally := by
   intro x U V a b t c d e a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 w hb hab u3a v3a u4a v4a v3b v0b v4b o h4 k w2 w3 w4 k4 l4 k0 l0 c3 c3' c2 c2' y hc hd he n t0 t1 ts t2 A
   obtain ⟨s, H⟩ := bip_of a0 a1 a2 a3 a4 b0 b1 b2 b3 b4
   obtain ⟨c0', e0'⟩ := signs H hc he h4
@@ -693,7 +695,7 @@ theorem row_25 (a0 : IsOuterNormal x {0, 1, 5} (U 0)) (a1 : IsOuterNormal x {1, 
   exact (productsAtAnEdgeOfABipyramid (fun i => x (σ i)) V U (rename b0 σ (by decide)) (rename b1 σ (by decide)) (rename b2 σ (by decide)) (rename b3 σ (by decide)) (rename b4 σ (by decide))
     (rename a0 σ (by decide)) (rename a1 σ (by decide)) (rename a2 σ (by decide)) (rename a3 σ (by decide)) (rename a4 σ (by decide)) r4 r3 r0 l4 k4 l0 k0 (.inl ⟨c3', c3, c2'⟩) A (by rw [im]; exact hL)).1
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoWallsAndALowCornerIsLocallyRupert : BipyramidWithTwoWallsAndALowCornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithTwoWallsAndLowCornerLocally : BipyramidWithTwoWallsAndLowCornerLocally := by
   intro x U V a b t c d e a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 w hb hab ha u3a v3a u4a v4a v3b v0b v4b o h4 k' w2 w3 w4 k4 l4 k0 l0 c3 c3' c2 c2' y hc hd he hc1 t0 t1 ts t2 k q g near vis low A
   obtain ⟨s, H⟩ := bip_of a0 a1 a2 a3 a4 b0 b1 b2 b3 b4
   obtain ⟨c0', e0'⟩ := signs H hc he h4
@@ -787,7 +789,7 @@ local macro "vec" : tactic => `(tactic| (ext i; fin_cases i <;> simp [ex, ex₂,
 
 /-- All linear images of the example are locally Rupert. -/
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex i)) := by
-  refine bipyramidWithTwoWallsIsLocallyRupert ex exU exV (3 / 4) (2 / 3) 0 ![-4 / 3, 2 / 3, 1 / 3] ![-3 / 2, 1, 1] ![1 / 3, 1 / 3, 2 / 3]
+  refine bipyramidWithTwoWallsLocally ex exU exV (3 / 4) (2 / 3) 0 ![-4 / 3, 2 / 3, 1 / 3] ![-3 / 2, 1, 1] ![1 / 3, 1 / 3, 2 / 3]
     (outer_of 1 ?_) (outer_of 2 ?_) (outer_of 9 ?_) (outer_of 3 ?_) (outer_of 2 ?_) (outer_of 1 ?_) (outer_of 0 ?_) (outer_of 1 ?_) (outer_of 7 ?_) (outer_of 2 ?_)
     (by norm_num) (by norm_num) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (.inl (by calc3))
     (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3)
@@ -795,7 +797,7 @@ theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ
   all_goals face
 
 theorem ex₂_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex₂ i)) := by
-  refine bipyramidWithTwoWallsAndALowCornerIsLocallyRupert ex₂ ex₂U ex₂V (4 / 5) (3 / 4) 0 ![-31 / 18, 2 / 3, 5 / 18] ![-2 / 3, 1, 1 / 3] ![5 / 18, 2 / 3, 5 / 18]
+  refine bipyramidWithTwoWallsAndLowCornerLocally ex₂ ex₂U ex₂V (4 / 5) (3 / 4) 0 ![-31 / 18, 2 / 3, 5 / 18] ![-2 / 3, 1, 1 / 3] ![5 / 18, 2 / 3, 5 / 18]
     (outer_of 11 ?_) (outer_of 17 ?_) (outer_of 11 ?_) (outer_of 5 ?_) (outer_of 4 ?_) (outer_of 1 ?_) (outer_of 8 ?_) (outer_of 11 ?_) (outer_of 6 ?_) (outer_of 2 ?_)
     (by norm_num) (by norm_num) (by norm_num) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (.inl (by calc3))
     (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3)
@@ -808,7 +810,7 @@ theorem ex₂_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (u
   · left; simp; norm_num
 
 theorem ex₃_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex₃ i)) := by
-  refine bipyramidWithTwoWallsAndALowCornerIsLocallyRupert ex₃ ex₃U ex₃V (9 / 13) (1 / 3) 0 ![-111 / 43, 39 / 43, 20 / 43] ![-61 / 43, 47 / 43, 23 / 43] ![15 / 43, 11 / 43, 31 / 43]
+  refine bipyramidWithTwoWallsAndLowCornerLocally ex₃ ex₃U ex₃V (9 / 13) (1 / 3) 0 ![-111 / 43, 39 / 43, 20 / 43] ![-61 / 43, 47 / 43, 23 / 43] ![15 / 43, 11 / 43, 31 / 43]
     (outer_of 19 ?_) (outer_of 43 ?_) (outer_of 21 ?_) (outer_of 3 ?_) (outer_of 17 ?_) (outer_of 22 ?_) (outer_of 15 ?_) (outer_of 25 ?_) (outer_of 1 ?_) (outer_of 11 ?_)
     (by norm_num) (by norm_num) (by norm_num) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (.inl (by calc3))
     (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3) (by calc3)

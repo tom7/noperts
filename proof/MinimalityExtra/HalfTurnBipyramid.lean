@@ -354,7 +354,7 @@ theorem isLocallyRupert_of_halfTurn (V : Finset ℝ³) (c n : ℝ³) (hB : IsPen
   · exact main 3 4 2 5 6 0 1 t1 t2 s5 t3 (by decide) (by decide) (by decide) (by decide)
   · exact main 4 0 3 5 6 1 2 t1 t2 s5 t3 (by decide) (by decide) (by decide) (by decide)
 
-theorem _root_.MinimalityExtra.bipyramidWithHalfTurnIsLocallyRupert :
-    MinimalityExtra.BipyramidWithHalfTurnIsLocallyRupert := isLocallyRupert_of_halfTurn
+theorem _root_.MinimalityExtra.bipyramidWithHalfTurnLocally :
+    MinimalityExtra.BipyramidWithHalfTurnLocally := isLocallyRupert_of_halfTurn
 
 end MinimalityExtra.HalfTurn

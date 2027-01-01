@@ -6,12 +6,13 @@ public import MinimalityExtra.EdgeViewOfABipyramid
 public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.EdgeShadowRules
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A pentagon shadow along an apex edge
 
-Proof of `BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert` and of
-`BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert`.
+Proof of `BipyPentagonShadowAlongApexEdgeLocally` and of
+`BipyPentagonAlongApexEdgeSignsLocally`.
 
 - `never_two_peaks`: The heights do not fall into any case of `TwoPeaksAtAnEdge`. This is a statement about numbers.
 - `Faces`: The ten faces and the three equations. `Faces.numbers`: What follows from them.
@@ -826,7 +827,7 @@ theorem Faces.finish (W : Faces x U V a b m i d f J c k) (tv : 0 < ⟪U 0, x 4 -
       have h5 := mul_neg_of_pos_of_neg (sub_pos.2 am) U3g
       have h6 : 0 < a * ⟪U 3, x 6 - x 2⟫ := by rw [shift _ _ _ (x 3)]; linarith
       exact pos_of_mul_pos_right h6 a0.le
-    have sp := bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun j => x (![1, 2, 3, 4, 0, 6, 5] j))
+    have sp := bipyramidApexEdgeAtNarrowVertexLocally (fun j => x (![1, 2, 3, 4, 0, 6, 5] j))
       ![V 1, V 2, 0, 0, 0] ![U 1, U 2, U 3, 0, U 0]
       (perm _ _ _ W.b1 (by decide)) (perm _ _ _ W.b2 (by decide)) (perm _ _ _ W.a1 (by decide)) (perm _ _ _ W.a2 (by decide))
       (perm _ _ _ W.a3 (by decide)) (perm _ _ _ W.a0 (by decide))
@@ -1036,11 +1037,11 @@ theorem ex2_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (uni
 
 end PentagonAlongAnApexEdge
 
-theorem bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert : BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert := by
+theorem bipyPentagonShadowAlongApexEdgeLocally : BipyPentagonShadowAlongApexEdgeLocally := by
   intro x U V a b m i d f J c k h a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 km six v4 hn h0 h1 hw A
   exact (PentagonAlongAnApexEdge.Solid.map ⟨⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1, km, six, v4⟩, hn, h0, h1, hw⟩ A).finish
 
-theorem bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert : BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert := by
+theorem bipyPentagonAlongApexEdgeSignsLocally : BipyPentagonAlongApexEdgeSignsLocally := by
   intro x U V a b m i d f J c k a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 km six v4 tv hn wide A
   exact PentagonAlongAnApexEdge.Faces.finish ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1, km, six, v4⟩ tv hn wide A
 

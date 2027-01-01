@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoViewsWithAFreeNumber
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two linear rows from a quadrilateral view
@@ -9,7 +10,7 @@ The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, wit
 `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different.
 
 - `height_row`: algebra, the height of `x j` is below the height of `x (3 + i)` in the direction `p i - a • p j`, for every `a ≥ 0`.
-- `RowsOfAQuadrilateralViewWithAFreeNumber`, `LocallyRupertByANegativeRowOfAQuadrilateralView`: the two statements.
+- `RowsOfAQuadrilateralViewWithAFreeNumber`, `LocallyByNegativeRowOfQuadrilateralView`: the two statements.
 -/
 
 @[expose] public section
@@ -68,7 +69,7 @@ theorem _root_.MinimalityExtra.rowsOfAQuadrilateralViewWithAFreeNumber : RowsOfA
       rw [real_inner_comm (p i) (p j)]
       ring
     rw [← e] at T
-    refine hN (locallyRupertByAQuadrilateralViewWithAFreeNumber x q (nine_of_ten faces) hq i j k hij hjk hik b 0 b0 le_rfl
+    refine hN (locallyByQuadrilateralViewWithFreeNumber x q (nine_of_ten faces) hq i j k hij hjk hik b 0 b0 le_rfl
       (p i - b • p j) (by rw [zero_smul, sub_zero, hp, hp]) G hG ?_ ?_ ?_ ?_)
     · rw [inner_sub_right, real_inner_smul_right]; exact sub_nonneg.2 b1
     · rw [inner_sub_right, real_inner_smul_right]; exact sub_pos.2 b2
@@ -117,7 +118,7 @@ theorem _root_.MinimalityExtra.rowsOfAQuadrilateralViewWithAFreeNumber : RowsOfA
   have : (1 - e) * F a + e * F m = -e := by linear_combination eD - e * hD
   linarith
 
-theorem _root_.MinimalityExtra.locallyRupertByANegativeRowOfAQuadrilateralView : LocallyRupertByANegativeRowOfAQuadrilateralView := by
+theorem _root_.MinimalityExtra.locallyByNegativeRowOfQuadrilateralView : LocallyByNegativeRowOfQuadrilateralView := by
   intro x q faces hq B i j k hij hjk hik G hG nj nk a a0 a1 a2 neg
   by_contra hN
   exact not_le.2 neg (rowsOfAQuadrilateralViewWithAFreeNumber x q faces hq B hN i j k hij hjk hik G hG nj nk a a0 a1 a2)
@@ -163,9 +164,9 @@ theorem rowExample_coordinates (i : Fin 3) : ![rowExample 3, rowExample 4, rowEx
   ext k
   fin_cases i <;> fin_cases k <;> simp [rowExample, rowExampleq, Fin.sum_univ_three] <;> norm_num
 
-/-- All hypotheses of `LocallyRupertByANegativeRowOfAQuadrilateralView` hold, with `i = 0`, `j = 1`, `k = 2` and `a = 127/230`. -/
+/-- All hypotheses of `LocallyByNegativeRowOfQuadrilateralView` hold, with `i = 0`, `j = 1`, `k = 2` and `a = 127/230`. -/
 example : IsLocallyRupert (Finset.univ.image rowExample) := by
-  refine locallyRupertByANegativeRowOfAQuadrilateralView rowExample rowExampleq rowExample_faces rowExample_coordinates ?_ 0 1 2
+  refine locallyByNegativeRowOfQuadrilateralView rowExample rowExampleq rowExample_faces rowExample_coordinates ?_ 0 1 2
     (by decide) (by decide) (by decide) rowExampleG rowExample_normals ?_ ?_ (127/230) (by norm_num) ?_ ?_ ?_
   · intro i l h
     fin_cases i <;> fin_cases l <;> first

@@ -277,7 +277,7 @@ namespace MinimalityExtra
 
 open ThreefoldNear Robust
 
-theorem acuteSolidsNearSeptopertM18AreLocallyRupert : AcuteSolidsNearSeptopertM18AreLocallyRupert := by
+theorem acuteSolidsNearSeptopertM18Locally : AcuteSolidsNearSeptopertM18Locally := by
   obtain ⟨ε, hε, H⟩ := exists_radius_of_eventually eventually_acute
   refine ⟨ε, hε, fun w hw hs ha => H w hw hs ?_⟩
   by_contra hcon

@@ -52,7 +52,7 @@ theorem hasTriangularShadow {c d : ℝ} (h0 : d < c) (h1 : c < d + 7) : HasTrian
         simp [solid] <;> norm_num
 
 theorem isLocallyRupert {c d : ℝ} (h0 : d < c) (h1 : c < d + 7) : IsLocallyRupert (univ.image (solid c d)) :=
-  triangularShadowIsLocallyRupert _ (hasTriangularShadow h0 h1)
+  triangularShadowLocally _ (hasTriangularShadow h0 h1)
 
 /-- The angles at the vertex `6` are right angles, for all `c` and `d`. -/
 theorem angles (c d : ℝ) : ∠ (solid c d 0) (solid c d 6) (solid c d 1) = Real.pi / 2 ∧
@@ -87,7 +87,7 @@ theorem symmetric_locallyRupert_near_septopert (ε : ℝ) (hε : 0 < ε) : ∃ w
         | (refine ⟨5, fun k => ?_⟩; rw [h k]; fin_cases k <;> (simp [solid]; done))
         | (refine ⟨6, fun k => ?_⟩; rw [h k]; fin_cases k <;> simp [solid])
 
-theorem _root_.MinimalityExtra.symmetricLocallyRupertSolidsNearSeptopert : SymmetricLocallyRupertSolidsNearSeptopert :=
+theorem _root_.MinimalityExtra.symmetricLocallySolidsNearSeptopert : SymmetricLocallySolidsNearSeptopert :=
   symmetric_locallyRupert_near_septopert
 
 end MinimalityExtra.SmallTriangle

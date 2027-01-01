@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import Triakis.Final
 public import Compact.Unique
 public import MinimalityExtra.TriakisTetrahedronNear
+public import Nopert
 import MinimalityExtra.TriakisTetrahedronRigid
 
 @[expose] public section
@@ -54,9 +55,7 @@ theorem fitsOnlyTrivially : FitsOnlyTrivially (11 / 20) := by
 /-- **The triakis tetrahedra with `a` close to `11/20` are noperts, and no two of them are similar.** -/
 theorem triakisTetrahedraAreNoperts : MinimalityExtra.TriakisTetrahedraAreNoperts := by
   obtain ⟨ε, hε, h1, h2⟩ := family_of_fits fitsOnlyTrivially fun x y z _ hy hx _ h hM => rigidAt_views (by norm_num) (by norm_num) x y z hy hx h hM
-  refine ⟨ε, hε, fun a ha => ⟨fun h => (h1 a ha).1 ?_, (h1 a ha).2⟩, h2⟩
-  rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
-  exact h
+  exact ⟨ε, hε, h1, h2⟩
 
 end Triakis
 

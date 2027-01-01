@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.AltitudeFeet
 public import MinimalityExtra.KiteShadow
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A kite over the base, for vertices over the feet of the altitudes
@@ -12,7 +13,7 @@ The solid has the type of the Septopert, with right angles at the tip `x 6`.
 - `inner_screen`, `det_screen`, `isRupert_of_screen`: `KiteShadowIsRupert` for a view that is given by two perpendicular vectors, the coordinates of the screen.
 - `kite_first`, `rightAngledTipWithAKiteIsRupert`: the kite `x k`, `x i`, `x (3 + k)`, `x j`, as a test in numbers.
 - `hidden`, `isRupert_of_bounds`: `Bounds` implies the test, if the three vertices are over the feet of the altitudes.
-- `verticesOverTheFeetOfTheAltitudesAreRupertOrSymmetric`: the piercing numbers are equal (then `verticesOverTheFeetOfTheAltitudesOfNopert` applies), or the largest and the smallest one give a kite.
+- `verticesOverFeetOfAltitudesRupertOrSymm`: the piercing numbers are equal (then `verticesOverFeetOfAltitudesOfNopert` applies), or the largest and the smallest one give a kite.
 - `example34`, `exampleKite`: two solids.
 -/
 
@@ -351,7 +352,7 @@ theorem exists_order (c : Fin 3 → ℝ) : ∃ i j k : Fin 3, i ≠ j ∧ j ≠ 
   · exact ⟨0, 2, 1, by decide, by decide, by decide, b, a⟩
   · exact ⟨0, 2, 1, by decide, by decide, by decide, b, a⟩
 
-theorem _root_.MinimalityExtra.verticesOverTheFeetOfTheAltitudesAreRupertOrSymmetric : VerticesOverTheFeetOfTheAltitudesAreRupertOrSymmetric := by
+theorem _root_.MinimalityExtra.verticesOverFeetOfAltitudesRupertOrSymm : VerticesOverFeetOfAltitudesRupertOrSymm := by
   intro x q R c hF hq hR hc B hperp one feet hN
   have hL : ¬ IsLocallyRupert (Finset.univ.image x) := fun h => hN h.isRupert
   obtain ⟨t, f, g, H⟩ := exists_solid (nine hF) hq
@@ -404,7 +405,7 @@ theorem _root_.MinimalityExtra.verticesOverTheFeetOfTheAltitudesAreRupertOrSymme
         rcases this with rfl | rfl | rfl
         exacts [rfl, eq, e1]
       exact fun l m => (e l).trans (e m).symm
-    have S := (verticesOverTheFeetOfTheAltitudesOfNopert x q R c s hF hq hR hc B hperp one feet hs hL).2.1
+    have S := (verticesOverFeetOfAltitudesOfNopert x q R c s hF hq hR hc B hperp one feet hs hL).2.1
     intro l m
     have sR : s l = s m := by
       rcases le_total (s l) (s m) with h | h
@@ -477,11 +478,11 @@ theorem example_feet : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → exampleCoo
 /-- The lengths at the tip are not equal, so the solid is not in the family of the Septopert. -/
 theorem example_isRupert : IsRupert (Finset.univ.image example34) := by
   by_contra hN
-  have k := (verticesOverTheFeetOfTheAltitudesAreRupertOrSymmetric _ _ _ _ example_faces example_coordinates example_heights example_piercing example_below example_perp example_sum example_feet hN 0 1).1
+  have k := (verticesOverFeetOfAltitudesRupertOrSymm _ _ _ _ example_faces example_coordinates example_heights example_piercing example_below example_perp example_sum example_feet hN 0 1).1
   have k2 := congrArg (· ^ 2) k
   simp [example34, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] at k2
 
-/-- The first conclusion of `VerticesOverTheFeetOfTheAltitudesOfNopert` is true for this solid, for all six orders. The altitudes satisfy the inequality of `AltitudesForCoordinatesBelowOne`, too. So these statements do not show that it is Rupert. -/
+/-- The first conclusion of `VerticesOverFeetOfAltitudesOfNopert` is true for this solid, for all six orders. The altitudes satisfy the inequality of `AltitudesForCoordinatesBelowOne`, too. So these statements do not show that it is Rupert. -/
 theorem example_old : (∀ i j k, i ≠ j → j ≠ k → i ≠ k → exampleHeights k * (1 - examplePiercing k) * examplePiercing k < exampleHeights j * (1 - examplePiercing j) * examplePiercing j →
       examplePiercing j * (exampleHeights i * (1 - examplePiercing i) + exampleHeights j * (1 - examplePiercing j) - exampleHeights k * (1 - examplePiercing k)) ≤
         examplePiercing k * (exampleHeights i * (1 - examplePiercing i) + exampleHeights k * (1 - examplePiercing k) - exampleHeights j * (1 - examplePiercing j))) ∧

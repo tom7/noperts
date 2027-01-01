@@ -51,7 +51,7 @@ theorem eventually_pos {f : ℝ³ → ℝ} {u w : ℝ³} (hf : ∀ t : ℝ, f (u
   · filter_upwards [self_mem_nhdsWithin] with t ht
     rw [hf, h, zero_add]; exact mul_pos ht h'
 
-/-- As `SlidingSidesNextToAViewIsLocallyRupert`, but at `u` itself `e` may also be on the least steep plane through `a` and `b`, if the tilt brings
+/-- As `SlidingSidesNextToAViewLocally`, but at `u` itself `e` may also be on the least steep plane through `a` and `b`, if the tilt brings
 it above this plane. -/
 theorem isLocallyRupert_of_tilt {V : Finset ℝ³} {a b c d e u w : ℝ³} {σ : ℝ} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V) (hd : d ∈ V) (he : e ∈ V)
     (hside : ∀ s ∈ [(a, b), (b, c), (c, d), (d, e), (e, a)], ∀ v ∈ V, v ≠ s.1 → v ≠ s.2 →

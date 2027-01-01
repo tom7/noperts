@@ -1,12 +1,13 @@
 module
 
 public import MinimalityExtra.ShadowLevelChord
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # A pentagon with a level side
 
 The shadow of seven points is a pentagon with the side `ab`, and `a` and `b` have the same height. No corner of the pentagon is on the other side of
-this level, and the feet of the corners on the line `ab` are in the same order as the corners. This is the case of `ShadowWithLevelChordIsLocallyRupert`
+this level, and the feet of the corners on the line `ab` are in the same order as the corners. This is the case of `ShadowWithLevelChordLocally`
 where one chain has no other corners.
 -/
 
@@ -16,7 +17,7 @@ open scoped RealInnerProductSpace
 
 namespace MinimalityExtra
 
-theorem pentagonWithLevelSideIsLocallyRupert : PentagonWithLevelSideIsLocallyRupert := by
+theorem pentagonWithLevelSideLocally : PentagonWithLevelSideLocally := by
   intro x u r h hl hh hX
   have X : ∀ i, i ≠ 0 → ⟪x (r 1) - x (r 0), x (r (i + 1))⟫ < ⟪x (r 1) - x (r 0), x (r i)⟫ := fun i hi => by
     have := hX i hi; rw [inner_sub_right] at this; linarith
@@ -28,7 +29,7 @@ theorem pentagonWithLevelSideIsLocallyRupert : PentagonWithLevelSideIsLocallyRup
     have := congrArg (fun l => ⟪x (r 1) - x (r 0), x l⟫) e
     fin_cases i <;> fin_cases j <;> first | rfl | (exfalso; simp at this a1 a2 a3 a4; linarith)
   have z : ∀ i : Fin 5, i < 1 → i = 0 := by decide
-  refine shadowWithLevelChordIsLocallyRupert 7 2 x u r 1 hr h hl (fun i hi => ?_) (fun i hi => hX i (Fin.pos_iff_ne_zero.1 (lt_of_lt_of_le (by decide) hi))) ?_
+  refine shadowWithLevelChordLocally 7 2 x u r 1 hr h hl (fun i hi => ?_) (fun i hi => hX i (Fin.pos_iff_ne_zero.1 (lt_of_lt_of_le (by decide) hi))) ?_
   · obtain rfl := z i hi
     exact real_inner_self_pos.2 fun e => by simpa [e] using hX 1 (by decide)
   · rcases hh with hh | hh
@@ -46,7 +47,7 @@ theorem tricappedNopertsHaveAWideAngleAtASide : TricappedNopertsHaveAWideAngleAt
     exact div_nonpos_of_nonpos_of_nonneg hn (by positivity)
   have a1 := ang _ _ _ hc.1
   have a2 := ang _ _ _ hc.2
-  refine hL (pentagonWithLevelSideIsLocallyRupert x u _ h ?_ ?_ ?_)
+  refine hL (pentagonWithLevelSideLocally x u _ h ?_ ?_ ?_)
   · change ⟪u, x 2 - x 1⟫ = 0
     simp only [inner_sub_right] at *; linarith
   · rcases mul_nonneg_iff.1 hh with ⟨h5, h6⟩ | ⟨h5, h6⟩

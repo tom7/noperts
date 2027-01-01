@@ -219,12 +219,12 @@ private theorem lex {V : Finset ℝ³} {u : ℝ³} {r F G : ZMod k → ℝ³} (h
     rcases hj with rfl | rfl
     · exact low _ _ a
     · exact low _ _ b
-  exact unimodalOutlineNextToAViewIsLocallyRupert V (u + t • W) 0 k r F G hu' hk hinj hr hV
+  exact unimodalOutlineNextToViewLocally V (u + t • W) 0 k r F G hu' hk hinj hr hV
     (fun i => Or.inl (ht1 i).1) (fun i => Or.inl (ht1 i).2)
     fun i j h1 h2 h3 a b c d => unimodal i j h1 h2 h3 (peak i a b) (peak j c d)
 
-theorem _root_.MinimalityExtra.unimodalLevelTriangleIsLocallyRupert :
-    UnimodalLevelTriangleIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalLevelTriangleLocally :
+    UnimodalLevelTriangleLocally := by
   intro V u k r F G hk hinj hr hV hu h0 h2 hp hs H1 H2
   have h1k : (1 : ZMod k) ≠ 0 := by exact_mod_cast cast_ne (k := k) (m := 1) one_pos (by omega)
   have h2k : (2 : ZMod k) ≠ 0 := by exact_mod_cast cast_ne (k := k) (m := 2) two_pos (by omega)
@@ -333,8 +333,8 @@ theorem _root_.MinimalityExtra.unimodalLevelTriangleIsLocallyRupert :
     · simp only [not_or] at bi bj
       exact H1 i j bi.1 bi.2.1 bi.2.2 bj.1 bj.2.1 bj.2.2 hji hji1 hij (le i Pi).1 (le i Pi).2 (le j Pj).1 (le j Pj).2
 
-theorem _root_.MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert :
-    LevelTriangleWithAtMostFiveCornersIsLocallyRupert := by
+theorem _root_.MinimalityExtra.levelTriangleAtMostFiveCornersLocally :
+    LevelTriangleAtMostFiveCornersLocally := by
   intro V u k r F G hk hk5 hinj hr hV hu h0 h2
   have : NeZero k := ⟨by omega⟩
   have h1k : (1 : ZMod k) ≠ 0 := by exact_mod_cast cast_ne (k := k) (m := 1) one_pos (by omega)
@@ -377,7 +377,7 @@ theorem _root_.MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert
       · exact Or.inl Nat.cast_ofNat
       · refine Or.inr (eq_neg_of_add_eq_zero_left ?_)
         rw [← Nat.cast_add_one, h, ZMod.natCast_self]
-    refine unimodalLevelTriangleIsLocallyRupert V u k r F G hk hinj hr hV hu h0 h2 hp hs ?_ ?_
+    refine unimodalLevelTriangleLocally V u k r F G hk hinj hr hV hu h0 h2 hp hs ?_ ?_
     · intro i j a b c d e f g g1 g2
       exfalso
       have h4 : (-1 : ZMod k) = 3 ∨ (-1 : ZMod k) = 3 + 1 := by

@@ -208,7 +208,7 @@ theorem pair_cases (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ) (hP : LinearInd
     simp only [cross, r12, r10, r20, r21] at a
     exact .inr (.inr ⟨p, a⟩)
 
-/-- **A tie in a pair and two more large entries.** The solid and the hypotheses are those of `MinimalityExtra.SixVerticesWithATieInAPairAreLocallyRupert`. If `1 < v` and
+/-- **A tie in a pair and two more large entries.** The solid and the hypotheses are those of `MinimalityExtra.SixVerticesWithTieInPairLocally`. If `1 < v` and
 `(p - 1) (v - 1) ≤ b q (1 - u)`, where `u = g 0`, `b = g 1`, `v = b 1`, `p = b 2`, `q = g 2`, then the solid is locally Rupert. -/
 theorem tie_two_large (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ) (hP : LinearIndependent ℝ P) (h0 : ∀ l, 0 < b l ∧ 0 < g l)
     (hcl : ∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2))

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoWrongSignsThirdShearCase
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # One wrong sign for the type of the Septopert: two views and a shape inequality
@@ -10,7 +11,7 @@ The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, wit
 
 - `two_views_combination`: the linear combination of two views and two rows of the tip.
 - `shape_from_one_wrong_sign`: algebra, the shape inequality for one wrong sign and `x_i y_k ≥ x_k y_i`.
-- `locallyRupertForTwoViewsAndAShapeInequality`, `locallyRupertForTwoViewsWithOneWrongSign`: the two statements.
+- `locallyForTwoViewsAndShapeBound`, `locallyRupertForTwoViewsWithOneWrongSign`: the two statements.
 -/
 
 @[expose] public section
@@ -380,7 +381,7 @@ theorem two_views (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.imag
   have qji := N.pos j i
   have two : 1 ≤ q k k + q k j := by
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 s) (G j)
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 s) (G j)
       (S.normal j) (.inl jk))
   obtain ⟨s, hs⟩ : ∃ s, s = (q k k + q k j - 1) / q k i := ⟨_, rfl⟩
   rw [← hs] at main
@@ -446,9 +447,9 @@ theorem two_views (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.imag
       exact add_nonneg (mul_nonneg w0 V0) W1
     exact nonneg_of_mul_nonneg_right h W0
   -- the rows of the tip
-  have view := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
+  have view := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN i k j hik hjk.symm hij _ rfl
-  have R1 := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
+  have R1 := (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
       c cv (G k) (G j) (S.normal k) (S.normal j) s (.inl ⟨jk, es.ge⟩)
       (c k / (1 - c k)) ((1 - c j) / c j)
       (.inl (div_mul_cancel₀ _ (show 1 - c k ≠ 0 by
@@ -508,7 +509,7 @@ theorem shape_of_one_wrong_sign (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fi
   have two : ∀ a b d : Fin 3, a ≠ b → b ≠ d → a ≠ d → 0 ≤ ⟪G b, P x a⟫ → 1 ≤ q a a + q a b := by
     intro a b d h1 h2 h3 n
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b d h1 h2 h3 (not_le.1 s) (G b) (S.normal b) (.inl n))
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b d h1 h2 h3 (not_le.1 s) (G b) (S.normal b) (.inl n))
   have Pij := two i j k hij hjk hik ji
   have Pik := two i k j hik hjk.symm hij ki
   have Pkj := two k j i hjk.symm hij.symm hik.symm jk
@@ -654,7 +655,7 @@ theorem shape_of_one_wrong_sign (S : Normals x q G) (hN : ¬ IsLocallyRupert (Fi
 
 /-! ## The statements -/
 
-theorem _root_.MinimalityExtra.locallyRupertForTwoViewsAndAShapeInequality : LocallyRupertForTwoViewsAndAShapeInequality := by
+theorem _root_.MinimalityExtra.locallyForTwoViewsAndShapeBound : LocallyForTwoViewsAndShapeBound := by
   intro x q hF hq below i j k hij hjk hik H hH jk V W shape
   by_contra hN
   obtain ⟨m, hm⟩ := hF (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) (by clear * -; revert i; decide)

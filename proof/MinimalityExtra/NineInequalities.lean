@@ -2,11 +2,13 @@ module
 
 public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.LinearMotionInACell
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A tetrahedron with three caps and one close outer face: nine inequalities for the linear motion
 
-Proofs of `TricappedWithCapBehindAParallelPlaneIsLocallyRupert` and `TricappedWithNineInequalitiesIsLocallyRupert`. The notation is that of `MinimalityExtra.OneCloseOuterFace` and `MinimalityExtra.LinearMotionInACell`: The numbers of the caps are `d` and `b`, and `l`, `m`, `w` are the vectors from the hub to `1`, `2`, `3`. Then `L` and `M` are the caps `5` and `6`.
+Proofs of `TricappedCapBehindParallelPlaneLocally` and `TricappedWithNineBoundsLocally`. The notation is that of `MinimalityExtra.OneCloseOuterFace` and `MinimalityExtra.LinearMotionInACell`: The numbers of the caps are `d` and `b`, and `l`, `m`, `w` are the vectors from the hub to `1`, `2`, `3`. Then `L` and `M` are the caps `5` and `6`.
 
 * `Shape`: Inequalities between `al = b₁₃/d₁`, `be = b₁₂/d₁`, `e = 1/d₁`, `b = d₂`, `v = 1/b₂₁`, `κ = b₂₃/b₂₁`, `z = d₃/b₃₁`. `Rows`: Inequalities between the products of `l`, `m`, `w`, `h L`, `n M`, where `h` and `n` are the positive factors that remove the denominators. `rows_example`: An example for both.
 * `Rows.rule`: The rule `b₂₃/b₂₁ ≤ (1 - d₁ + b₁₂)/d₁`. Then `Rows.foot_ge`: The product of `m` with the cap `5` is large. `Rows.foot_le`, `Rows.foot_lt`, `Rows.cap_ge`: The product of `m` with the cap `6` is between two bounds. `Rows.near`: Their combination, an inequality without products.
@@ -992,7 +994,7 @@ theorem isLocallyRupert_of_nine' (hS : Solid x) (F : Frame x d b e f g) (h12 : b
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.tricappedWithCapBehindAParallelPlaneIsLocallyRupert : TricappedWithCapBehindAParallelPlaneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedCapBehindParallelPlaneLocally : TricappedCapBehindParallelPlaneLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 ne h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -1001,7 +1003,7 @@ theorem _root_.MinimalityExtra.tricappedWithCapBehindAParallelPlaneIsLocallyRupe
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact isLocallyRupert_of_plane hS F h12 h23 h3 ne h
 
-theorem _root_.MinimalityExtra.tricappedWithNineInequalitiesIsLocallyRupert : TricappedWithNineInequalitiesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithNineBoundsLocally : TricappedWithNineBoundsLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 ne θ η y B C D E v X Y Cm Dm DL Xl θ0 η0 hη k1 k2 k3 a1 a2 H q3
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -1020,7 +1022,7 @@ theorem _root_.MinimalityExtra.tricappedWithNineInequalitiesIsLocallyRupert : Tr
 
 /-! ### Examples -/
 
-/-- An example for `TricappedWithCapBehindAParallelPlaneIsLocallyRupert`. -/
+/-- An example for `TricappedCapBehindParallelPlaneLocally`. -/
 noncomputable def exP : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 3, 2 / 9, -1 / 9], !₂[-5 / 7, 9 / 14, 9 / 14], !₂[9 / 13, -8 / 13, 6 / 13]]
 
@@ -1049,30 +1051,30 @@ theorem exP_numbers : IsCapWithNumbers exP 1 2 3 5 (5 / 3) (3 / 2) (3 / 2) ∧ I
 
 theorem exP_isLocallyRupert : IsLocallyRupert (univ.image exP) := by
   obtain ⟨n1, n2, n3⟩ := exP_numbers
-  exact tricappedWithCapBehindAParallelPlaneIsLocallyRupert exP _ _ _ _ _ _ _ _ _ exP_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) (by norm_num)
+  exact tricappedCapBehindParallelPlaneLocally exP _ _ _ _ _ _ _ _ _ exP_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) (by norm_num)
 
 open Minimality.LinearMotionInACell (exS exS_solid exS_numbers exS_vectors) in
 /-- The example satisfies the nine inequalities with `θ = 15 / 32` and `η = 3 / 16`. -/
 theorem exS_nine : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
   obtain ⟨l, m, w, L, M⟩ := exS_vectors
-  refine tricappedWithNineInequalitiesIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) (15 / 32) (3 / 16) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+  refine tricappedWithNineBoundsLocally exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) (15 / 32) (3 / 16) (by norm_num) (by norm_num) (Or.inl (by norm_num))
     (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_
   all_goals
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, l, m, w, L, M, real_inner_smul_left, inner_sub_left, inner_add_left, inner3]
     norm_num
 
-/-- An example for `TricappedWithCapBehindAParallelPlaneIsLocallyRupert` with `d 3 = 1`. -/
+/-- An example for `TricappedCapBehindParallelPlaneLocally` with `d 3 = 1`. -/
 theorem exW_plane : IsLocallyRupert (univ.image exW) := by
   obtain ⟨n1, n2, n3⟩ := exW_numbers
-  exact tricappedWithCapBehindAParallelPlaneIsLocallyRupert exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) (by norm_num)
+  exact tricappedCapBehindParallelPlaneLocally exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) (by norm_num)
 
 /-- This example satisfies also the nine inequalities, with `θ = 4` and `η = 1 / 2`. -/
 theorem exW_nine : IsLocallyRupert (univ.image exW) := by
   obtain ⟨n1, n2, n3⟩ := exW_numbers
   obtain ⟨l, m, w, L, M⟩ : exW 1 - exW 0 = !₂[1, 0, -1] ∧ exW 2 - exW 0 = !₂[2, 3, -2] ∧ exW 3 - exW 0 = !₂[0, 0, 3] ∧ exW 5 - exW 0 = !₂[4 / 9, 2, 17 / 9] ∧ exW 6 - exW 0 = !₂[-1 / 4, -3 / 2, 1] := by
     simp [exW]
-  refine tricappedWithNineInequalitiesIsLocallyRupert exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) 4 (1 / 2) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+  refine tricappedWithNineBoundsLocally exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) 4 (1 / 2) (by norm_num) (by norm_num) (Or.inl (by norm_num))
     (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_
   all_goals
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, l, m, w, L, M, real_inner_smul_left, inner_sub_left, inner_add_left, inner3]

@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.LongerChord
 public import MinimalityExtra.MirrorTip
 public import MinimalityExtra.AcuteViewsR
+public import MinimalityExtra.CappedOctahedron.Statements1
 
 /-!
 # An acute angle at the tip of a capped octahedron with a mirror
@@ -143,12 +144,12 @@ theorem type_of_faces_of_mirror {x : Fin 7 → ℝ³} {n : ℝ³} {h : ℝ}
     rw [a5, h45]; module
   · change x 6 = x 6 - (2 * (⟪n, x 6⟫ - h)) • n; rw [h6]; simp
 
-theorem _root_.MinimalityExtra.acuteAngleAtTheTipIsLocallyRupert : AcuteAngleAtTheTipIsLocallyRupert := by
+theorem _root_.MinimalityExtra.acuteAngleAtTheTipLocally : AcuteAngleAtTheTipLocally := by
   intro x n h hf hn h0 h3 h6 h12 h45 hq
   obtain ⟨t, m⟩ := type_of_faces_of_mirror hf hn h0 h3 h6 h12 h45
   exact isLocallyRupert_of_hasType_acute t hn m hq
 
-theorem _root_.MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert : ObtuseTipOfMirrorSolidThatIsNotLocallyRupert := by
+theorem _root_.MinimalityExtra.obtuseTipOfMirrorNotLocally : ObtuseTipOfMirrorNotLocally := by
   intro x n h hf hn h0 h3 h6 h12 h45 hN
   obtain ⟨t, m⟩ := type_of_faces_of_mirror hf hn h0 h3 h6 h12 h45
   have k1 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0 := not_lt.1 fun hq => hN (isLocallyRupert_of_hasType_acute t hn m hq)

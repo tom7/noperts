@@ -5,7 +5,7 @@ public import MinimalityExtra.FiveWrongOrdersAlgebra
 /-!
 # Inequalities for a bipyramid over a pentagon with three balanced vertices
 
-The inequalities for `BipyramidWithWrongOrdersIsLocallyRupert`, if three vertices are balanced, in terms of real numbers. The pentagon is `A B C D E`, the apexes are `P`, `Q`. In the projection along `PQ`, the vertices are
+The inequalities for `BipyramidWithWrongOrdersLocally`, if three vertices are balanced, in terms of real numbers. The pentagon is `A B C D E`, the apexes are `P`, `Q`. In the projection along `PQ`, the vertices are
 `A = (1, 0)`, `B = (0, 1)`, `C = (-p, q)`, `D = (-r, -s)`, `E = (-t, -l)`, and `[X, y]` is the determinant of `X` and `y`. The third coordinates of the vertices are `0`, `0`, `i`, `j`, `k`, and those of `P`, `Q` are `1`, `-1`.
 `u₁`, `u₂`, `u₃`, `u₄`, `u₀` are the outer normals of the faces at `BC`, `CD`, `DE`, `EA`, `AB` with the apex `P`, and `v₁`, ... are those with the apex `Q`. The value of a normal is `1` on its face.
 
@@ -163,7 +163,7 @@ theorem at_xs (P : b * c' ≤ b' * c) (g0 : 0 < 2 - l * e) (hx : (2 - l * e) * (
 
 /-! ### The first case -/
 
-/-- What is known after `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`, for two edges. -/
+/-- What is known after `BipyramidApexEdgeAtNarrowVertexLocally`, for two edges. -/
 structure Known (p q r s b c b' c' : ℝ) : Prop where
   P : b * c' ≤ b' * c
   rp : r < p

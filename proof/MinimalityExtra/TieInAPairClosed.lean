@@ -3,11 +3,12 @@ module
 public import MinimalityExtra.TieInAPairNearTip
 public import MinimalityExtra.TieInAPairWedge
 public import MinimalityExtra.TieInAPairViewK
+public import MinimalityExtra.CappedOctahedron.Statements5
 
 /-!
 # A tie in a pair of entries is locally Rupert
 
-`sixVerticesWithATieInAPairAreLocallyRupert`, and for labels `tie_in_a_pair`. The proof is that of `tie_at_zero`, with `u = g 0`,
+`sixVerticesWithTieInPairLocally`, and for labels `tie_in_a_pair`. The proof is that of `tie_at_zero`, with `u = g 0`,
 `b = g 1`, `v = b 1`, `p = b 2`, `q = g 2`, `t = c 1 / (1 - ∑ c)` and `A = p (1 - v) - b (1 - q)`:
 
 - two more large entries `p`, `v`: `tie_two_large'`;
@@ -259,7 +260,7 @@ theorem tie_in_a_pair {p : Fin 3 → ℝ³} {q n : Fin 3 → Fin 3 → ℝ} {c :
   rw [← image_coordinates] at h
   exact h
 
-theorem _root_.MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert : SixVerticesWithATieInAPairAreLocallyRupert := by
+theorem _root_.MinimalityExtra.sixVerticesWithTieInPairLocally : SixVerticesWithTieInPairLocally := by
   intro P b g c hP h0 hcl hc hs l h
   have S := shape_of (faces (fun l => (h0 l).1) (fun l => (h0 l).2) hcl hc hs)
   have hp := independent hP hs.ne

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.BipyramidWithOutlinesAndAShortEdgeAtOneMetric
 public import MinimalityExtra.BipyramidWithViewsOnAnApexFace
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 /-!
 # A bipyramid over a pentagon: two outlines, the short edge and two rows at a view on two faces
@@ -514,8 +515,8 @@ theorem rupert {ell I ep lam kap de p : ℝ} (W : Ring x U V a b m i d f J c k) 
 end OutlinesAndShortEdge
 
 open OutlinesAndShortEdge in
-theorem bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert :
-    BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert := by
+theorem bipyNoMetricShortEdgeFaceRowsLocally :
+    BipyNoMetricShortEdgeFaceRowsLocally := by
   intro x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de p u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde er
     s10 K ck mb uR z4m z4z w0 ep0 sR km Jc bJ fd key A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -529,8 +530,8 @@ theorem bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLo
       key q l sig v X W' h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 (h13 trivial) h14 (h15 trivial) h16 (h17 trivial)
 
 open OutlinesAndShortEdge in
-theorem bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert :
-    BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert := by
+theorem bipyramidQuadraticBeyondBoundLocally :
+    BipyramidQuadraticBeyondBoundLocally := by
   intro x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de p u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde er
     s10 K ck mb uR z4m z4z w0 ep0 sR km Jc bJ fd test A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩

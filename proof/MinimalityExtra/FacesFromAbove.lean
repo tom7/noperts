@@ -9,7 +9,7 @@ public import MinimalityExtra.LinearDepth
 /-!
 # Two parallel faces, seen from above
 
-Proofs of `TwoParallelFacesFromAboveIsLocallyRupert` and `TwoBridgesFromAboveIsLocallyRupert`.
+Proofs of `TwoParallelFacesFromAboveLocally` and `TwoBridgesFromAboveLocally`.
 -/
 
 open scoped RealInnerProductSpace Topology
@@ -47,7 +47,7 @@ theorem eventually_overOneSide (V : Finset ℝ³) (u w : ℝ³) :
   · rw [real_inner_smul_left, real_inner_smul_left, h2]
   · rw [real_inner_smul_left, real_inner_smul_left]; exact mul_le_mul_of_nonneg_left (h3 x hx) hm'.le
 
-theorem _root_.MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert : TwoParallelFacesFromAboveIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoParallelFacesFromAboveLocally : TwoParallelFacesFromAboveLocally := by
   intro V n l hV hcard hn hplanes hln h
   have hN := real_inner_self_pos.2 hn
   have hnl : ⟪n, l⟫ = 0 := by rw [real_inner_comm]; exact hln
@@ -63,7 +63,7 @@ theorem _root_.MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert : TwoPar
   have hε : 0 < ε := hε
   have nu : ⟪n, ⟪n, n⟫⁻¹ • n + ε • -l⟫ = 1 := by
     rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, inner_neg_right, hnl, inv_mul_cancel₀ hN.ne']; ring
-  refine twoParallelFacesAtAnAngleIsLocallyRupert V n (⟪n, n⟫⁻¹ • n + ε • -l) hV hcard (by rw [nu]; exact one_pos)
+  refine twoParallelFacesAtAnAngleLocally V n (⟪n, n⟫⁻¹ • n + ε • -l) hV hcard (by rw [nu]; exact one_pos)
     (fun v hv => (hplanes v hv).imp_right Or.inl) fun g hg f hf g0 f1 hside => Or.inr ?_
   obtain ⟨m, hm, k1, k2, k3⟩ := h1 g hg f hf hside
   rw [real_inner_smul_right] at k1
@@ -149,7 +149,7 @@ theorem exists_third {V : Finset ℝ³} {n m e g₁ f₁ g₂ f₂ : ℝ³} (hpl
   · rw [e2] at efg
     linarith [mul_pos hs1 (sub_pos.2 s2)]
 
-theorem _root_.MinimalityExtra.twoBridgesFromAboveIsLocallyRupert : TwoBridgesFromAboveIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoBridgesFromAboveLocally : TwoBridgesFromAboveLocally := by
   intro V n g₁ f₁ g₂ f₂ hV hcard hn hplanes h hline
   have hN := real_inner_self_pos.2 hn
   -- the bridges, seen from above
@@ -161,7 +161,7 @@ theorem _root_.MinimalityExtra.twoBridgesFromAboveIsLocallyRupert : TwoBridgesFr
     simp only [hD, inner_sub_right l (f - g), real_inner_smul_right, hl]; ring
   have D0 : ∀ g f, (∀ t : ℝ, f ≠ g + t • n) → D g f ≠ 0 := fun g f ht h0 => ht ⟪n, n⟫⁻¹ (eq_add_of_sub_eq' (sub_eq_zero.1 h0))
   have use : ∀ l, ⟪l, n⟫ = 0 → (∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V n g f → ⟪l, D g f⟫ < 0) → IsLocallyRupert V := fun l hl k =>
-    twoParallelFacesFromAboveIsLocallyRupert V n l hV hcard hn hplanes hl fun g hg f hf g0 f1 hs => by rw [← Dl l g f hl]; exact k g hg f hf g0 f1 hs
+    twoParallelFacesFromAboveLocally V n l hV hcard hn hplanes hl fun g hg f hf g0 f1 hs => by rw [← Dl l g f hl]; exact k g hg f hf g0 f1 hs
   have one : ∀ g' f' : ℝ³, (∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V n g f → g = g' ∧ f = f') → IsLocallyRupert V := fun g' f' k => by
     by_cases h0 : ⟪n, g'⟫ = 0 ∧ ⟪n, f'⟫ = 1
     · refine use (-D g' f') (by rw [inner_neg_left, Dn _ _ h0.1 h0.2, neg_zero]) fun g hg f hf g0 f1 hs => ?_

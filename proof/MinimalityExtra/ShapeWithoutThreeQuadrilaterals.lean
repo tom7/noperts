@@ -461,12 +461,12 @@ private theorem narrow {y : Fin 7 → ℝ³} (W : Ring y U V a b m i d f J c k)
   refine ⟨fun h2 h4 => ?_, fun h2 h4 => ?_⟩
   · have sw : ∀ p q r s : ℝ³, det3 p q r * det3 p q s = det3 q p r * det3 q p s := fun p q r s => by simp only [det3]; ring
     refine im ![2, 3, 4, 0, 1, 6, 5] (by decide) ?_
-    exact bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun j => y (![2, 3, 4, 0, 1, 6, 5] j)) (fun j => V (j + 2)) (fun j => U (j + 2))
+    exact bipyramidApexEdgeAtNarrowVertexLocally (fun j => y (![2, 3, 4, 0, 1, 6, 5] j)) (fun j => V (j + 2)) (fun j => U (j + 2))
       (rename W.b2 ![2, 3, 4, 0, 1, 6, 5] (by decide)) (rename W.b3 ![2, 3, 4, 0, 1, 6, 5] (by decide)) (rename W.a2 ![2, 3, 4, 0, 1, 6, 5] (by decide))
       (rename W.a3 ![2, 3, 4, 0, 1, 6, 5] (by decide)) (rename W.a4 ![2, 3, 4, 0, 1, 6, 5] (by decide)) (rename W.a1 ![2, 3, 4, 0, 1, 6, 5] (by decide))
       (bC.trans_eq (sw _ _ _ _)) h2 h4
   · refine im ![2, 3, 4, 0, 1, 5, 6] (by decide) ?_
-    exact bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert (fun j => y (![2, 3, 4, 0, 1, 5, 6] j)) (fun j => U (j + 2)) (fun j => V (j + 2))
+    exact bipyramidApexEdgeAtNarrowVertexLocally (fun j => y (![2, 3, 4, 0, 1, 5, 6] j)) (fun j => U (j + 2)) (fun j => V (j + 2))
       (rename W.a2 ![2, 3, 4, 0, 1, 5, 6] (by decide)) (rename W.a3 ![2, 3, 4, 0, 1, 5, 6] (by decide)) (rename W.b2 ![2, 3, 4, 0, 1, 5, 6] (by decide))
       (rename W.b3 ![2, 3, 4, 0, 1, 5, 6] (by decide)) (rename W.b4 ![2, 3, 4, 0, 1, 5, 6] (by decide)) (rename W.b1 ![2, 3, 4, 0, 1, 5, 6] (by decide))
       bC h2 h4

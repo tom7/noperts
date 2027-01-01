@@ -7,8 +7,8 @@ public import MinimalityExtra.FreeCorners
 /-!
 # Two parallel faces, seen from the side
 
-Proofs of `ChordsOnTwoSidesOfAPlaneIsLocallyRupert`, `TwoParallelFacesWithLargestRatioIsLocallyRupert` and
-`TwoParallelFacesOutsideSpecialPositionsIsLocallyRupert`. All vertices are in two parallel planes with the normal `n`. We look along `d = cross n l`, so that both faces
+Proofs of `ChordsOnTwoSidesOfAPlaneLocally`, `TwoParallelFacesWithLargestRatioLocally` and
+`GenericParallelFacesLocally`. All vertices are in two parallel planes with the normal `n`. We look along `d = cross n l`, so that both faces
 are seen from the side. The shadow is a trapezoid, and each corner is under one vertex or one edge, an *end* of a face.
 
 - `free` is the explicit motion for four points, one over each corner.
@@ -208,7 +208,7 @@ theorem chords_aux {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} 
         (bG v hv).1 (bG v hv).2
   · exact ⟨0, by rw [zero_smul, add_zero]; exact iW v hv⟩
 
-theorem _root_.MinimalityExtra.chordsOnTwoSidesOfAPlaneIsLocallyRupert : ChordsOnTwoSidesOfAPlaneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.chordsOnTwoSidesOfAPlaneLocally : ChordsOnTwoSidesOfAPlaneLocally := by
   intro F G n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms
   rcases lt_or_gt_of_ne hab with h | h
   · rw [union_comm]
@@ -254,7 +254,7 @@ theorem of_deeper {F G : Finset ℝ³} {n l d p q r s : ℝ³} {a b : ℝ} (hV :
     simp only [β, aff_apply, inner_sub_left, real_inner_smul_left, hF x hx]; ring
   have βG : ∀ x ∈ G, β x = ⟪l, s⟫ - ⟪l, x⟫ := fun x hx => by
     simp only [β, aff_apply, inner_sub_left, real_inner_smul_left, hG x hx]; linarith
-  refine twoSidesOfAQuadrilateralShadowIsLocallyRupert (F ∪ G) φ ψ α β d hV ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  refine twoSidesOfQuadrilateralShadowLocally (F ∪ G) φ ψ α β d hV ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · simp only [φ, aff_linear, real_inner_smul_left, hnd, mul_zero]
   · simp only [ψ, aff_linear, real_inner_smul_left, hnd, mul_zero]
   · simp only [α, aff_linear, inner_sub_left, real_inner_smul_left, hnd, hld, mul_zero, sub_zero]
@@ -530,7 +530,7 @@ theorem of_hasChords {F G : Finset ℝ³} {n l pT pB qT qB rT rB sT sB : ℝ³} 
   obtain ⟨t, t1, t2⟩ := exists_between (show max yq ys < min yp yr from max_lt (lt_min k1 k3) (lt_min k2 k4))
   rw [max_lt_iff] at t1
   rw [lt_min_iff] at t2
-  refine chordsOnTwoSidesOfAPlaneIsLocallyRupert F G n l (μ • cross n l + κ • l) p q r s a b c t hab hF hG hnl ?_ ?_
+  refine chordsOnTwoSidesOfAPlaneLocally F G n l (μ • cross n l + κ • l) p q r s a b c t hab hF hG hnl ?_ ?_
     (endToward_subset _ _ hp') (endToward_subset _ _ hq') (endToward_subset _ _ hr') (endToward_subset _ _ hs')
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · rw [lp, lq]; exact h1
@@ -692,7 +692,7 @@ theorem of_rise {F G : Finset ℝ³} {n l pT pB qT qB rT rB sT sB : ℝ³} {a b 
   exact of_slope hV hab hF hG hnl hno hp hq hr hs h1 h2 ⟨ip.2, le_rfl⟩ ⟨le_rfl, iq.2⟩ hr' hs' h
     (by rw [e, div_mul_cancel₀ _ w1.ne'])
 
-theorem _root_.MinimalityExtra.twoParallelFacesWithLargestRatioIsLocallyRupert : TwoParallelFacesWithLargestRatioIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoParallelFacesWithLargestRatioLocally : TwoParallelFacesWithLargestRatioLocally := by
   intro F G n l a b hV hab hF hG hnl wF wG hloc hno
   have hno' : NoLine F G n l := hno
   obtain ⟨pT, pB, hp⟩ := exists_isEnd (nonempty_of_width wF) l (cross n l)
@@ -831,8 +831,8 @@ theorem end_cases {F : Finset ℝ³} {l x : ℝ³} (hx : x ∈ endToward F l) :
     obtain ⟨u, hu, v, hv, hne⟩ := h
     exact ⟨u, hu.1, v, hv.1, hne, hu.2, le_antisymm (hv.2 u hu.1) (hu.2 v hv.1)⟩
 
-theorem _root_.MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert :
-    TwoParallelFacesOutsideSpecialPositionsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.genericParallelFacesLocally :
+    GenericParallelFacesLocally := by
   intro F G n a b hV hab hF hG cF cG H1 H2
   obtain ⟨f₁, hf₁, f₂, hf₂, hf⟩ := one_lt_card.1 cF
   have neG : G.Nonempty := card_pos.1 (by omega)
@@ -873,7 +873,7 @@ theorem _root_.MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyR
       exact (real_inner_self_pos.2 hf0).trans_le this
     have h2 : 0 < ρ l := (div_pos h1 (wG _ hf0 hfn)).trans_le (hle _ hf0 hfn)
     exact (div_pos_iff_of_pos_right wGl).1 h2
-  refine twoParallelFacesWithLargestRatioIsLocallyRupert F G n l a b hV hab hF hG hnl wFl wGl ?_ ?_
+  refine twoParallelFacesWithLargestRatioLocally F G n l a b hV hab hF hG hnl wFl wGl ?_ ?_
   · refine Filter.mem_of_superset (inter_mem_nhdsWithin _ (isOpen_ne.mem_nhds hl0)) fun m hm => hle m hm.2 hm.1
   -- two ends with two vertices each
   have two : ∀ u ∈ F ∪ G, ∀ v ∈ F ∪ G, ∀ u' ∈ F ∪ G, ∀ v' ∈ F ∪ G, u ≠ v → u' ≠ v' → ⟪n, u⟫ = ⟪n, v⟫ → ⟪n, u'⟫ = ⟪n, v'⟫ →

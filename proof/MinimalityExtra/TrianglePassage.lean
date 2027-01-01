@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra.SkewMirror
 public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A triangle in the solid against the triangle seen along a line
@@ -14,7 +16,7 @@ takes the solid into itself and gives a passage.
 - `isRupert_of_triangle`: the same, when all vertices are seen in the triangle.
 - `isRupert_of_mL`, `isRupert_of_lM`: the maps of this kind for a tetrahedron with three caps, two views with two orders each.
 - `Caps.isRupert_of_triangle_maps`: the four maps together; `caps_of_numbers` gives `Caps` from the numbers of the caps.
-- `solidsWithATriangleLargerThanAViewAreRupert`, `tricappedWithATriangleLargerThanAViewIsRupert`: the statements of `MinimalityExtra.lean`.
+- `solidsWithTriangleLargerThanViewRupert`, `tricappedTriangleLargerThanViewRupert`: the statements of `MinimalityExtra.lean`.
 -/
 
 @[expose] public section
@@ -533,10 +535,10 @@ end TrianglePassage
 
 /-! ## The statements of `MinimalityExtra.lean` -/
 
-theorem solidsWithATriangleLargerThanAViewAreRupert : SolidsWithATriangleLargerThanAViewAreRupert :=
+theorem solidsWithTriangleLargerThanViewRupert : SolidsWithTriangleLargerThanViewRupert :=
   fun _ _ _ _ _ _ _ _ hV hli ho hy hz hin h1 h2 => TrianglePassage.isRupert_of_triangle hV hli ho hy hz hin ⟨h1, h2⟩
 
-theorem tricappedWithATriangleLargerThanAViewIsRupert : TricappedWithATriangleLargerThanAViewIsRupert := by
+theorem tricappedTriangleLargerThanViewRupert : TricappedTriangleLargerThanViewRupert := by
   intro x p q r s t u d₁ d₂ d₃ hV cL cM cW d10 d20 d30 s0 t0 p0 p1 q0 r0 tq tu P D R P0 D0 R0 face img viewML viewLM longer M m U V H
   have C : TrianglePassage.Caps x p q r s t u (1 - 1 / d₁) (1 - 1 / d₂) (1 - 1 / d₃) :=
     TrianglePassage.caps_of_numbers cL cM cW d10.ne' (div_pos d20 s0).ne' (div_pos d30 t0).ne' rfl rfl (mul_div_cancel₀ _ s0.ne').symm rfl

@@ -139,7 +139,7 @@ theorem isLocallyRupert_of_large (hD : Minimality.det3 a b c ≠ 0) (H : Coeffic
     IsLocallyRupert (solid a b c d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) := by
   obtain ⟨R0, h1, _, _, _, h5, _, _, _, h9, s0, s1, s2, c01, c02, c10, c12, c20, c21, _, _, _, _, _, _⟩ := H
   have S0 : 0 < d₀ + d₁ + d₂ := by linarith
-  refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := d₀ • a + d₁ • b + d₂ • c)
+  refine triangularShadowLocally _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := d₀ • a + d₁ • b + d₂ • c)
     (a := (1 : ℝ) • a + (0 : ℝ) • b + (0 : ℝ) • c) (b := (0 : ℝ) • a + (1 : ℝ) • b + (0 : ℝ) • c) (c := (0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c)
     (by simp [solid]) (by simp [solid]) (by simp [solid]) ?_ ?_)
   · rw [det_coord]

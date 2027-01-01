@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.TwoParallelFaces
+public import MinimalityExtra.PentagonalBipyramid.Statements4
 
 @[expose] public section
 
@@ -88,7 +89,7 @@ theorem J_tie_parallel (R : N.Ring x U V) (L : N.Label) (mb : N.m = N.b) (ck : N
   have h0 : x 0 - x 3 = (x 6 - x 3) - (N.a * N.c / N.b) • (x 2 - x 3) + (N.J + N.c / N.b) • (x 5 - x 3) := by
     have k : N.k = 1 - N.c := by linarith
     rw [R.hA, he, k]; match_scalars <;> ring
-  refine Loc.of_comp hσ (bipyramidWithParallelFacesIsLocallyRupert (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
+  refine Loc.of_comp hσ (bipyramidWithParallelFacesLocally (fun i => x (σ i)) ![V 0, V 4, V 3, V 2, V 1] ![U 0, U 4, U 3, U 2, U 1]
     (N.f - N.d) (N.a * N.d / N.b) (N.i - N.d / N.b) (N.a * N.c / N.b) (N.J + N.c / N.b) (N.a / N.b) (1 / N.b)
     (rename R.b0 σ (by decide)) (rename R.b4 σ (by decide)) (rename R.b3 σ (by decide)) (rename R.b2 σ (by decide)) (rename R.b1 σ (by decide))
     (rename R.a0 σ (by decide)) (rename R.a4 σ (by decide)) (rename R.a3 σ (by decide)) (rename R.a2 σ (by decide)) (rename R.a1 σ (by decide))
@@ -124,7 +125,7 @@ theorem J_tie_pentagonShadow (R : N.Ring x U V) (L : N.Label) (mb : N.m = N.b) (
 /-! ## From `HasBipyramidNumbers` -/
 
 /-- **The tie `m = b`, `c + k = 1`, `k < b J`.** If `c (a - 1) < b J`, then two faces without a common vertex are parallel and
-`BipyramidWithParallelFacesIsLocallyRupert` applies. Otherwise the pentagon shadow applies. -/
+`BipyramidWithParallelFacesLocally` applies. Otherwise the pentagon shadow applies. -/
 theorem bipyramid_locallyRupert_of_tie_with_parallel_faces {a b m i d f J c k H s0 s1 : ℝ} (h : HasBipyramidNumbers x a b m i d f J c k H s0 s1)
     (mb : m = b) (ck : c + k = 1) (X : k < b * J) : ∀ T : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => T (x j)) := by
   obtain ⟨U, V, R, L⟩ := exists_ring h

@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.OneLabelViews
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon: one label and one inequality
 
-Proof of `BipyramidWithOneLabelAndAShapeBoundIsLocallyRupert`.
+Proof of `BipyramidOneLabelAndShapeBoundLocally`.
 
 The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the vectors from `3` to `5`, `4`, `6`.
 
@@ -176,7 +177,7 @@ theorem bound (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (
 end OneLabel
 
 /-- **One label and one inequality.** -/
-theorem bipyramidWithOneLabelAndAShapeBoundIsLocallyRupert : BipyramidWithOneLabelAndAShapeBoundIsLocallyRupert := by
+theorem bipyramidOneLabelAndShapeBoundLocally : BipyramidOneLabelAndShapeBoundLocally := by
   intro x U V a b m i d f J c k s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 es s10 n0 K hu hv tie δ0 M0 κ test A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   by_contra hL
@@ -198,9 +199,9 @@ theorem outer_of_values {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (
   fun i hi j => by
     rw [(h i).1 hi]; exact h j
 
-/-- The solid `exX` satisfies all hypotheses of `BipyramidWithOneLabelAndAShapeBoundIsLocallyRupert`. So all its linear images are locally Rupert. -/
+/-- The solid `exX` satisfies all hypotheses of `BipyramidOneLabelAndShapeBoundLocally`. So all its linear images are locally Rupert. -/
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (exX j)) := by
-  refine MinimalityExtra.bipyramidWithOneLabelAndAShapeBoundIsLocallyRupert exX exU exV (131/127) (22/127) (16/127) (764/1703) (121/1703) (1791/1703) (916/1703) (1763/1703) (266/1703) (681/1028)
+  refine MinimalityExtra.bipyramidOneLabelAndShapeBoundLocally exX exU exV (131/127) (22/127) (16/127) (764/1703) (121/1703) (1791/1703) (916/1703) (1763/1703) (266/1703) (681/1028)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (.inl (by norm_num)) (by norm_num) (by norm_num) (by norm_num) (by norm_num) A
   case u0 =>

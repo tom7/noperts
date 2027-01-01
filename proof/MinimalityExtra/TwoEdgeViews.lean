@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.ThreeWalls
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid, seen along the edges `15` and `46`
 
-Proof of `BipyramidWithTwoEdgeViewsIsLocallyRupert`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
+Proof of `BipyramidWithTwoEdgeViewsLocally`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
 
 - `acute_real`, `no_top_real`, `five_real`: The inequalities, for numbers. `heights`: The heights in the view along `46`, for vectors in any inner product space.
 - `Room`: The exact inequality for the case that `1` is a top. `room_of_le`: The simple inequality is enough.
@@ -764,7 +765,7 @@ theorem Solid.finish_map (S : Solid x U V a b p q m j e f α γ k σ) (h : p * (
   have Z := S.signs H
   exact (S.map A).finish (room_of_le Z.p0 Z.q0 Z.j0 Z.e0 S.W.hb S.K0 Z.hF h)
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoEdgeViewsIsLocallyRupert : BipyramidWithTwoEdgeViewsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithTwoEdgeViewsLocally : BipyramidWithTwoEdgeViewsLocally := by
   intro x U V a b σ p q m j e f α γ k a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 w v hab hb u3a v3a v0a v3b u4b h4 h0 u2 v2 u3 z2 w3 w0 e6 e4 e3 K0 acute hα h A
   obtain ⟨s, H⟩ := bip_of a0 a1 a2 a3 a4 b0 b1 b2 b3 b4
   exact Solid.finish_map ⟨⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hab, hb, u3a, v3a, v0a, v3b, u4b, h4, side_156 H h4 h0⟩, h0, u2, v2, u3, z2, e6, e4, e3, w3, w0, K0, hα, acute⟩ h A

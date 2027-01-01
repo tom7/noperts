@@ -677,7 +677,7 @@ theorem septopert_aux {V : Finset ℝ³} {a w b δ : ℝ} (h1 : a < w) (h2 : w <
       face := by nlinarith only [h1, h2, hs, hq, r0] }
   exact S.hasInwardMotion (Or.inl (by nlinarith only [h1, h2, hs, hq, r0]))
 
-/-- Proof of `TurnedSeptopertIsLocallyRupert`. -/
+/-- Proof of `TurnedSeptopertLocally`. -/
 theorem turnedSeptopert {x y z : ℝ} (hs : x + y + z = -5) (hq : x ^ 2 + y ^ 2 + z ^ 2 = 41) (hxy : x ≠ y)
     (hyz : y ≠ z) (hzx : z ≠ x) :
     IsLocallyRupert ({!₂[7, 7, 7], !₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[x, y, z], !₂[y, z, x],
@@ -823,7 +823,7 @@ theorem twisted_aux {V : Finset ℝ³} {r h k C s δ : ℝ} (hr : 0 < r) (h0 : 0
   · rw [hsum]
     linarith only [r3, mul_lt_mul_of_pos_left hP.2 r0]
 
-/-- Proof of `TwistedSeptopertIsLocallyRupert`. -/
+/-- Proof of `TwistedSeptopertLocally`. -/
 theorem twistedSeptopert {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 < k) (hψ : 0 < |ψ|) (hψ' : |ψ| < Real.pi / 3)
     (hface : 2 * h * (r * Real.cos ψ) < h + k)
     (hc : k < 2 * h * (1 - r * Real.cos (Real.pi / 3 - |ψ|)) ∨
@@ -915,7 +915,7 @@ theorem twistedSeptopert {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 < k)
     clear * -; tauto
   exact twisted_aux hr h0 k0 hδ hS hS' hface hq1 hc hV
 
-theorem _root_.MinimalityExtra.turnedSeptopertIsLocallyRupert : MinimalityExtra.TurnedSeptopertIsLocallyRupert :=
+theorem _root_.MinimalityExtra.turnedSeptopertLocally : MinimalityExtra.TurnedSeptopertLocally :=
   fun _ _ _ hs hq hxy hyz hzx => TwistedSeptopert.turnedSeptopert hs hq hxy hyz hzx
 
 end MinimalityExtra.TwistedSeptopert

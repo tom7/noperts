@@ -247,7 +247,7 @@ theorem triangle (H : Tent x d b i j k p q r) (hx : Function.Injective x) {α β
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hn
   have s := side_0i H.swap h.symm h3 h1
   rw [view_symm] at s
-  exact triangularShadowIsLocallyRupert _ (triangular (H.view_ne α β) hx hn.1.1 hn.2.1.2.1 (Ne.symm hn.1.2.2.1) (side_0i H h h4 h2) (side_ik H h) s.symm)
+  exact triangularShadowLocally _ (triangular (H.view_ne α β) hx hn.1.1 hn.2.1.2.1 (Ne.symm hn.1.2.2.1) (side_0i H h h4 h2) (side_ik H h) s.symm)
 
 /-- The heights of the caps at such a view, for the cap `p`. -/
 theorem height (H : Tent x d b i j k p q r) (α β : ℝ) : D d b i j k * ⟪x p - x 0, view x i j k α β⟫ = b i j * ⟪view x i j k α β, view x i j k α β⟫ +

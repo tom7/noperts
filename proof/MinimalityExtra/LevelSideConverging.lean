@@ -6,7 +6,7 @@ public import MinimalityExtra.LevelWideAngle
 /-!
 # A level side of the shadow whose neighbors come together
 
-Proof of `LevelSideWithConvergingNeighborsIsLocallyRupert`, from `levelLineOfRimIsLocallyRupert`.
+Proof of `LevelSideWithConvergingNeighborsLocally`, from `levelLineOfRimLocally`.
 
 - `at_one`, `at_zero`: The level line at one end of the side, when this end is between the other end and all other corners.
 - `strict_heights`: Tilt the view about the side, such that no other corner is level with it.
@@ -82,7 +82,7 @@ theorem at_one (hy : ∀ i, y i ∈ V) (inj : Function.Injective y) (hV : ∀ m,
   have e1 : ((k + 1 : ℕ) : ZMod (k + 3)) + 1 = -1 := by rw [← cast_last]; push_cast; ring
   have e2 : ((k + 2 : ℕ) : ZMod (k + 3)) + 1 = 0 := by rw [cast_last, neg_add_cancel]
   have c0 : (-1 : ZMod (k + 3)) + 1 = 0 := neg_add_cancel 1
-  refine levelLineOfRimIsLocallyRupert V u (-σ) (k + 3) (k + 1) (fun i => y ((i : ZMod (k + 3)) + 1)) (by omega) (by omega) ?_
+  refine levelLineOfRimLocally V u (-σ) (k + 3) (k + 1) (fun i => y ((i : ZMod (k + 3)) + 1)) (by omega) (by omega) ?_
     (fun i _ => hy _) (fun i hi j hj h => cast_inj hi hj (add_right_cancel (inj h))) (fun i _ v hv h1 h2 => ?_) (fun i h1 h2 => ?_) (fun i h1 h2 => ?_) ?_ ?_
   · simp only [cast_top, Nat.cast_zero]
   · simp only [Nat.cast_add, Nat.cast_one] at h2 ⊢
@@ -106,7 +106,7 @@ theorem at_one (hy : ∀ i, y i ∈ V) (inj : Function.Injective y) (hV : ∀ m,
 theorem at_zero (hy : ∀ i, y i ∈ V) (inj : Function.Injective y) (hV : ∀ m, IsStrictSide V (y m) (y (m + 1)) u)
     (h0 : σ * ⟪u, y 1 - y 0⟫ < 0) (hh : ∀ i, i ≠ 0 → i ≠ 1 → 0 < σ * ⟪u, y i - y 0⟫)
     (D : 0 ≤ det3 (y (1 + 1) - y 1) (y 0 - y (-1)) u) : IsLocallyRupert V := by
-  refine levelLineOfRimIsLocallyRupert V u σ (k + 3) 1 (fun i => y (i : ZMod (k + 3))) le_rfl (by omega) ?_
+  refine levelLineOfRimLocally V u σ (k + 3) 1 (fun i => y (i : ZMod (k + 3))) le_rfl (by omega) ?_
     (fun i _ => hy _) (fun i hi j hj h => cast_inj hi hj (inj h)) (fun i _ v hv h1 h2 => ?_) (fun i h1 h2 => ?_) (fun i h1 h2 => ?_) ?_ ?_
   · simp only [cast_top, Nat.cast_zero]
   · simp only [Nat.cast_add, Nat.cast_one] at h2 ⊢
@@ -213,7 +213,7 @@ theorem flip (hh : (∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∨ ∀ i, 0 ≤ �
     (∀ i, ⟪-u, x (r i) - x (r 0)⟫ ≤ 0) ∨ ∀ i, 0 ≤ ⟪-u, x (r i) - x (r 0)⟫ := by
   simp only [inner_neg_left, neg_nonneg, Left.neg_nonpos_iff]; exact hh.symm
 
-theorem _root_.MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert : LevelSideWithConvergingNeighborsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.levelSideWithConvergingNeighborsLocally : LevelSideWithConvergingNeighborsLocally := by
   intro n k x u r hr ho h1 hh hm
   rcases ccw_or (by omega) hr ho with hc | hc
   · refine ccw hr hc h1 hh (hm.imp_left ?_)
@@ -254,10 +254,10 @@ theorem acute (hr : Function.Injective r) (ho : HasOutline x u r) (h1 : ⟪u, x 
   · have h1' : ⟪-u, x (r 1) - x (r 0)⟫ = 0 := by rw [inner_neg_left, h1, neg_zero]
     exact ccw hr hc h1' (flip hh) (.inl (key _ h1' hc))
 
-/-- `PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert` is a special case. -/
-example : PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert := fun _ _ _ hr ho h1 hh h2 h3 => acute (k := 2) hr ho h1 hh.symm h2 h3
+/-- `PentagonLevelSideAndAcuteAnglesLocally` is a special case. -/
+example : PentagonLevelSideAndAcuteAnglesLocally := fun _ _ _ hr ho h1 hh h2 h3 => acute (k := 2) hr ho h1 hh.symm h2 h3
 
-/-- The case of `ShadowWithLevelChordIsLocallyRupert` where the chord is a side. -/
+/-- The case of `ShadowWithLevelChordLocally` where the chord is a side. -/
 example (hr : Function.Injective r) (ho : HasOutline x u r) (h1 : ⟪u, x (r 1) - x (r 0)⟫ = 0)
     (hf : ∀ i, 1 ≤ i → ⟪x (r 1) - x (r 0), x (r (i + 1)) - x (r i)⟫ < 0)
     (hh : (∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∨ ∀ i, 0 ≤ ⟪u, x (r i) - x (r 0)⟫) : IsLocallyRupert (univ.image x) := by
@@ -274,7 +274,7 @@ example (hr : Function.Injective r) (ho : HasOutline x u r) (h1 : ⟪u, x (r 1) 
     (hh : (∀ i, i ≠ 0 → i ≠ 1 → ⟪u, x (r i) - x (r 0)⟫ < 0) ∨ ∀ i, i ≠ 0 → i ≠ 1 → 0 < ⟪u, x (r i) - x (r 0)⟫)
     (hm : (∃ s t c : ℝ, 0 < s ∧ x (r 0) + s • (x (r (-1)) - x (r 0)) = x (r 1) + t • (x (r 2) - x (r 1)) + c • u) ∨
       det3 (x (r 2) - x (r 1)) (x (r (-1)) - x (r 0)) u = 0) : IsLocallyRupert (univ.image x) := by
-  refine levelSideWithConvergingNeighborsIsLocallyRupert n k x u r hr ho h1 (hh.imp ?_ ?_) (hm.imp_right fun D => ⟨D, fun i i0 i1 => ?_⟩)
+  refine levelSideWithConvergingNeighborsLocally n k x u r hr ho h1 (hh.imp ?_ ?_) (hm.imp_right fun D => ⟨D, fun i i0 i1 => ?_⟩)
   · intro h i
     by_cases i0 : i = 0
     · simp [i0]
@@ -290,9 +290,9 @@ example (hr : Function.Injective r) (ho : HasOutline x u r) (h1 : ⟪u, x (r 1) 
   · rcases hh with h | h
     exacts [(h i i0 i1).ne, (h i i0 i1).ne']
 
-/-- An example with two right angles. `LevelSideWithWideAngleIsFree`, `LevelSideBetweenParallelSidesIsFree` and `ShadowWithLevelChordIsLocallyRupert` do not apply to this side. -/
+/-- An example with two right angles. `LevelSideWithWideAngleIsFree`, `LevelSideBetweenParallelSidesIsFree` and `ShadowWithLevelChordLocally` do not apply to this side. -/
 example : IsLocallyRupert (univ.image ![!₂[(0 : ℝ), 0, 0], !₂[4, 0, 0], !₂[4, 3, -2], !₂[2, 5, -1], !₂[0, 3, -2], !₂[2, 2, -6]]) := by
-  refine levelSideWithConvergingNeighborsIsLocallyRupert 6 2 _ !₂[0, 0, 1] ![0, 1, 2, 3, 4] (by decide) ⟨?_, fun i => ?_⟩ ?_ (.inl fun i => ?_)
+  refine levelSideWithConvergingNeighborsLocally 6 2 _ !₂[0, 0, 1] ![0, 1, 2, 3, 4] (by decide) ⟨?_, fun i => ?_⟩ ?_ (.inl fun i => ?_)
     (.inr ⟨?_, fun i i0 i1 => ?_⟩)
   · intro h
     simpa using congrArg (fun v : ℝ³ => v 2) h

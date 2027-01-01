@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.AnEdgeAndOneMoreView
 public import MinimalityExtra.PlaneThroughTwoEdges
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A level side in the plane of a face
 
-Proofs of `LevelSideInAFacePlaneIsLocallyRupert` (any solid) and `BipyramidSeenAlongAFaceIsLocallyRupert`. `direction` gives the tilt.
+Proofs of `LevelSideInAFacePlaneLocally` (any solid) and `BipyramidSeenAlongAFaceLocally`. `direction` gives the tilt.
 -/
 
 @[expose] public section
@@ -32,7 +33,7 @@ theorem direction {m T Q : ℝ³} (T0 : T ≠ 0) (mT : ⟪m, T⟫ = 0) (mQ : ⟪
   · rw [inner_add_right, inner_neg_right, real_inner_smul_right, mT, mul_zero, add_zero]
     exact neg_neg_of_pos (real_inner_self_pos.2 m0)
 
-theorem _root_.MinimalityExtra.levelSideInAFacePlaneIsLocallyRupert : LevelSideInAFacePlaneIsLocallyRupert := by
+theorem _root_.MinimalityExtra.levelSideInAFacePlaneLocally : LevelSideInAFacePlaneLocally := by
   intro n x r u m σ hr area h uT mT mQ h1 h4
   have T0 : x (r 3) - x (r 2) ≠ 0 := by
     intro e
@@ -81,7 +82,7 @@ theorem _root_.MinimalityExtra.levelSideInAFacePlaneIsLocallyRupert : LevelSideI
   fin_cases i
   exacts [absurd rfl i2, .inr k12, .inr k23, .inr k34, absurd rfl i1]
 
-theorem _root_.MinimalityExtra.bipyramidSeenAlongAFaceIsLocallyRupert : BipyramidSeenAlongAFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidSeenAlongAFaceLocally : BipyramidSeenAlongAFaceLocally := by
   intro x d n015 n125 n235 n345 n016 n236 n346 n046 a0 a1 a2 a3 b0 b2 b3 b4 z235 zT v015 v345 v346 v046 v016 v125 v236 h15 h56
   have hx : Function.Injective x := by
     have key : ∀ i j : Fin 7, i ≠ j → ∃ t ∈ ({{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 1, 6}, {2, 3, 6}, {3, 4, 6}, {0, 4, 6}} : Finset (Finset (Fin 7))), i ∈ t ∧ j ∉ t := by
@@ -151,7 +152,7 @@ noncomputable def ex : Fin 7 → ℝ³ :=
 local macro "face" : tactic => `(tactic| (intro j; fin_cases j <;> simp [ex, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num))
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
-  refine bipyramidSeenAlongAFaceIsLocallyRupert ex !₂[0, 1, 0] !₂[14, 4, 29] !₂[4, -1, 4] !₂[1, 0, 0] !₂[2, 1, 0] !₂[-14, -4, 3] !₂[-2, -5, -10] !₂[-1, 2, -5] !₂[-2, 4, -3]
+  refine bipyramidSeenAlongAFaceLocally ex !₂[0, 1, 0] !₂[14, 4, 29] !₂[4, -1, 4] !₂[1, 0, 0] !₂[2, 1, 0] !₂[-14, -4, 3] !₂[-2, -5, -10] !₂[-1, 2, -5] !₂[-2, 4, -3]
     (outer_of 87 ?_) (outer_of 12 ?_) (outer_of 0 ?_) (outer_of 0 ?_) (outer_of 73 ?_) (outer_of 0 ?_) (outer_of 0 ?_) (outer_of 7 ?_) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   iterate 8 face
   all_goals simp [ex, PiLp.inner_apply, Fin.sum_univ_three]

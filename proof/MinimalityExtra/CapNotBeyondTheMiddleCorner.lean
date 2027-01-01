@@ -1,11 +1,13 @@
 module
 
 public import MinimalityExtra.OneCloseOuterFace
+public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.TricappedInequalities.Statements2
 
 /-!
 # A tetrahedron with three caps, one cap not beyond the middle corner
 
-Proof of `TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert` and of `TricappedWithSteepCapIsLocallyRupert`. The vertex `0` is the hub, `l`, `m`, `w` are the vectors from the
+Proof of `TricappedCapNotBeyondMiddleCornerLocally` and of `TricappedWithSteepCapLocally`. The vertex `0` is the hub, `l`, `m`, `w` are the vectors from the
 hub to `1`, `2`, `3`, the number of the cap on `023` is `d`, and `β = b₁₂ / d`, `y = w - m`, `z = w - l`, `r = β y - z`.
 
 * `closing`, `lower`, `determinant_pos`: The inequality for the scalar products alone. It says that the cap `4` is higher than the hub in a view in which `3` is level with the hub.
@@ -1261,7 +1263,7 @@ theorem of_determinant (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1
       ⟪x 3 - x 0, x 3 - x 0⟫ * ⟪(b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1), b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫) : IsLocallyRupert (univ.image x) :=
   of_either hS F h12 h13 h23 hb hc d11 (.inr hK)
 
-theorem _root_.MinimalityExtra.tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert : TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedCapNotBeyondMiddleCornerLocally : TricappedCapNotBeyondMiddleCornerLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h13 h23 hb hc hσ h9 hM
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -1279,7 +1281,7 @@ theorem _root_.MinimalityExtra.tricappedWithCapNotBeyondTheMiddleCornerIsLocally
     linarith only [h3, h23, hσ]
   exact of_frame hS F h12 h13 h23 hb hc d11 (fun _ => ⟨hσ, h9⟩) (fun _ => hM)
 
-theorem _root_.MinimalityExtra.tricappedWithSteepCapIsLocallyRupert : TricappedWithSteepCapIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithSteepCapLocally : TricappedWithSteepCapLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h13 h23 d11 hb hc h7
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -1288,7 +1290,7 @@ theorem _root_.MinimalityExtra.tricappedWithSteepCapIsLocallyRupert : TricappedW
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
   exact of_frame hS F h12 h13 h23 hb hc d11 (fun h => absurd h7 (not_lt.2 h)) (fun h => absurd h7 (not_lt.2 h))
 
-/-- The third condition of `TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert` follows from `b₃₂ ≤ d₁ d₃`. -/
+/-- The third condition of `TricappedCapNotBeyondMiddleCornerLocally` follows from `b₃₂ ≤ d₁ d₃`. -/
 theorem third_of_le (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h23 : b 2 3 < d 2) (h : b 3 2 ≤ d 1 * d 3) : b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3) := by
   have h2 : d 2 < b 2 1 := by
     have k := mul_lt_mul_of_pos_left h12 F.T.cj.b0
@@ -1306,7 +1308,7 @@ theorem third_of_le (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h23 : b 2 3 < d
   have h4 := mul_le_mul_of_nonneg_right d11.le (sub_nonneg.2 h2.le)
   linarith only [h3, h4]
 
-/-- `TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert` contains the case `b₃₂ < b₁₂`, without further conditions on `b₂₁` and `b₁₂`. -/
+/-- `TricappedCapNotBeyondMiddleCornerLocally` contains the case `b₃₂ < b₁₂`, without further conditions on `b₂₁` and `b₁₂`. -/
 theorem of_lt (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) (hS : Solid x) (c1 : IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃) (c2 : IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃)
     (c3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁) (h23 : b₂₃ < d₂) (hb : 1 ≤ d₂) (hc : 1 ≤ d₃) (hJD : b₃₂ < b₁₂) (hM : ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0) :
     IsLocallyRupert (univ.image x) := by
@@ -1334,11 +1336,11 @@ theorem of_lt (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d
     · have : b 3 2 * b 2 3 / d 2 ≤ b 3 2 := by
         rw [div_le_iff₀ F.T.cj.d0]; exact mul_le_mul_of_nonneg_left h23.le J0.le
       linarith only [this, k2, hc, hJD]
-  exact tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS c1 c2 c3 h12 h13 h23 hb hc k3.1 (Or.inl k3.2) hM
+  exact tricappedCapNotBeyondMiddleCornerLocally x _ _ _ _ _ _ _ _ _ hS c1 c2 c3 h12 h13 h23 hb hc k3.1 (Or.inl k3.2) hM
 
 /-! ### An example -/
 
-/-- An example for `TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert`, with `b₁₂ < b₃₂`. -/
+/-- An example for `TricappedCapNotBeyondMiddleCornerLocally`, with `b₁₂ < b₃₂`. -/
 noncomputable def exT : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[1, 1, 0], !₂[0, 0, 3], !₂[1, 2 / 3, -1 / 2], !₂[-1 / 3, 1, 3], !₂[2 / 5, -2 / 5, 3 / 5]]
 
@@ -1368,11 +1370,11 @@ theorem exT_numbers : IsCapWithNumbers exT 1 2 3 5 4 3 3 ∧ IsCapWithNumbers ex
 
 theorem exT_isLocallyRupert : IsLocallyRupert (univ.image exT) := by
   obtain ⟨n1, n2, n3⟩ := exT_numbers
-  refine tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert exT _ _ _ _ _ _ _ _ _ exT_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine tricappedCapNotBeyondMiddleCornerLocally exT _ _ _ _ _ _ _ _ _ exT_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (Or.inl (by norm_num)) ?_
   simp only [inner3]; norm_num [exT]
 
-/-- An example for `TricappedWithSteepCapIsLocallyRupert`: `exT` stretched by `2` in the second coordinate. The cap `4` is higher than the corner `2` in the direction to the cap `6`. -/
+/-- An example for `TricappedWithSteepCapLocally`: `exT` stretched by `2` in the second coordinate. The cap `4` is higher than the corner `2` in the direction to the cap `6`. -/
 noncomputable def exS : Fin 7 → ℝ³ := fun i => !₂[exT i 0, 2 * exT i 1, exT i 2]
 
 theorem exS_solid : Solid exS := fun t ht => by
@@ -1392,7 +1394,7 @@ theorem exS_not_below : 0 < ⟪exS 6 - exS 0, exS 4 - exS 2⟫ := by
 
 theorem exS_isLocallyRupert : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
-  exact tricappedWithSteepCapIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact tricappedWithSteepCapLocally exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
 
 /-- The hypotheses of `of_determinant` can be satisfied. -/

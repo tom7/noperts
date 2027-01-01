@@ -67,7 +67,7 @@ theorem hasTriangularShadow {a : ℝ} (h0 : -1 < a) (h1 : a < 1 / 2) : HasTriang
 
 /-- With low pyramids the solid is locally Rupert. For `a ≤ 1/3` it is not a triakis tetrahedron any more, but the statement holds. -/
 theorem isLocallyRupert_of_lt {a : ℝ} (h0 : -1 < a) (h1 : a < 1 / 2) : IsLocallyRupert (univ.image (solid a)) :=
-  triangularShadowIsLocallyRupert _ (hasTriangularShadow h0 h1)
+  triangularShadowLocally _ (hasTriangularShadow h0 h1)
 
 /-! ### Forces in balance -/
 

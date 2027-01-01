@@ -10,9 +10,9 @@ The notation is that of `MinimalityExtra/TwoRowFaces.lean`: `I, J, K = P 0, P 1,
 `Z = p I + q J`, and the tip is `T = c₁ I + c₂ J + c₃ K`. The points are numbered `I, J, K, X, Y, Z, T` from `0` to `6`. Here `a ≥ 1`, `v ≥
   1`,
 `u, b, p, q < 1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`). If `q ≤ a (1 - p) + u q`, then
-`SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert` applies. The four pieces here are `chainRow_b`, `chainRow_a`, `chainRow_T` and
+`SixVerticesWithChainOfLargeCoeffsLocally` applies. The four pieces here are `chainRow_b`, `chainRow_a`, `chainRow_T` and
 `chainRow_c`. The statements about the points are at the end of the file. The statement
-`SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert`, which collects them and three more, is in
+`SixTipChainEightOrLocally`, which collects them and three more, is in
 `MinimalityExtra.lean`; it is proved in `MinimalityExtra/TwoRowChainSixRows.lean`.
 -/
 
@@ -1193,7 +1193,7 @@ theorem chain_U (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) (hP : L
     have h1 := mul_nonneg (mul_nonneg q0.le (sub_nonneg.2 (show u ≤ v by linarith))) (show 0 ≤ b + v - 1 by linarith)
     refine le_of_mul_le_mul_left ?_ (show 0 < v by linarith)
     linarith
-  have key := MinimalityExtra.sixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert P ![a, v, p] ![u, b, q] ![c₁, c₂, c₃] hP
+  have key := MinimalityExtra.sixVerticesWithChainOfLargeCoeffsLocally P ![a, v, p] ![u, b, q] ![c₁, c₂, c₃] hP
     (by intro l; fin_cases l <;> simp <;> constructor <;> linarith)
     (by simpa using IYZ)
     (by intro l; fin_cases l <;> simpa)
@@ -1234,7 +1234,7 @@ theorem sixVerticesAndATipWithTwoLargeInAChainFirstPieceIsLocallyRupert :
 `(1 - c₂ - c₃) (1 - u) p < c₁ (a - q (1 - u))`, then the solid is locally Rupert. For instance at `a, u = 6/5, 1/2`, `b, v = 1/10, 11/10`,
 `p, q = 4/5, 7/10`, `c₁, c₂, c₃ = 1/10, 1/5, 3/5`.
 
-Why: If `q ≤ a (1 - p) + u q`, this is `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert`. Else the two views are `K`, with the
+Why: If `q ≤ a (1 - p) + u q`, this is `SixVerticesWithChainOfLargeCoeffsLocally`. Else the two views are `K`, with the
 outline `I`, `Z`, `X`, `K`, and `-i I + J`, with the outline `J`, `K`, `Y`, `Z`. -/
 theorem sixVerticesAndATipWithTwoLargeInAChainSecondPieceIsLocallyRupert :
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
@@ -1275,7 +1275,7 @@ theorem sixVerticesAndATipWithTwoLargeInAChainThreeRowPieceIsLocallyRupert :
 `((1 - c₁ - c₃) a - (1 - u) c₂) (r - l) < c₂ p (a + u - 1) (b + v - 1)`. Then the solid is locally Rupert. For instance at
 `a, u = 11/10, 1/2`, `b, v = 1/5, 2`, `p, q = 9/10, 1/2`, `c₁, c₂, c₃ = 1/5, 1/5, 1/10`.
 
-Why: If `q ≤ a (1 - p) + u q`, this is `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert`. Else the two views are in the planes
+Why: If `q ≤ a (1 - p) + u q`, this is `SixVerticesWithChainOfLargeCoeffsLocally`. Else the two views are in the planes
 `K X Y`, with the outline `I`, `Z`, `X`, `K`, and `I - k K`, with the outline `X`, `Y`, `K`, `T`, `J`. -/
 theorem sixVerticesAndATipWithTwoLargeInAChainFourthPieceIsLocallyRupert :
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →

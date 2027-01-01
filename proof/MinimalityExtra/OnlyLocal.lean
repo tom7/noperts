@@ -208,7 +208,7 @@ theorem isLocallyRupert_threefold {k A B E a x : ℝ} (hA : 0 < A) (hB : 0 < B)
     rw [eq]; module
   have hmem : ∀ i, threefold k A B E a i ∈ Finset.univ.image (threefold k A B E a) := fun i =>
     Finset.mem_image_of_mem _ (Finset.mem_univ i)
-  refine acuteCornerIsLocallyRupert _ c d p q r (hc ▸ hmem 6) (hp ▸ hmem 0) (hq ▸ hmem 5) (hr ▸ hmem 1)
+  refine acuteCornerLocally _ c d p q r (hc ▸ hmem 6) (hp ▸ hmem 0) (hq ▸ hmem 5) (hr ▸ hmem 1)
     ?_ ?_ ?_ (Or.inl ?_)
   · refine Minimality.affineIndependent_of_det3 ?_
     have : Minimality.det3 (p - c) (r - c) (d - c) = A ^ 2 * (3 * a - A) := by
@@ -247,7 +247,7 @@ theorem isLocallyRupert_threefold {k A B E a x : ℝ} (hA : 0 < A) (hB : 0 < B)
 
 /-! ## The Septopert and the SeptopertM18 -/
 
-theorem pulledSeptopertIsLocallyRupert : PulledSeptopertIsLocallyRupert := by
+theorem pulledSeptopertLocally : PulledSeptopertLocally := by
   intro h hh
   have e : septopertPulled h = threefold 7 14 7 (-11) (-h) := by
     funext i; ext j; fin_cases i <;> fin_cases j <;> norm_num [septopertPulled, threefold]
@@ -260,7 +260,7 @@ theorem pulledSeptopertIsLocallyRupert : PulledSeptopertIsLocallyRupert := by
   field_simp
   ring
 
-theorem pulledSeptopertM18IsLocallyRupert : PulledSeptopertM18IsLocallyRupert := by
+theorem pulledSeptopertM18Locally : PulledSeptopertM18Locally := by
   intro h hh hh6
   have e : septopertM18Pulled h = threefold (9/32) (27/32) (14/32) (-6/32) (18/32 + h) := by
     funext i; ext j; fin_cases i <;> fin_cases j <;> norm_num [septopertM18Pulled, threefold] <;> ring
@@ -328,7 +328,7 @@ theorem pulledSeptopertHasOnlyLocalPassages : PulledSeptopertHasOnlyLocalPassage
     · intro h
       ext j; fin_cases j <;> simp [septopertPulled]
   obtain ⟨h₀, hh₀, H⟩ := key
-  exact ⟨h₀, hh₀, fun h h1 h2 => ⟨pulledSeptopertIsLocallyRupert h h1, H h h1 h2⟩⟩
+  exact ⟨h₀, hh₀, fun h h1 h2 => ⟨pulledSeptopertLocally h h1, H h h1 h2⟩⟩
 
 theorem pulledSeptopertM18HasOnlyLocalPassages : PulledSeptopertM18HasOnlyLocalPassages := by
   intro ε hfit
@@ -355,7 +355,7 @@ theorem pulledSeptopertM18HasOnlyLocalPassages : PulledSeptopertM18HasOnlyLocalP
       ext j; fin_cases j <;> simp [septopertM18Pulled] <;> ring
   obtain ⟨h₀, hh₀, H⟩ := key
   exact ⟨min h₀ 6, lt_min hh₀ (by norm_num), fun h h1 h2 =>
-    ⟨pulledSeptopertM18IsLocallyRupert h h1 (h2.trans_le (min_le_right _ _)).le,
+    ⟨pulledSeptopertM18Locally h h1 (h2.trans_le (min_le_right _ _)).le,
       H h h1 (h2.trans_le (min_le_left _ _))⟩⟩
 
 end MinimalityExtra

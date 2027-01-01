@@ -3,11 +3,12 @@ module
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.TipBelow
 public import MinimalityExtra.LevelLine
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A view close to the direction of an edge
 
-Proofs of `ViewCloseToAnEdgeIsLocallyRupert` and `ViewCloseToAnEdgeForCoordinatesBelowOne`. Let `T = x 6` be the tip, `B l = x l` and `A l = x (3 + l)`.
+Proofs of `ViewCloseToAnEdgeLocally` and `ViewCloseToAnEdgeForCoordinatesBelowOne`. Let `T = x 6` be the tip, `B l = x l` and `A l = x (3 + l)`.
 
 - `side_strict`: for a view that is not parallel to a face, a side of the outline has all other points on one side.
 - `open_view`: a view `a (B 0 - T) + b (B 1 - T) + c (B 2 - T)` with `a < 0 < b` and `c < 0`. All conditions are strict. The outline is a unimodal quadrilateral, or a pentagon with a level line.
@@ -97,7 +98,7 @@ theorem open_view_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 
     rw [hz]; simp only [det3, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
   have hz' : ∀ m n : Fin 7, ⟪z, x m - x n⟫ = ⟪x m - x 6, z⟫ - ⟪x n - x 6, z⟫ := fun m n => by rw [← inner_sub_left, sub_sub_sub_cancel_right, real_inner_comm]
   have inj := H.injective
-  refine levelLineOfRimIsLocallyRupert (Finset.univ.image x) z (-1) 5 1 (fun i => x (corner5 i)) le_rfl (by norm_num) rfl (fun i _ => Finset.mem_image_of_mem x (Finset.mem_univ _)) (fun i hi j hj k => ?_) (fun i hi v hv k1 k2 => ?_)
+  refine levelLineOfRimLocally (Finset.univ.image x) z (-1) 5 1 (fun i => x (corner5 i)) le_rfl (by norm_num) rfl (fun i _ => Finset.mem_image_of_mem x (Finset.mem_univ _)) (fun i hi j hj k => ?_) (fun i hi v hv k1 k2 => ?_)
     (fun i i1 i2 => ?_) (fun i i1 i2 => ?_) ?_ ?_
   · have k := inj k
     revert k
@@ -290,7 +291,7 @@ end Order
 
 /-! ## The statements -/
 
-theorem _root_.MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert : ViewCloseToAnEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewCloseToAnEdgeLocally : ViewCloseToAnEdgeLocally := by
   intro x q hF hq i j k hij hjk hik s v s0 s1 hv two one g0 p0 p1 p2 C
   obtain ⟨n, hn⟩ := hF {3, 4, 5} (by decide)
   obtain ⟨t, f, g, H⟩ := exists_solid (nine hF) hq

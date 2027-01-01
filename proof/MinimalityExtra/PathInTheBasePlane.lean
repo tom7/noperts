@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.OuterFaceOrder
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Two paths in the plane of the base of a tetrahedron with three caps
 
-Proofs of `TricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert`, `TricappedWithTwoCornersAtOneLevelIsLocallyRupert` and `LevelsInTheBasePlaneOfTricappedNoperts`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, and the caps `p`, `q`, `r` are opposite to `i`, `j`, `k`.
+Proofs of `TricappedWithCornerAtLevelOfHubLocally`, `TricappedWithTwoCornersAtOneLevelLocally` and `LevelsInTheBasePlaneOfTricappedNoperts`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, and the caps `p`, `q`, `r` are opposite to `i`, `j`, `k`.
 We look along `view x i j k a (1 - a)`, which is in the plane of the base. For `i`, `j`, `k` we take `1`, `2`, `3` in the first theorem and `2`, `1`, `3` in the second one.
 
 * `level_near`: A view in the plane of the base can be tilted, so that `level_i` applies. Some comparisons may be equalities, if they become strict in the direction of the tilt. `level_hub`: The case in which `i` is at the level of the hub.
@@ -288,13 +289,13 @@ theorem tent_of_numbers (hS : Solid x) {d₁ b₁₂ b₁₃ d₂ b₂₁ b₂�
   obtain ⟨-, e3⟩ := cap_unique T.swap (sw n3) (by ring)
   exact ⟨d, b, T, ⟨a1.symm, a2.symm, a3.symm⟩, ⟨c1.symm, c2.symm, c3.symm⟩, e1.symm, e2.symm, e3.symm⟩
 
-theorem _root_.MinimalityExtra.tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert : TricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithCornerAtLevelOfHubLocally : TricappedWithCornerAtLevelOfHubLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c2 c3 g hh hl
   replace hS : Solid x := hS
   obtain ⟨d, b, T, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, rfl⟩ := tent_of_numbers hS n1 n2 n3
   exact isLocallyRupert_of_hub_level T hS.injective c1 c2 c3 hh hl
 
-theorem _root_.MinimalityExtra.tricappedWithTwoCornersAtOneLevelIsLocallyRupert : TricappedWithTwoCornersAtOneLevelIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithTwoCornersAtOneLevelLocally : TricappedWithTwoCornersAtOneLevelLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c2 c3 w y z hK hG
   replace hS : Solid x := hS
   obtain ⟨d, b, T, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, rfl⟩ := tent_of_numbers hS n1 n2 n3
@@ -302,8 +303,8 @@ theorem _root_.MinimalityExtra.tricappedWithTwoCornersAtOneLevelIsLocallyRupert 
 
 theorem _root_.MinimalityExtra.levelsInTheBasePlaneOfTricappedNoperts : LevelsInTheBasePlaneOfTricappedNoperts := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 c1 c2 c3 hN g w y z
-  exact ⟨fun h h' => not_lt.1 fun l => hN (tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 (Or.inr ⟨h, h'⟩) l),
-    fun h h' => not_lt.1 fun l => hN (tricappedWithTwoCornersAtOneLevelIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 l (Or.inr ⟨h, h'⟩))⟩
+  exact ⟨fun h h' => not_lt.1 fun l => hN (tricappedWithCornerAtLevelOfHubLocally x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 (Or.inr ⟨h, h'⟩) l),
+    fun h h' => not_lt.1 fun l => hN (tricappedWithTwoCornersAtOneLevelLocally x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 l (Or.inr ⟨h, h'⟩))⟩
 
 /-! ### An example -/
 
@@ -337,13 +338,13 @@ theorem ex_numbers : IsCapWithNumbers ex 1 2 3 5 1 (3 / 4) (3 / 4) ∧ IsCapWith
 /-- The example satisfies the hypotheses of the first theorem. -/
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
   obtain ⟨n1, n2, n3⟩ := ex_numbers
-  refine tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert ex _ _ _ _ _ _ _ _ _ ex_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num)) ?_
+  refine tricappedWithCornerAtLevelOfHubLocally ex _ _ _ _ _ _ _ _ _ ex_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num)) ?_
   norm_num [ex, inner3]
 
 /-- The example satisfies the hypotheses of the second theorem. -/
 theorem ex_isLocallyRupert' : IsLocallyRupert (univ.image ex) := by
   obtain ⟨n1, n2, n3⟩ := ex_numbers
-  refine tricappedWithTwoCornersAtOneLevelIsLocallyRupert ex _ _ _ _ _ _ _ _ _ ex_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) ?_ (Or.inr (by norm_num))
+  refine tricappedWithTwoCornersAtOneLevelLocally ex _ _ _ _ _ _ _ _ _ ex_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) ?_ (Or.inr (by norm_num))
   have y : ex 3 - ex 2 = !₂[0, -1, 1] := by ext l; fin_cases l <;> norm_num [ex]
   have z : ex 3 - ex 1 = !₂[-1, 0, 1] := by ext l; fin_cases l <;> norm_num [ex]
   have w : ex 3 - ex 0 = !₂[0, 0, 1] := by ext l; fin_cases l <;> norm_num [ex]

@@ -4,6 +4,7 @@ public import MinimalityExtra.LargeCoordinates
 public import MinimalityExtra.TipBelow
 public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.EdgeViewFarCorner
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Right angles at the tip, and one coefficient larger than one
@@ -643,7 +644,7 @@ theorem row_and_edge (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ 
   rcases lt_or_ge (q j i) 1 with q1 | q1
   · refine hN ?_
     rw [← image_pts]
-    exact edgeViewOfRightAngledTipIsLocallyRupert _ q faces A R i j k hij hjk hik (fun l => ⟪p l, p l⟫) L q1 s1 o1 o2 (by linarith) (by linarith)
+    exact edgeViewOfRightAngledTipLocally _ q faces A R i j k hij hjk hik (fun l => ⟪p l, p l⟫) L q1 s1 o1 o2 (by linarith) (by linarith)
   have hA : ∀ l, ⟪∑ m, q l m • p m, p k - p j⟫ = q l k * ⟪p k, p k⟫ - q l j * ⟪p j, p j⟫ := fun l => by
     rw [inner_sub_right, real_inner_comm, right hr, real_inner_comm (p j), right hr]
   have hk : ⟪p k, p k - p j⟫ = ⟪p k, p k⟫ := by rw [inner_sub_right, hr k j hjk.symm, sub_zero]
@@ -663,7 +664,7 @@ theorem row_and_edge (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ 
     have I1 := ends (q i k * q j i - q j k * q i i) (q i j * q j i - q j j * q i i) (by linarith) (by linarith)
     have I2 := ends (q i k * (q i i * (q j j * (q j j + q j k))) - q j k * ((q j i - 1) * (q i j * (q i j + q i k - 1)))) (q i j * (q i i * (q j j * (q j j + q j k))) - q j j * ((q j i - 1) * (q i j * (q i j + q i k - 1)))) (by linarith) (by linarith)
     rw [← image_pts]
-    refine edgeViewWithAFarCornerIsLocallyRupert _ q faces A R i j k hij hjk hik (fun l => ⟪p l, p l⟫) L q1 C1 o1 (.inl o2) (by linarith) (by linarith) ?_
+    refine edgeViewWithAFarCornerLocally _ q faces A R i j k hij hjk hik (fun l => ⟪p l, p l⟫) L q1 C1 o1 (.inl o2) (by linarith) (by linarith) ?_
     have J1 := mul_nonneg (mul_nonneg Wi.le (mul_nonneg (S.pos i i).le (sub_nonneg.2 q1))) I1.le
     have J2 := mul_pos Wj I2
     linarith
@@ -683,15 +684,15 @@ theorem _root_.MinimalityExtra.heightsInAQuadrilateralView : HeightsInAQuadrilat
   obtain ⟨a, a'⟩ := view_row hp (shape_of S) hH hij hjk hik (not_every h1 h2 h3 hN) ⟨e1.le, e2, e3, e4, e5, e6, e7, e8⟩ e1 rfl
   exact ⟨fun D => ⟨(a D).1.1, (a D).1.2, (a D).2.1, (a D).2.2⟩, fun D => ⟨(a' D).1.1, (a' D).1.2, (a' D).2.1, (a' D).2.2⟩⟩
 
-theorem _root_.MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert : RightAngledTipWithALargeCoefficientIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightAngledTipLargeCoefficientLocally : RightAngledTipLargeCoefficientLocally := by
   intro p q b c H i j k V hp S hH hr hij hjk hik h1 h2 h3 q1 v1 v2 g1 C E
   exact large hp (shape_of S) hH hr hij hjk hik q1 v1 v2 g1 C E V h1 h2 h3
 
-theorem _root_.MinimalityExtra.unimodalViewAlongAnEdgeIsLocallyRupert : UnimodalViewAlongAnEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalViewAlongAnEdgeLocally : UnimodalViewAlongAnEdgeLocally := by
   intro p q b c H i j k hp S hH hij hjk hik h1 h2 A u p1 p2 p3
   exact edge hp (shape_of S) hH hij hjk hik h1 h2 rfl p1 p2 p3
 
-theorem _root_.MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert : RightAngledTipWithARowAndAnEdgeViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightAngledTipWithRowAndEdgeViewLocally : RightAngledTipWithRowAndEdgeViewLocally := by
   intro p q b c H i j k hp S hH hr hij hjk hik w g1 g2 h1 h2 a1 a2 C
   exact row_and_edge hp (shape_of S) hH hr hij hjk hik g1 g2 h1 h2 a1 a2 C
 
@@ -710,7 +711,7 @@ theorem low_faces : HasFacesAroundTheTip low ![![1, 3 / 11, 2 / 11], ![1 / 7, 1,
 
 /-- The solid with the coefficients `low` is locally Rupert for all lengths of the three edges, and the tip can be moved into the solid. -/
 theorem low_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) {V : Finset ℝ³} (h1 : ∀ l, p l ∈ V) (h2 : ∀ l, ∑ m, low l m • p m ∈ V) (h3 : (V : Set ℝ³) ⊆ convexHull ℝ (tipAndTwoTriangles p low : Set ℝ³)) : IsLocallyRupert V := by
-  refine rightAngledTipWithALargeCoefficientIsLocallyRupert p low _ _ ![27 / 29, 9 / 29, 6 / 29] 0 1 2 V hp low_faces (fun l => ?_) hr (by decide) (by decide) (by decide) h1 h2 h3 ?_ ?_ ?_ ?_ (.inl ?_) (.inl ?_)
+  refine rightAngledTipLargeCoefficientLocally p low _ _ ![27 / 29, 9 / 29, 6 / 29] 0 1 2 V hp low_faces (fun l => ?_) hr (by decide) (by decide) (by decide) h1 h2 h3 ?_ ?_ ?_ ?_ (.inl ?_) (.inl ?_)
   · fin_cases l <;> norm_num [low, Fin.sum_univ_three]
   all_goals norm_num [low, Fin.sum_univ_three]
 
@@ -730,7 +731,7 @@ noncomputable def small : Fin 3 → Fin 3 → ℝ := ![![1 / 6, 2 / 3, 5 / 6], !
 theorem small_faces : HasFacesAroundTheTip small ![![1, 13 / 23, 4 / 23], ![3 / 14, 1, 5 / 14], ![1 / 7, 3 / 14, 1]] ![1 / 4, 2 / 5, 1 / 3] := by faces small
 
 theorem small_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p small) := by
-  refine rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert p small _ _ ![48 / 91, 72 / 91, 6 / 13] 0 1 2 hp small_faces (fun l => ?_) hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ (.inl ?_)
+  refine rightAngledTipWithRowAndEdgeViewLocally p small _ _ ![48 / 91, 72 / 91, 6 / 13] 0 1 2 hp small_faces (fun l => ?_) hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ (.inl ?_)
   · fin_cases l <;> norm_num [small, Fin.sum_univ_three]
   all_goals norm_num [small, Fin.sum_univ_three]
 
@@ -743,12 +744,12 @@ theorem second_top (l : Fin 3) : (![68 / 123, 50 / 123, 28 / 123] : Fin 3 → �
   fin_cases l <;> norm_num [second, Fin.sum_univ_three]
 
 theorem second_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p second) := by
-  refine rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert p second _ _ _ 0 1 2 hp second_faces second_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ (.inr (.inl ⟨?_, ?_⟩))
+  refine rightAngledTipWithRowAndEdgeViewLocally p second _ _ _ 0 1 2 hp second_faces second_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ (.inr (.inl ⟨?_, ?_⟩))
   all_goals norm_num [second, Fin.sum_univ_three]
 
 /-- An example for the view along an edge: three edges of the same length. -/
 theorem second_view (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) : IsLocallyRupert (tipAndTwoTriangles p second) := by
-  refine unimodalViewAlongAnEdgeIsLocallyRupert p second _ _ _ 0 1 2 hp second_faces second_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (.inl ?_)
+  refine unimodalViewAlongAnEdgeLocally p second _ _ _ 0 1 2 hp second_faces second_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (.inl ?_)
   · norm_num
   · norm_num
   all_goals simp only [inner_sub_right, inner_add_left, real_inner_smul_left, hr, Fin.sum_univ_three]
@@ -760,7 +761,7 @@ noncomputable def third : Fin 3 → Fin 3 → ℝ := ![![1 / 3, 1 / 3, 4 / 3], !
 theorem third_faces : HasFacesAroundTheTip third ![![1, 9 / 11, -(5 / 11)], ![-(2 / 3), 1, 2 / 3], ![0, -1, 1]] ![1 / 3, 1 / 6, 1 / 2] := by faces third
 
 theorem third_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p third) := by
-  refine rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert p third _ _ ![0, 9 / 11, 6 / 11] 0 1 2 hp third_faces (fun l => ?_) hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ (.inr (.inr ⟨?_, ?_⟩))
+  refine rightAngledTipWithRowAndEdgeViewLocally p third _ _ ![0, 9 / 11, 6 / 11] 0 1 2 hp third_faces (fun l => ?_) hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_ (.inr (.inr ⟨?_, ?_⟩))
   · fin_cases l <;> norm_num [third, Fin.sum_univ_three]
   on_goal 8 => rintro y (rfl | rfl)
   all_goals norm_num [third, Fin.sum_univ_three]

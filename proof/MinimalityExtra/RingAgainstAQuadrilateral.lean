@@ -3,15 +3,16 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.SmallCoefficientAtAnApexEdge
 public import MinimalityExtra.ApexEdgeHeights
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon with the ring against a quadrilateral
 
-Proof of `BipyramidWithTheRingAgainstAQuadrilateralIsLocallyRupert`.
+Proof of `BipyramidRingAgainstQuadrilateralLocally`.
 
 - `same_sign`: the turns of an outline have one sign on a convex set of views.
 - `quad_rows`, `turn_one`: in a view with the outline `0 5 2 6`, the vertex `6` is at least as high as `0` and as `2`, and `5` as `0`.
-- `solid_row`: the second theorem, `BipyramidWithARingRowAgainstAQuadrilateralIsLocallyRupert`.
+- `solid_row`: the second theorem, `BipyramidWithRingRowAgainstQuadLocally`.
 - `solid`, `solid_loc`: the theorem for one solid (the outline `0 1 2 3 4` gives the contradiction).
 - `ex_isLocallyRupert`, `row_isLocallyRupert`: examples that satisfy all hypotheses of the two theorems.
 -/
@@ -664,8 +665,8 @@ theorem solid_loc (W : Ring x U V a b m i d f J c k) (e1 : J * H + c * s0 + k = 
     (km : J * m ≤ k) (cj : c * (1 - i) ≤ J * d) : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j)) := fun A =>
   solid (W.map A) e1 e2 es s10 n0 I wide low wall km cj
 
-theorem _root_.MinimalityExtra.bipyramidWithTheRingAgainstAQuadrilateralIsLocallyRupert :
-    BipyramidWithTheRingAgainstAQuadrilateralIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidRingAgainstQuadrilateralLocally :
+    BipyramidRingAgainstQuadrilateralLocally := by
   intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 n0 I wide low wall km cj A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid_loc W e1 e2 es s10 n0 I wide low wall km cj A
@@ -1036,8 +1037,8 @@ theorem solid_row (W : Ring x U V a b m i d f J c k) (e1 : J * H + c * s0 + k = 
   have h3 := mul_le_mul_of_nonneg_left (show (a - 1) * R - n ≤ (a - 1) * (R - X) by linarith) (mul_nonneg w0.le Wd0.le)
   exact absurd test (not_lt.2 (by linear_combination h1 + h2 + h3))
 
-theorem _root_.MinimalityExtra.bipyramidWithARingRowAgainstAQuadrilateralIsLocallyRupert :
-    BipyramidWithARingRowAgainstAQuadrilateralIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithRingRowAgainstQuadLocally :
+    BipyramidWithRingRowAgainstQuadLocally := by
   intro x U V a b m i d f J c k H s0 s1 R Wd w a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 mb v1 I wide low wall K km cj b1' Jc hR hW hw test A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid_row (W.map A) e1 e2 es s10 mb v1 I wide low wall K km cj b1' Jc hR hW hw test
@@ -1055,7 +1056,7 @@ theorem ex_face {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (j ∈ t 
   fun i hi j => ⟨fun hj => by rw [(h j).1 hj, (h i).1 hi], fun hj => by rw [(h i).1 hi]; exact (h j).2 hj⟩
 
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (exX j)) := by
-  refine bipyramidWithTheRingAgainstAQuadrilateralIsLocallyRupert exX exU exV (5 / 2) 1 (3 / 4) (5 / 8) (1 / 2) (5 / 4) (3 / 4) 1 (3 / 4) (-(1 / 8)) (11 / 32) (1 / 16)
+  refine bipyramidRingAgainstQuadrilateralLocally exX exU exV (5 / 2) 1 (3 / 4) (5 / 8) (1 / 2) (5 / 4) (3 / 4) 1 (3 / 4) (-(1 / 8)) (11 / 32) (1 / 16)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) A
   · refine ex_face (v := 52) fun j => ?_
@@ -1096,7 +1097,7 @@ private theorem rowX_face {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j,
   fun i hi j => ⟨fun hj => by rw [(h j).1 hj, (h i).1 hi], fun hj => by rw [(h i).1 hi]; exact (h j).2 hj⟩
 
 private theorem row_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (rowX j)) := by
-  refine bipyramidWithARingRowAgainstAQuadrilateralIsLocallyRupert rowX rowU rowV 4 (19 / 4) (3 / 4) (1 / 4) (15 / 16) (9 / 8) (1 / 2) (3 / 2) (1 / 2) (1 / 3) (2 / 9) (2 / 17) (23 / 17) 6 (19 / 12)
+  refine bipyramidWithRingRowAgainstQuadLocally rowX rowU rowV 4 (19 / 4) (3 / 4) (1 / 4) (15 / 16) (9 / 8) (1 / 2) (3 / 2) (1 / 2) (1 / 3) (2 / 9) (2 / 17) (23 / 17) 6 (19 / 12)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by rw [max_eq_right (by norm_num)]; norm_num) A
   · refine rowX_face (v := 23) fun j => ?_
     fin_cases j <;> simp [rowX, rowU, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num

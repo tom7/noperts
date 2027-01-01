@@ -317,7 +317,7 @@ theorem exists_free_motion {n : ℕ} [Nonempty (Fin n)] {v : Fin n → ℝ³} {w
 /-- A solid with only coincident fits is a nopert. -/
 theorem spansNopert_of_fits {n : ℕ} {v : Fin n → ℝ³} (hv : (interior (convexHull ℝ (Set.range v))).Nonempty)
     (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ShadowFits v Ri o Ro → Ri = Ro) : SpansNopert v := by
-  refine ⟨hv, fun hR => ?_⟩
+  refine ⟨(not_coplanar_iff_interior_convexHull_nonempty _).2 (by simpa using hv), fun hR => ?_⟩
   obtain ⟨z, hz⟩ := hv
   obtain ⟨_, i, -⟩ := convexHull_nonempty_iff.mp ⟨z, interior_subset hz⟩
   have : Nonempty (Fin n) := ⟨i⟩
@@ -333,7 +333,7 @@ theorem nonempty_of_spans {n : ℕ} {v : Fin n → ℝ³} (hv : (interior (conve
 
 theorem not_pass_of_nopert {n : ℕ} {v : Fin n → ℝ³} (h : SpansNopert v) {Ri Ro : M₃} {o : ℝ²} (hRi : Ri ∈ SO3)
     (hRo : Ro ∈ SO3) : ¬ Pass v Ri o Ro := fun hp => by
-  have := nonempty_of_spans h.1
+  have := nonempty_of_spans h.interior_nonempty
   exact h.2 (isRupert_of_pass hRi hRo hp)
 
 /-- If near `v` there are solids of a kind `P` that are not noperts, there is a sequence of them with passages. -/
@@ -342,13 +342,15 @@ theorem exists_passages {n : ℕ} {v : Fin n → ℝ³} (h : SpansNopert v) {P :
     ∃ (w : ℕ → Fin n → ℝ³) (Ri Ro : ℕ → M₃) (o : ℕ → ℝ²), (∀ k, P (w k)) ∧
       (∀ i, Tendsto (fun k => w k i) atTop (𝓝 (v i))) ∧ (∀ k, Ri k ∈ SO3) ∧ (∀ k, Ro k ∈ SO3) ∧
       ∀ k, Pass (w k) (Ri k) (o k) (Ro k) := by
-  obtain ⟨r, hr, hint⟩ := VertexSplitting.exists_interior_nonempty h.1
+  obtain ⟨r, hr, hint⟩ := VertexSplitting.exists_interior_nonempty h.interior_nonempty
   have key : ∀ k : ℕ, ∃ w : Fin n → ℝ³, (∀ i, dist (w i) (v i) < 1 / ((k : ℝ) + 1)) ∧ P w ∧
       ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass w Ri o Ro := by
     intro k
     by_contra hk
-    refine hc ⟨min r (1 / ((k : ℝ) + 1)), lt_min hr (by positivity), fun w hw hP => ⟨hint w fun i => ?_, fun hR => ?_⟩⟩
-    · rw [← dist_eq_norm]; exact (hw i).trans_le (min_le_left _ _)
+    refine hc ⟨min r (1 / ((k : ℝ) + 1)), lt_min hr (by positivity), fun w hw hP =>
+      ⟨(not_coplanar_iff_interior_convexHull_nonempty _).2 (by
+        rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
+        exact hint w fun i => by rw [← dist_eq_norm]; exact (hw i).trans_le (min_le_left _ _)), fun hR => ?_⟩⟩
     · exact hk ⟨w, fun i => (hw i).trans_le (min_le_right _ _), hP, exists_pass_of_isRupert hR⟩
   choose w hw hP Ri hRi Ro hRo o hp using key
   exact ⟨w, Ri, Ro, o, hP, fun i => tendsto_iff_dist_tendsto_zero.2

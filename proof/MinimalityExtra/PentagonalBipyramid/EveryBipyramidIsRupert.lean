@@ -10,13 +10,15 @@ public import MinimalityExtra.PentagonalBipyramid.PositiveSecondHeight
 public import MinimalityExtra.PentagonalBipyramid.OnlyTheFace046HiddenBelowOne
 public import MinimalityExtra.PentagonalBipyramid.OnlyTheFace046HiddenAtTheTie
 public import MinimalityExtra.PentagonalBipyramid.BothFacesHidden
+public import MinimalityExtra.PentagonalBipyramid.Statements4
+public import MinimalityExtra.SevenVertex.Statements1
 
 @[expose] public section
 
 /-!
 # Every bipyramid over a pentagon is Rupert
 
-Proofs of `BipyramidWithNumbersOutsideOneRegionIsLocallyRupert` and `PentagonalBipyramidIsRupert`.
+Proofs of `BipyramidNumbersOutsideOneRegionLocally` and `PentagonalBipyramidIsRupert`.
 
 `Nums.AltA`: in the view from `3` to `2` the faces `045` and `046` are hidden and `016` is not, and the vertex is narrow. `Nums.AltB`: neither `045` nor
 `046` is hidden, and `m < a - 1 + b`. `K > 0`: the face `125` is visible in the view from `3` to `6`.
@@ -124,7 +126,7 @@ theorem locallyRupert_of_altA (R : N.Ring x U V) (L : N.Label) (A : N.AltA) (K :
   have T : N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k) :=
     not_lt.1 fun T => hN (J_pentagonShadow R L A.1 km.le T (by linarith [A.2.2.2]))
   have s : 1 < (N.b * N.J + N.c) * N.s0 := lt_of_not_ge fun s => hN (J_small R L km (J_cd L T) (J_g A km.le) s)
-  have l := bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert x _ _ _ _ _ _ _ _ _ _ _ _ h A.2.2.2 K' T
+  have l := bipyNarrowVertexAndTwoUnseenFacesLocally x _ _ _ _ _ _ _ _ _ _ _ _ h A.2.2.2 K' T
   have H0 : 0 < N.H := lt_of_not_ge fun H0 => hN (l (.inr ⟨A.2.2.1, am, .inl ⟨H0, km⟩⟩))
   have S0 : N.b * N.s0 < N.H + N.m := lt_of_not_ge fun S => hN (l (.inl ⟨H0.le, S⟩))
   have ck : 1 ≤ N.c + N.k := le_of_not_gt fun ck => hN (l (.inr ⟨A.2.2.1, am, .inr ⟨A.1, A.2.1, ck⟩⟩))
@@ -161,7 +163,7 @@ namespace MinimalityExtra
 
 open PentagonalBipyramid
 
-theorem bipyramidWithNumbersOutsideOneRegionIsLocallyRupert : BipyramidWithNumbersOutsideOneRegionIsLocallyRupert := by
+theorem bipyramidNumbersOutsideOneRegionLocally : BipyramidNumbersOutsideOneRegionLocally := by
   intro x a b m i d f J c k H s0 s1 h no c4
   obtain ⟨U, V, R, L⟩ := exists_ring h
   exact locallyRupert_of_numbers R L (fun q => no ⟨q.1.1, q.1.2.1, q.1.2.2.1, q.1.2.2.2, sub_pos.1 q.2⟩) c4
@@ -170,7 +172,7 @@ theorem pentagonalBipyramidIsRupert : PentagonalBipyramidIsRupert := fun W hW =>
   (settled_of_main mainClass (fun x U V S b c1 c4 t => (em (TwoZeros x U V)).elim (Ties.twoZerosBetweenCenters x U V S b c1 c4 t)
     (Ties.oneZeroBetweenCenters x U V S b c1 c4 t)) W hW).resolve_right id
 
-theorem sevenVertexNopertHasOneOfTwoTypes : SevenVertexNopertHasOneOfTwoTypes := fun vs hc hs hR =>
-  (sevenVertexNopertTypes vs hc hs hR).imp_right fun h => h.resolve_left fun hb => hR (pentagonalBipyramidIsRupert vs hb)
+theorem sevenVertexNopertHasOneOfTwoTypes : SevenVertexNopertHasOneOfTwoTypes := fun vs hc hN =>
+  (sevenVertexNopertTypes vs hc hN).imp_right fun h => h.resolve_left fun hb => hN.2 (pentagonalBipyramidIsRupert vs hb)
 
 end MinimalityExtra

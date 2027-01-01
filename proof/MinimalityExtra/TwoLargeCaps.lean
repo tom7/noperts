@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.HubInFront
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # The two caps next to the first corner of a tetrahedron with three caps
 
-Proofs of `TricappedNopertsHaveTwoLargeCaps`, `TricappedWithHubNearOuterFacesIsLocallyRupert` and `ViewAlongAnOuterFaceIsLocallyRupert`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, the caps `p`, `q`, `r` are opposite to `i`, `j`,
+Proofs of `TricappedNopertsHaveTwoLargeCaps`, `TricappedWithHubNearOuterFacesLocally` and `ViewAlongAnOuterFaceLocally`. The notation is that of `MinimalityExtra.TricappedInterval`: The hub is `0`, the base is `ijk`, the caps `p`, `q`, `r` are opposite to `i`, `j`,
 `k`, and `T i j = b i j / d i`. Here `j` is the corner with `T i j ≤ 1` and `T k j ≤ 1`.
 
 * `acute_identity`: A combination of `inner_cap_nonneg` and of the inequality for the cap `r` at one end of `interval`. `acute`: So `i` and `k` are on the same side of the level of the hub, in all views in the base plane from `ik` to `j`.
@@ -408,7 +409,7 @@ theorem _root_.MinimalityExtra.tricappedNopertsHaveTwoLargeCaps : TricappedNoper
   · exact two_large_caps T h.injective hN
   · exact two_large_caps T.rot.rot.swap h.injective hN
 
-theorem _root_.MinimalityExtra.tricappedWithHubNearOuterFacesIsLocallyRupert : TricappedWithHubNearOuterFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithHubNearOuterFacesLocally : TricappedWithHubNearOuterFacesLocally := by
   intro x h h1 h2 h3
   replace h : Solid x := h
   obtain ⟨d, b, T⟩ := tent_of_solid h
@@ -458,7 +459,7 @@ theorem exampleCaps_isLocallyRupert : IsLocallyRupert (univ.image exampleCaps) :
     (by ext l; fin_cases l <;> norm_num [exampleCaps]) (by norm_num)
   norm_num at h
 
-/-- The solid `example30` satisfies the conditions of `TricappedWithHubNearOuterFacesIsLocallyRupert`, with equality. -/
+/-- The solid `example30` satisfies the conditions of `TricappedWithHubNearOuterFacesLocally`, with equality. -/
 theorem example30_near : (∀ m, IsOuterNormal example30 {2, 3, 5} m → 2 * ⟪m, example30 2 - example30 0⟫ ≤ ⟪m, example30 2 - example30 1⟫) ∧
     (∀ m, IsOuterNormal example30 {1, 3, 6} m → 2 * ⟪m, example30 3 - example30 0⟫ ≤ ⟪m, example30 3 - example30 2⟫) ∧
     ∀ m, IsOuterNormal example30 {1, 2, 4} m → 2 * ⟪m, example30 1 - example30 0⟫ ≤ ⟪m, example30 1 - example30 3⟫ := by
@@ -562,7 +563,7 @@ theorem pentagon_level_corner (hS : Solid x) (F : Frame x d b e f g) (h : HubAt 
   · show ⟪m, x 3 - x 1⟫ ≤ 0
     rw [w, m1, m3]; linarith
 
-theorem _root_.MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert : ViewAlongAnOuterFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.viewAlongAnOuterFaceLocally : ViewAlongAnOuterFaceLocally := by
   intro x u h hm v1 v2 low ne a6
   obtain ⟨m, hm, m0⟩ := hm
   have hS : Solid x := fun t ht => by
@@ -611,7 +612,7 @@ theorem _root_.MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert : ViewAlongAn
     have := pos_of_mul_pos_right (a := K) (b := E2 d e f g (u + t • -m)) (by rw [e0]; linarith only [E2m (-t), mul_pos t0 mm]) K0.le
     exact hN (hexagon_level_cap hS F w1 this (sub_pos.1 w7) k1 k2 w2 w6 w3 w4 w5)
 
-/-- An example for `ViewAlongAnOuterFaceIsLocallyRupert`. -/
+/-- An example for `ViewAlongAnOuterFaceLocally`. -/
 noncomputable def exampleView : Fin 7 → ℝ³ :=
   ![0, !₂[1, 1, 0], !₂[-1, 0, 1], !₂[0, 0, 1], !₂[-7 / 23, 8 / 23, 5 / 23], !₂[-5 / 6, -1 / 3, 1], !₂[9 / 8, 1 / 2, -1 / 8]]
 
@@ -629,7 +630,7 @@ theorem exampleView_isLocallyRupert : IsLocallyRupert (univ.image exampleView) :
   have n := exampleView_normal
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at n
   obtain ⟨n1, n2, n3, n4, n5, n6, n7, n8, n9, n10⟩ := n
-  refine viewAlongAnOuterFaceIsLocallyRupert exampleView !₂[1, -1, -1] ⟨fun t ht => ?_, fun t ht => ?_⟩ ⟨_, n10, by simp [inner3]⟩ (by simp [exampleView, inner3]) (by simp [exampleView, inner3])
+  refine viewAlongAnOuterFaceLocally exampleView !₂[1, -1, -1] ⟨fun t ht => ?_, fun t ht => ?_⟩ ⟨_, n10, by simp [inner3]⟩ (by simp [exampleView, inner3]) (by simp [exampleView, inner3])
     (fun a ha => ?_) (by simp [exampleView, inner3]; norm_num) (fun _ => by simp [exampleView, inner3]; norm_num)
   · simp only [mem_insert, mem_singleton] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl

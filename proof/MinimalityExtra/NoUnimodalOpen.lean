@@ -8,7 +8,7 @@ public import MinimalityExtra.NoUnimodalOpenNear
 # An open set of point sets without a unimodal view
 
 Every 7-point set `x` close enough to the integer points `x0` (those of
-`existsFirstOrderPassageWithoutUnimodalView`) whose first four points stay coplanar has no unimodal
+`firstOrderPassageNoUnimodalView`) whose first four points stay coplanar has no unimodal
 view.  The proof re-runs the certificate tree of `NoUnimodalOpenData`, which is valid near `x0`
 (`NoUniO.tree_near`) with certificates whose weights are polynomials in the coordinates
 (`NoUniO.certB_sound`).

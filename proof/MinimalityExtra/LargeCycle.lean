@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.LargeEntry
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # Three coefficients larger than one, in a cycle

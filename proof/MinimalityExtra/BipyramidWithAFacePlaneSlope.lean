@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithAPentagonView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: two slopes along the face plane `C D P`
@@ -14,7 +15,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 - `rows_plane`, `plane_three`: the views in the plane of the face `C D P`, with the outline `2 3 4 6`.
 - The rows of the view `e` are those of `MinimalityExtra.PentagonView.rows_bpeq`.
 
-Proof of `BipyramidWithAFacePlaneSlopeIsLocallyRupert` and `BipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert`.
+Proof of `BipyramidWithFacePlaneSlopeLocally` and `BipyramidTwoSlopesAlongFacePlaneLocally`.
 -/
 
 @[expose] public section
@@ -506,14 +507,14 @@ theorem solid₂ (W : Ring x U V a b m i d f J c k) {r s l L t : ℝ}
 end FacePlaneSlope
 
 open FacePlaneSlope StoppedWall in
-theorem bipyramidWithAFacePlaneSlopeIsLocallyRupert : BipyramidWithAFacePlaneSlopeIsLocallyRupert := by
+theorem bipyramidWithFacePlaneSlopeLocally : BipyramidWithFacePlaneSlopeLocally := by
   intro x U V a b m i d f J c k N H s0 r s l L U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 hN hH hJ rb lab fd hu v0 ss sr ck kr Fs
     l0 lN lH lL LI cJ main A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) hN hH hJ rb lab fd hu v0 ss sr ck kr Fs l0 lN lH lL LI cJ main
 
 open FacePlaneSlope StoppedWall in
-theorem bipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert : BipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert := by
+theorem bipyramidTwoSlopesAlongFacePlaneLocally : BipyramidTwoSlopesAlongFacePlaneLocally := by
   intro x U V a b m i d f J c k N H s0 r s l L t U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 hN hH hJ rb lab ss sr ck Fs Fr
     l0 lN lH lL LI ht t0 tJ cU main A
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -536,7 +537,7 @@ private theorem bipyramidWithAFacePlaneSlopeExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithAFacePlaneSlopeIsLocallyRupert x
+  refine bipyramidWithFacePlaneSlopeLocally x
     ![!₂[96662 / 96077, 6125 / 384308, 1], !₂[1, -(350 / 391), 16 / 391], !₂[0, -(14 / 15), -1], !₂[0, 0, -1], !₂[1, 1, -(493 / 40)]]
     ![!₂[169558 / 170143, 12775 / 680572, 1], !₂[13736 / 14111, -(25 / 56444), 1], !₂[-1, -(1 / 60), 0], !₂[-1, 0, 0], !₂[-(4 / 1595), 1, 1]]
     (57) (60) (56) (8 / 17) (17 / 30) (13 / 24) (11 / 12) (14 / 15) (2 / 29) (13736 / 14111) (169558 / 170143) (12775 / 680572) (14 / 15) (1 / 20) (6 / 5) (11 / 5)
@@ -573,7 +574,7 @@ private theorem bipyramidWithTwoSlopesAlongAFacePlaneExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert x
+  refine bipyramidTwoSlopesAlongFacePlaneLocally x
     ![!₂[96662 / 96077, 6125 / 384308, 1], !₂[1, -(350 / 391), 16 / 391], !₂[0, -(14 / 15), -1], !₂[0, 0, -1], !₂[1, 1, -(493 / 40)]]
     ![!₂[169558 / 170143, 12775 / 680572, 1], !₂[13736 / 14111, -(25 / 56444), 1], !₂[-1, -(1 / 60), 0], !₂[-1, 0, 0], !₂[-(4 / 1595), 1, 1]]
     (57) (60) (56) (8 / 17) (17 / 30) (13 / 24) (11 / 12) (14 / 15) (2 / 29) (13736 / 14111) (169558 / 170143) (12775 / 680572) (14 / 15) (1 / 20) (24 / 25) (12) (391 / 6525)

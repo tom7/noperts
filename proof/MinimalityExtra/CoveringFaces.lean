@@ -7,8 +7,8 @@ public import MinimalityExtra.LevelPosition
 /-!
 # Two faces that contain all vertices
 
-Proofs of `TwoFacesAtAnObtuseAngleIsLocallyRupert`, from `DepthsLikeALinearFunctionIsLocallyRupert`, and of
-`TwoParallelFacesWithCommonEdgeNormalsIsLocallyRupert`, from the theorem on parallel faces at a largest ratio of their widths.
+Proofs of `TwoFacesAtAnObtuseAngleLocally`, from `DepthsLikeALinearFunctionLocally`, and of
+`TwoParallelFacesCommonEdgeNormalsLocally`, from the theorem on parallel faces at a largest ratio of their widths.
 -/
 
 @[expose] public section
@@ -35,7 +35,7 @@ theorem product_pos {M N P X Y : ℝ} (hN : 0 < N) (hP : 0 < P) (hK : 0 < 2 * (M
     have : 0 ≤ 2 * N ^ 2 * P * X ^ 2 := by positivity
     linarith
 
-theorem _root_.MinimalityExtra.twoFacesAtAnObtuseAngleIsLocallyRupert : TwoFacesAtAnObtuseAngleIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoFacesAtAnObtuseAngleLocally : TwoFacesAtAnObtuseAngleLocally := by
   intro V m n a b hV hcard hP hF
   have hm : m ≠ 0 := by rintro rfl; simp at hP
   have hn : n ≠ 0 := by rintro rfl; simp at hP
@@ -48,7 +48,7 @@ theorem _root_.MinimalityExtra.twoFacesAtAnObtuseAngleIsLocallyRupert : TwoFaces
   set M := ⟪m, m⟫
   set N := ⟪n, n⟫
   set P := ⟪m, n⟫
-  refine depthsLikeALinearFunctionIsLocallyRupert V ((2 * N) • m - P • n) ((N * P) • m - (2 * (M * N) - P ^ 2) • n) hV hcard ?_ ?_ ?_
+  refine depthsLikeALinearFunctionLocally V ((2 * N) • m - P • n) ((N * P) • m - (2 * (M * N) - P ^ 2) • n) hV hcard ?_ ?_ ?_
   · intro h
     have h1 : ⟪(2 * N) • m - P • n, m⟫ = 0 := by rw [h, inner_zero_left]
     simp only [inner_sub_left, real_inner_smul_left] at h1
@@ -123,8 +123,8 @@ theorem exists_edge {F G : Finset ℝ³} {n l : ℝ³} (h : IsLevelPosition F G 
   rw [one l (Or.inl rfl) r hr r' hr', one (-l) (Or.inr rfl) s hs s' hs'] at h1
   exact lt_asymm h1 h2
 
-theorem _root_.MinimalityExtra.twoParallelFacesWithCommonEdgeNormalsIsLocallyRupert :
-    TwoParallelFacesWithCommonEdgeNormalsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoParallelFacesCommonEdgeNormalsLocally :
+    TwoParallelFacesCommonEdgeNormalsLocally := by
   intro F G n a b hV hab hF hG cF cG hE
   by_contra hR
   obtain ⟨l, hl, hnl, hloc⟩ := exists_largestRatio hV hab hF hG cF cG

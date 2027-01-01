@@ -5,7 +5,7 @@ public import MinimalityExtra.HubTilt
 /-!
 # An edge of a hub with an angle of at most 90 degrees
 
-Proof of `RightHubEdgeIsLocallyRupert` of `MinimalityExtra.lean`. With `a = x 1 - x 0` and `p = x 5 - x 0`, a
+Proof of `RightHubEdgeLocally` of `MinimalityExtra.lean`. With `a = x 1 - x 0` and `p = x 5 - x 0`, a
 vertex has three coordinates: along `a`, along the part `F a p` of `p` perpendicular to `a`, and the depth,
 along `a × p`. `wedge` uses the angle and `same_side` the faces at `0`. `adj` is about the edges `24` and `36`.
 `data` collects what is known about the coordinates and `views` about the shadows. The planar part of the proof
@@ -361,7 +361,7 @@ noncomputable def vec (g : Dir) : ℝ³ := (g.p * C x) • (x 1 - x 0) + g.q •
 def hubFaces : Finset (Finset (Fin 7)) :=
   {{0, 1, 4}, {0, 1, 6}, {0, 4, 2}, {0, 2, 5}, {0, 5, 3}, {0, 3, 6}, {1, 2, 4}, {1, 3, 6}}
 
-/-- The assumptions of `RightHubEdgeIsLocallyRupert`. -/
+/-- The assumptions of `RightHubEdgeLocally`. -/
 def Hub : Prop := ∃ m m' : ℝ³, IsOuterNormal x {0, 1, 4} m ∧ IsOuterNormal x {0, 1, 6} m' ∧ ⟪m, m'⟫ ≤ 0 ∧
   ∀ s ∈ hubFaces, ∃ l, IsOuterNormal x s l
 
@@ -619,7 +619,7 @@ theorem Hub.hasInwardMotion (H : Hub x) : Minimality.HasInwardMotion (univ.image
 
 end Coord
 
-theorem _root_.MinimalityExtra.rightHubEdgeIsLocallyRupert : RightHubEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightHubEdgeLocally : RightHubEdgeLocally := by
   intro x m m' hm hm' hang hf
   refine (Hub.hasInwardMotion ⟨m, m', hm, hm', hang, fun s hs => ?_⟩).isLocallyRupert
   simp only [hubFaces, mem_insert, mem_singleton] at hs

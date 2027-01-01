@@ -6,7 +6,7 @@ public import Rupert.Local
 /-!
 # The level views of an edge and a kite
 
-Coordinates for `EdgeThroughThePlaneOfItsShadowIsLocallyRupert`: The edge is on the vertical axis, from `(0, 0, -b)` to `(0, 0, p)`, and the three other corners `Q = (q, 0, 0)`, `A`, `C` are level. There are two
+Coordinates for `EdgeThroughPlaneOfItsShadowLocally`: The edge is on the vertical axis, from `(0, 0, -b)` to `(0, 0, p)`, and the three other corners `Q = (q, 0, 0)`, `A`, `C` are level. There are two
 more points `D`, `E`. In a level view the edge is the left side of the shadow and `Q` is on the right. We list the orders of the heights that make it unimodal. `Near u v` are the views next to `u`, tilted
 in the direction `v`.
 -/

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.VertexSplitting
+public import Nopert
 
 /-!
 # Robust Noperts with every number of vertices from 14 on, given the far part
@@ -55,7 +56,10 @@ theorem small14_shadowFits_eq (far : FitsOnlyWithin small14 64) :
     exact this) hf
 
 /-- The robust Noperts with `N ≥ 14` vertices, if fits of `small14` have nearly the same orientation. -/
-theorem robustNopertsFrom14_of_far (far : FitsOnlyWithin small14 64) : RobustNopertsFrom14 :=
-  rigidNopertGivesAllLargerNumbers 14 small14 rigid_small14 (small14_shadowFits_eq far) small14_notMem_convexHull
+theorem robustNopertsFrom14_of_far (far : FitsOnlyWithin small14 64) : RobustNopertsFrom14 := fun N hN => by
+  obtain ⟨w, ε, hε, h⟩ := rigidNopertGivesAllLargerNumbers 14 small14 rigid_small14 (small14_shadowFits_eq far)
+    small14_notMem_convexHull N hN
+  refine ⟨w, ε, hε, fun x hx => ⟨(h x hx).1, ?_⟩⟩
+  simpa [isNopert_iff] using (h x hx).2
 
 end MinimalityExtra

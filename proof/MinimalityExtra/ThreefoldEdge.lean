@@ -115,7 +115,7 @@ theorem Supp.isEdge {x z κ κ' : ℝ} {a b : Fin 7} {f g : Fin 3 → ℝ} {I J 
 def Rim (u v f g : Fin 3 → ℝ) : Prop :=
   (0 < dt f u ∨ dt f u = 0 ∧ 0 < dt f v) ∧ (dt g u < 0 ∨ dt g u = 0 ∧ dt g v < 0)
 
-/-- `unimodalOutlineNextToAViewIsLocallyRupert` in coordinates, for a basis of positive orientation. Only the neighbors `r 0`, `r 1` may be peaks. -/
+/-- `unimodalOutlineNextToViewLocally` in coordinates, for a basis of positive orientation. Only the neighbors `r 0`, `r 1` may be peaks. -/
 theorem unimodal_outline {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2))
     (hcv : Function.Injective (cv x z)) (u v : Fin 3 → ℝ)
     {k : ℕ} (hk : 4 ≤ k) (r : ZMod k → Fin 7) (hinj : Function.Injective r) (F G : ZMod k → Fin 3 → ℝ)
@@ -154,7 +154,7 @@ theorem unimodal_outline {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (hs :
     rcases hh i h.1 h.2 with h3 | h3
     · exact absurd (hle _ _ h1) (not_le.2 h3)
     · exact absurd (hle _ _ h2) (not_le.2 h3)
-  refine unimodalOutlineNextToAViewIsLocallyRupert _ (comb p u) (comb p v) k (fun i => a + s • cap x z p (r i)) (fun i => dual p (F i))
+  refine unimodalOutlineNextToViewLocally _ (comb p u) (comb p v) k (fun i => a + s • cap x z p (r i)) (fun i => dual p (F i))
     (fun i => dual p (G i)) ?_ hk ?_ ?_ ?_ ?_ ?_ ?_
   · intro h
     obtain ⟨i, j, h1⟩ := hu

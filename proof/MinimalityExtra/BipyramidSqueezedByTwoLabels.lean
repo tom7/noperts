@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithASecondPentagonView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon: two labels squeeze the metric, and one pentagonal view
@@ -322,7 +323,7 @@ theorem face_letters (W : Ring x U V a b m i d f J c k) (Vs : ValuesAnyG x U V a
 end SqueezeByTwoLabels
 
 open SqueezeByTwoLabels StoppedWall SweepThroughAFace BipyramidOutlineRows in
-theorem bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert : BipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert := by
+theorem bipyramidTwoLabelsAndViewBCDEQLocally : BipyramidTwoLabelsAndViewBCDEQLocally := by
   intro x U V a b m i d f J c k s R H s0 G N n y t Z U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 es hR hH hJ hG hN hn rs y0 yR yb u1 u2 v1 v2 hD yz
     s1 s2 s3 t0 t1 t2 t4 main A
   have W0 : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -370,7 +371,7 @@ theorem bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert : BipyramidWithTwoL
   exact cancel y0 ty n0.le s3.le stZ hD T0 r1 r2 r3 DQ DE (by linear_combination rowv) main
 
 open SqueezeByTwoLabels StoppedWall SweepThroughAFace BipyramidOutlineRows in
-theorem bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert : BipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert := by
+theorem bipyramidWithTwoLabelsAndViewQCDELocally : BipyramidWithTwoLabelsAndViewQCDELocally := by
   intro x U V a b m i d f J c k s R H s0 G N n y t Z U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 es hR hH hJ hG hN hn rs y0 yR yb u1 u2 v1 v2 hD yz
     s2 s3 s4 t0 t1 t2 t4 main A
   have W0 : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -431,7 +432,7 @@ private theorem bipyramidWithTwoLabelsAndTheViewBCDEQExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert x
+  refine bipyramidTwoLabelsAndViewBCDEQLocally x
     ![!₂[181 / 180, 19 / 180, 1], !₂[1, -(4 / 5), 0], !₂[0, -(2 / 5), -(1)], !₂[0, 0, -(1)], !₂[1, 1, 0]]
     ![!₂[119 / 120, 13 / 120, 1], !₂[-(41 / 10), -(91 / 100), 1], !₂[-(1), -(1 / 10), 0], !₂[-(1), 0, 0], !₂[1 / 10, 1, 1]]
     9 10 4 (1 / 5) 1 (91 / 100) (1 / 2) (1 / 2) (9 / 20) (19 / 180) (181 / 180) (119 / 120) (13 / 120) 0 (-(41 / 10)) (109 / 20) (1 / 20) 1 1
@@ -458,7 +459,7 @@ private theorem bipyramidWithTwoLabelsAndTheViewAQCDEExample :
   have vec : ∀ (p q : ℝ³), p 0 = q 0 → p 1 = q 1 → p 2 = q 2 → p = q := fun p q h0 h1 h2 => by
     ext j; fin_cases j
     exacts [h0, h1, h2]
-  refine bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert x
+  refine bipyramidWithTwoLabelsAndViewQCDELocally x
     ![!₂[1601 / 1600, 161 / 1600, 1], !₂[1, -(67567 / 1670000), 1333 / 1670], !₂[0, -(1 / 5), -(1)], !₂[0, 0, -(1)], !₂[1, 1, 0]]
     ![!₂[1399 / 1400, 141 / 1400, 1], !₂[963 / 1300, -(7 / 2600), 1], !₂[-(1), -(1 / 100), 0], !₂[-(1), 0, 0], !₂[1 / 10, 1, 1]]
     (2101 / 100) 100 20 (2 / 5) 1 (701 / 1000) (1 / 2) (1 / 2) (9 / 20) (161 / 1600) (1601 / 1600) (1399 / 1400) (141 / 1400) (1333 / 1670) (963 / 1300) (11101 / 10100) (9 / 1000) (-(999 / 1000)) (1 / 2000)

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.OneWrongSignShapeBound
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # One wrong sign for the type of the Septopert: two further shape inequalities
@@ -8,8 +9,8 @@ public import MinimalityExtra.OneWrongSignShapeBound
 The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. `P x l = x l - x 6` and
 `Q x a = x (3 + a) - x 6`, with `Q x a = ∑ b, q a b • P x b`. For different `i`, `j`, `k` write `I, J, K = P x i, P x j, P x k`.
 
-- `locallyRupertForTwoViewsOnTheSameSideAndAShapeInequality`: two views at a wrong sign and one shape inequality.
-- `locallyRupertForAViewAtTheOtherCornerAndABoxInequality`: one view and one inequality between sums of positive parts.
+- `locallyForTwoViewsOnSameSideShapeBound`: two views at a wrong sign and one shape inequality.
+- `locallyForViewAtOtherCornerAndBoxBound`: one view and one inequality between sums of positive parts.
 
 For the second view inequality of each statement see `LocallyRupertForAViewAtADirectedCorner`.
 -/
@@ -187,7 +188,7 @@ theorem two_views_same_side (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset
   have e0 : 0 < 1 - c i - c k := by linarith only [csum, cpos j]
   have two : 1 ≤ q k k + q k j := by
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 s) (G j)
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below k j i hjk.symm hij.symm hik.symm (not_le.1 s) (G j)
       (S.normal j) (.inl jk))
   have jik : 1 < q j i + q j k := by
     have h : c j < 1 := by linarith only [csum, cpos i, cpos k]
@@ -255,9 +256,9 @@ theorem two_views_same_side (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset
       rw [← real_inner_smul_left, e, inner_add_left, real_inner_smul_left]
       exact add_nonneg W1 (mul_nonneg (sub_pos.2 d2).le V0)
     exact nonneg_of_mul_nonneg_right h D0
-  have view := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
+  have view := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN i k j hik hjk.symm hij _ rfl
-  have R1 := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
+  have R1 := (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN k j i hjk.symm hij.symm hik.symm (P x) (fun _ => rfl)
       c cv (G k) (G j) (S.normal k) (S.normal j) s (.inl ⟨jk, es.ge⟩)
       (c k / (1 - c k)) ((1 - c j) / c j)
       (.inl (div_mul_cancel₀ _ (show 1 - c k ≠ 0 by
@@ -312,7 +313,7 @@ theorem other_corner (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.i
   have two : ∀ a b d : Fin 3, a ≠ b → b ≠ d → a ≠ d → 0 ≤ ⟪G b, P x a⟫ → 1 ≤ q a a + q a b := by
     intro a b d h1 h2 h3 n
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b d h1 h2 h3 (not_le.1 s) (G b) (S.normal b) (.inl n))
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below a b d h1 h2 h3 (not_le.1 s) (G b) (S.normal b) (.inl n))
   have Pij := two i j k hij hjk hik ji
   have Pkj := two k j i hjk.symm hij.symm hik.symm jk
   obtain ⟨u, hu⟩ : ∃ u, u = q i i / q i k := ⟨_, rfl⟩
@@ -404,15 +405,15 @@ theorem other_corner (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.i
       A * (1 - c a) ≤ c a ∨ A * (1 - c a - c d) ≤ c a - c d * Γ → c b ≤ 1 →
       -⟪P x b, P x d⟫ + A * (-⟪P x a, P x d⟫ + Γ * -⟪P x a, P x b⟫) ≤ Γ * ⟪P x b, P x b⟫ := by
     intro a b d hab hbd had Γ A sign le' adm b1
-    exact (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN a b d hab hbd had (P x) (fun _ => rfl)
+    exact (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN a b d hab hbd had (P x) (fun _ => rfl)
       c cv (G a) (G b) (S.normal a) (S.normal b) Γ (.inl ⟨sign, le'⟩) A ((1 - c b) / c b)
       adm (div_nonneg (sub_nonneg.2 b1) (cpos b).le) (.inl (div_mul_cancel₀ _ (cpos b).ne').ge)).1
   have R1 := cut hij hjk hik p r₁ ji (by rw [hp, div_mul_cancel₀ _ qik.ne']) adm1 cj1
   have R2 := cut hjk.symm hij.symm hik.symm Q r₂ jk (by rw [hQ, div_mul_cancel₀ _ qki.ne']) adm2 cj1
   -- the views through piercing points
-  have vI := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
+  have vI := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN i j k hij hjk hik _ rfl
-  have vJ := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
+  have vJ := viewThroughTwoPiercingPointsBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN j i k hij.symm hik hjk _ rfl
   change ⟪P x i, c i • P x i + c j • P x j + (1 - c i - c j) • P x k⟫ ≤ ⟪P x k, c i • P x i + c j • P x j + (1 - c i - c j) • P x k⟫ at vI
   change ⟪P x j, c j • P x j + c i • P x i + (1 - c j - c i) • P x k⟫ ≤ ⟪P x k, c j • P x j + c i • P x i + (1 - c j - c i) • P x k⟫ at vJ
@@ -464,16 +465,16 @@ theorem other_corner (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.i
     nonneg_of_mul_nonneg_left (b := n) (by linear_combination V0) n0
   exact box_contradiction αβ eα hC le p0 Q0 r10 r20 a1 b1 d1 (by linarith only [v1, u0]) viewI viewJ row1 row2 view neg
 
-theorem _root_.MinimalityExtra.locallyRupertForTwoViewsOnTheSameSideAndAShapeInequality :
-    LocallyRupertForTwoViewsOnTheSameSideAndAShapeInequality := by
+theorem _root_.MinimalityExtra.locallyForTwoViewsOnSameSideShapeBound :
+    LocallyForTwoViewsOnSameSideShapeBound := by
   intro x q hF hq below i j k hij hjk hik F H M hF' hH hM ij jk ki kj V W shape
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
   exact two_views_same_side S hN hij hjk hik (le _ ij) (geH _ jk) (geM _ ki) (geM _ kj)
     (by rw [Q_sub_P, Q_sub_P]; exact V) (by rw [Q_sub_P]; unfold TwoShears.Q; rw [sub_sub_sub_cancel_right]; exact W) shape
 
-theorem _root_.MinimalityExtra.locallyRupertForAViewAtTheOtherCornerAndABoxInequality :
-    LocallyRupertForAViewAtTheOtherCornerAndABoxInequality := by
+theorem _root_.MinimalityExtra.locallyForViewAtOtherCornerAndBoxBound :
+    LocallyForViewAtOtherCornerAndBoxBound := by
   intro x q hF hq below i j k hij hjk hik F H hF' hH ij ji jk V box
   by_contra hN
   obtain ⟨M, hM⟩ := hF (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) (by fin_cases k <;> decide)
@@ -557,9 +558,9 @@ theorem twoViewsExample_shape : ShapeInequalityForTwoViewsOnTheSameSide twoViews
   simp [twoViewsExampleq, Fin.sum_univ_three]
   norm_num
 
-/-- All hypotheses of `LocallyRupertForTwoViewsOnTheSameSideAndAShapeInequality` hold for this solid. -/
+/-- All hypotheses of `LocallyForTwoViewsOnSameSideShapeBound` hold for this solid. -/
 theorem twoViewsExample_rupert : IsLocallyRupert (Finset.univ.image twoViewsExample) := by
-  refine MinimalityExtra.locallyRupertForTwoViewsOnTheSameSideAndAShapeInequality twoViewsExample twoViewsExampleq twoViewsExample_faces twoViewsExample_coordinates
+  refine MinimalityExtra.locallyForTwoViewsOnSameSideShapeBound twoViewsExample twoViewsExampleq twoViewsExample_faces twoViewsExample_coordinates
     twoViewsExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ twoViewsExample_face045 twoViewsExample_face135 twoViewsExample_face234 ?_ ?_ ?_ ?_ ?_ ?_ twoViewsExample_shape
   all_goals simp [twoViewsExample, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
 
@@ -639,9 +640,9 @@ theorem boxExample_box : BoxInequalityAtTheOtherCorner boxExampleq 0 1 2 := by
   simp [boxExampleq, Fin.sum_univ_three]
   norm_num [max_def, min_def]
 
-/-- All hypotheses of `LocallyRupertForAViewAtTheOtherCornerAndABoxInequality` hold for this solid. -/
+/-- All hypotheses of `LocallyForViewAtOtherCornerAndBoxBound` hold for this solid. -/
 theorem boxExample_rupert : IsLocallyRupert (Finset.univ.image boxExample) := by
-  refine MinimalityExtra.locallyRupertForAViewAtTheOtherCornerAndABoxInequality boxExample boxExampleq boxExample_faces boxExample_coordinates
+  refine MinimalityExtra.locallyForViewAtOtherCornerAndBoxBound boxExample boxExampleq boxExample_faces boxExample_coordinates
     boxExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ boxExample_face045 boxExample_face135 ?_ ?_ ?_ ?_ boxExample_box
   all_goals simp [boxExample, PiLp.inner_apply, Fin.sum_univ_three]; norm_num
 

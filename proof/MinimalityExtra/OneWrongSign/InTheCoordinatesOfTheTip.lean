@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.OneWrongSign.RowsOfTheSolid
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # The theorem on one wrong sign in the coordinates of the tip
 
-`oneWrongSignInCoordinates`: `OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert` for `tipAndTwoTriangles p q` with the numbers `q`, `n`, `c` of `HasFacesAroundTheTip`. The numbers `H l` are the products of
+`oneWrongSignInCoordinates`: `OneSignWithTwoNonpositiveProductsLocally` for `tipAndTwoTriangles p q` with the numbers `q`, `n`, `c` of `HasFacesAroundTheTip`. The numbers `H l` are the products of
 `p l` with the normal of the top.
 -/
 
@@ -33,7 +34,7 @@ theorem oneWrongSignInCoordinates {p : Fin 3 → ℝ³} {q n : Fin 3 → Fin 3 �
   have e' : ∀ l, ![pts p q 3, pts p q 4, pts p q 5] l - pts p q 6 = ∑ m, q l m • p m := by intro l; fin_cases l <;> simp [pts]
   have P : ∀ l m, l ≠ m → (l, m) ≠ (k, j) → 0 < ⟪g l, p m⟫ := fun l m a b => by rw [hb]; exact others l m a b
   rw [← image_pts]
-  refine oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert (pts p q) q ?_ (fun l => by simp only [← e, e']) below i j k hij hjk hik g (fun l => ?_) h hh p e
+  refine oneSignWithTwoNonpositiveProductsLocally (pts p q) q ?_ (fun l => by simp only [← e, e']) below i j k hij hjk hik g (fun l => ?_) h hh p e
     (P i j hij (by simp [hik])) (P i k hik (by simp [hik])) (P j i hij.symm (by simp [hjk])) (P j k hjk (by simp [hjk])) (P k i hik.symm (by simp [hij])) (by rw [hb]; exact wrong)
     (by rw [inner_sub_right, hv, hv]; linarith) (fun a => ?_)
   · intro s hs
@@ -46,8 +47,8 @@ theorem oneWrongSignInCoordinates {p : Fin 3 → ℝ³} {q n : Fin 3 → Fin 3 �
     rw [e', e', e']
     exact two a
 
-/-- The hypotheses of `OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert` can hold together. -/
-theorem oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert_example : IsLocallyRupert (Finset.univ.image OneWrongSign.example34) := by
+/-- The hypotheses of `OneSignWithTwoNonpositiveProductsLocally` can hold together. -/
+theorem oneSignWithTwoNonpositiveProductsLocally_example : IsLocallyRupert (Finset.univ.image OneWrongSign.example34) := by
   obtain ⟨h, hh⟩ := OneWrongSign.example34_faces {3, 4, 5} (by decide)
   have a := TipPiercing.inner_eq hh (i := 3) (j := 4) (by decide) (by decide)
   have b := TipPiercing.inner_eq hh (i := 3) (j := 5) (by decide) (by decide)
@@ -56,7 +57,7 @@ theorem oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert_example : IsLocall
       (![OneWrongSign.example34 0, OneWrongSign.example34 1, OneWrongSign.example34 2] 0 - OneWrongSign.example34 6)⟫ ≤ 0 := by
     simp [OneWrongSign.example34, PiLp.inner_apply, Fin.sum_univ_three] at a b c ⊢
     linarith
-  refine oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert _ OneWrongSign.example34q OneWrongSign.example34_faces OneWrongSign.example34_coordinates ?_ 0 1 2 (by decide) (by decide) (by decide)
+  refine oneSignWithTwoNonpositiveProductsLocally _ OneWrongSign.example34q OneWrongSign.example34_faces OneWrongSign.example34_coordinates ?_ 0 1 2 (by decide) (by decide) (by decide)
     OneWrongSign.example34G OneWrongSign.example34_normals h hh _ (fun _ => rfl) ?_ ?_ ?_ ?_ ?_ ?_ hQP (fun _ => ⟨?_, ?_⟩)
   · intro i l hil
     fin_cases i <;> fin_cases l <;> first | exact absurd rfl hil | (norm_num [OneWrongSign.example34q])

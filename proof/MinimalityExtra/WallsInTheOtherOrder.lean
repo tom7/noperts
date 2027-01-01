@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.AnglesOfABipyramid
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # A bipyramid with two walls in the other order
 
-Proof of `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
+Proof of `BipyTwoWallsInOtherOrderHasLargeAngle`. The views are `TwoWalls.view x r`, as in `TwoWalls.lean`.
 
 - `Walls`: The hypotheses. `Walls.map`: They do not change under a linear bijection.
 - `Walls.signs`: The signs of the faces between the walls. Most of them are not hypotheses.
@@ -304,7 +305,7 @@ theorem Walls.large (W : Walls x U V a b) : IsLocallyRupert (univ.image x) ∨ �
     · exact ⟨T.An 3 (.inl (by rw [W.u3]; exact mul_neg_of_pos_of_neg (sub_pos.2 W.hab) (off W.a3 1 5))), T.Bp 4 (.inl (W.v4 H))⟩
   · rw [← neg_sub, inner_neg_left, real_inner_comm, ht, neg_zero]
 
-theorem _root_.MinimalityExtra.bipyramidWithTwoWallsInTheOtherOrderHasALargeAngle : BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle := by
+theorem _root_.MinimalityExtra.bipyTwoWallsInOtherOrderHasLargeAngle : BipyTwoWallsInOtherOrderHasLargeAngle := by
   intro x U V a b a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 w hab hb u3a v3a v0a v3b u4b o h4 h3 A
   have := (Walls.map ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hab, hb, u3a, v3a, v0a, v3b, u4b, h4, h3⟩ A).large
   simpa only [map_sub] using this

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.ThreeSlidesAlongABaseEdge
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # Two comparisons of slopes at the view along an edge

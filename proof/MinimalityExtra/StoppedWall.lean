@@ -6,11 +6,12 @@ public import MinimalityExtra.FourWalls
 public import MinimalityExtra.LeverPentagon
 public import MinimalityExtra.TwoWalls
 public import MinimalityExtra.PentagonOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon with a stopped wall
 
-Proof of `BipyramidRingRowsFromTheApices`, `BipyramidStoppedWallRow` and `BipyramidWithAStoppedWallIsLocallyRupert`.
+Proof of `BipyramidRingRowsFromTheApices`, `BipyramidStoppedWallRow` and `BipyramidWithAStoppedWallLocally`.
 
 The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the vectors from `3` to `5`, `4`, `6`.
 
@@ -1617,7 +1618,7 @@ theorem solid (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H
   obtain ⟨r1, r2⟩ := side Im fr S38 deg
   exact solid_of_rows W Lb S38 eqrow km fd le hL r1 r2
 
-theorem _root_.MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert : BipyramidWithAStoppedWallIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithAStoppedWallLocally : BipyramidWithAStoppedWallLocally := by
   intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr le A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact solid (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38.le (fun h => absurd h S38.ne) km fd Im fr deg le
@@ -1650,9 +1651,9 @@ theorem outer_of_values {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (
   fun i hi j => by
     rw [(h i).1 hi]; exact h j
 
-/-- The solid `exX` satisfies all hypotheses of `BipyramidWithAStoppedWallIsLocallyRupert`, with `H = 9/13`, `s0 = 5/13`, `s1 = 11/35`. So all its linear images are locally Rupert. -/
+/-- The solid `exX` satisfies all hypotheses of `BipyramidWithAStoppedWallLocally`, with `H = 9/13`, `s0 = 5/13`, `s1 = 11/35`. So all its linear images are locally Rupert. -/
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (exX j)) := by
-  refine MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert exX exU exV (7/4) (9/8) (3/4) (1/4) (1/8) (7/8) (3/8) (5/8) (1/2) (9/13) (5/13) (11/35)
+  refine MinimalityExtra.bipyramidWithAStoppedWallLocally exX exU exV (7/4) (9/8) (3/4) (1/4) (1/8) (7/8) (3/8) (5/8) (1/2) (9/13) (5/13) (11/35)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?le A
   case u0 =>

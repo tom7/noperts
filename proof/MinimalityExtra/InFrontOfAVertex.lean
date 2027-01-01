@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.EarlyWall
 public import MinimalityExtra.PentagonOutline
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid with a view in front of a vertex
 
-Proof of `BipyramidWithAViewInFrontOfAVertexIsLocallyRupert` and `BipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLocallyRupert`.
+Proof of `BipyramidWithViewInFrontOfVertexLocally` and `BipyViewInFrontVertexHiddenFaceLocally`.
 
 - `identity`: The sum of five products with weights is a multiple of one product, in every real inner product space and for all numbers `h` and `s`. `no_room`: So six comparisons of heights contradict each other.
 - `Front`: The hypotheses for one solid. `Front.map`: They do not change under a linear bijection.
@@ -509,11 +510,11 @@ theorem Front.exists_s (W : Front x U V r a b m i d f J c k h) (H : ⟪U 3, x 6 
   have k3 := mul_nonneg (mul_nonneg J0.le h0.le) (neg_nonneg.2 H)
   linarith [congrArg ((1 - c) * h * ·) e]
 
-theorem _root_.MinimalityExtra.bipyramidWithAViewInFrontOfAVertexIsLocallyRupert : BipyramidWithAViewInFrontOfAVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithViewInFrontOfVertexLocally : BipyramidWithViewInFrontOfVertexLocally := by
   intro x U V r a b m i d f J c k h s a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hP hB hA c0 d0 w r0 v3r u3r u4r v0r v4n u h1 v2w u2w u3w v v0v u4v plane pent leA ltD hs ltC
   exact Front.isLocallyRupert ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hP, hB, hA, d0, c0, r0, v3r, u3r, u4r, v0r, v4n, h1, v2w, u2w, u3w, v0v, u4v, plane, pent, leA, ltD⟩ hs ltC
 
-theorem _root_.MinimalityExtra.bipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLocallyRupert : BipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyViewInFrontVertexHiddenFaceLocally : BipyViewInFrontVertexHiddenFaceLocally := by
   intro x U V r a b m i d f J c k h a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hP hB hA c0 d0 w r0 v3r u3r u4r v0r v4n u h1 v2w u2w u3w v v0v u4v plane pent leA ltD H
   have W : Front x U V r a b m i d f J c k h := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hP, hB, hA, d0, c0, r0, v3r, u3r, u4r, v0r, v4n, h1, v2w, u2w, u3w, v0v, u4v, plane, pent, leA, ltD⟩
   obtain ⟨s, hs, ltC⟩ := W.exists_s H
@@ -521,7 +522,7 @@ theorem _root_.MinimalityExtra.bipyramidWithAViewInFrontOfAVertexAndAHiddenFaceI
 
 /-! ### Examples -/
 
-/-- The example of `BipyramidWithAViewInFrontOfAVertexIsLocallyRupert`. -/
+/-- The example of `BipyramidWithViewInFrontOfVertexLocally`. -/
 noncomputable def ex : Fin 7 → ℝ³ :=
   ![!₂[3, -2, 2], !₂[0, 0, 0], !₂[0, 2, 0], !₂[3, 1, 2], !₂[2, -1, 5], !₂[0, 0, 5], !₂[4, 0, 0]]
 
@@ -529,7 +530,7 @@ noncomputable def exU : Fin 5 → ℝ³ := ![!₂[-2, -3, 0], !₂[-1, 0, 0], !�
 
 noncomputable def exV : Fin 5 → ℝ³ := ![!₂[0, -1, -1], !₂[0, 0, -1], !₂[2, 4, -1], !₂[7, 1, 3], !₂[8, -1, 3]]
 
-/-- The example of `BipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLocallyRupert`. -/
+/-- The example of `BipyViewInFrontVertexHiddenFaceLocally`. -/
 noncomputable def ex' : Fin 7 → ℝ³ :=
   ![!₂[3, -4, 2], !₂[0, 0, 0], !₂[0, 2, 0], !₂[4, 1, 1], !₂[3, -3, 2], !₂[0, 0, 1], !₂[6, 0, 0]]
 

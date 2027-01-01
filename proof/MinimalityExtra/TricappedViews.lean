@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.TriangularShadow
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 @[expose] public section
 
@@ -472,7 +473,7 @@ theorem ear {x : Fin 7 → ℝ³} (h : Solid x) (hd : det3 (x 3 - x 1) (x 2 - x 
     have j2 : j ∈ t' := by by_contra hj; exact (off hG j a hj h2).ne e2
     exact (h3 j j1 j2).imp (congrArg x) (congrArg x)
   have mem : ∀ i, x i ∈ univ.image x := fun i => mem_image_of_mem x (mem_univ i)
-  refine unimodalOutlineNextToAViewIsLocallyRupert (univ.image x) u 0 4 (fun i => x ((![1, 6, 3, 2] : Fin 4 → Fin 7) i))
+  refine unimodalOutlineNextToViewLocally (univ.image x) u 0 4 (fun i => x ((![1, 6, 3, 2] : Fin 4 → Fin 7) i))
     (![n136, n136, n123, n123] : Fin 4 → ℝ³) (![n016, n036, n235, n124] : Fin 4 → ℝ³) (by rintro rfl; simp at u123) le_rfl
     (hx.comp (show Function.Injective (![1, 6, 3, 2] : Fin 4 → Fin 7) by decide)) (zmod4 ?_ ?_ ?_ ?_) (zmod4 ?_ ?_ ?_ ?_) (zmod4 ?_ ?_ ?_ ?_) (zmod4 ?_ ?_ ?_ ?_) ?_
   · exact ⟨mem 1, on h136 6 1, on h016 6 1, orient h136 h016 1 6 3 0 d0 (ne _ _ (by decide))⟩
@@ -659,7 +660,7 @@ theorem hexagon {x : Fin 7 → ℝ³} (h : Solid x) (hL : ¬ IsLocallyRupert (un
     (∃ u : ℝ³, u ≠ 0 ∧ Side x u 1 4 ∧ Side x u 4 2 ∧ Side x u 2 5 ∧ Side x u 5 3 ∧ Side x u 3 6 ∧ Side x u 6 1) ∨
       (∀ f ∈ ({{1, 2, 4}, {2, 3, 5}, {1, 3, 6}} : Finset (Finset (Fin 7))), ∀ m m', IsOuterNormal x {1, 2, 3} m → IsOuterNormal x f m' → ⟪m, m'⟫ = 0) ∧
       0 ≤ ⟪x 2 - x 1, x 3 - x 1⟫ ∧ 0 ≤ ⟪x 1 - x 2, x 3 - x 2⟫ ∧ 0 ≤ ⟪x 1 - x 3, x 2 - x 3⟫ := by
-  refine (hexagon_or_tie h fun hT => hL (triangularShadowIsLocallyRupert _ hT)).imp_right ?_
+  refine (hexagon_or_tie h fun hT => hL (triangularShadowLocally _ hT)).imp_right ?_
   rintro ⟨p, hp⟩
   have im : ∀ π : Equiv.Perm (Fin 7), ¬ IsLocallyRupert (univ.image (x ∘ π)) := fun π => by rwa [← image_image, image_univ_equiv]
   obtain ⟨a1, a2, a3⟩ := ear_tie h hp hL
@@ -747,7 +748,7 @@ theorem Solid.pentagons {x : Fin 7 → ℝ³} (h : Solid x) (hT : ¬ HasTriangul
 theorem _root_.MinimalityExtra.outlinesOfTricappedNoperts : OutlinesOfTricappedNoperts := by
   intro x h hL
   replace h : Solid x := h
-  obtain ⟨p1, p2, p3⟩ := h.pentagons fun hT => hL (triangularShadowIsLocallyRupert _ hT)
+  obtain ⟨p1, p2, p3⟩ := h.pentagons fun hT => hL (triangularShadowLocally _ hT)
   have ang : ∀ a b c : ℝ³, 0 ≤ ⟪a - b, c - b⟫ → EuclideanGeometry.angle a b c ≤ Real.pi / 2 := fun a b c h0 =>
     Real.arccos_le_pi_div_two.2 (div_nonneg h0 (by positivity))
   refine ⟨p1, p2, p3, (hexagon h hL).imp ?_ fun ⟨h1, h2, h3, h4⟩ => ⟨h1, ang _ _ _ h2, ang _ _ _ h3, ang _ _ _ h4⟩⟩

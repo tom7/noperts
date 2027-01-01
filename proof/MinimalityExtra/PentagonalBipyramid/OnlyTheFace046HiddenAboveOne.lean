@@ -57,7 +57,7 @@ private theorem tall (R : N.Ring x U V) (L : N.Label) (F : Facts N) (K : 0 < N.K
   have test : (N.m - N.b * N.s1) * (1 - N.i + N.d) ≤ (N.a - 1) * N.f :=
     mul_le_mul w.le (by linarith) (by linarith [L.d0]) (by linarith [F.a1])
   unfold Nums.K at K
-  exact bipyramidWithAHeightTestAtAShortEdgeIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
+  exact bipyramidHeightTestAtShortEdgeLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k N.s1 r
     R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 L.es hr L.s10 L.mb bs km F.Jc g.le
     (by linarith) (by linarith) fd test
 
@@ -139,7 +139,7 @@ private theorem parallelSide (R : N.Ring x U V) (L : N.Label) (F : Facts N) (g :
     refine ⟨fun hj => (h _ m _).1 (e ▸ mem_image_of_mem _ hj), fun hj => (h _ m _).2 fun c => hj ?_⟩
     rw [← e, hσ.mem_finset_image] at c
     exact c
-  refine Loc.of_comp hσ (bipyramidWithASideParallelToOneFaceIsLocallyRupert _ ![U 4, U 3, U 2, U 1, U 0] ![V 4, V 3, V 2, V 1, V 0]
+  refine Loc.of_comp hσ (bipyramidSideParallelToOneFaceLocally _ ![U 4, U 3, U 2, U 1, U 0] ![V 4, V 3, V 2, V 1, V 0]
     (1 - τ) (N.J + N.c / N.b) (N.k + N.c * N.m / N.b)
     (P _ R.a4 e1.1) (P _ R.a3 e1.2.1) (P _ R.a2 e1.2.2.1) (P _ R.a1 e1.2.2.2.1) (P _ R.a0 e1.2.2.2.2)
     (P _ R.b4 e2.1) (P _ R.b3 e2.2.1) (P _ R.b2 e2.2.2.1) (P _ R.b1 e2.2.2.2.1) (P _ R.b0 e2.2.2.2.2)
@@ -690,7 +690,7 @@ private theorem alongEdge (R : N.Ring x U V) (L : N.Label) (F : Facts N) (g : 1 
   have uU2 := uneg FV0 (show N.H * wx + N.s0 * wy + 1 * wz ≤ 0 by linarith)
   have uU4 := upos FV2 V2w
   have uV4 := upos FU2 U2w
-  refine Loc.of_comp hσ (bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert _ ![V 1, V 0, V 4, V 3, V 2] ![U 1, U 0, U 4, U 3, U 2]
+  refine Loc.of_comp hσ (bipyramidWithViewAlongApexEdgeLocally _ ![V 1, V 0, V 4, V 3, V 2] ![U 1, U 0, U 4, U 3, U 2]
     (view x px py pz) n s
     (P _ R.b1 e1.1) (P _ R.b0 e1.2.1) (P _ R.b4 e1.2.2.1) (P _ R.b3 e1.2.2.2.1) (P _ R.b2 e1.2.2.2.2)
     (P _ R.a1 e2.1) (P _ R.a0 e2.2.1) (P _ R.a4 e2.2.2.1) (P _ R.a3 e2.2.2.2.1) (P _ R.a2 e2.2.2.2.2)
@@ -714,7 +714,7 @@ theorem J_beyondOne (R : N.Ring x U V) (L : N.Label) (K : 0 < N.K) (X : 0 ≤ (1
   rcases lt_trichotomy (N.c * (N.a - 1 - N.m)) (N.b * (N.J + N.k - 1)) with A3 | A3 | A3
   rotate_left
   · have Jm : N.J * N.m < N.b * N.J + N.c + N.k - 1 := by linarith
-    exact h (bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
+    exact h (bipyWithRingVertexInPlaneOfApexesLocally x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k
       R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ L.J1 F.b1 g Jm bdj A3)
   · exact h (tall R L F K km g e A3)
   have M := mirror R L F X Y g A3 u e

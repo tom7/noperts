@@ -10,7 +10,7 @@ public import MinimalityExtra.LevelRows
 /-!
 # Two parallel faces in level position
 
-Proofs of `EdgeWithParallelSupportLineIsLocallyRupert`, `TwoParallelFacesInLevelPositionIsLocallyRupert` and `TwoParallelFacesNotLocallyRupert`. The free views are computed in
+Proofs of `EdgeWithParallelSupportLineLocally`, `TwoParallelFacesInLevelPositionLocally` and `TwoParallelFacesNotLocallyRupert`. The free views are computed in
 `MinimalityExtra.LevelRows`.
 -/
 
@@ -229,7 +229,7 @@ theorem single_aux {F G : Finset ℝ³} {n l m p q g g' s : ℝ³} {a b c : ℝ}
   · have := mul_pos hν0 (mul_pos (sub_pos.2 (jlt h2)) (sub_pos.2 (jlt (h2.trans (one s hs hsg)))))
     linarith
 
-theorem _root_.MinimalityExtra.edgeWithParallelSupportLineIsLocallyRupert : EdgeWithParallelSupportLineIsLocallyRupert := by
+theorem _root_.MinimalityExtra.edgeWithParallelSupportLineLocally : EdgeWithParallelSupportLineLocally := by
   intro F G n l m p q g g' s₁ s₂ a b c hab hF hG hnl hp hq hg hg' hs₁ hs₂ bF bG es d1 d2 one dg h1 h2 hnm hm hne e tG tF
   have hn := ne_zero_of_planes hab hF hG hp hg
   have hl : l ≠ 0 := by rintro rfl; simp at h2
@@ -316,9 +316,9 @@ theorem level_single {F G : Finset ℝ³} {n l p q r s₁ s₂ : ℝ³} {a b c :
     simp only [inner_neg_left, neg_lt_neg_iff] at h
     exact (bF x hx).1.trans_lt h
   obtain ⟨m, g', hg', hm, hnm, hne, e, tG, tF⟩ := H2 r hr q hq one fun x hx => (bF x hx).1
-  exact edgeWithParallelSupportLineIsLocallyRupert F G n l m p q r g' s₁ s₂ a b c hab hF hG hnl hp hq hr hg' hs₁ hs₂ bF bG es d1 d2 one dr h1 h2 hnm hm hne e tG tF
+  exact edgeWithParallelSupportLineLocally F G n l m p q r g' s₁ s₂ a b c hab hF hG hnl hp hq hr hg' hs₁ hs₂ bF bG es d1 d2 one dr h1 h2 hnm hm hne e tG tF
 
-theorem _root_.MinimalityExtra.twoParallelFacesInLevelPositionIsLocallyRupert : TwoParallelFacesInLevelPositionIsLocallyRupert := by
+theorem _root_.MinimalityExtra.twoParallelFacesInLevelPositionLocally : TwoParallelFacesInLevelPositionLocally := by
   intro F G n l a b hV hab hF hG hnl cF cG hlev hopen
   have neF : F.Nonempty := card_pos.1 (by omega)
   have neG : G.Nonempty := card_pos.1 (by omega)
@@ -442,8 +442,8 @@ theorem openLevelPosition_of_largestRatio {F G : Finset ℝ³} {n l : ℝ³} {a 
   have line : ∀ x ∈ F ∪ G, ∀ y ∈ F ∪ G, ∀ z ∈ F ∪ G, x ≠ y → x ≠ z → y ≠ z → Minimality.cross (y - x) (z - x) ≠ 0 :=
     Minimality.EdgeShadow.cross_ne_zero_of_convexIndependent hV
   by_contra h
-  refine hR (twoParallelFacesAtALargestRatioIsLocallyRupert F G n l a b hV hab hF hG hnl ?_ ?_ (fun m c hm hc => ?_) hloc fun hlev =>
-    hR (twoParallelFacesInLevelPositionIsLocallyRupert F G n l a b hV hab hF hG hnl cF cG hlev h))
+  refine hR (twoParallelFacesAtLargestRatioLocally F G n l a b hV hab hF hG hnl ?_ ?_ (fun m c hm hc => ?_) hloc fun hlev =>
+    hR (twoParallelFacesInLevelPositionLocally F G n l a b hV hab hF hG hnl cF cG hlev h))
   · exact width_pos hF cF hn hl hnl fun x hx y hy z hz => line x (mem_union_left _ hx) y (mem_union_left _ hy) z (mem_union_left _ hz)
   · exact width_pos hG cG hn hl hnl fun x hx y hy z hz => line x (mem_union_right _ hx) y (mem_union_right _ hy) z (mem_union_right _ hz)
   · by_contra hm0
@@ -463,9 +463,9 @@ theorem _root_.MinimalityExtra.twoParallelFacesNotLocallyRupert : TwoParallelFac
   have memF : ∀ x ∈ F ∪ G, ⟪n, x⟫ = a → x ∈ F := fun x hx h => (mem_union.1 hx).resolve_right fun h' => hne (h.symm.trans (hG x h'))
   have memG : ∀ x ∈ F ∪ G, ⟪n, x⟫ = b → x ∈ G := fun x hx h => (mem_union.1 hx).resolve_left fun h' => hne ((hF x h').symm.trans h)
   rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact hR (twoParallelFacesFromAboveIsLocallyRupert _ n k hV hcard hn (fun v hv => (mem_union.1 hv).symm.imp (hG v) (hF v)) hk
+  · exact hR (twoParallelFacesFromAboveLocally _ n k hV hcard hn (fun v hv => (mem_union.1 hv).symm.imp (hG v) (hF v)) hk
       fun g hg f hf g0 f1 hs => h f (memF f hf f1) g (memG g hg g0) hs)
-  · refine hR (twoParallelFacesFromAboveIsLocallyRupert _ n (-k) hV hcard hn (fun v hv => (mem_union.1 hv).imp (hF v) (hG v)) (by rw [inner_neg_left, hk, neg_zero]) ?_)
+  · refine hR (twoParallelFacesFromAboveLocally _ n (-k) hV hcard hn (fun v hv => (mem_union.1 hv).imp (hF v) (hG v)) (by rw [inner_neg_left, hk, neg_zero]) ?_)
     rintro f hf g hg f0 g1 ⟨m, m0, m1, m2, m3⟩
     have := h f (memF f hf f0) g (memG g hg g1) ⟨m, m0, m1, m2.symm, fun x hx => by rw [← m2]; exact m3 x hx⟩
     rw [inner_sub_right] at this ⊢

@@ -14,7 +14,7 @@ Every solid of one of these types, in general or very general position, is local
 
 @[expose] public section
 
-theorem MinimalityExtra.fiveTypesAreLocallyRupert : MinimalityExtra.FiveTypesAreLocallyRupert :=
+theorem MinimalityExtra.fiveTypesLocally : MinimalityExtra.FiveTypesLocally :=
   ⟨Minimality.SignCert.T17.locallyRupert,
     Minimality.SignCert.T52.locallyRupert,
     Minimality.SignCert.T13.locallyRupert,

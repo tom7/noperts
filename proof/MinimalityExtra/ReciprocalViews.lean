@@ -9,7 +9,7 @@ public import MinimalityExtra.ContactMirror
 /-!
 # Two views that talk back to each other
 
-Proofs of `ViewsWithoutMetricAreLocallyRupert`, `ReciprocalViewsAreLocallyRupert` and `MiddlePairIsLocallyRupert`.
+Proofs of `ViewsWithoutMetricLocally`, `ReciprocalViewsLocally` and `MiddlePairLocally`.
 
 - `RisesInView.pos`: In a quadrilateral outline of a solid that is not locally Rupert, every point of the diagonal in front is higher than every point of the other one. If two points had the same height, a
   small tilt of the view would put the wrong one above.
@@ -144,7 +144,7 @@ theorem trace_nonpos {k : ℕ} {u w : Fin k → ℝ³} (h : ∀ y : ℝ³, ∑ i
     _ = ∑ j, ∑ i, ⟪w i, b j⟫ * ⟪u i, b j⟫ := sum_comm
     _ ≤ 0 := sum_nonpos fun j _ => h (b j)
 
-theorem _root_.MinimalityExtra.viewsWithoutMetricAreLocallyRupert : ViewsWithoutMetricAreLocallyRupert := by
+theorem _root_.MinimalityExtra.viewsWithoutMetricLocally : ViewsWithoutMetricLocally := by
   rintro n k x u w h ⟨i, hi⟩ hy
   by_contra hL
   refine (trace_nonpos hy).not_gt (sum_pos' (fun j _ => ?_) ⟨i, mem_univ _, (h i).pos hL hi⟩)
@@ -152,9 +152,9 @@ theorem _root_.MinimalityExtra.viewsWithoutMetricAreLocallyRupert : ViewsWithout
   · rw [hj, inner_zero_left]
   · exact ((h j).pos hL hj).le
 
-theorem _root_.MinimalityExtra.reciprocalViewsAreLocallyRupert : ReciprocalViewsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.reciprocalViewsLocally : ReciprocalViewsLocally := by
   intro n x u v hu hv
-  refine viewsWithoutMetricAreLocallyRupert n 2 x ![u, v] ![v, -u] (fun i => ?_) ⟨0, hv.ne_zero⟩ fun y => ?_
+  refine viewsWithoutMetricLocally n 2 x ![u, v] ![v, -u] (fun i => ?_) ⟨0, hv.ne_zero⟩ fun y => ?_
   · fin_cases i
     exacts [hu, hv]
   · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, inner_neg_left]
@@ -354,7 +354,7 @@ theorem diagonals {i j : Fin 3} (hij : i ≠ j) (ho : HasOutline (solid e q) u !
 end ReciprocalViews
 
 open ReciprocalViews in
-theorem middlePairIsLocallyRupert : MiddlePairIsLocallyRupert := by
+theorem middlePairLocally : MiddlePairLocally := by
   intro e q f g h a s r he hq ha hf hg hh s0 s1 r0 r1 u v fu0 fu1 gu2 cu fv2 fv1 gv0 cv o
   show IsLocallyRupert (univ.image (solid e q))
   have he' : LinearIndependent ℝ ![e 0, e 1, e 2] := by convert he using 1; ext i; fin_cases i <;> rfl
@@ -461,7 +461,7 @@ theorem cyclic_isLocallyRupert (e : Fin 3 → ℝ³) (he : LinearIndependent ℝ
   have q0 : q 0 = (2 : ℝ) • e 0 + (5 : ℝ) • e 1 + (4 : ℝ) • e 2 := rfl
   have q1 : q 1 = (4 : ℝ) • e 0 + (2 : ℝ) • e 1 + (5 : ℝ) • e 2 := rfl
   have q2 : q 2 = (5 : ℝ) • e 0 + (4 : ℝ) • e 1 + (2 : ℝ) • e 2 := rfl
-  refine middlePairIsLocallyRupert e q ![N (-4) 1 1, N 1 (-4) 1, N 1 1 (-4)] ![N 1 (-7 / 8) (-1 / 4), N (-1 / 4) 1 (-7 / 8), N (-7 / 8) (-1 / 4) 1]
+  refine middlePairLocally e q ![N (-4) 1 1, N 1 (-4) 1, N 1 1 (-4)] ![N 1 (-7 / 8) (-1 / 4), N (-1 / 4) 1 (-7 / 8), N (-7 / 8) (-1 / 4) 1]
     (N (1 / 11) (1 / 11) (1 / 11)) ![![2, 5, 4], ![4, 2, 5], ![5, 4, 2]] (1 / 3) (1 / 3) he ?_ ?_ ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · refine three ?_ ?_ ?_ <;> rw [Fin.sum_univ_three] <;> rfl

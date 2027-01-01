@@ -2,15 +2,16 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.Hinge
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Two vertices with all others between their walls
 
 If all vertices off the line `pq` are strictly between the planes through `p` and `q` perpendicular to `pq`, then `p`
 and `q` are the ends of the shadow in every view perpendicular to `pq`. So the turn about `pq` moves the outline inward if the
-depth has the same sign as the height (`widestPairIsLocallyRupert`, from `hingeIsLocallyRupert`). For a straight
+depth has the same sign as the height (`widestPairLocally`, from `hingeLocally`). For a straight
 bipyramid there is such a view close to the direction perpendicular to `AB`, with one kind of exception
-(`straightBipyramidIsLocallyRupert`).
+(`straightBipyramidLocally`).
 -/
 
 @[expose] public section
@@ -88,7 +89,7 @@ theorem normal_sign {m u d x : ℝ³} (hu : u ≠ 0) (hm : m ≠ 0) (hmu : ⟪m,
 theorem cross_smul_left' (c : ℝ) (a b : ℝ³) : cross (c • a) b = c • cross a b := by
   ext i; fin_cases i <;> simp [cross] <;> ring
 
-theorem isLocallyRupert_of_widestPair : WidestPairIsLocallyRupert := by
+theorem isLocallyRupert_of_widestPair : WidestPairLocally := by
   intro V p q u σ hp hq hu hud hoff hslab hrim
   -- the sense of the turn
   have turn : ∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
@@ -145,7 +146,7 @@ theorem isLocallyRupert_of_widestPair : WidestPairIsLocallyRupert := by
     rw [inner_sub_right] at h1 h2
     rw [real_inner_smul_left, real_inner_smul_left]
     linear_combination h1 + τ * h2
-  · refine hingeIsLocallyRupert V u p (σ • (q - p)) hu ?_ fun m hm hmu v hv hmax => ?_
+  · refine hingeLocally V u p (σ • (q - p)) hu ?_ fun m hm hmu v hv hmax => ?_
     · obtain ⟨v, hv, h⟩ := hoff
       exact ⟨v, hv, by rw [cross_smul_left']; exact smul_ne_zero hσ h⟩
     · rcases turn m hm hmu v hv hmax with h | h
@@ -180,7 +181,7 @@ theorem small_tilt (W : Finset ℝ³) (X Y : ℝ³ → ℝ) {D : ℝ} (hD : 0 < 
   obtain ⟨ε, hε, h⟩ := Metric.eventually_nhds_iff.1 ev
   exact ⟨ε / 2, by positivity, fun k hk => h (by rw [Real.dist_eq, sub_zero]; linarith)⟩
 
-theorem isLocallyRupert_of_straightBipyramid : StraightBipyramidIsLocallyRupert := by
+theorem isLocallyRupert_of_straightBipyramid : StraightBipyramidLocally := by
   classical
   intro V p q A B hp hq hpq hA hplane hB hBp hBq hBA hfar hside
   obtain ⟨a, a', ha, ha', haa, rfl⟩ := hA
@@ -379,9 +380,9 @@ theorem isLocallyRupert_of_straightBipyramid : StraightBipyramidIsLocallyRupert 
 
 end WidestPair
 
-theorem widestPairIsLocallyRupert : WidestPairIsLocallyRupert := WidestPair.isLocallyRupert_of_widestPair
+theorem widestPairLocally : WidestPairLocally := WidestPair.isLocallyRupert_of_widestPair
 
-theorem straightBipyramidIsLocallyRupert : StraightBipyramidIsLocallyRupert :=
+theorem straightBipyramidLocally : StraightBipyramidLocally :=
   WidestPair.isLocallyRupert_of_straightBipyramid
 end MinimalityExtra
 end

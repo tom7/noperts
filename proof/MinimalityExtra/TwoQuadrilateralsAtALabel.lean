@@ -3,11 +3,12 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.OneLabelViews
 public import MinimalityExtra.CommonDiagonal
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon with room for two quadrilateral outlines: the proof
 
-Proof of `BipyramidWithRoomForTwoQuadrilateralsIsLocallyRupert`, from `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`.
+Proof of `BipyramidRoomForTwoQuadrilateralsLocally`, from `TwoQuadrilateralsCommonDiagonalLocally`.
 
 - The values of the face normals on a view are `OneLabel.faces`.
 - `side_eq`: the side of a vertex with respect to the diagonal `56`.
@@ -115,7 +116,7 @@ private theorem outline_D (W : Ring x U V a b m i d f J c k) (Vs : ValuesAnyG x 
 end TwoQuadrilateralRoom
 
 open TwoQuadrilateralRoom StoppedWall SweepThroughAFace Minimality.TricappedViews in
-theorem bipyramidWithRoomForTwoQuadrilateralsIsLocallyRupert : BipyramidWithRoomForTwoQuadrilateralsIsLocallyRupert := by
+theorem bipyramidRoomForTwoQuadrilateralsLocally : BipyramidRoomForTwoQuadrilateralsLocally := by
   intro x U V a b m i d f J c k s1 T F I lam U0 U1 U2 U3 U4 V0 V1 V2 V3 V4 hm hA hB c0 d0 iJ J1 es s10 mb am v1 hT hF hI l1 l2 l3 l4 l5
   have W : Ring x U V a b m i d f J c k := ⟨U0, U1, U2, U3, U4, V0, V1, V2, V3, V4, hm, hA, hB, c0, d0, iJ, J1⟩
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
@@ -276,7 +277,7 @@ theorem bipyramidWithRoomForTwoQuadrilateralsIsLocallyRupert : BipyramidWithRoom
       field_simp; ring
     rw [e]
     exact (div_pos (by linarith) a0).le
-  refine twoQuadrilateralsWithACommonDiagonalAreLocallyRupert 7 x 1 3 2 4 5 6 _ _ (by decide) (by decide) o1 o2 ?_ ?_ ?_ ?_
+  refine twoQuadrilateralsCommonDiagonalLocally 7 x 1 3 2 4 5 6 _ _ (by decide) (by decide) o1 o2 ?_ ?_ ?_ ?_
   · change 0 ≤ det3 (x 6 - x 5) (x 1 - x 5) (view x (-ε) 1 (-r)) * det3 (x 6 - x 5) (x 2 - x 5) (view x (-ε) 1 (-r))
     rw [y1, y2]; exact pair _ _ (mul_nonneg s1y s2y)
   · change 0 ≤ det3 (x 6 - x 5) (x 3 - x 5) (view x (-ε) 1 (-r)) * det3 (x 6 - x 5) (x 4 - x 5) (view x (-ε) 1 (-r))

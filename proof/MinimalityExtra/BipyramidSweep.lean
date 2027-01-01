@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.BipyramidSweepRows
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid over a pentagon with a sweep through a face
 
-Proof of `BipyramidWithASweepThroughAFaceIsLocallyRupert`: for a solid with a good shape, the rows of four outlines contradict each other, whatever
+Proof of `BipyramidWithSweepThroughFaceLocally`: for a solid with a good shape, the rows of four outlines contradict each other, whatever
 the lengths and angles are.
 
 - `contradiction`: the combination of the rows.
@@ -290,7 +291,7 @@ theorem shape_isLocallyRupert (Sh : Shape x U V a b m i d f J c k s1 R) (ra : d 
 end SweepThroughAFace
 
 open SweepThroughAFace in
-theorem bipyramidWithASweepThroughAFaceIsLocallyRupert : BipyramidWithASweepThroughAFaceIsLocallyRupert := by
+theorem bipyramidWithSweepThroughFaceLocally : BipyramidWithSweepThroughFaceLocally := by
   intro x U V a b m i d f J c k s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB d0 iJ J1 es s10 n0 bge Jc km K hR last ρ v w α s W Δ ra key A
   have c0 : 0 < c := by linarith
   have Wr : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -316,9 +317,9 @@ theorem sweep_normal {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (j �
   fun i hi j => by
     rw [(h i).1 hi]; exact h j
 
-/-- The solid `sweepX` satisfies all hypotheses of `BipyramidWithASweepThroughAFaceIsLocallyRupert`, with `s1 = 7/100` and `R = 139/100`. -/
+/-- The solid `sweepX` satisfies all hypotheses of `BipyramidWithSweepThroughFaceLocally`, with `s1 = 7/100` and `R = 139/100`. -/
 theorem sweepEx_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (sweepX j)) := by
-  refine bipyramidWithASweepThroughAFaceIsLocallyRupert sweepX sweepU sweepV 6 10 (16/5) (3/20) (4/5) (99/80) (1/5) 5 (381/500) (7/100) (139/100)
+  refine bipyramidWithSweepThroughFaceLocally sweepX sweepU sweepV 6 10 (16/5) (3/20) (4/5) (99/80) (1/5) 5 (381/500) (7/100) (139/100)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) A
   case u0 =>

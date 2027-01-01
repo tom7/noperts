@@ -6,7 +6,7 @@ public import MinimalityExtra.CubeBasic
 /-!
 # Unimodality next to a view
 
-Proof of `UnimodalOutlineNextToAViewIsLocallyRupert` from `CubeType.hasInwardMotion_of_normalRim`, which does not need the type of the cube.
+Proof of `UnimodalOutlineNextToViewLocally` from `CubeType.hasInwardMotion_of_normalRim`, which does not need the type of the cube.
 -/
 
 @[expose] public section
@@ -28,7 +28,7 @@ theorem exists_smul_cross {F G e : ℝ³} (hF : ⟪F, e⟫ = 0) (hG : ⟪G, e⟫
   refine ⟨⟪cross F G, cross F G⟫⁻¹ * det3 F G e, mul_pos (inv_pos.mpr h2) h, ?_⟩
   rw [mul_smul, show det3 F G e = ⟪cross F G, e⟫ from rfl, ← h1, det3_cross, inv_smul_smul₀ h2.ne']
 
-theorem _root_.MinimalityExtra.unimodalOutlineNextToAViewIsLocallyRupert : UnimodalOutlineNextToAViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalOutlineNextToViewLocally : UnimodalOutlineNextToViewLocally := by
   intro V u v k r F G hu hk hinj hr hV hF hG hp
   have : NeZero k := ⟨by omega⟩
   have cast : ∀ m : ℕ, 0 < m → m < k → (m : ZMod k) ≠ 0 := fun m h0 h1 h => by

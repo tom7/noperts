@@ -7,7 +7,7 @@ public import MinimalityExtra.ScreenAxis
 /-!
 # Two parallel faces with their ends on two sides of a plane
 
-Proof of `EndsOnTwoSidesOfAPlaneIsLocallyRupert` and `EndsOnAPlaneIsLocallyRupert`. The motion is a turn about the normal `n` of the
+Proof of `EndsOnTwoSidesOfAPlaneLocally` and `EndsOnAPlaneLocally`. The motion is a turn about the normal `n` of the
 faces plus `ε` times a second motion, tested at a view that is tilted by about `ε` (`hasInwardMotion`). An outer normal of the tilted shadow
 is `a (n × u) + t (n - ε u')`. There are two kinds:
 
@@ -520,7 +520,7 @@ end Minimality.SidePlane
 
 namespace MinimalityExtra
 
-theorem endsOnTwoSidesOfAPlaneIsLocallyRupert : EndsOnTwoSidesOfAPlaneIsLocallyRupert := by
+theorem endsOnTwoSidesOfAPlaneLocally : EndsOnTwoSidesOfAPlaneLocally := by
   intro V n u b f₁ f₂ g₁ g₂ p q o β hnu hV hf₁ hf₂ hg₁ hg₂ hF hG hb hbu h1 h2 h3 h4 hp hbp hq hbq
   have hn : n ≠ 0 := by rintro rfl; simp at hf₁
   have hu : u ≠ 0 := by rintro rfl; simp at hbu
@@ -541,7 +541,7 @@ theorem endsOnTwoSidesOfAPlaneIsLocallyRupert : EndsOnTwoSidesOfAPlaneIsLocallyR
     simp only [inner_neg_left, neg_le_neg_iff, neg_inj, neg_lt_neg_iff]
     exact ⟨k2, k1, k4, k3⟩
 
-theorem endsOnAPlaneIsLocallyRupert : EndsOnAPlaneIsLocallyRupert := by
+theorem endsOnAPlaneLocally : EndsOnAPlaneLocally := by
   intro V n u b f₁ f₂ g₁ g₂ o β hnu hV hf₁ hf₂ hg₁ hg₂ hF hG hb hbu h1 h2 h3 h4 ⟨x, hx, hxb⟩ ⟨y, hy, hyb⟩
     ⟨v, hv, hv1, hvb⟩ ⟨w, hw, hw0, hwb⟩
   have key : (∃ p ∈ V, ∃ q ∈ V, ⟪n, p⟫ = 1 ∧ ⟪n, q⟫ = 0 ∧ β < ⟪b, p⟫ ∧ ⟪b, q⟫ < β) ∨
@@ -556,9 +556,9 @@ theorem endsOnAPlaneIsLocallyRupert : EndsOnAPlaneIsLocallyRupert := by
       · exact Or.inl ⟨v, hv, x, hx, hv1, hx0, h, hxb⟩
       · exact Or.inr ⟨x, hx, w, hw, hx1, hw0, hxb, h'⟩
   rcases key with ⟨p, hp, q, hq, hp1, hq0, hpb, hqb⟩ | ⟨p, hp, q, hq, hp1, hq0, hpb, hqb⟩
-  · exact endsOnTwoSidesOfAPlaneIsLocallyRupert V n u b f₁ f₂ g₁ g₂ p q o β hnu hV hf₁ hf₂ hg₁ hg₂ hF hG hb hbu
+  · exact endsOnTwoSidesOfAPlaneLocally V n u b f₁ f₂ g₁ g₂ p q o β hnu hV hf₁ hf₂ hg₁ hg₂ hF hG hb hbu
       h1.ge h2.ge h3.le h4.le ⟨hp, hp1⟩ hpb ⟨hq, hq0⟩ hqb
-  · refine endsOnTwoSidesOfAPlaneIsLocallyRupert V n u (-b) f₁ f₂ g₁ g₂ p q o (-β) hnu hV hf₁ hf₂ hg₁ hg₂ hF hG
+  · refine endsOnTwoSidesOfAPlaneLocally V n u (-b) f₁ f₂ g₁ g₂ p q o (-β) hnu hV hf₁ hf₂ hg₁ hg₂ hF hG
       ?_ ?_ ?_ ?_ ?_ ?_ ⟨hp, hp1⟩ ?_ ⟨hq, hq0⟩ ?_ <;> rw [inner_neg_left]
     · rw [hb, neg_zero]
     · exact neg_ne_zero.2 hbu

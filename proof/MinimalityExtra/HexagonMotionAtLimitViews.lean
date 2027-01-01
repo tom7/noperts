@@ -8,9 +8,9 @@ public import MinimalityExtra.TricappedInwardMotion
 The outline is `l M w L m W`. Write `A = l - M`, `C = w - L`, `N = W - m`, `E = l - W`, and `Z = ⟪u, ·⟫` for the height in the view `u`. In the
 view `u` the points `m`, `M` have the same height, and `Z L < Z m < Z l`, `Z m < Z w`.
 
-* `HexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert`: `W` has the height of `m` and `M` too. Then the solid is locally Rupert,
+* `HexagonalThreeLevelCornersLocally`: `W` has the height of `m` and `M` too. Then the solid is locally Rupert,
   unless one number vanishes.
-* `HexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert`: `W` is lower and the sides `Wl`, `wL` are parallel on the screen. Then the solid
+* `HexagonsWithTwoParallelSidesLocally`: `W` is lower and the sides `Wl`, `wL` are parallel on the screen. Then the solid
   is locally Rupert, unless another number vanishes.
 
 The motions are inward motions for views `u + δ v` with small `δ > 0`: `of_views` reduces them to twelve inequalities in `δ`.
@@ -339,8 +339,8 @@ private theorem orient {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} (hr
   · exact ⟨1, one_mul _, by rwa [one_smul]⟩
   · exact ⟨-1, by norm_num, by rwa [neg_one_smul]⟩
 
-theorem _root_.MinimalityExtra.hexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert :
-    HexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert := by
+theorem _root_.MinimalityExtra.hexagonalThreeLevelCornersLocally :
+    HexagonalThreeLevelCornersLocally := by
   intro n x r u l M w L m W hr hO hx hm hW hLm hml hmw hD hN hE hG
   obtain ⟨o, o1, hC⟩ := orient hr hO
   obtain ⟨T, ind⟩ := turns hr o1 hC hx hD hN
@@ -447,8 +447,8 @@ theorem _root_.MinimalityExtra.hexagonalOutlinesAtAViewWithThreeCornersAtOneHeig
     · refine pos_of_mul_pos_right (a := δ) (lt_of_lt_of_eq hg ?_) d0.le
       rw [← tA_mul d0, test]; ring
 
-theorem _root_.MinimalityExtra.hexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert :
-    HexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert := by
+theorem _root_.MinimalityExtra.hexagonsWithTwoParallelSidesLocally :
+    HexagonsWithTwoParallelSidesLocally := by
   intro n x r u l M w L m W hr hO hx hm hLm hml hmw hWm hE hD hN hind hG
   obtain ⟨o, o1, hC⟩ := orient hr hO
   obtain ⟨T, -⟩ := turns hr o1 hC hx hD hN
@@ -629,7 +629,7 @@ example : IsLocallyRupert (univ.image ex1) := by
     · fin_cases i <;> simp [PiLp.inner_apply, Fin.sum_univ_three]
     · fin_cases i <;> simp [ex1, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
     · fin_cases i <;> fin_cases j <;> simp [ex1, PiLp.inner_apply, Fin.sum_univ_three] at h1 h2 ⊢ <;> norm_num
-  refine hexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert 6 ex1 id _ _ _ _ _ _ _ Function.injective_id O rfl
+  refine hexagonalThreeLevelCornersLocally 6 ex1 id _ _ _ _ _ _ _ Function.injective_id O rfl
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   all_goals simp [det3, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
@@ -644,7 +644,7 @@ example : IsLocallyRupert (univ.image ex2) := by
     · fin_cases i <;> simp [PiLp.inner_apply, Fin.sum_univ_three]
     · fin_cases i <;> simp [ex2, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
     · fin_cases i <;> fin_cases j <;> simp [ex2, PiLp.inner_apply, Fin.sum_univ_three] at h1 h2 ⊢ <;> norm_num
-  refine hexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert 6 ex2 id _ _ _ _ _ _ _ Function.injective_id O rfl
+  refine hexagonsWithTwoParallelSidesLocally 6 ex2 id _ _ _ _ _ _ _ Function.injective_id O rfl
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (Or.inr ?_) ?_
   all_goals simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num

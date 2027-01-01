@@ -3,6 +3,7 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.ContactPassage
 public import MinimalityExtra.ExchangedAxes
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # A right-angled solid is Rupert by two bumps on a triangle
@@ -15,8 +16,8 @@ inside the bump of the solid.
 * `Faces`, `faces_of_type`: What the proof uses from the faces.
 * `Good`: The point of the screen with the given coordinates is inside the quadrilateral.
 * `isRupert_of_bumps`: The passage (`MinimalityExtra.ContactPassage.isRupert_of_triangle`).
-* `rightAngledSolidIsRupertByTwoBumpsOnATriangle`: The theorem.
-* `rightAngledSolidWithEqualLengthsIsRupertByTwoBumps`: Equal lengths and equal differences off the diagonal.
+* `rightSolidRupertByTwoBumpsOnTriangle`: The theorem.
+* `rightSolidEqualLengthsRupertByTwoBumps`: Equal lengths and equal differences off the diagonal.
 * `Example.isRupert`: An example with rational numbers.
 -/
 
@@ -454,8 +455,8 @@ namespace MinimalityExtra
 
 open TwoBumps
 
-/-- `RightAngledSolidIsRupertByTwoBumpsOnATriangle` is true. -/
-theorem rightAngledSolidIsRupertByTwoBumpsOnATriangle : RightAngledSolidIsRupertByTwoBumpsOnATriangle := by
+/-- `RightSolidRupertByTwoBumpsOnTriangle` is true. -/
+theorem rightSolidRupertByTwoBumpsOnTriangle : RightSolidRupertByTwoBumpsOnTriangle := by
   intro p q L π i j k hij hjk hik hL hp x hx hf hs hπ R v hR hv vj vk hi hj hk hi' hj' hk' hU hW t t0 t1
   obtain rfl : R = height q := funext hR
   have F := faces_of_type hx hf hs
@@ -465,8 +466,8 @@ theorem rightAngledSolidIsRupertByTwoBumpsOnATriangle : RightAngledSolidIsRupert
   · simp only [bary, c, neg_sub]; exact hU
   · simp only [bary, c, neg_sub]; exact hW
 
-/-- `RightAngledSolidWithEqualLengthsIsRupertByTwoBumps` is true. -/
-theorem rightAngledSolidWithEqualLengthsIsRupertByTwoBumps : RightAngledSolidWithEqualLengthsIsRupertByTwoBumps := by
+/-- `RightSolidEqualLengthsRupertByTwoBumps` is true. -/
+theorem rightSolidEqualLengthsRupertByTwoBumps : RightSolidEqualLengthsRupertByTwoBumps := by
   intro p q ℓ d hℓ hp x hx hf hs R hR hS hd hne t t0 t1
   obtain rfl : R = height q := funext hR
   have F := faces_of_type hx hf hs
@@ -531,7 +532,7 @@ theorem rightAngledSolidWithEqualLengthsIsRupertByTwoBumps : RightAngledSolidWit
   have Ei := height_eq q i hij hjk hik
   have Er := height_eq q r hrj hjk' hrk
   have v2 : 0 < (1 - s) / 2 := by linarith
-  refine rightAngledSolidIsRupertByTwoBumpsOnATriangle p q (fun _ => ℓ) π i j k hij hjk hik (fun _ => hℓ) hp x hx hf hs (fun _ => rfl) (height q) v (fun _ => rfl)
+  refine rightSolidRupertByTwoBumpsOnTriangle p q (fun _ => ℓ) π i j k hij hjk hik (fun _ => hℓ) hp x hx hf hs (fun _ => rfl) (height q) v (fun _ => rfl)
     (by rw [vi, vj, vk]; ring) (vj ▸ v2) (vk ▸ v2) (vi ▸ big i) (vj ▸ small j) (vk ▸ small k)
     (πi ▸ vi ▸ big r) (πj ▸ vj ▸ small j') (πk ▸ vk ▸ small k') ?_ ?_ t t0 t1
   all_goals
@@ -629,7 +630,7 @@ theorem signs : ∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (F
 
 /-- The hypotheses of the theorems can hold: the lengths are 1, the tip is the origin, and the rows of `q` are `(31, 80, 75)`, `(75, 30, 80)`, `(80, 75, 30)`, divided by 100. -/
 theorem isRupert : IsRupert ({∑ l : Fin 3, (0 : ℝ) • p l, p 0, p 1, p 2} ∪ univ.image fun l => ∑ m, q l m • p m) := by
-  refine MinimalityExtra.rightAngledSolidWithEqualLengthsIsRupertByTwoBumps p q 1 (1 / 20) one_pos hp x rfl faces signs _ (fun _ => rfl) (fun a => ?_) (fun a => ?_)
+  refine MinimalityExtra.rightSolidEqualLengthsRupertByTwoBumps p q 1 (1 / 20) one_pos hp x rfl faces signs _ (fun _ => rfl) (fun a => ?_) (fun a => ?_)
     ⟨0, 1, .inl (by norm_num [q])⟩ (fun _ => 0) (fun _ => le_rfl) (by simp)
   · fin_cases a <;> norm_num [q]
   · have e : (2 : Fin 3) + 1 = 0 ∧ (2 : Fin 3) + 2 = 1 ∧ (1 : Fin 3) + 2 = 0 ∧ (1 : Fin 3) + 1 = 2 := by decide

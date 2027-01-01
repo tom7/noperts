@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.BipyramidWithATranslatedView
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A bipyramid over a pentagon with two limit views and a square
@@ -13,7 +14,7 @@ and `view x u v w = u p + v e + w g`.
 - `edgeRow`: a limit view `e + t p` of the outline `2 5 4 6`.
 - `ringRow`: a limit view `h = g + δ e` of the outline `2 5 4 6`.
 - `solid`: the rows of the four views and `|p - e|² ≥ 0` contradict the last inequalities. The theorem for one image of the solid.
-- `bipyramidWithTwoLimitViewsAndASquareIsLocallyRupert`: the theorem.
+- `bipyramidTwoLimitViewsAndSquareLocally`: the theorem.
 -/
 
 @[expose] public section
@@ -320,7 +321,7 @@ example : ∃ H s0 s1 R G N δ l x z σ τ : ℝ, (23/64 : ℝ) * H + 343/512 * 
 end TwoLimitViews
 
 open StoppedWall (Ring) in
-theorem bipyramidWithTwoLimitViewsAndASquareIsLocallyRupert : BipyramidWithTwoLimitViewsAndASquareIsLocallyRupert := by
+theorem bipyramidTwoLimitViewsAndSquareLocally : BipyramidTwoLimitViewsAndSquareLocally := by
   intro y U V a b m i d f J c k H s0 s1 R G N δ x0 z0 t l x z σ τ μ a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es eR eG eN lab cJ ck mb hδ x00 zr h0 h9
     hl h0l t0 tu tv tI gu vv hx hz hσ hτ μ0 m1 m2 w1 w2 A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩

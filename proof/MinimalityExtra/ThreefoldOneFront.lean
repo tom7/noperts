@@ -25,7 +25,7 @@ theorem isLocallyRupert_of_oneFrontFace {ι : Type*} [Finite ι] {V : Finset ℝ
   have hle : ∀ v ∈ V, b ≤ ⟪n, v⟫ ∧ ∀ i, ⟪k i, v⟫ ≤ c i := fun v hv => by
     have h1 : v ∈ convexHull ℝ (V : Set ℝ³) := subset_convexHull ℝ _ hv
     rwa [hS] at h1
-  refine faceThatHidesTheRestIsLocallyRupert V n d b hV hcard hn.ne' fun v hv => ?_
+  refine faceThatHidesTheRestLocally V n d b hV hcard hn.ne' fun v hv => ?_
   rcases (hle v hv).1.lt_or_eq with hlt | heq
   swap
   · exact Or.inl heq.symm

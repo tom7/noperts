@@ -183,13 +183,12 @@ theorem dist_of_path {n : ℕ} {v w : Fin n → ℝ³} (hv : IsIsolatedNopert v)
   exact ⟨r, r0, fun i j => by simpa using hr i j⟩
 
 theorem spansNopert_iff_isNopert {n : ℕ} {v : Fin n → ℝ³} : SpansNopert v ↔ IsNopert (Finset.univ.image v) := by
-  rw [SingularNoperts.spansNopert_iff, IsNopert]
-  simp
+  exact Iff.rfl
 
 theorem exists_ne {n : ℕ} {v : Fin n → ℝ³} (hv : SpansNopert v) (x : ℝ³) : ∃ i, v i ≠ x := by
   by_contra h
   push Not at h
-  obtain ⟨y, hy⟩ := hv.1
+  obtain ⟨y, hy⟩ := hv.interior_nonempty
   have h1 : range v ⊆ {x} := by rintro _ ⟨i, rfl⟩; exact h i
   have h2 := interior_mono (convexHull_min h1 (convex_singleton x)) hy
   simp at h2
@@ -219,8 +218,10 @@ theorem _root_.MinimalityExtra.isolatedNopertHasOnlyVertices : IsolatedNopertHas
         rintro _ ⟨j, hj, rfl⟩
         exact ⟨j, hu j hj⟩
     have h5 : convexHull ℝ (range q) = convexHull ℝ (range v) := (h4 q h2 h3).trans (h4 v (fun _ _ => rfl) h1).symm
-    refine ⟨h5 ▸ hv.1.1, fun hR => hv.1.2 ?_⟩
-    simpa only [IsRupert, Finset.coe_image, Finset.coe_univ, image_univ, h5] using hR
+    refine (isNopert_iff _).2 ⟨?_, fun hR => hv.1.2 ?_⟩
+    · rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
+      exact h5 ▸ hv.1.interior_nonempty
+    · simpa only [IsRupert, Finset.coe_image, Finset.coe_univ, image_univ, h5] using hR
   have h6 := hr i a
   rw [Function.update_self, Function.update_of_ne hai, dist_self, eq_comm] at h6
   exact ha (dist_eq_zero.1 ((mul_eq_zero.1 h6).resolve_left r0.ne')).symm

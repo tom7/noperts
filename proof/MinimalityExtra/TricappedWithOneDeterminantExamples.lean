@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TricappedWithOneDeterminant
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # One determinant for a tetrahedron with three caps: two examples
@@ -44,7 +45,7 @@ theorem ex_solid : Solid ex := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex, inner3] <;> norm_num)
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
-  refine tricappedWithOneDeterminantIsLocallyRupert ex 1 1 (3 / 4) 1 (3 / 2) (2 / 3) 1 2 2 ex_solid ?_ ?_ ?_ le_rfl (by norm_num) (by norm_num)
+  refine tricappedWithOneDeterminantLocally ex 1 1 (3 / 4) 1 (3 / 2) (2 / 3) 1 2 2 ex_solid ?_ ?_ ?_ le_rfl (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
   iterate 3
     · show _ = _
@@ -64,7 +65,7 @@ theorem isLocallyRupert_of_decimals (x : Fin 7 → ℝ³)
     (wy : ⟪x 3 - x 0, (x 3 - x 0) - (x 2 - x 0)⟫ = 0.21556566146503103)
     (wz : ⟪x 3 - x 0, (x 3 - x 0) - (x 1 - x 0)⟫ = 0.079754211830109931)
     (yz : ⟪(x 3 - x 0) - (x 2 - x 0), (x 3 - x 0) - (x 1 - x 0)⟫ = 0.22517613384983601) : IsLocallyRupert (univ.image x) := by
-  refine tricappedWithOneDeterminantIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS c1 c2 c3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine tricappedWithOneDeterminantLocally x _ _ _ _ _ _ _ _ _ hS c1 c2 c3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) ?_
   have D2 : (1 : ℝ) - 1.0128197911139203 + 1.0128197911139203 * 1.1918759584624314 + 1.0128197911139203 * 0.97869264352400531 ≠ 0 := by norm_num
   have eM : x 6 - x 0 = (1 - 1.0128197911139203 + 1.0128197911139203 * 1.1918759584624314 + 1.0128197911139203 * 0.97869264352400531 : ℝ)⁻¹ •

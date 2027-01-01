@@ -6,6 +6,7 @@ public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.CombinatorialCube
 public import Rupert.Local
+public import Nopert
 
 /-!
 # Every solid with at most six faces is locally Rupert
@@ -1015,7 +1016,7 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
         linarith only [this]
       have := (card_le_card this).trans (F5 f)
       omega
-    refine twoFacesWithAllVerticesIsLocallyRupert V (φ f) (φ g) p q ?_ pV qV pq (φ0 _ _ fp) (φ0 _ _ fq)
+    refine twoFacesWithAllVerticesLocally V (φ f) (φ g) p q ?_ pV qV pq (φ0 _ _ fp) (φ0 _ _ fq)
       (φ0 _ _ gp) (φ0 _ _ gq) (fun v hv => ⟨φle f v hv, φle g v hv, ?_⟩) (ne f) (ne g)
     · have := convex.convexIndependent_extremePoints
       rw [← VS] at this
@@ -1365,7 +1366,7 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
       exact h.unique (three' i j k) (sub3 _ _ _ _ (wa i j k) (wb i j k) (wc i j k))
         (sub3 _ _ _ _ ((hi i).2 rfl) ((hj j).2 rfl) ((hk k).2 rfl))
   rw [← img]
-  exact combinatorialCubeIsLocallyRupert w _ _ _ cube
+  exact combinatorialCubeLocally w _ _ _ cube
 
 /-- Six inequalities, some of which may be superfluous (they are replaced by `0 ≤ 1` one after the other). -/
 theorem locallyRupert_of_six (n : ℕ) (N : Fin 6 → ℝ³) (c : Fin 6 → ℝ) (hn : (univ.filter fun f => N f ≠ 0).card = n)
@@ -1418,7 +1419,7 @@ theorem locallyRupert_of_six (n : ℕ) (N : Fin 6 → ℝ³) (c : Fin 6 → ℝ)
 
 end SixFaces
 
-theorem solidsWithAtMostSixFacesAreLocallyRupert : SolidsWithAtMostSixFacesAreLocallyRupert := by
+theorem solidsWithAtMostSixFacesLocally : SolidsWithAtMostSixFacesLocally := by
   intro n hn N c K bdd ⟨z, hz⟩
   -- leave out the zero normals and fill up to six places with `0 ≤ 1`
   let N' : Fin 6 → ℝ³ := fun f => if h : f.1 < n then N ⟨f.1, h⟩ else 0
@@ -1466,11 +1467,13 @@ theorem solidsWithAtMostSixFacesAreLocallyRupert : SolidsWithAtMostSixFacesAreLo
   exact ⟨V, hV.trans same, lr⟩
 
 theorem nopertsHaveAtLeastSevenFaces : NopertsHaveAtLeastSevenFaces := by
-  intro n N c vs hK int hn
+  intro n N c vs hK hN
+  have int := hN.interior_nonempty
+  have hn := hN.2
   by_contra h
   have bdd : Bornology.IsBounded {x : ℝ³ | ∀ f, ⟪N f, x⟫ ≤ c f} :=
     hK ▸ ((vs.finite_toSet.isCompact_convexHull ℝ).isBounded)
-  obtain ⟨W, hW, lr⟩ := solidsWithAtMostSixFacesAreLocallyRupert n (by omega) N c bdd (hK ▸ int)
+  obtain ⟨W, hW, lr⟩ := solidsWithAtMostSixFacesLocally n (by omega) N c bdd (hK ▸ int)
   exact hn (isLocallyRupert_of_convexHull_eq (hW.trans hK.symm) lr).isRupert
 
 end MinimalityExtra

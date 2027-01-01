@@ -2,13 +2,15 @@ module
 
 public import MinimalityExtra.Below
 public import MinimalityExtra.TipLengths
+public import MinimalityExtra.CappedOctahedron.Statements1
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A right-angled tip, if the coordinates are below one
 
 The statements about the type of the Septopert that suppose `q i l < 1` for `i ≠ l` instead of positive products of the outer normals with the edges at the tip. The facts about the numbers are in `MinimalityExtra.Below`.
 
-- `two_of_products`, `viewThroughTwoPiercingPointsForCoordinatesBelowOne`, `piercingNumbersAndLengthsForCoordinatesBelowOne`: the view through two piercing points. Only two products with the direction of the view are used.
+- `two_of_products`, `viewThroughTwoPiercingPointsBelowOne`, `piercingNumbersAndLengthsBelowOne`: the view through two piercing points. Only two products with the direction of the view are used.
 - `fourth_pos`, `corners`, `altitude_first`, `altitude`, `exception`: the view next to an altitude. The outline has five or six corners. The statement is proved in `MinimalityExtra.SegmentView`.
 - `inside`, `six_first`, `oneTestForCoordinatesBelowOne`, `sixTestsForCoordinatesBelowOne`: the six tests.
 - `old_view`, `old_lengths`, `old_tests`: the statements for positive products follow.
@@ -139,7 +141,7 @@ theorem two_general (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 1) (
   · change c j * (q j k + q j i + q j j - 1) = q j j
     rw [hc, ← sum_three _ hik.symm hij hjk.symm]; exact div_mul_cancel₀ _ (R j).ne'
 
-theorem _root_.MinimalityExtra.viewThroughTwoPiercingPointsForCoordinatesBelowOne : ViewThroughTwoPiercingPointsForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.viewThroughTwoPiercingPointsBelowOne : ViewThroughTwoPiercingPointsBelowOne := by
   intro x q R c h hq hR hc B hN i j k hij hjk hik u hu
   obtain ⟨t, f, g, H⟩ := exists_solid h hq
   subst hu
@@ -167,22 +169,22 @@ theorem lengths_general (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 
   rw [hperp i j hij, hperp i k hik, hperp j i hij.symm, hperp j k hjk] at b
   exact ⟨by linarith, by linarith only [b, mul_pos (length_pos H hW j) ((piercing H hN hc).1 k)]⟩
 
-theorem _root_.MinimalityExtra.piercingNumbersAndLengthsForCoordinatesBelowOne : PiercingNumbersAndLengthsForCoordinatesBelowOne := by
+theorem _root_.MinimalityExtra.piercingNumbersAndLengthsBelowOne : PiercingNumbersAndLengthsBelowOne := by
   intro x q R c W h hq hR hc B hperp hW hN i j k hij hjk hik
   obtain ⟨t, f, g, H⟩ := exists_solid h hq
   exact lengths_general H B (not_opens hN) (fun i => by rw [hc, hR]) hperp hW hij hjk hik
 
 /-- The statement for positive products. -/
-theorem old_view : ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert := by
+theorem old_view : ViewThroughTwoPiercingPointsOfNotLocally := by
   intro x q R c h hq hR hc hp
   obtain ⟨t, f, g, H⟩ := exists_solid h hq
-  exact viewThroughTwoPiercingPointsForCoordinatesBelowOne x q R c h hq hR hc fun i l _ => (TipLengths.all_coordinates H (H.positive hp) i l).2
+  exact viewThroughTwoPiercingPointsBelowOne x q R c h hq hR hc fun i l _ => (TipLengths.all_coordinates H (H.positive hp) i l).2
 
 /-- The statement for positive products. -/
-theorem old_lengths : PiercingNumbersAndLengthsAtARightAngledTip := by
+theorem old_lengths : PiercingNumbersAndLengthsAtRightTip := by
   intro x q R c W h hq hR hc hp
   obtain ⟨t, f, g, H⟩ := exists_solid h hq
-  exact piercingNumbersAndLengthsForCoordinatesBelowOne x q R c W h hq hR hc fun i l _ => (TipLengths.all_coordinates H (H.positive hp) i l).2
+  exact piercingNumbersAndLengthsBelowOne x q R c W h hq hR hc fun i l _ => (TipLengths.all_coordinates H (H.positive hp) i l).2
 
 /-! ## The view next to an altitude -/
 

@@ -3,6 +3,8 @@ module
 public import MinimalityExtra.CoefficientEqualOne
 public import MinimalityExtra.SmallDiagonal
 public import MinimalityExtra.LargeDiagonalNumbers
+public import MinimalityExtra.CappedOctahedron.Statements2
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # One coefficient larger than one, and a large diagonal coefficient
@@ -205,7 +207,7 @@ end Solid
 
 section Statement
 
-theorem _root_.MinimalityExtra.largeCoefficientOnAShortEdgeIsLocallyRupert : LargeCoefficientOnAShortEdgeIsLocallyRupert := by
+theorem _root_.MinimalityExtra.largeCoefficientOnShortEdgeLocally : LargeCoefficientOnShortEdgeLocally := by
   intro p q b c H i j k hp S hH hr hij hjk hik r1 B alt short
   by_contra hN
   exact (short_edge hp (shape_of S) hH hr hN hij hjk hik r1 B alt).not_ge short
@@ -219,11 +221,11 @@ theorem flat_faces : HasFacesAroundTheTip flat ![![1, -(5 / 13), 2 / 13], ![1 / 
   | (intro l; fin_cases i <;> fin_cases l <;> norm_num [flat])
   | (fin_cases i <;> norm_num [flat, Fin.sum_univ_three])
 
-/-- An example for `largeCoefficientOnAShortEdgeIsLocallyRupert`: three perpendicular edges, where the first two have the lengths `3` and `4`, and the third one has any length. -/
+/-- An example for `largeCoefficientOnShortEdgeLocally`: three perpendicular edges, where the first two have the lengths `3` and `4`, and the third one has any length. -/
 theorem flat_isLocallyRupert {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (h0 : ⟪p 0, p 0⟫ = 3 ^ 2) (h1 : ⟪p 1, p 1⟫ = 4 ^ 2) : IsLocallyRupert (tipAndTwoTriangles p flat) := by
   have hH : ∀ l, (![13 / 37, 19 / 37, 26 / 37] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![13 / 37, 19 / 37, 26 / 37] : Fin 3 → ℝ) m * flat l m = 1 := fun l => by
     fin_cases l <;> norm_num [flat, Fin.sum_univ_three]
-  refine largeCoefficientOnAShortEdgeIsLocallyRupert p flat _ _ _ 0 1 2 hp flat_faces hH hr (by decide) (by decide) (by decide) (by norm_num [flat]) ?_ ?_ (by rw [h0, h1]; norm_num [flat])
+  refine largeCoefficientOnShortEdgeLocally p flat _ _ _ 0 1 2 hp flat_faces hH hr (by decide) (by decide) (by decide) (by norm_num [flat]) ?_ ?_ (by rw [h0, h1]; norm_num [flat])
   · intro l m h h'; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | (norm_num [flat]; done) | (norm_num at h')
   · intro l m h _; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [flat]
 

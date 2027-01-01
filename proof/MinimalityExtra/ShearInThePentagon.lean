@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.DirectedCorners
 public import Minimality.Tilt
 public import Minimality.FirstOrder
+public import MinimalityExtra.CappedOctahedron.Statements3
 
 /-!
 # A motion inside the pentagon at a vertex of the cap, for the type of the Septopert
@@ -614,14 +615,14 @@ theorem _root_.MinimalityExtra.exchangeAcrossTheWrongSign : ExchangeAcrossTheWro
     fin_cases j
     exacts [H'.g0, H'.g1, H'.g2]
   obtain ⟨t, f, g, H, ⟨c, c0, eG⟩, -⟩ := solid_with (nine_of_ten faces) hq i hG j hK hij
-  have P0 := heightAtADirectedCornerOfSolidThatIsNotLocallyRupert x q faces hq B hN k i j hik.symm hij hjk.symm
+  have P0 := heightAtDirectedCornerOfNotLocally x q faces hq B hN k i j hik.symm hij hjk.symm
   obtain ⟨m, hm⟩ := faces {3, 4, 5} (by decide)
   have ac := fun a b (h : a ≠ b) (k : Fin 3) (ha : a ≠ k) (hb : b ≠ k) => no_acute_perm h hb ha H hm hN B
   refine exchange_solid (H.perm hij hjk hik) (below_perm hij hjk hik B) ?_ hV (by rw [hV]; exact P0) (ac k i hik.symm j hjk.symm hij) (ac k j hjk.symm i hik.symm hij.symm) D
   change 0 ≤ ⟪g i, ![x 0, x 1, x 2] k - x 6⟫
   rw [eG, real_inner_smul_left]; exact mul_nonneg c0.le m0
 
-theorem _root_.MinimalityExtra.locallyRupertForOneWrongSignAndTwoLevelHeights : LocallyRupertForOneWrongSignAndTwoLevelHeights := by
+theorem _root_.MinimalityExtra.locallyOneSignAndTwoLevelHeights : LocallyOneSignAndTwoLevelHeights := by
   intro x q faces hq B i j k hij hjk hik de F G K hF hG hK m0 N0 V hV J D XQ y0 yQ
   by_contra hN
   have ex := exchangeAcrossTheWrongSign x q faces hq B hN i j k hij hjk hik F hF m0 V hV D

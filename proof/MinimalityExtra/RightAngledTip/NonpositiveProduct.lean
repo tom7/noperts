@@ -4,6 +4,7 @@ public import MinimalityExtra.CyclicTriangle
 public import MinimalityExtra.RightAngledTip.ReorderEdges
 public import MinimalityExtra.RightAngledTip.SecondHeightHigh
 public import MinimalityExtra.RightAngledTip.Views
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A right-angled tip with one nonpositive product
@@ -61,7 +62,7 @@ theorem exists_rightTip (hp : LinearIndependent ℝ p) (S : HasFacesAroundTheTip
   · unfold prod; rw [e, hb]
 
 /-- **A right-angled tip with a nonpositive product is locally Rupert.** -/
-theorem _root_.MinimalityExtra.rightAngledTipWithNonpositiveProductIsLocallyRupert : RightAngledTipWithNonpositiveProductIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightTipWithNonpositiveProductLocally : RightTipWithNonpositiveProductLocally := by
   intro p q b c h i j hp S hh perp below b0
   by_contra hN
   obtain ⟨g, R, hb⟩ := exists_rightTip hp S hh perp below hN

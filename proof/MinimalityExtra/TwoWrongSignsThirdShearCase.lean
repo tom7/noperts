@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TwoWrongSignsShears
 public import MinimalityExtra.TwoCutsFromAnAltitude
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two wrong signs for the type of the Septopert: the third case of the shear and the second corner
@@ -215,7 +216,7 @@ theorem vertex_product_pos (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.
   have eΓ : Γ * q i k = q i i + q i j - 1 := by rw [hΓ, div_mul_cancel₀ _ (N.pos i k).ne']
   have cuts : ∀ B : ℝ, 0 ≤ B → 1 - q j j / (∑ m, q j m - 1) ≤ B * (q j j / (∑ m, q j m - 1)) →
       -⟪P x j, P x k⟫ + Γ * -⟪P x i, P x j⟫ ≤ B * (Γ * ⟪P x i, P x i⟫ - -⟪P x i, P x k⟫) := fun B B0 hB =>
-    (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN i j k hij hjk hik (P x) (fun _ => rfl)
+    (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN i j k hij hjk hik (P x) (fun _ => rfl)
       (fun l => q l l / (∑ m, q l m - 1)) (fun _ => rfl) (G i) (G j) (S.normal i) (S.normal j) Γ (.inl ⟨ji, eΓ.ge⟩)
       0 B (.inl (by rw [zero_mul]; exact (div_pos (N.pos i i) Ri).le)) B0 (.inl hB)).2
   have cj0 : 0 < q j j / (∑ m, q j m - 1) := div_pos (N.pos j j) Rj
@@ -268,14 +269,14 @@ theorem second_shear_and_second_corner (S : Normals x q G) (hN : ¬ IsLocallyRup
   obtain ⟨c, hc⟩ : ∃ c : Fin 3 → ℝ, c = fun l => q l l / (∑ m, q l m - 1) := ⟨_, rfl⟩
   have ci : c i = q i i / (∑ m, q i m - 1) := by rw [hc]
   have cj : c j = q j j / (∑ m, q j m - 1) := by rw [hc]
-  have view := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun l => ∑ m, q l m - 1) c (nine_of_ten S.faces) S.coord
+  have view := viewThroughTwoPiercingPointsBelowOne x q (fun l => ∑ m, q l m - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) (fun l => by rw [hc]) S.below hN i j k hij hjk hik _ rfl
   obtain ⟨sl, hsl⟩ : ∃ sl, sl = q i i / (q i j + q i k - 1) := ⟨_, rfl⟩
   have es : sl * (q i j + q i k - 1) = q i i := by rw [hsl, div_mul_cancel₀ _ Pi.ne']
   obtain ⟨Γ, hΓ⟩ : ∃ Γ, Γ = (q i i + q i k - 1) / q i j := ⟨_, rfl⟩
   have eΓ : Γ * q i j = q i i + q i k - 1 := by rw [hΓ, div_mul_cancel₀ _ (N.pos i j).ne']
   have cj0 : 0 < q k k / (∑ m, q k m - 1) := cpos k
-  have R1 := (twoCutsFromAnAltitudeForCoordinatesBelowOne x q S.faces S.coord S.below hN i k j hik hjk.symm hij (P x) (fun _ => rfl)
+  have R1 := (twoCutsFromAltitudeBelowOne x q S.faces S.coord S.below hN i k j hik hjk.symm hij (P x) (fun _ => rfl)
       (fun l => q l l / (∑ m, q l m - 1)) (fun _ => rfl) (G i) (G k) (S.normal i) (S.normal k) Γ (.inl ⟨ki, eΓ.ge⟩)
       sl ((1 - q k k / (∑ m, q k m - 1)) / (q k k / (∑ m, q k m - 1)))
       (.inl (le_of_eq (by
@@ -310,7 +311,7 @@ theorem shear (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)
     ⟪P x k - Q x i, Q x i - P x j⟫ ≤ 0 ∨ ⟪Q x i, Q x i - P x j⟫ ≤ 0 ∨ ⟪Q x i - P x i, Q x i - P x j⟫ ≤ 0 ∨ ⟪Q x i - Q x k, Q x i - P x j⟫ ≤ 0 := by
   have two : 1 ≤ q i i + q i j := by
     by_contra s
-    exact hN (locallyRupertForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below i j k hij hjk hik (not_le.1 s) (G j) (S.normal j) (.inl ji))
+    exact hN (locallyForTwoCoordinatesWithSumBelowOne x q S.faces S.coord S.below i j k hij hjk hik (not_le.1 s) (G j) (S.normal j) (.inl ji))
   by_contra! h
   obtain ⟨h1, h2, h3, h4⟩ := h
   rw [inner_sub_left, sub_pos] at h1 h3 h4
@@ -355,7 +356,7 @@ theorem Q_sub_P (x : Fin 7 → ℝ³) (a c : Fin 3) : Q x a - P x c = ![x 3, x 4
 theorem Q_sub_Q (x : Fin 7 → ℝ³) (a c : Fin 3) : Q x a - Q x c = ![x 3, x 4, x 5] a - ![x 3, x 4, x 5] c := by
   unfold Q; exact sub_sub_sub_cancel_right _ _ _
 
-theorem _root_.MinimalityExtra.locallyRupertForTwoWrongSignsALowVertexAndASecondCorner : LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner := by
+theorem _root_.MinimalityExtra.locallyTwoSignsLowVertexAndSecondCorner : LocallyTwoSignsLowVertexAndSecondCorner := by
   intro x q hF hq below i j k hij hjk hik g h k' hg hh hk gk hk' ki s C
   by_contra hN
   obtain ⟨G, S, lei, lej, -, gek⟩ := exists_normals_at hF hq below hij hjk hik hg hh hk

@@ -640,7 +640,7 @@ namespace MinimalityExtra
 
 open Minimality.TwoSides
 
-theorem twoSidesOfAQuadrilateralShadowIsLocallyRupert : TwoSidesOfAQuadrilateralShadowIsLocallyRupert := by
+theorem twoSidesOfQuadrilateralShadowLocally : TwoSidesOfQuadrilateralShadowLocally := by
   rintro V φ ψ α β d hci φd ψd αd βd le ne hin ⟨a, ha, a0⟩ ⟨b, hb, b0⟩ ⟨c, hc, c0⟩ ⟨e, he, e0⟩ hup
   have d0 : d ≠ 0 := by
     rintro rfl
@@ -649,7 +649,7 @@ theorem twoSidesOfAQuadrilateralShadowIsLocallyRupert : TwoSidesOfAQuadrilateral
   exact (Quad.hasInwardMotion ⟨d0, φd, ψd, αd, βd, ha, hb, hc, he, a0, b0, c0, e0, le, ne⟩
     (cross_ne_zero_of_convexIndependent hci) hin hup).isLocallyRupert
 
-theorem twoDisjointFacesIsLocallyRupert : TwoDisjointFacesIsLocallyRupert := by
+theorem twoDisjointFacesLocally : TwoDisjointFacesLocally := by
   intro V φ ψ d hci φd ψd hV hin hφ hψ h
   rcases h with h | h
   · exact (hasInwardMotion_of_twoDisjointFaces hci φd ψd hV hin hφ hψ h).isLocallyRupert

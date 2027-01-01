@@ -382,7 +382,7 @@ theorem stretched_near {v : Fin n → ℝ³} {B : M₃} (hv : SpansNopert v) (hB
       ⟪MinimalityExtra.cross ω x, B.toEuclideanLin x⟫ = -(c * ‖x‖ ^ 2))
     {t : ℕ → ℝ} (ht : ∀ k, 0 < t k) (lt : Tendsto t atTop (𝓝 0)) {Ri Ro : ℕ → M₃} {o : ℕ → ℝ²} (hRi : ∀ k, Ri k ∈ SO3)
     (hRo : ∀ k, Ro k ∈ SO3) (hp : ∀ k, Pass (fun i => v i + t k • B.toEuclideanLin (v i)) (Ri k) (o k) (Ro k)) : False := by
-  have := nonempty_of_spans hv.1
+  have := nonempty_of_spans hv.interior_nonempty
   have lw : ∀ i, Tendsto (fun k => v i + t k • B.toEuclideanLin (v i)) atTop (𝓝 (v i)) := fun i => by
     have := (tendsto_const_nhds (x := v i)).add (lt.smul_const (B.toEuclideanLin (v i)))
     simpa using this
@@ -422,7 +422,7 @@ theorem stretched_near {v : Fin n → ℝ³} {B : M₃} (hv : SpansNopert v) (hB
         rw [MinimalityExtra.tel_mul, MinimalityExtra.tel_mul, ← inner_transpose, ← hx, inner_tel_symm hB, real_inner_comm,
           inner_transpose, e0]
       rw [map_add, LinearMap.add_apply, inner_add_left, e1, e2]; ring
-    obtain ⟨U, hU, V, hV, o', h⟩ := exists_pass_of_growth hv.1 (l := 2 * c) (by linarith) lt2
+    obtain ⟨U, hU, V, hV, o', h⟩ := exists_pass_of_growth hv.interior_nonempty (l := 2 * c) (by linarith) lt2
       (σ := fun k => t (φ (ψ k)) * s k) (fun k => mul_pos (ht _) (hs k)) hA hA lA' lR' (fun k => hp (φ (ψ k)))
       (S := E₀ * B * Aᵀ + A * B * E₀ᵀ) (by
         have l1 := ((lE.mul (cs B)).mul (trT lA')).add ((lR'.mul (cs B)).mul (trT lE))
@@ -462,7 +462,7 @@ theorem stretched_near {v : Fin n → ℝ³} {B : M₃} (hv : SpansNopert v) (hB
       simp only [Matrix.transpose_sub, Matrix.transpose_mul, Matrix.transpose_transpose, hB, Matrix.mul_assoc]
     obtain ⟨h00, h01, h11⟩ := entries_of_form (l := c) hS fun m hm => by
       rw [map_sub, LinearMap.sub_apply, inner_sub_left, inner_conj, inner_conj, hform m hm]; ring
-    obtain ⟨U, hU, V, hV, o', h⟩ := exists_pass_of_growth hv.1 hc lt1 (σ := fun k => t (φ k)) (fun k => ht _) hA hR lA lR
+    obtain ⟨U, hU, V, hV, o', h⟩ := exists_pass_of_growth hv.interior_nonempty hc lt1 (σ := fun k => t (φ k)) (fun k => ht _) hA hR lA lR
       (fun k => hp (φ k)) (S := A * B * Aᵀ - R * B * Rᵀ) (by
         have l1 := ((lA.mul (cs B)).mul (trT lA)).sub ((lR.mul (cs B)).mul (trT lR))
         have l2 := ((lA.mul (cs (B * B))).mul (trT lA)).sub ((lR.mul (cs (B * B))).mul (trT lR))
@@ -490,7 +490,7 @@ theorem stretched_not_similar {v : Fin n → ℝ³} {B : M₃} (hv : SpansNopert
   have hF : ∀ x, F x = x + t • B.toEuclideanLin x - r • L x := fun x => by
     change (1 + t • B).toEuclideanLin x - r • L x = _
     rw [tel_stretch]
-  have hF0 : ∀ f, LinearMap.adjoint F f = 0 := fun f => eq_zero_of_inner_const hv.1 (c := ⟪f, a⟫) fun i => by
+  have hF0 : ∀ f, LinearMap.adjoint F f = 0 := fun f => eq_zero_of_inner_const hv.interior_nonempty (c := ⟪f, a⟫) fun i => by
     rw [LinearMap.adjoint_inner_left, hF, hL i, add_sub_cancel_right]
   have hFx : ∀ x, x + t • B.toEuclideanLin x = r • L x := fun x => by
     rw [← sub_eq_zero, ← hF, ← real_inner_self_nonpos, ← LinearMap.adjoint_inner_left, hF0, inner_zero_left]
@@ -552,14 +552,14 @@ theorem _root_.MinimalityExtra.stretchedNopertIsNopert : StretchedNopertIsNopert
     have h1 := H₃ t ⟨ht.1, ht.2.trans_le (min_le_left _ _)⟩
     exact ⟨h1, fun σ hσ => H₂ t ⟨ht.1, ht.2.trans_le ((min_le_right _ _).trans (min_le_right _ _))⟩
       (H₁ _ (D₁ t ⟨ht.1, ht.2.trans_le ((min_le_right _ _).trans (min_le_left _ _))⟩) h1 σ hσ)⟩
-  obtain ⟨r, hr, hint⟩ := VertexSplitting.exists_interior_nonempty hv.1
+  obtain ⟨r, hr, hint⟩ := VertexSplitting.exists_interior_nonempty hv.interior_nonempty
   obtain ⟨δ₂, hδ₂, D₂⟩ := dist_stretch_le v B hr
   by_contra hcon
   have key : ∀ k : ℕ, ∃ t : ℝ, 0 < t ∧ t < 1 / ((k : ℝ) + 1) ∧ ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o,
       Pass (fun i => v i + t • B.toEuclideanLin (v i)) Ri o Ro := by
     intro k
     by_contra hk
-    refine hcon ⟨min δ₂ (1 / ((k : ℝ) + 1)), lt_min hδ₂ (by positivity), fun t ht => ⟨hint _ fun i => ?_, fun hR => ?_⟩⟩
+    refine hcon ⟨min δ₂ (1 / ((k : ℝ) + 1)), lt_min hδ₂ (by positivity), fun t ht => ⟨not_coplanar_of_interior_range (hint _ fun i => ?_), fun hR => ?_⟩⟩
     · rw [← dist_eq_norm]; exact D₂ t ⟨ht.1, ht.2.trans_le (min_le_left _ _)⟩ i
     · exact hk ⟨t, ht.1, ht.2.trans_le (min_le_right _ _), exists_pass_of_isRupert hR⟩
   choose t ht0 ht1 Ri hRi Ro hRo o hp using key

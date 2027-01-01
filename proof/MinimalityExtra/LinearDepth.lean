@@ -219,7 +219,7 @@ end LinearDepth
 
 open LinearDepth
 
-theorem depthsLikeALinearFunctionIsLocallyRupert : DepthsLikeALinearFunctionIsLocallyRupert := by
+theorem depthsLikeALinearFunctionLocally : DepthsLikeALinearFunctionLocally := by
   intro V u l hV hcard hu hl h
   have hW : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu
   have hN : ⟪u - l, u⟫ = ⟪u, u⟫ := by rw [inner_sub_left, hl, sub_zero]
@@ -233,7 +233,7 @@ theorem depthsLikeALinearFunctionIsLocallyRupert : DepthsLikeALinearFunctionIsLo
     have := mul_pos (mul_pos hW hW) h1
     linarith
 
-theorem twoParallelFacesAtAnAngleIsLocallyRupert : TwoParallelFacesAtAnAngleIsLocallyRupert := by
+theorem twoParallelFacesAtAnAngleLocally : TwoParallelFacesAtAnAngleLocally := by
   intro V n u hV hcard hN hin h
   refine (LinearDepth.hasInwardMotion (n := n) (u := u) (Minimality.EdgeShadow.cross_ne_zero_of_convexIndependent hV)
     hcard hN.ne' fun v w hE hs => ?_).isLocallyRupert
@@ -263,7 +263,7 @@ theorem twoParallelFacesAtAnAngleIsLocallyRupert : TwoParallelFacesAtAnAngleIsLo
     · exact absurd hs.symm (not_isOverOneSide_left (fun x hx => hx) hw')
   · exact absurd hs (not_isOverOneSide_left (fun x hx => hx) hv')
 
-theorem faceThatHidesTheRestIsLocallyRupert : FaceThatHidesTheRestIsLocallyRupert := by
+theorem faceThatHidesTheRestLocally : FaceThatHidesTheRestLocally := by
   intro V n d c hV hcard hN hin
   refine (LinearDepth.hasInwardMotion (n := n) (u := d) (Minimality.EdgeShadow.cross_ne_zero_of_convexIndependent hV)
     hcard hN fun v w hE hs => Or.inl ?_).isLocallyRupert

@@ -2,13 +2,14 @@ module
 
 public import MinimalityExtra.PairOfOutlines
 public import MinimalityExtra.AnEdgeAndOneMoreView
+public import MinimalityExtra.PentagonalBipyramid.Statements1
 
 /-!
 # Three or more outlines of a solid, without lengths and angles
 
-* `severalOutlinesWithBalancedTurnsAreLocallyRupert`: Any number of outlines, for all linear images of the solid.
+* `severalOutlinesWithBalancedTurnsLocally`: Any number of outlines, for all linear images of the solid.
 * `middle`, `cycle`: The two simplest cases with three outlines. The case of two outlines is an `example`.
-* `aBipyramidWithThreeOutlinesIsLocallyRupert`: A solid that needs three outlines. `faces` is about its type.
+* `bipyramidWithThreeOutlinesLocally`: A solid that needs three outlines. `faces` is about its type.
 -/
 
 @[expose] public section
@@ -100,7 +101,7 @@ theorem sum_eq_zero {m : ℕ} {u z : Fin m → ℝ³} (h : ∀ p q, ∑ j, (u j 
     rw [← Finset.sum_mul, h, zero_mul]
   linarith
 
-theorem _root_.MinimalityExtra.severalOutlinesWithBalancedTurnsAreLocallyRupert : SeveralOutlinesWithBalancedTurnsAreLocallyRupert := by
+theorem _root_.MinimalityExtra.severalOutlinesWithBalancedTurnsLocally : SeveralOutlinesWithBalancedTurnsLocally := by
   intro n m x k r u z hr b hu hs h0 A
   by_contra hL
   have h1 : ∀ j ∈ univ, 0 ≤ ⟪A (u j), A (z j)⟫ := fun j _ => product_nonneg (hr j) A hL (hu j)
@@ -125,7 +126,7 @@ theorem three {u₁ u₂ u₃ z₁ z₂ z₃ : ℝ³} (hr : Function.Injective r
     (h1 : Fits x r u₁ z₁) (h2 : Fits x r' u₂ z₂) (h3 : Fits x r'' u₃ z₃) (ho : HasOutline x u₁ r) (h0 : z₁ ≠ 0)
     (hs : ∀ p q, u₁ p * z₁ q + u₁ q * z₁ p + (u₂ p * z₂ q + u₂ q * z₂ p) + (u₃ p * z₃ q + u₃ q * z₃ p) = 0) (A : ℝ³ ≃ₗ[ℝ] ℝ³) :
     IsLocallyRupert (univ.image fun i => A (x i)) := by
-  refine severalOutlinesWithBalancedTurnsAreLocallyRupert n 3 x ![k, l, m] (fun j => match j with | 0 => r | 1 => r' | 2 => r'') ![u₁, u₂, u₃] ![z₁, z₂, z₃]
+  refine severalOutlinesWithBalancedTurnsLocally n 3 x ![k, l, m] (fun j => match j with | 0 => r | 1 => r' | 2 => r'') ![u₁, u₂, u₃] ![z₁, z₂, z₃]
     (fun j => ?_) (fun j => ?_) (fun p q => ?_) ⟨0, Or.inl ⟨ho, h0⟩⟩ A
   · fin_cases j; exacts [hr, hr', hr'']
   · fin_cases j; exacts [h1, h2, h3]
@@ -146,9 +147,9 @@ theorem cycle (hr : Function.Injective r) (hr' : Function.Injective r') (hr'' : 
   three hr hr' hr'' h1 h2 h3 ho (sub_ne_zero.2 h0) (fun p q => by simp only [PiLp.sub_apply]; ring) A
 
 /-- **Two outlines** are a special case, too. -/
-example : TwoOutlinesWithOppositeTurnsAreLocallyRupert := by
+example : TwoOutlinesWithOppositeTurnsLocally := by
   intro n k l x r r' v w hr hr' b b' hv h h0 hw A
-  refine severalOutlinesWithBalancedTurnsAreLocallyRupert n 2 x ![k, l] (fun j => match j with | 0 => r | 1 => r') ![v, w] ![w, -v]
+  refine severalOutlinesWithBalancedTurnsLocally n 2 x ![k, l] (fun j => match j with | 0 => r | 1 => r') ![v, w] ![w, -v]
     (fun j => ?_) (fun j => ?_) (fun p q => ?_) ⟨0, Or.inl ⟨hv, h0⟩⟩ A
   · fin_cases j; exacts [hr, hr']
   · fin_cases j
@@ -180,7 +181,7 @@ theorem outline_w : HasOutline bipyramidWithThreeOutlines !₂[26, -6, 3] ![1, 5
   refine outline_of_sign (σ := 1) (fun e => by simpa using congrArg (fun v : ℝ³ => v 0) e) fun i j => ?_
   fin_cases i <;> fin_cases j <;> simp [S, det3, bipyramidWithThreeOutlines] <;> norm_num
 
-theorem _root_.MinimalityExtra.aBipyramidWithThreeOutlinesIsLocallyRupert : ABipyramidWithThreeOutlinesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithThreeOutlinesLocally : BipyramidWithThreeOutlinesLocally := by
   refine cycle (k := 2) (l := 1) (m := 1) (by decide) (by decide) (by decide) outline_u (fun e => by simpa using congrArg (fun v : ℝ³ => v 0) e)
     (fits_of_view outline_u fun i => ?_) (fits_of_view outline_v fun i => ?_) (fits_of_view outline_w fun i => ?_)
   all_goals fin_cases i <;> simp [turn, det3, bipyramidWithThreeOutlines] <;> norm_num

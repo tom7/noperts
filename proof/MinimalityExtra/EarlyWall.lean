@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.HeightsInAFacePlane
+public import MinimalityExtra.PentagonalBipyramid.Statements2
 
 /-!
 # A bipyramid with an early wall
 
-Proof of `BipyramidWithAViewBehindAVertexIsLocallyRupert` and `BipyramidWithAnEarlyWallIsLocallyRupert`.
+Proof of `BipyramidWithViewBehindVertexLocally` and `BipyramidWithAnEarlyWallLocally`.
 
 - `no_room`, `no_room_vectors`: Five comparisons of heights contradict each other, for numbers and for vectors. `no_room_vectors` holds in every real inner product space.
 - `Wall`, `Behind`: The hypotheses for one solid. `Behind.map`: They do not change under a linear bijection.
@@ -457,11 +458,11 @@ theorem Wall.corner (C : Wall x U V r a b m i d f ρ) (v3 : ⟪V 3, behind x h 0
   rw [v3, mul_zero] at L
   exact (neg_of_mul_neg_right L (g0.trans g1).le).le
 
-theorem _root_.MinimalityExtra.bipyramidWithAViewBehindAVertexIsLocallyRupert : BipyramidWithAViewBehindAVertexIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithViewBehindVertexLocally : BipyramidWithViewBehindVertexLocally := by
   intro x U V r a b m i d f h k ρ a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h3 h4 w v3r u3r v0r v3n hm hB v e ρ0 cell u h0 k0 u0 u4 v4 v3 le
   exact Behind.isLocallyRupert ⟨⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, h3, h4, v3r, u3r, v0r, v3n, hm, hB, ρ0, cell⟩, h0, k0, u0, u4, v4, v3, le⟩
 
-theorem _root_.MinimalityExtra.bipyramidWithAnEarlyWallIsLocallyRupert : BipyramidWithAnEarlyWallIsLocallyRupert := by
+theorem _root_.MinimalityExtra.bipyramidWithAnEarlyWallLocally : BipyramidWithAnEarlyWallLocally := by
   intro x U V r a b m i d f h ρ a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h3 h4 w v3r u3r v0r v3n hm hB v e ρ0 cell u v3 u0 u4 le
   have hu : u = behind x h 0 := by rw [behind, zero_smul, sub_zero]
   rw [hu] at v3 u0 u4
@@ -469,7 +470,7 @@ theorem _root_.MinimalityExtra.bipyramidWithAnEarlyWallIsLocallyRupert : Bipyram
 
 /-! ### Examples -/
 
-/-- The example of `BipyramidWithAnEarlyWallIsLocallyRupert`. -/
+/-- The example of `BipyramidWithAnEarlyWallLocally`. -/
 noncomputable def ex : Fin 7 → ℝ³ :=
   ![!₂[1, -3, 1], !₂[0, 0, 0], !₂[0, 3, 0], !₂[2, 2, 1], !₂[1, -1, 3], !₂[0, 0, 3], !₂[3, 0, 0]]
 
@@ -477,7 +478,7 @@ noncomputable def exU : Fin 5 → ℝ³ := ![!₂[-3, -1, 0], !₂[-1, 0, 0], !�
 
 noncomputable def exV : Fin 5 → ℝ³ := ![!₂[0, -1, -3], !₂[0, 0, -1], !₂[1, 1, -1], !₂[7, 1, 5], !₂[2, -1, 1]]
 
-/-- The example of `BipyramidWithAViewBehindAVertexIsLocallyRupert`. -/
+/-- The example of `BipyramidWithViewBehindVertexLocally`. -/
 noncomputable def ex' : Fin 7 → ℝ³ :=
   ![!₂[1, -3, 5], !₂[0, 0, 0], !₂[0, 4, 0], !₂[2, 1, 2], !₂[1, -2, 5], !₂[0, 0, 4], !₂[4, 0, 0]]
 
@@ -546,7 +547,7 @@ theorem ex'_behind : Behind ex' exU' exV' (4 / 7) 4 3 5 (1 / 4) (1 / 2) (5 / 4) 
 
 theorem ex'_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (ex' i)) := ex'_behind.isLocallyRupert A
 
-/-- The second example does not satisfy the hypotheses of `BipyramidWithAnEarlyWallIsLocallyRupert` with these names of the vertices: In the view in which `346` and `126` are seen from the side, `045` is visible. -/
+/-- The second example does not satisfy the hypotheses of `BipyramidWithAnEarlyWallLocally` with these names of the vertices: In the view in which `346` and `126` are seen from the side, `045` is visible. -/
 theorem ex'_visible : 0 < ⟪exU' 4, behind ex' (4 / 9) 0⟫ := by sign
 
 end MinimalityExtra.EarlyWall

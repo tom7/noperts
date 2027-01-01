@@ -558,14 +558,14 @@ end Cycles
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.treeOfFacesIsLocallyRupert : MinimalityExtra.TreeOfFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.treeOfFacesLocally : MinimalityExtra.TreeOfFacesLocally := by
   intro V ι _ φ T hci hT hφ hadj hin H
   obtain ⟨f, hf, hnot⟩ := exists_not_isBehind hci hT hφ hadj hin
   obtain ⟨v, hv, far, h⟩ := H f hf
   have good := h.resolve_right fun ⟨g, hfg, hb⟩ => hnot v hv far g hfg hb
   obtain ⟨g, -, hfg, -⟩ := hf
   obtain ⟨-, x, hx, -, fx⟩ := hadj g f hfg.symm
-  exact MinimalityExtra.oneFaceWithNeighborsIsLocallyRupert V (φ f) hci (hφ f)
+  exact MinimalityExtra.oneFaceWithNeighborsLocally V (φ f) hci (hφ f)
     ⟨v, hv, ((far x hx).trans_lt (lt_of_le_of_ne (hφ f x hx) fx)).ne, far, good⟩
 
 theorem _root_.MinimalityExtra.edgesAreSidesOfFaces : MinimalityExtra.EdgesAreSidesOfFaces :=

@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.CyclicTriangle
 public import MinimalityExtra.PairOfOutlines
+public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
 # A tip and two triangles with coefficients larger than one
@@ -1035,23 +1036,23 @@ theorem shape_of {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (h : HasFaces
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
 
-theorem _root_.MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert : UnimodalQuadrilateralViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalQuadrilateralViewLocally : UnimodalQuadrilateralViewLocally := by
   intro p q b c H i j k r hp S hH hij hjk hik A u e1 e2 e3 e4 e5 e6 e7 e8 h1 h2
   exact unimodal_general hp (shape_of S) hH hij hjk hik ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
 
-theorem _root_.MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert : RightAngledTipWithReciprocalLargePairIsLocallyRupert := by
+theorem _root_.MinimalityExtra.rightTipWithReciprocalLargePairLocally : RightTipWithReciprocalLargePairLocally := by
   intro p q b c H i j k z hp S hH hr hij hjk hik q1 q2 z0 z1 a h1 h2 h3
   refine right_angles hp (shape_of S) hH hr hij hjk hik q1 q2 z0 z1 h1 h2 ?_
   have e : (1 - z) * (P q j j + P q j k) + z * (P q k j + P q k k) ≤ 1 := h3
   linarith
 
-theorem _root_.MinimalityExtra.tipAndTurnedCyclicTriangleIsLocallyRupert : TipAndTurnedCyclicTriangleIsLocallyRupert :=
+theorem _root_.MinimalityExtra.tipAndTurnedCyclicTriangleLocally : TipAndTurnedCyclicTriangleLocally :=
   fun _ _ _ _ hp hd ha hR h => cyclic_turned hp hd ha hR h
 
-theorem _root_.MinimalityExtra.tipAndCyclicTriangleWithLargeCoefficientIsLocallyRupert : TipAndCyclicTriangleWithLargeCoefficientIsLocallyRupert :=
+theorem _root_.MinimalityExtra.tipAndCyclicTriangleLargeCoeffLocally : TipAndCyclicTriangleLargeCoeffLocally :=
   fun _ _ _ _ hp hd ha hb h => cyclic_large hp hd ha hb h
 
-theorem _root_.MinimalityExtra.rightAngledTipAndCyclicTriangleIsLocallyRupert : RightAngledTipAndCyclicTriangleIsLocallyRupert :=
+theorem _root_.MinimalityExtra.rightAngledTipAndCyclicTriangleLocally : RightAngledTipAndCyclicTriangleLocally :=
   fun _ _ _ _ hp hr hd ha hb h => cyclic_right hp hr hd ha hb h
 
 /-! ## Examples -/
@@ -1088,18 +1089,18 @@ theorem sixLarge_faces : HasFacesAroundTheTip sixLarge ![![1, -(1 / 7), -(1 / 7)
 theorem sixLarge_top (l : Fin 3) : (1 / 3 : ℝ) < 1 ∧ ∑ m, 1 / 3 * sixLarge l m = 1 := by
   fin_cases l <;> norm_num [sixLarge, Fin.sum_univ_three]
 
-/-- The conditions of `RightAngledTipWithReciprocalLargePairIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `RightTipWithReciprocalLargePairLocally` can be satisfied. -/
 theorem sixLarge_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p sixLarge) := by
-  refine MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert p _ _ _ _ 0 1 2 (1 / 2) hp sixLarge_faces sixLarge_top hr (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) (by norm_num) ?_ ?_ ?_ <;>
+  refine MinimalityExtra.rightTipWithReciprocalLargePairLocally p _ _ _ _ 0 1 2 (1 / 2) hp sixLarge_faces sixLarge_top hr (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) (by norm_num) ?_ ?_ ?_ <;>
     norm_num [sixLarge, Fin.sum_univ_three]
 
-/-- The conditions of `UnimodalQuadrilateralViewIsLocallyRupert` can be satisfied: here for three perpendicular edges of length `1`. -/
+/-- The conditions of `UnimodalQuadrilateralViewLocally` can be satisfied: here for three perpendicular edges of length `1`. -/
 theorem sixLarge_view (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) : IsLocallyRupert (tipAndTwoTriangles p sixLarge) := by
   have N : ∀ l, ‖p l‖ = 1 := fun l => by
     have := hr l l
     simp only [real_inner_self_eq_norm_sq, ite_true] at this
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
-  refine MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert p _ _ _ _ 0 1 2 ![2, 7, 7] hp sixLarge_faces sixLarge_top (by decide) (by decide) (by decide)
+  refine MinimalityExtra.unimodalQuadrilateralViewLocally p _ _ _ _ 0 1 2 ![2, 7, 7] hp sixLarge_faces sixLarge_top (by decide) (by decide) (by decide)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (.inl ?_) <;>
     norm_num [sixLarge, Fin.sum_univ_three, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hr, N]
 

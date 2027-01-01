@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.ViewsAlongAHubFace
+public import MinimalityExtra.TricappedInequalities.Statements1
 
 /-!
 # Four views of a tetrahedron with three caps, with two free coefficients
 
-Proofs of `TricappedWithHubBetweenACornerAndACapIsLocallyRupert`, `TricappedWithLevelOfACornerIsLocallyRupert`, `TricappedWithFourFallingHeightsIsLocallyRupert` and `TricappedWithLevelOfACapIsLocallyRupert`. The notation is that of `MinimalityExtra.HubInFront` and `MinimalityExtra.ViewsAlongAHubFace`:
+Proofs of `TricappedHubBetweenCornerAndCapLocally`, `TricappedWithLevelOfCornerLocally`, `TricappedWithFourFallingHeightsLocally` and `TricappedWithLevelOfACapLocally`. The notation is that of `MinimalityExtra.HubInFront` and `MinimalityExtra.ViewsAlongAHubFace`:
 The numbers of the caps are `d` and `b`, and the view is `ray x y z = y m - l + z w`, where `l`, `m`, `w` are the vectors from the hub to `1`, `2`, `3`.
 
 * `face_signs`: The signs of all ten faces in this view. `side_of_signs`: A side of the outline.
@@ -395,7 +396,7 @@ theorem cap_level (hS : Solid x) (F : Frame x d b e f g) (y0 : 0 < y) (z0 : 0 < 
 theorem prod_nonneg (a c : Fin 7) {u : ℝ³} (h : ⟪u, x a⟫ ≤ ⟪u, x c⟫) : 0 ≤ ⟪x c - x a, u⟫ := by rw [real_inner_comm, inner_sub_right]; linarith
 theorem prod_pos (a c : Fin 7) {u : ℝ³} (h : ⟪u, x a⟫ < ⟪u, x c⟫) : 0 < ⟪x c - x a, u⟫ := by rw [real_inner_comm, inner_sub_right]; linarith
 
-theorem _root_.MinimalityExtra.tricappedWithHubBetweenACornerAndACapIsLocallyRupert : TricappedWithHubBetweenACornerAndACapIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedHubBetweenCornerAndCapLocally : TricappedHubBetweenCornerAndCapLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 y z u h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -405,7 +406,7 @@ theorem _root_.MinimalityExtra.tricappedWithHubBetweenACornerAndACapIsLocallyRup
   exact ⟨fun c1 c2 c3 c4 c5 c6 h1 h2 h3 => hub_weak hS F ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩ (prod_nonneg _ _ h1) (prod_nonneg _ _ h2) (prod_nonneg _ _ h3),
     fun c0 c1 c2 c3 c4 c5 c6 h1 h2 h3 => hub_closed hS F c0 c1 c2 c3 c4 c5 c6 (prod_pos _ _ h1) (prod_pos _ _ h2) (prod_pos _ _ h3)⟩
 
-theorem _root_.MinimalityExtra.tricappedWithLevelOfACornerIsLocallyRupert : TricappedWithLevelOfACornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithLevelOfCornerLocally : TricappedWithLevelOfCornerLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 y z c0 c1 u h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -416,7 +417,7 @@ theorem _root_.MinimalityExtra.tricappedWithLevelOfACornerIsLocallyRupert : Tric
       (prod_nonneg _ _ h1) (prod_nonneg _ _ h2) (prod_nonneg _ _ h4) (prod_nonneg _ _ h0) (prod_nonneg _ _ h5),
     fun c2 c3 c4 c5 c6 h1 h2 h4 h0 h5 => level_closed hS F c0 c1 c2 c3 c4 c5 c6 (prod_pos _ _ h1) (prod_pos _ _ h2) (prod_pos _ _ h4) (prod_pos _ _ h0) (prod_pos _ _ h5)⟩
 
-theorem _root_.MinimalityExtra.tricappedWithFourFallingHeightsIsLocallyRupert : TricappedWithFourFallingHeightsIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithFourFallingHeightsLocally : TricappedWithFourFallingHeightsLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 y z c1 c2 u h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -426,7 +427,7 @@ theorem _root_.MinimalityExtra.tricappedWithFourFallingHeightsIsLocallyRupert : 
   exact ⟨fun c3 c4 c5 h1 h2 h3 => fall_weak hS F ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩ (prod_nonneg _ _ h1) (prod_nonneg _ _ h2) (prod_nonneg _ _ h3),
     fun c3 c4 c5 h1 h2 h3 => fall_closed hS F c1 c2 c3 c4 c5 (prod_pos _ _ h1) (prod_pos _ _ h2) (prod_pos _ _ h3)⟩
 
-theorem _root_.MinimalityExtra.tricappedWithLevelOfACapIsLocallyRupert : TricappedWithLevelOfACapIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithLevelOfACapLocally : TricappedWithLevelOfACapLocally := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 y z y0 z0 c1 c2 c3 c4 c5 p q g1 g2 u h h1 h2 h3
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
@@ -439,7 +440,7 @@ theorem _root_.MinimalityExtra.tricappedWithLevelOfACapIsLocallyRupert : Tricapp
 
 /-! ### Examples -/
 
-/-- An example for `TricappedWithHubBetweenACornerAndACapIsLocallyRupert`. -/
+/-- An example for `TricappedHubBetweenCornerAndCapLocally`. -/
 noncomputable def ex1 : Fin 7 → ℝ³ :=
   ![0, !₂[7, 0, 9], !₂[6, 6, 8], !₂[0, 0, 11], !₂[57 / 7, 22 / 7, 124 / 21], !₂[-15 / 11, 48 / 11, 71 / 11], !₂[20 / 11, -36 / 11, 79 / 11]]
 
@@ -471,10 +472,10 @@ theorem ex1_numbers : IsCapWithNumbers ex1 1 2 3 5 (9 / 4) 2 2 ∧ IsCapWithNumb
 
 theorem ex1_isLocallyRupert : IsLocallyRupert (univ.image ex1) := by
   obtain ⟨n1, n2, n3⟩ := ex1_numbers
-  refine (tricappedWithHubBetweenACornerAndACapIsLocallyRupert ex1 (9 / 4) 2 2 (3 / 2) 2 (5 / 4) (9 / 4) (15 / 4) (11 / 4) ex1_solid n1 n2 n3 (1 / 4) (17 / 20)).2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
+  refine (tricappedHubBetweenCornerAndCapLocally ex1 (9 / 4) 2 2 (3 / 2) 2 (5 / 4) (9 / 4) (15 / 4) (11 / 4) ex1_solid n1 n2 n3 (1 / 4) (17 / 20)).2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
   all_goals simp only [ex1_view, inner3]; norm_num [ex1]
 
-/-- An example for `TricappedWithLevelOfACornerIsLocallyRupert`. -/
+/-- An example for `TricappedWithLevelOfCornerLocally`. -/
 noncomputable def ex2 : Fin 7 → ℝ³ :=
   ![0, !₂[-5, 0, 4], !₂[-5, -3, 3], !₂[0, 0, 6], !₂[-185 / 34, -27 / 17, 44 / 17], !₂[5 / 7, -18 / 7, 2], !₂[-10 / 11, 21 / 11, 45 / 11]]
 
@@ -506,10 +507,10 @@ theorem ex2_numbers : IsCapWithNumbers ex2 1 2 3 5 (7 / 4) (3 / 2) 1 ∧ IsCapWi
 
 theorem ex2_isLocallyRupert : IsLocallyRupert (univ.image ex2) := by
   obtain ⟨n1, n2, n3⟩ := ex2_numbers
-  refine (tricappedWithLevelOfACornerIsLocallyRupert ex2 (7 / 4) (3 / 2) 1 (7 / 4) (9 / 4) (5 / 4) (7 / 4) (19 / 4) (9 / 2) ex2_solid n1 n2 n3 (5 / 4) (9 / 20) (by norm_num) (by norm_num)).2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_
+  refine (tricappedWithLevelOfCornerLocally ex2 (7 / 4) (3 / 2) 1 (7 / 4) (9 / 4) (5 / 4) (7 / 4) (19 / 4) (9 / 2) ex2_solid n1 n2 n3 (5 / 4) (9 / 20) (by norm_num) (by norm_num)).2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_ ?_
   all_goals simp only [ex2_view, inner3]; norm_num [ex2]
 
-/-- An example for `TricappedWithFourFallingHeightsIsLocallyRupert`. -/
+/-- An example for `TricappedWithFourFallingHeightsLocally`. -/
 noncomputable def ex3 : Fin 7 → ℝ³ :=
   ![0, !₂[4, 0, 7], !₂[5, -3, 6], !₂[0, 0, 8], !₂[91 / 20, -33 / 20, 97 / 20], !₂[-4 / 9, -8 / 3, 35 / 9], !₂[6 / 7, 12 / 7, 83 / 14]]
 
@@ -541,10 +542,10 @@ theorem ex3_numbers : IsCapWithNumbers ex3 1 2 3 5 (11 / 4) 2 2 ∧ IsCapWithNum
 
 theorem ex3_isLocallyRupert : IsLocallyRupert (univ.image ex3) := by
   obtain ⟨n1, n2, n3⟩ := ex3_numbers
-  refine (tricappedWithFourFallingHeightsIsLocallyRupert ex3 (11 / 4) 2 2 2 (13 / 4) (5 / 4) 1 (9 / 4) (11 / 4) ex3_solid n1 n2 n3 (19 / 20) (9 / 20) (by norm_num) (by norm_num)).2 (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
+  refine (tricappedWithFourFallingHeightsLocally ex3 (11 / 4) 2 2 2 (13 / 4) (5 / 4) 1 (9 / 4) (11 / 4) ex3_solid n1 n2 n3 (19 / 20) (9 / 20) (by norm_num) (by norm_num)).2 (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
   all_goals simp only [ex3_view, inner3]; norm_num [ex3]
 
-/-- An example for `TricappedWithLevelOfACapIsLocallyRupert`. -/
+/-- An example for `TricappedWithLevelOfACapLocally`. -/
 noncomputable def ex4 : Fin 7 → ℝ³ :=
   ![0, !₂[-4, 0, 2], !₂[-4, 3, 0], !₂[0, 0, 4], !₂[-32 / 7, 3 / 2, 1 / 7], !₂[2, 3, 1], !₂[-4 / 3, -3 / 2, 3]]
 
@@ -576,7 +577,7 @@ theorem ex4_numbers : IsCapWithNumbers ex4 1 2 3 5 3 2 2 ∧ IsCapWithNumbers ex
 
 theorem ex4_isLocallyRupert : IsLocallyRupert (univ.image ex4) := by
   obtain ⟨n1, n2, n3⟩ := ex4_numbers
-  refine tricappedWithLevelOfACapIsLocallyRupert ex4 3 2 2 (3 / 2) (5 / 2) 1 2 (9 / 2) (7 / 2) ex4_solid n1 n2 n3 (1 / 2) (2 / 5) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
+  refine tricappedWithLevelOfACapLocally ex4 3 2 2 (3 / 2) (5 / 2) 1 2 (9 / 2) (7 / 2) ex4_solid n1 n2 n3 (1 / 2) (2 / 5) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_
   all_goals simp only [ex4_view, inner3]; norm_num [ex4]
 
 end Minimality.FourViews

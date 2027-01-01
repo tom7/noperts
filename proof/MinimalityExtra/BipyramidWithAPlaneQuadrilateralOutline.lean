@@ -2,11 +2,12 @@ module
 
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.PairOfOutlines
+public import MinimalityExtra.PentagonalBipyramid.Statements3
 
 /-!
 # A quadrilateral outline that lies in a plane
 
-Proof of `SolidWithAPlaneQuadrilateralOutlineIsLocallyRupert` and `BipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert`.
+Proof of `SolidPlaneQuadrilateralOutlineLocally` and `BipyWithRingVertexInPlaneOfApexesLocally`.
 
 - `outline_near`: an outline in a nearby view.
 - `level`: the four corners of a plane quadrilateral outline have the same height.
@@ -332,17 +333,17 @@ theorem injective (W : Ring x U V a b m i d f J c k) : Function.Injective x := b
 end PlaneQuadrilateralOutline
 
 open PlaneQuadrilateralOutline in
-theorem solidWithAPlaneQuadrilateralOutlineIsLocallyRupert : SolidWithAPlaneQuadrilateralOutlineIsLocallyRupert := by
+theorem solidPlaneQuadrilateralOutlineLocally : SolidPlaneQuadrilateralOutlineLocally := by
   intro x u r l μ hx hr h P A
   refine solid (x := fun j => A (x j)) (A.injective.comp hx) hr (PairOfOutlines.outline_map A h) (l := l) (μ := μ) ?_
   simpa only [map_add, map_smul] using congrArg A P
 
 open PlaneQuadrilateralOutline in
-theorem bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert : BipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert := by
+theorem bipyWithRingVertexInPlaneOfApexesLocally : BipyWithRingVertexInPlaneOfApexesLocally := by
   intro x U V a b m i d f J c k a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 hb bJ y4 K D A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   obtain ⟨u, h⟩ := outline W hb bJ y4 K
-  exact solidWithAPlaneQuadrilateralOutlineIsLocallyRupert x u ![0, 5, 2, 6] _ _ (injective W) (by decide) h (plane W D) A
+  exact solidPlaneQuadrilateralOutlineLocally x u ![0, 5, 2, 6] _ _ (injective W) (by decide) h (plane W D) A
 
 namespace PlaneQuadrilateralOutline
 
@@ -360,9 +361,9 @@ theorem outer_of_values {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (
   fun i hi j => by
     rw [(h i).1 hi]; exact h j
 
-/-- The solid `exX` satisfies all hypotheses of `BipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert`. So all its linear images are locally Rupert. -/
+/-- The solid `exX` satisfies all hypotheses of `BipyWithRingVertexInPlaneOfApexesLocally`. So all its linear images are locally Rupert. -/
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (exX j)) := by
-  refine MinimalityExtra.bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert exX exU exV (87/80) (1/4) (1/8) (2/5) (1/24) (6/7) (3/5) (4/3) (1/5)
+  refine MinimalityExtra.bipyWithRingVertexInPlaneOfApexesLocally exX exU exV (87/80) (1/4) (1/8) (2/5) (1/24) (6/7) (3/5) (4/3) (1/5)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) A
   case u0 =>
     refine outer_of_values (v := 967/686) fun j => ?_

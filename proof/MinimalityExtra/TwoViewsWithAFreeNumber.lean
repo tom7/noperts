@@ -1,15 +1,16 @@
 module
 
 public import MinimalityExtra.OneWrongSign
+public import MinimalityExtra.CappedOctahedron.Statements4
 
 /-!
 # Two views with one free number each
 
 The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different.
 
-- `locallyRupertByAPentagonViewWithAFreeNumber`: the view is opposite to `(x (3 + i) - x j) + s • (x k - x j)`, with `s ≥ 0`. The outline is the pentagon
+- `locallyByPentagonViewWithFreeNumber`: the view is opposite to `(x (3 + i) - x j) + s • (x k - x j)`, with `s ≥ 0`. The outline is the pentagon
   `x i`, `x (3 + k)`, `x (3 + i)`, `x k`, `x 6`.
-- `locallyRupertByAQuadrilateralViewWithAFreeNumber`: the view is `p i - a • p j - c • p k`. The outline is the quadrilateral `x j`, `x (3 + i)`, `x k`, `x 6`.
+- `locallyByQuadrilateralViewWithFreeNumber`: the view is `p i - a • p j - c • p k`. The outline is the quadrilateral `x j`, `x (3 + i)`, `x k`, `x 6`.
 -/
 
 @[expose] public section
@@ -196,7 +197,7 @@ theorem pentagon_tie (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3,
   · rw [inner_add_left, real_inner_smul_left, ZX, zero_add]; exact mul_neg_of_pos_of_neg (half_pos d0) E
   · rwa [inner_add_left, real_inner_smul_left, inner_add_left, real_inner_smul_left]
 
-theorem _root_.MinimalityExtra.locallyRupertByAPentagonViewWithAFreeNumber : LocallyRupertByAPentagonViewWithAFreeNumber := by
+theorem _root_.MinimalityExtra.locallyByPentagonViewWithFreeNumber : LocallyByPentagonViewWithFreeNumber := by
   intro x q faces hq i j k hij hjk hik s s0 b w hw G hG h hh ni nh IZ ZX XK
   obtain ⟨t, f, g, H0⟩ := exists_solid (nine_of_ten faces) hq
   obtain ⟨pos, H⟩ := normalize H0 hG
@@ -263,7 +264,7 @@ theorem quadrilateral_solid (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Fins
   · rw [hu]; simp only [TipPiercing.neg_sub', smul_neg, neg_add]
   all_goals simp only [TipPiercing.neg_sub', inner_neg_neg]; assumption
 
-theorem _root_.MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber : LocallyRupertByAQuadrilateralViewWithAFreeNumber := by
+theorem _root_.MinimalityExtra.locallyByQuadrilateralViewWithFreeNumber : LocallyByQuadrilateralViewWithFreeNumber := by
   intro x q faces hq i j k hij hjk hik a c a0 c0 u hu G hG nj nk JX XK
   by_contra hN
   obtain ⟨t, f, g, H0⟩ := exists_solid faces hq
@@ -347,7 +348,7 @@ theorem pentagonExample_coordinates (i : Fin 3) : ![pentagonExample 3, pentagonE
 example : IsLocallyRupert (Finset.univ.image pentagonExample) := by
   have hG : ∀ l : Fin 3, IsOuterNormal pentagonExample (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (![!₂[2193/10000, -22/625, 59/1250], !₂[2869/10000, 784/625, 157/1250], !₂[1119/5000, 93/625, 757/625]] l) := fun l => by
     fin_cases l; exacts [pentagonExample_face6, pentagonExample_face7, pentagonExample_face8]
-  refine locallyRupertByAPentagonViewWithAFreeNumber pentagonExample pentagonExampleq pentagonExample_faces pentagonExample_coordinates 0 1 2 (by decide) (by decide) (by decide) (1/5) (by norm_num)
+  refine locallyByPentagonViewWithFreeNumber pentagonExample pentagonExampleq pentagonExample_faces pentagonExample_coordinates 0 1 2 (by decide) (by decide) (by decide) (1/5) (by norm_num)
     (by simp [pentagonExampleq]; norm_num) _ rfl _ hG _ pentagonExample_face9 ?_ ?_ ?_ (.inl ?_) ?_
   rotate_right
   · refine .inl ?_
@@ -420,7 +421,7 @@ theorem quadExample_coordinates (i : Fin 3) : ![quadExample 3, quadExample 4, qu
 example : IsLocallyRupert (Finset.univ.image quadExample) := by
   have hG : ∀ l : Fin 3, IsOuterNormal quadExample (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (![!₂[637/5000, -81/5000, 3861/250000], !₂[1651/2500, 621/250, 1053/25000], !₂[7033/20000, 1863/20000, 3274479/1000000]] l) := fun l => by
     fin_cases l; exacts [quadExample_face6, quadExample_face7, quadExample_face8]
-  refine locallyRupertByAQuadrilateralViewWithAFreeNumber quadExample quadExampleq quadExample_faces quadExample_coordinates 0 1 2 (by decide) (by decide) (by decide) (127/230) (0) (by norm_num) (by norm_num)
+  refine locallyByQuadrilateralViewWithFreeNumber quadExample quadExampleq quadExample_faces quadExample_coordinates 0 1 2 (by decide) (by decide) (by decide) (127/230) (0) (by norm_num) (by norm_num)
     _ rfl _ hG ?_ ?_ ?_ ?_
   all_goals simp [quadExample, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
