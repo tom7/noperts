@@ -1192,10 +1192,10 @@ theorem main {m p H β c Z ω w x B i U k V t A L D : ℝ} (hm0 : 0 ≤ m) (hp0 
 
 end N4Wcm
 
-/-- `OpenN4s`. -/
-theorem N4s {m p H β c Z w x q B i U k V t A L D : ℝ}
+/-- `x ≥ 1`, lower end `Y = m`, `rD < 0`, `rb < 0` at the upper end. -/
+theorem N4s {m p H β c Z w x B i U k V t A L D : ℝ}
     (hm : 0 ≤ m) (hH : 0 ≤ H) (hβ : 0 ≤ β) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hp : 0 ≤ p) (hcb : c * β < 1)
-    (ex : x = m + p) (eq : q = 1 - 1)
+    (ex : x = m + p) 
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
@@ -1203,7 +1203,7 @@ theorem N4s {m p H β c Z w x q B i U k V t A L D : ℝ}
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
     (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gx1 : 0 ≤ x - 1)
     (gD : 0 ≤ rD A V i β H c Z w (x - p)) (gnD1 : 0 ≤ 1 - 1 - rD A V i β H c Z w 1)
-    (gnb1 : 0 ≤ 1 - 1 - rb x t A L V k H c Z (x - 1)) (gbc : 0 ≤ rb x t A L V k H c Z p) :
+    (gnb1 : 0 ≤ 1 - 1 - rb x t A L V k H c Z (x - 1)) :
     0 ≤ rW x t A V k U B β H c Z w m p - ((x + Z) * H + w) * rb x t A L V k H c Z p - H * rD A V i β H c Z w (x - p) := by
   have gm : 0 ≤ m := hm
   have gcb : 0 ≤ 1 - c * β := by linarith

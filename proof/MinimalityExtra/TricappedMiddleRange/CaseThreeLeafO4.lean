@@ -487,7 +487,7 @@ theorem O4 {p H β c Z w δ m x B i U k V t A L D : ℝ}
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
-    (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) (gE : 0 ≤ 1 - (x - p))
+    (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) 
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
     (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gnD : 0 ≤ 1 - 1 - rD A V i β H c Z w (x - p))
     (gDm : 0 ≤ rD A V i β H c Z w m) (gnbc : 0 ≤ 1 - 1 - rb x t A L V k H c Z p)

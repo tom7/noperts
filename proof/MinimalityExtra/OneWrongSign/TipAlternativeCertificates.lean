@@ -143,8 +143,6 @@ def T1 : PE := T0 * o * o * o
 set_option maxRecDepth 100000 in
 theorem check1 : check 32 [10, 8, 9, 10, 10, 8, 2] 46 T1 65535 cert1 = true := by decide +kernel
 
-set_option linter.unusedVariables false in
-set_option linter.unusedSimpArgs false in
 theorem main1 {p t g d H Z j D r R k q m u K Y h A e1 e2 e3 L1 : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t) (hg : 0 ≤ g)
     (hd : 0 ≤ d) (hH : 0 ≤ H) (hZ : 0 ≤ Z) (hj : 0 ≤ j) (h1 : p + t + t + g + d + H + Z = 1)
     (eD : D = t + d) (er : r = D + H) (eR : R = 1 - r) (ek : k = 1 - D) (eq : q = t + g) (em : m = k - p)
@@ -170,62 +168,62 @@ theorem main1 {p t g d H Z j D r R k q m u K Y h A e1 e2 e3 L1 : ℝ} (hp : 0 �
   have vo : Poly.o.eval [p, t, g, d, H, Z, j] = 1 := by
     rw [← h1]; rfl
   have vD : Poly.D.eval [p, t, g, d, H, Z, j] = D := by
-    rw [Poly.D, eD]; simp only [eval_add, eval_sub, eval_mul, vt, vd]
+    rw [Poly.D, eD]; simp only [eval_add, vt, vd]
   have vr : Poly.r.eval [p, t, g, d, H, Z, j] = r := by
-    rw [Poly.r, er]; simp only [eval_add, eval_sub, eval_mul, vH, vD]
+    rw [Poly.r, er]; simp only [eval_add, vH, vD]
   have vR : Poly.R.eval [p, t, g, d, H, Z, j] = R := by
-    rw [Poly.R, eR]; simp only [eval_add, eval_sub, eval_mul, vo, vr]
+    rw [Poly.R, eR]; simp only [eval_sub, vo, vr]
   have vk : Poly.k.eval [p, t, g, d, H, Z, j] = k := by
-    rw [Poly.k, ek]; simp only [eval_add, eval_sub, eval_mul, vo, vD]
+    rw [Poly.k, ek]; simp only [eval_sub, vo, vD]
   have vq : Poly.q.eval [p, t, g, d, H, Z, j] = q := by
-    rw [Poly.q, eq]; simp only [eval_add, eval_sub, eval_mul, vt, vg]
+    rw [Poly.q, eq]; simp only [eval_add, vt, vg]
   have vm : Poly.m.eval [p, t, g, d, H, Z, j] = m := by
-    rw [Poly.m, em]; simp only [eval_add, eval_sub, eval_mul, vp, vk]
+    rw [Poly.m, em]; simp only [eval_sub, vp, vk]
   have vu : Poly.u.eval [p, t, g, d, H, Z, j] = u := by
-    rw [Poly.u, eu]; simp only [eval_add, eval_sub, eval_mul, vt, vo]
+    rw [Poly.u, eu]; simp only [eval_sub, vt, vo]
   have vK : Poly.K.eval [p, t, g, d, H, Z, j] = K := by
     rw [Poly.K, eK]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vo, vu]
   have vY : Poly.Y.eval [p, t, g, d, H, Z, j] = Y := by
-    rw [Poly.Y, eY]; simp only [eval_add, eval_sub, eval_mul, vp, vo, vR, vk]; ring
+    rw [Poly.Y, eY]; simp only [eval_sub, eval_mul, vp, vo, vR, vk]; ring
   have vh : Poly.h.eval [p, t, g, d, H, Z, j] = h := by
-    rw [Poly.h, eh]; simp only [eval_add, eval_sub, eval_mul, vt, vH, vo, vR]; ring
+    rw [Poly.h, eh]; simp only [eval_add, eval_mul, vt, vH, vo, vR]; ring
   have vA : Poly.A.eval [p, t, g, d, H, Z, j] = A := by
-    rw [Poly.A, eA]; simp only [eval_add, eval_sub, eval_mul, vj, vo, vr, vh]; ring
+    rw [Poly.A, eA]; simp only [eval_add, eval_mul, vj, vo, vr, vh]; ring
   have ve1 : Poly.e1.eval [p, t, g, d, H, Z, j] = e1 := by
-    rw [Poly.e1, eE1]; simp only [eval_add, eval_sub, eval_mul, vg, vr, vk, vu]
+    rw [Poly.e1, eE1]; simp only [eval_add, eval_mul, vg, vr, vk, vu]
   have ve2 : Poly.e2.eval [p, t, g, d, H, Z, j] = e2 := by
-    rw [Poly.e2, eE2]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vr, vu]
+    rw [Poly.e2, eE2]; simp only [eval_add, eval_mul, vp, vg, vr, vu]
   have ve3 : Poly.e3.eval [p, t, g, d, H, Z, j] = e3 := by
-    rw [Poly.e3, eE3]; simp only [eval_add, eval_sub, eval_mul, vg, vr, vR, vu]
+    rw [Poly.e3, eE3]; simp only [eval_add, eval_mul, vg, vr, vR, vu]
   have vL1 : Poly.L1.eval [p, t, g, d, H, Z, j] = L1 := by
-    rw [Poly.L1, eL1]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vo, vR, vk, vm, vu, vK, vY, vA]; ring
+    rw [Poly.L1, eL1]; simp only [eval_add, eval_mul, vp, vt, vo, vR, vk, vm, vu, vK, vY, vA]; ring
   have wB : 0 ≤ Poly.gB.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hB ?_
-    rw [Poly.gB]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gB]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vo, vD, vr, vR, vk, 
+        vm, vu, vK, vY, vA, ve1]; ring
   have wPX : 0 ≤ Poly.gPX.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hPX ?_
-    rw [Poly.gPX]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gPX]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vj, vo, vr, vR, 
+        vm, vY, vh, ve2]; ring
   have wP : 0 ≤ Poly.gP.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hP ?_
-    rw [Poly.gP]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gP]; simp only [eval_add, eval_sub, eval_mul, vt, vg, vd, vH, vj, vo, vD, vk, 
+        vm, vu, vK, vA]; ring
   have wS1 : 0 ≤ Poly.gS1.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hS1 ?_
-    rw [Poly.gS1]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]
+    rw [Poly.gS1]; simp only [eval_sub, eval_mul, vp, vR, vk, vq,
+]
   have wN : 0 ≤ Poly.gN.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hN ?_
-    rw [Poly.gN]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gN]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vH, vj, vo, vr, vq,
+        vm, vu, vh, ve1, ve2, ve3]; ring
   have wC : 0 ≤ Poly.gC.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hC ?_
-    rw [Poly.gC]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gC]; simp only [eval_sub, eval_mul, vp, vH, vj, vo, vR, vk, vq,
+        vm, vu, vK, vA, vL1]; ring
   have wT : Poly.T1.eval [p, t, g, d, H, Z, j] = -(g * p * p * e1 * d * m) := by
-    rw [Poly.T1, Poly.T0]; simp only [eval_add, eval_sub, eval_mul, eval_one, vp, vt, vg, vd, vH, vj, vo,
-        vD, vr, vR, vk, vq, vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.T1, Poly.T0]; simp only [eval_sub, eval_mul, eval_one, vp, vg, vd, vo,
+        vm, ve1]; ring
   have h2 := hc ⟨wB, wPX, wP, wS1, wN, wC, trivial⟩
   rw [wT] at h2
   linarith
@@ -276,8 +274,6 @@ def T2 : PE := T0 * o * o
 set_option maxRecDepth 100000 in
 theorem check2 : check 32 [8, 8, 7, 9, 9, 7, 2] 41 T2 65535 cert2 = true := by decide +kernel
 
-set_option linter.unusedVariables false in
-set_option linter.unusedSimpArgs false in
 theorem main2 {p t g d H Z j D r R k q m u K Y h A e1 e2 e3 L1 : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t) (hg : 0 ≤ g)
     (hd : 0 ≤ d) (hH : 0 ≤ H) (hZ : 0 ≤ Z) (hj : 0 ≤ j) (h1 : p + t + t + g + d + H + Z = 1)
     (eD : D = t + d) (er : r = D + H) (eR : R = 1 - r) (ek : k = 1 - D) (eq : q = t + g) (em : m = k - p)
@@ -303,62 +299,62 @@ theorem main2 {p t g d H Z j D r R k q m u K Y h A e1 e2 e3 L1 : ℝ} (hp : 0 �
   have vo : Poly.o.eval [p, t, g, d, H, Z, j] = 1 := by
     rw [← h1]; rfl
   have vD : Poly.D.eval [p, t, g, d, H, Z, j] = D := by
-    rw [Poly.D, eD]; simp only [eval_add, eval_sub, eval_mul, vt, vd]
+    rw [Poly.D, eD]; simp only [eval_add, vt, vd]
   have vr : Poly.r.eval [p, t, g, d, H, Z, j] = r := by
-    rw [Poly.r, er]; simp only [eval_add, eval_sub, eval_mul, vH, vD]
+    rw [Poly.r, er]; simp only [eval_add, vH, vD]
   have vR : Poly.R.eval [p, t, g, d, H, Z, j] = R := by
-    rw [Poly.R, eR]; simp only [eval_add, eval_sub, eval_mul, vo, vr]
+    rw [Poly.R, eR]; simp only [eval_sub, vo, vr]
   have vk : Poly.k.eval [p, t, g, d, H, Z, j] = k := by
-    rw [Poly.k, ek]; simp only [eval_add, eval_sub, eval_mul, vo, vD]
+    rw [Poly.k, ek]; simp only [eval_sub, vo, vD]
   have vq : Poly.q.eval [p, t, g, d, H, Z, j] = q := by
-    rw [Poly.q, eq]; simp only [eval_add, eval_sub, eval_mul, vt, vg]
+    rw [Poly.q, eq]; simp only [eval_add, vt, vg]
   have vm : Poly.m.eval [p, t, g, d, H, Z, j] = m := by
-    rw [Poly.m, em]; simp only [eval_add, eval_sub, eval_mul, vp, vk]
+    rw [Poly.m, em]; simp only [eval_sub, vp, vk]
   have vu : Poly.u.eval [p, t, g, d, H, Z, j] = u := by
-    rw [Poly.u, eu]; simp only [eval_add, eval_sub, eval_mul, vt, vo]
+    rw [Poly.u, eu]; simp only [eval_sub, vt, vo]
   have vK : Poly.K.eval [p, t, g, d, H, Z, j] = K := by
     rw [Poly.K, eK]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vo, vu]
   have vY : Poly.Y.eval [p, t, g, d, H, Z, j] = Y := by
-    rw [Poly.Y, eY]; simp only [eval_add, eval_sub, eval_mul, vp, vo, vR, vk]; ring
+    rw [Poly.Y, eY]; simp only [eval_sub, eval_mul, vp, vo, vR, vk]; ring
   have vh : Poly.h.eval [p, t, g, d, H, Z, j] = h := by
-    rw [Poly.h, eh]; simp only [eval_add, eval_sub, eval_mul, vt, vH, vo, vR]; ring
+    rw [Poly.h, eh]; simp only [eval_add, eval_mul, vt, vH, vo, vR]; ring
   have vA : Poly.A.eval [p, t, g, d, H, Z, j] = A := by
-    rw [Poly.A, eA]; simp only [eval_add, eval_sub, eval_mul, vj, vo, vr, vh]; ring
+    rw [Poly.A, eA]; simp only [eval_add, eval_mul, vj, vo, vr, vh]; ring
   have ve1 : Poly.e1.eval [p, t, g, d, H, Z, j] = e1 := by
-    rw [Poly.e1, eE1]; simp only [eval_add, eval_sub, eval_mul, vg, vr, vk, vu]
+    rw [Poly.e1, eE1]; simp only [eval_add, eval_mul, vg, vr, vk, vu]
   have ve2 : Poly.e2.eval [p, t, g, d, H, Z, j] = e2 := by
-    rw [Poly.e2, eE2]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vr, vu]
+    rw [Poly.e2, eE2]; simp only [eval_add, eval_mul, vp, vg, vr, vu]
   have ve3 : Poly.e3.eval [p, t, g, d, H, Z, j] = e3 := by
-    rw [Poly.e3, eE3]; simp only [eval_add, eval_sub, eval_mul, vg, vr, vR, vu]
+    rw [Poly.e3, eE3]; simp only [eval_add, eval_mul, vg, vr, vR, vu]
   have vL1 : Poly.L1.eval [p, t, g, d, H, Z, j] = L1 := by
-    rw [Poly.L1, eL1]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vo, vR, vk, vm, vu, vK, vY, vA]; ring
+    rw [Poly.L1, eL1]; simp only [eval_add, eval_mul, vp, vt, vo, vR, vk, vm, vu, vK, vY, vA]; ring
   have wB : 0 ≤ Poly.gB.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hB ?_
-    rw [Poly.gB]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gB]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vo, vD, vr, vR, vk, 
+        vm, vu, vK, vY, vA, ve1]; ring
   have wPX : 0 ≤ Poly.gPX.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hPX ?_
-    rw [Poly.gPX]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gPX]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vj, vo, vr, vR, 
+        vm, vY, vh, ve2]; ring
   have wP : 0 ≤ Poly.gP.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hP ?_
-    rw [Poly.gP]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gP]; simp only [eval_add, eval_sub, eval_mul, vt, vg, vd, vH, vj, vo, vD, vk, 
+        vm, vu, vK, vA]; ring
   have wS2 : 0 ≤ Poly.gS2.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hS2 ?_
-    rw [Poly.gS2]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]
+    rw [Poly.gS2]; simp only [eval_sub, eval_mul, vp, vR, vk, vq,
+]
   have wN : 0 ≤ Poly.gN.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hN ?_
-    rw [Poly.gN]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.gN]; simp only [eval_add, eval_sub, eval_mul, vp, vg, vH, vj, vo, vr, vq,
+        vm, vu, vh, ve1, ve2, ve3]; ring
   have wX : 0 ≤ Poly.gX.eval [p, t, g, d, H, Z, j] := by
     refine le_of_le_of_eq hX ?_
-    rw [Poly.gX]; simp only [eval_add, eval_sub, eval_mul, vp, vt, vg, vd, vH, vj, vo, vD, vr, vR, vk, vq,
-        vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]
+    rw [Poly.gX]; simp only [eval_sub, eval_mul, vp, vj, vR, 
+        vY]
   have wT : Poly.T2.eval [p, t, g, d, H, Z, j] = -(g * p * p * e1 * d * m) := by
-    rw [Poly.T2, Poly.T0]; simp only [eval_add, eval_sub, eval_mul, eval_one, vp, vt, vg, vd, vH, vj, vo,
-        vD, vr, vR, vk, vq, vm, vu, vK, vY, vh, vA, ve1, ve2, ve3, vL1]; ring
+    rw [Poly.T2, Poly.T0]; simp only [eval_sub, eval_mul, eval_one, vp, vg, vd, vo,
+        vm, ve1]; ring
   have h2 := hc ⟨wB, wPX, wP, wS2, wN, wX, trivial⟩
   rw [wT] at h2
   linarith

@@ -54,7 +54,7 @@ private theorem coords (W : Ring x U V a b m i d f J c k) (n : Fin 7) :
     have := congrArg (fun z => (1 / a) • z) e
     simp only [smul_add, smul_smul] at this
     rw [one_div_mul_cancel a0, one_smul] at this
-    rw [← this]; congr 1; congr 1; congr 1; ring; congr 1; ring
+    rw [← this]; module
   fin_cases n <;> simp [co]
   exacts [W.hA, by rw [W.hB]; module, by simpa only [one_div] using h2]
 

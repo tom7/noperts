@@ -1165,7 +1165,6 @@ theorem perp_le {p v : ℝ³} (p0 : p ≠ 0) : ⟪perp p v, perp p v⟫ ≤ ⟪v
     rw [div_mul_eq_mul_div]; exact div_nonneg (mul_self_nonneg _) real_inner_self_nonneg
   linarith
 
-set_option linter.unusedTactic false in
 /-- The level chord of the two vertices `5`, `6`. -/
 theorem chord_one {S : Set ℝ³} (hS : Convex ℝ S) {N : Nums} (Z : Sizes N) (hx : ∀ i, x i ∈ S) {A β : ℝ}
     {p e w : ℝ³} (hp : p = x 5 - x 3) (he : e = x 4 - x 3) (hw : w = x 6 - x 3 - (x 5 - x 3) - (N.b / N.m) • (x 4 - x 3)) (T : Thin N A β p e w) (p0 : p ≠ 0) :
@@ -1191,7 +1190,7 @@ theorem chord_one {S : Set ℝ³} (hS : Convex ℝ S) {N : Nums} (Z : Sizes N) (
     rw [← pp, ez, d5, d6]
     simp only [perp, inner_sub_right, inner_add_right, real_inner_smul_right]
     match_scalars <;> field_simp
-    all_goals ring
+    ring
   have q : ‖perp p w + (N.b / N.m) • perp p e‖ ^ 2 = ‖perp p w‖ ^ 2 + (N.b / N.m * ‖perp p e‖) ^ 2 + 2 * (N.b / N.m * ⟪perp p w, perp p e⟫) := by
     rw [norm_add_sq_real, norm_smul, real_inner_smul_right, Real.norm_of_nonneg (by linarith [Z.K1])]; ring
   rw [← q, zy, norm_smul, mul_pow, Real.norm_of_nonneg (by linarith)]
@@ -1239,7 +1238,6 @@ theorem heights {K K' k J ρ η μ P pw pe h0 h2 : ℝ} (P0 : 0 < P) (e2 : h2 = 
       linarith
     rw [q]; linarith [mul_le_mul_of_nonneg_left μ0 s0]
 
-set_option linter.unusedTactic false in
 /-- The level chord of the two vertices `2`, `0`, for an obtuse angle between `w'` and `e'`. -/
 theorem chord_two {S : Set ℝ³} (hS : Convex ℝ S) {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.LowFCorner) (g : Range N) (hx : ∀ i, x i ∈ S) {A β γ : ℝ}
     {p e w : ℝ³} (hp : p = x 5 - x 3) (he : e = x 4 - x 3) (hw : w = x 6 - x 3 - (x 5 - x 3) - (N.b / N.m) • (x 4 - x 3)) (T : Thin N A γ p e w) (p0 : p ≠ 0)
@@ -1313,7 +1311,6 @@ theorem chord_two {S : Set ℝ³} (hS : Convex ℝ S) {N : Nums} (R : N.Ring x U
   generalize ‖perp p e‖ ^ 2 = En at E0 ⊢
   linarith only [mul_le_mul_of_nonneg_right a2 W0, mul_le_mul_of_nonneg_right b2 E0, mul_le_mul_of_nonpos_right ab obt]
 
-set_option linter.unusedTactic false in
 /-- Every vertex is, up to a multiple of `p`, `α w' + β e'` with `0 ≤ α ≤ 1`, `0 ≤ β ≤ K`. -/
 theorem in_parallelogram {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.LowFCorner) (g : Range N)
     {p e w : ℝ³} (hp : p = x 5 - x 3) (he : e = x 4 - x 3) (hw : w = x 6 - x 3 - (x 5 - x 3) - (N.b / N.m) • (x 4 - x 3)) (i : Fin 7) :
@@ -1355,7 +1352,7 @@ theorem in_parallelogram {N : Nums} (R : N.Ring x U V) (L : N.Label) (h : N.LowF
     simp [X]; module
   · refine key (N.m / N.a) 0 (1 / N.a + N.m / N.a) μ0 μ1 le_rfl K0 (pt.trans ?_)
     simp [X]; match_scalars <;> field_simp
-    all_goals ring
+    ring
   · refine key 0 0 0 le_rfl zero_le_one le_rfl K0 (pt.trans ?_)
     simp [X]
   · refine key 0 1 0 le_rfl zero_le_one zero_le_one K1 (pt.trans ?_)

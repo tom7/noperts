@@ -315,7 +315,7 @@ theorem _root_.MinimalityExtra.cyclicRightAngledSolidOffFamilyRupert : CyclicRig
     have e2 : q 2 0 = q 0 1 := by rw [← c2, e1]
     have e3 : q 2 1 = q 1 0 := c3.symm
     have e4 : q 0 2 = q 1 0 := by rw [← c4, e3]
-    fin_cases a <;> refine ⟨?_, by simp [Fin.sum_univ_three, e1, e2, e3, e4]; try ring⟩
+    fin_cases a <;> refine ⟨?_, by first | (simp [Fin.sum_univ_three, e1, e2, e3, e4]; done) | (simp [Fin.sum_univ_three, e1, e4]; ring)⟩
     · simp [e4]
     · simp [e1, show (1 : Fin 3) + 2 = 0 from rfl]
     · simp [e2, e3, show (2 : Fin 3) + 1 = 0 from rfl, show (2 : Fin 3) + 2 = 1 from rfl]

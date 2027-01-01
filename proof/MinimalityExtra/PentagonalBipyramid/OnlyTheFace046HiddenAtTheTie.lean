@@ -599,7 +599,6 @@ private theorem v_neg (R : N.Ring x U V) (L : N.Label) (b1 : N.b = 1) (Jc : N.J 
 
 /-! ### Level: a row of the outline `4 5 1 6` -/
 
-set_option linter.unusedSimpArgs false in
 private theorem row {y : Fin 7 → ℝ³} {p e g : ℝ³} {a m i d f c k : ℝ} (C : Coords y p e g a m i d f c k) (hdet : det3 p e g ≠ 0)
     (nr : ¬ IsLocallyRupert (univ.image y)) (a1 : 1 < a) (m0 : 0 < m) (c0 : 0 < c) (k0 : 0 < k) (i0 : 0 < i) (f0 : 0 < f)
     (sf : 1 < i + f) (e' : i + f < 1 + d) (AB : (1 - i) * k < c * f) (u : (1 - i) * m < f * (a - 1))
@@ -670,11 +669,11 @@ private theorem row {y : Fin 7 → ℝ³} {p e g : ℝ³} {a m i d f c k : ℝ} 
   have aa : a * a⁻¹ = 1 := mul_inv_cancel₀ a0.ne'
   have K00 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (1) * (((c) - (1)) * ε - ((k) - (0)) * 1) - (-1) * (((1 - c) - (0)) * ε - ((k) - (0)) * ε) + (0) * (((1 - c) - (0)) * 1 - ((c) - (1)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, zero_mul]
     linarith only [k0]
   have K01 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (1) * (((-d) - (1)) * ε - ((f) - (0)) * 1) - (-1) * (((i) - (0)) * ε - ((f) - (0)) * ε) + (0) * (((i) - (0)) * 1 - ((-d) - (1)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, zero_mul]
     linarith only [f0]
   have K02 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (1) * (((-a⁻¹) - (1)) * ε - ((m / a) - (0)) * 1) - (-1) * (((a⁻¹) - (0)) * ε - ((m / a) - (0)) * ε) + (0) * (((a⁻¹) - (0)) * 1 - ((-a⁻¹) - (1)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
@@ -685,55 +684,55 @@ private theorem row {y : Fin 7 → ℝ³} {p e g : ℝ³} {a m i d f c k : ℝ} 
     linear_combination hε
   have K06 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (1) * (((0) - (1)) * ε - ((1) - (0)) * 1) - (-1) * (((0) - (0)) * ε - ((1) - (0)) * ε) + (0) * (((0) - (0)) * 1 - ((0) - (1)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, zero_mul]
     norm_num
   have K10 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (i - 1) * (((c) - (0)) * ε - ((k) - (0)) * 1) - (-d) * (((1 - c) - (1)) * ε - ((k) - (0)) * ε) + (f) * (((1 - c) - (1)) * 1 - ((c) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linear_combination AB
   have K12 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (i - 1) * (((-a⁻¹) - (0)) * ε - ((m / a) - (0)) * 1) - (-d) * (((a⁻¹) - (1)) * ε - ((m / a) - (0)) * ε) + (f) * (((a⁻¹) - (1)) * 1 - ((-a⁻¹) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, ma]
     linear_combination mul_neg_of_neg_of_pos (sub_neg.2 u) ai + f * aa
   have K13 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (i - 1) * (((0) - (0)) * ε - ((0) - (0)) * 1) - (-d) * (((0) - (1)) * ε - ((0) - (0)) * ε) + (f) * (((0) - (1)) * 1 - ((0) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linarith only [f0]
   have K14 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (i - 1) * (((1) - (0)) * ε - ((0) - (0)) * 1) - (-d) * (((0) - (1)) * ε - ((0) - (0)) * ε) + (f) * (((0) - (1)) * 1 - ((1) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linarith only [f0]
   have K16 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (i - 1) * (((0) - (0)) * ε - ((1) - (0)) * 1) - (-d) * (((0) - (1)) * ε - ((1) - (0)) * ε) + (f) * (((0) - (1)) * 1 - ((0) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linear_combination sf
   have K20 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (-i) * (((c) - (-d)) * ε - ((k) - (f)) * 1) - (d) * (((1 - c) - (i)) * ε - ((k) - (f)) * ε) + (1 - f) * (((1 - c) - (i)) * 1 - ((c) - (-d)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linear_combination AQ
   have K22 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (-i) * (((-a⁻¹) - (-d)) * ε - ((m / a) - (f)) * 1) - (d) * (((a⁻¹) - (i)) * ε - ((m / a) - (f)) * ε) + (1 - f) * (((a⁻¹) - (i)) * 1 - ((-a⁻¹) - (-d)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, ma]
     linear_combination mul_neg_of_neg_of_pos (sub_neg.2 v) ai + i * aa
   have K23 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (-i) * (((0) - (-d)) * ε - ((0) - (f)) * 1) - (d) * (((0) - (i)) * ε - ((0) - (f)) * ε) + (1 - f) * (((0) - (i)) * 1 - ((0) - (-d)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linarith only [i0]
   have K24 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (-i) * (((1) - (-d)) * ε - ((0) - (f)) * 1) - (d) * (((0) - (i)) * ε - ((0) - (f)) * ε) + (1 - f) * (((0) - (i)) * 1 - ((1) - (-d)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linarith only [i0]
   have K25 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (-i) * (((0) - (-d)) * ε - ((0) - (f)) * 1) - (d) * (((1) - (i)) * ε - ((0) - (f)) * ε) + (1 - f) * (((1) - (i)) * 1 - ((0) - (-d)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero]
     linear_combination sf
   have K30 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (0) * (((c) - (0)) * ε - ((k) - (1)) * 1) - (1) * (((1 - c) - (0)) * ε - ((k) - (1)) * ε) + (-1) * (((1 - c) - (0)) * 1 - ((c) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, zero_mul]
     linarith only [c1']
   have K31 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (0) * (((-d) - (0)) * ε - ((f) - (1)) * 1) - (1) * (((i) - (0)) * ε - ((f) - (1)) * ε) + (-1) * (((i) - (0)) * 1 - ((-d) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, zero_mul]
     linarith only [i0]
   have K32 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (0) * (((-a⁻¹) - (0)) * ε - ((m / a) - (1)) * 1) - (1) * (((a⁻¹) - (0)) * ε - ((m / a) - (1)) * ε) + (-1) * (((a⁻¹) - (0)) * 1 - ((-a⁻¹) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
@@ -744,11 +743,11 @@ private theorem row {y : Fin 7 → ℝ³} {p e g : ℝ³} {a m i d f c k : ℝ} 
     linear_combination hε
   have K35 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (0) * (((0) - (0)) * ε - ((0) - (1)) * 1) - (1) * (((1) - (0)) * ε - ((0) - (1)) * ε) + (-1) * (((1) - (0)) * 1 - ((0) - (0)) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul, ma]
+    simp only [mul_zero, zero_mul]
     norm_num
   have T1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (i - 1) * ((d) * ε - (1 - f) * 1) - (-d) * ((-i) * ε - (1 - f) * ε) + (f) * ((-i) * 1 - (d) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_
-    simp only [mul_zero, zero_mul]
+    simp only [mul_zero]
     linear_combination sf
   have T2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (-i) * ((1) * ε - (-1) * 1) - (d) * ((0) * ε - (-1) * ε) + (1 - f) * ((0) * 1 - (1) * ε) < 0 := by
     refine ev_neg (by fun_prop) ?_

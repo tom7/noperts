@@ -490,7 +490,6 @@ theorem Frame.cpeqRow (F : Frame x U V a m i d f J c k s1 R H s0 G N) (hL : ¬ I
     fin_cases l
     exacts [F.C, F.P, F.E, F.Q]
 
-set_option linter.unusedTactic false in
 /-- In the tied branch, `S < X`. -/
 theorem Frame.strict (F : Frame x U V a m i d f J c k s1 R H s0 G N) (hL : ¬ IsLocallyRupert (univ.image x)) (a0 : 0 < a) (m0 : 0 < m) (ma : m < a) (L1 : 0 < f - d * m)
     (u0 : (a - 1) * f ≤ (1 - i) * m) (hG : G * (1 * f - d * m) = 1 * (1 - i) - d * (a - 1)) {X S : ℝ}
@@ -517,7 +516,7 @@ theorem Frame.strict (F : Frame x U V a m i d f J c k s1 R H s0 G N) (hL : ¬ Is
     have := mul_pos G0 (show 0 < t by linarith)
     linarith
   have r := cpeq (u0 := fun ε => ε) (u1 := fun _ => 1) (u2 := fun _ => t) continuous_id continuous_const continuous_const ho 1
-    (z0 := 1) (z1 := -1) (z2 := 0) (by norm_num [form]; linarith) (fun l => by fin_cases l <;> simp [form] <;> (try field_simp) <;> (try ring_nf) <;> (try nlinarith [mul_pos m0 a0]))
+    (z0 := 1) (z1 := -1) (z2 := 0) (by norm_num [form]; linarith) (fun l => by fin_cases l <;> simp [form] <;> field_simp <;> ring_nf <;> nlinarith [mul_pos m0 a0])
   rw [gram, hX, hS] at r
   have hYM : ⟪x 4 - x 3, x 4 - x 3⟫ ≤ ⟪x 4 - x 3, x 5 - x 3⟫ := by linear_combination r
   have ind : (x 4 - x 3) - S • (x 6 - x 3) ≠ 0 := fun h => by
@@ -531,7 +530,6 @@ theorem Frame.strict (F : Frame x U V a m i d f J c k s1 R H s0 G N) (hL : ¬ Is
   rw [hX] at hM
   linarith only [cs, hYM, hM]
 
-set_option linter.unusedTactic false in
 /-- **The branch with a tied view.** -/
 theorem tied (W : Ring x U V a 1 m i d f J c k) (Lb : ApexEdgeHeights.Numbers a 1 m i d f J c k H s0 s1) (hL : ¬ IsLocallyRupert (univ.image x))
     (cJ : J + c = 1) (ma : m < a) (hn : (m - a + 1) * c ≤ c - k) (Hs : s0 < H) (u0 : (a - 1) * f ≤ (1 - i) * m) : False := by
@@ -603,10 +601,10 @@ theorem tied (W : Ring x U V a 1 m i d f J c k) (Lb : ApexEdgeHeights.Numbers a 
     rintro j rfl; norm_num [form]
   have rowC : 0 ≤ ⟪view x 0 0 1, view x (1 - 1 / a) (1 / a) (-(m / a))⟫ := by
     refine r1 1 (P0 1 rfl) fun l => ?_
-    fin_cases l <;> simp [form] <;> (try field_simp) <;> (try ring_nf) <;> (try nlinarith [mul_pos m0 a0])
+    fin_cases l <;> simp [form] <;> field_simp <;> (try ring_nf) <;> nlinarith [mul_pos m0 a0]
   have rowE : 0 ≤ ⟪view x 0 0 1, view x 1 (-1) 0⟫ := by
     refine r1 1 (P0 1 rfl) fun l => ?_
-    fin_cases l <;> simp [form] <;> (try field_simp) <;> (try ring_nf) <;> (try nlinarith [mul_pos m0 a0])
+    fin_cases l <;> simp [form] <;> field_simp <;> ring_nf <;> nlinarith [mul_pos m0 a0]
   have eC : (a - 1) * X + S = m := by
     rw [gram, hX, hS] at rowC
     have e : (a - 1) * X + S - m = a * ((1 - 1 / a) * X + 1 / a * S - m / a) := by field_simp

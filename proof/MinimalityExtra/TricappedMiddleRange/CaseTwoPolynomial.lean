@@ -87,11 +87,10 @@ def cert : Cert := [
 set_option maxRecDepth 1000000 in
 theorem check_T : check 16 [4, 3, 2, 2, 3, 3, 4] 26 T 4095 cert = true := by decide +kernel
 
-theorem main {m H β c Z w δ p x B i U k V t A L D : ℝ}
+theorem main {m H β c Z w δ p x B i U k V t A L : ℝ}
     (hm0 : 0 ≤ m) (hH0 : 0 ≤ H) (hβ0 : 0 ≤ β) (hc0 : 0 ≤ c) (hZ0 : 0 ≤ Z) (hw0 : 0 ≤ w) (hδ0 : 0 ≤ δ)
     (ep : p = 1 - 1) (ex : x = m + δ) (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β))
     (ek : k = H + U) (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
-    (eD : D = x + (t + 1) * k)
     (gj : 0 ≤ 1 - c * t) (gE : 0 ≤ 1 - (x - p)) (gd : 0 ≤ 1 - c) (gHl : 0 ≤ H - (c * i - w))
     (gs : 0 ≤ i * Z - A * (w - β)) (gnB2 : 0 ≤ Z - (x * H + c * (1 - x + H))) :
     0 ≤ (1 - 1 - rb x t A L V k H c Z p - x * c * c * (t * (x - p) - p)) := by
@@ -99,7 +98,7 @@ theorem main {m H β c Z w δ p x B i U k V t A L D : ℝ}
     intro y hy
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
     rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
-  subst eD eL eA et eV ek eU ei eB ex ep
+  subst eL eA et eV ek eU ei eB ex ep
   exact nonneg_of_check check_T (xs := [m, H, β, c, Z, w, δ]) rfl hxs
     ⟨gj, gE, mul_nonneg gE gE, gd, gHl, gs, gnB2, trivial⟩
 
@@ -1417,7 +1416,7 @@ theorem rW_nonneg {x p m H β c Z w B i U k V t A L D : ℝ}
         refine G (f := fun u => 1 - 1 - rb x t A L V k H c Z u - x * c * c * (t * (x - u) - u)) ?_ ?_
         · intro h
           have E0 : 0 ≤ 1 - (x - 0) := by linarith
-          exact L7.main (m := m) (δ := n) hm hH.le hβ hc.le hZ.le hw n0 z0 en eB ei eU ek eV et eA eL eD j0 E0 d0 hHl hs nB
+          exact L7.main (m := m) (δ := n) hm hH.le hβ hc.le hZ.le hw n0 z0 en eB ei eU ek eV et eA eL j0 E0 d0 hHl hs nB
         · intro h
           have p1 : 0 ≤ x - 1 := by linarith
           have E0 : 0 ≤ 1 - (x - (x - 1)) := by linarith

@@ -1227,7 +1227,6 @@ theorem cst_enc {w : ℕ} {k : ℤ} (h : ((w % P192 : ℕ) : ℤ) = P50 + k * P2
   refine ⟨by omega, by omega, ?_, ?_⟩
   · rw [a1]; push_cast; linarith
   · rw [a2]; push_cast; linarith
-set_option linter.unusedTactic false in
 theorem fits_valid {S : Sys} {v : ℕ → ℝ} (hv : S.Holds v) {av : List Row} (ha : ∀ w ∈ av, w.Holds v) :
     ∀ (l : List Op) (ix ms : List ℕ) (gs : List Gate) (i : ℕ), gs = S.gates.drop i → fits av l ix ms gs (S.nv + i) = true → Valid l (ms.map v) := by
   intro l
@@ -1278,7 +1277,7 @@ theorem fits_valid {S : Sys} {v : ℕ → ℝ} (hv : S.Holds v) {av : List Row} 
                 | exact .min (place_at h3.1) (place_at h3.2) hg) t)
             | (rename_i q1; cases q1; exact .cons (.cst (by rw [hg]; exact cst_enc (of_decide_eq_true h3))) t)
             | (exfalso; simp at h3; done)
-            | (rename_i q1; exfalso; revert q1; simp; done)
+            | (rename_i q1; exfalso; revert q1; simp)
         · simp at h
 theorem Prog.valid {S : Sys} (p : Prog S) {v : ℕ → ℝ} (hv : S.Holds v) (hs : S.State v p.need) :
     Valid p.ops ((List.range S.nv).map v) ∧ p.ops.length ≤ P14 := by

@@ -1116,7 +1116,7 @@ theorem M2 {m p H β c Z w x q B i U k V t A L D : ℝ}
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
     (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gex : 0 ≤ 1 - x)
     (gD : 0 ≤ rD A V i β H c Z w (x - p)) (gDx : 0 ≤ rD A V i β H c Z w x)
-    (gnbx : 0 ≤ 1 - 1 - rb x t A L V k H c Z q) (gbc : 0 ≤ rb x t A L V k H c Z p) :
+    (gnbx : 0 ≤ 1 - 1 - rb x t A L V k H c Z q) :
     0 ≤ rW x t A V k U B β H c Z w m p - ((x + Z) * H + w) * rb x t A L V k H c Z p := by
   have gm : 0 ≤ m := hm
   have hL1 : 0 < L := by rw [eL, eV]; linarith

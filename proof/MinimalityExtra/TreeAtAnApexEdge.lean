@@ -152,7 +152,7 @@ theorem atRingEdge {x : Fin 7 → ℝ³} {a b m i d f J c k : ℝ}
       fin_cases p <;> fin_cases q <;> first
         | exact (h1 rfl).elim
         | exact (h2 rfl).elim
-        | (simp only [hy, Matrix.cons_val, Fin.reduceFinMk, Fin.isValue, Fin.reduceAdd]; rw [dx, mul_div_cancel_left₀ _ hL]; simp [hK, pts, det3] <;> linarith)
+        | (simp only [hy, Matrix.cons_val, Fin.reduceFinMk, Fin.isValue, Fin.reduceAdd]; rw [dx, mul_div_cancel_left₀ _ hL]; first | (simp [hK, pts, det3]; done) | (simp [hK, pts, det3]; linarith))
     rw [e0]
     have := mul_pos_of_neg_of_neg hs P
     rwa [mul_assoc, mul_div_cancel₀ _ hL] at this
@@ -1143,7 +1143,7 @@ theorem exampleRingAndQuad :
       | exact (h1 rfl).elim
       | exact (h2 rfl).elim
       | exact (h3 rfl).elim
-      | (simp [face, R, pts, det3] <;> norm_num)
+      | (norm_num [face, R, pts, det3])
   exact ringAndQuad h5 h0 h1 hΔ (bipyramidFaces F) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)
@@ -1158,7 +1158,7 @@ theorem exampleTree :
       | exact (h1 rfl).elim
       | exact (h2 rfl).elim
       | exact (h3 rfl).elim
-      | (simp [face, R, pts, det3] <;> norm_num)
+      | (norm_num [face, R, pts, det3])
   have O : HasOutline (pts (43 / 8)⁻¹ (71 / 40) (17 / 40) (33 / 40) (3 / 4) (3 / 4) (7 / 8) (7 / 20) (3 / 8)) !₂[-16, 29, -4] ![0, 5, 3, 6] := by
     refine EdgeRow.outline_of_sign (σ := 1) (fun h => ?_) fun q j => ?_
     · have := congrArg (fun u : ℝ³ => u 0) h
@@ -1166,7 +1166,7 @@ theorem exampleTree :
     · fin_cases q <;> fin_cases j <;> intro h1 h2 <;> first
         | exact (h1 rfl).elim
         | exact (h2 rfl).elim
-        | (simp [LeverPentagon.S, pts, det3] <;> norm_num)
+        | (norm_num [LeverPentagon.S, pts, det3])
   exact tree h5 h0 h1 hΔ (bipyramidFaces F) O (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num)

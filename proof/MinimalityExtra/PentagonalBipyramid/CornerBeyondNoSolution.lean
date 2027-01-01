@@ -122,7 +122,7 @@ theorem S_mono {m k B M b : ℝ} (m1 : m ≤ 1) (bB : b ≤ B) (Bk : B ≤ k) (b
   refine mul_le_mul (by linarith) ((frac_mono m1 bB (by linarith)).trans ?_) (div_nonneg (by linarith) (by linarith)) (by linarith)
   exact div_le_div_of_nonneg_left (by linarith) d (by linarith)
 
-theorem G_mono {m k B M b : ℝ} (m0 : 0 ≤ m) (m1 : m ≤ 1) (bB : b ≤ B) (Bk : B ≤ k) (b0 : 0 ≤ b) (Mm : M ≤ m) (d : 0 < M + b) :
+theorem G_mono {m k B M b : ℝ} (m1 : m ≤ 1) (bB : b ≤ B) (Bk : B ≤ k) (b0 : 0 ≤ b) (Mm : M ≤ m) (d : 0 < M + b) :
     (m + k) * (1 + B) / (m + B) ≤ (M + k) * (1 + b) / (M + b) := by
   refine le_trans (b := (m + k) * (1 + b) / (m + b)) ?_ ?_
   · rw [mul_div_assoc, mul_div_assoc]
@@ -337,7 +337,7 @@ theorem G1_ok (p : 0 < mb X) : U (G1 X) q.G := by
     linarith
   rw [q.hG]
   refine U_add (U_sub ((U_dU (U_mU (U_add (U_self X.m0) b.k1) (U_add U_one (U_self (B0 X)))) M p).mono (by linarith)
-    (G_mono m0.le q.m1.le B B2 (v_nn _) b.m0.le M0)) L_one (by linarith)) (h1_ok q b)
+    (G_mono q.m1.le B B2 (v_nn _) b.m0.le M0)) L_one (by linarith)) (h1_ok q b)
 
 theorem A0_ok (p : 0 < mb X) (h : 0 < A0 X) : L (A0 X) (1 - q.h - q.S) := L_of_max (L_subMax (H0_ok q b) (L1_ok q b p)) h
 theorem f0_ok (p : 0 < mb X) (r : 0 < X.r0) (z : 0 < Z0 X) (h : 0 < f0 X) : L (f0 X) (1 - q.j * q.G / q.Z) :=

@@ -406,7 +406,7 @@ theorem Solid.map (W : Solid x U V a b m i d f J c k h) (A : ℝ³ ≃ₗ[ℝ] �
     hw := by
       simp only [← map_sub, ← map_smul]
       refine map_mem_closure (LinearMap.continuous_of_finiteDimensional (A : ℝ³ →ₗ[ℝ] ℝ³)) W.hw fun u hu => ?_
-      simpa only [Set.mem_ofPred_eq, LinearEquiv.coe_coe, adjoint_inner] using hu }
+      simpa only [Set.mem_ofPred_eq, LinearEquiv.coe_toLinearMap, adjoint_inner] using hu }
 
 theorem outline_perm {u : ℝ³} {r : Fin 5 → Fin 7} (σ : Equiv.Perm (Fin 7)) (H : HasOutline (fun j => x (σ j)) u r) : HasOutline x u (fun j => σ (r j)) := by
   refine ⟨H.1, fun l => ?_⟩

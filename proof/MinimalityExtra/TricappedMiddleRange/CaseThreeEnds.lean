@@ -31,7 +31,7 @@ theorem Su2 {m H β c Z w δ p x B i U k V t A L D : ℝ}
     (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) (gE : 0 ≤ 1 - (x - p))
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
     (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gD : 0 ≤ rD A V i β H c Z w (x - p))
-    (gnbc : 0 ≤ 1 - 1 - rb x t A L V k H c Z p) (gDm : 0 ≤ rD A V i β H c Z w m)
+    (gnbc : 0 ≤ 1 - 1 - rb x t A L V k H c Z p) 
     (gbm : 0 ≤ rb x t A L V k H c Z (x - m)) :
     0 ≤ rW x t A V k U B β H c Z w m p - ((x + Z) * H + w) * rb x t A L V k H c Z p := by
   have gm : 0 ≤ m := hm
@@ -270,9 +270,9 @@ theorem Su5 {m H β c Z w δ p x B i U k V t A L D : ℝ}
          gqe gcb gch gHm gs gDm
 
 /-- Case `m5`. -/
-theorem Sm5 {m p H β c Z w x q B i U k V t A L D : ℝ}
+theorem Sm5 {m p H β c Z w x B i U k V t A L D : ℝ}
     (hm : 0 ≤ m) (hH : 0 ≤ H) (hβ : 0 ≤ β) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hp : 0 ≤ p)
-    (ex : x = m + p) (eq : q = 1 - 1)
+    (ex : x = m + p) 
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
@@ -381,14 +381,14 @@ theorem Sm4 {m p H β c Z w x q B i U k V t A L D : ℝ}
 
 /-- Case `u6`. -/
 theorem Su6 {m H β c Z w δ p x B i U k V t A L D : ℝ}
-    (hm : 0 ≤ m) (hH : 0 ≤ H) (hβ : 0 ≤ β) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ m) (hH : 0 ≤ H) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hδ : 0 ≤ δ)
     (ep : p = 1 - 1) (ex : x = m + δ)
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
     (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) (gE : 0 ≤ 1 - (x - p))
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
-    (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gnD : 0 ≤ 1 - 1 - rD A V i β H c Z w (x - p))
+    (glH : 0 ≤ c * i - w - H) 
     (gDm : 0 ≤ rD A V i β H c Z w m) (gbc : 0 ≤ rb x t A L V k H c Z p) (ghc : 0 ≤ H - c) (gb1x : 0 ≤ β - 1)
     (hwβ : w ≤ β) :
     0 ≤ rW x t A V k U B β H c Z w m p := by
@@ -410,14 +410,14 @@ theorem Su6 {m H β c Z w δ p x B i U k V t A L D : ℝ}
 
 /-- Case `u7`. -/
 theorem Su7 {m H β c Z w δ p x B i U k V t A L D : ℝ}
-    (hm : 0 ≤ m) (hH : 0 ≤ H) (hβ : 0 ≤ β) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hδ : 0 ≤ δ)
+    (hm : 0 ≤ m) (hH : 0 ≤ H) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hδ : 0 ≤ δ)
     (ep : p = 1 - 1) (ex : x = m + δ)
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
     (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) (gE : 0 ≤ 1 - (x - p))
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
-    (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gnD : 0 ≤ 1 - 1 - rD A V i β H c Z w (x - p))
+    (glH : 0 ≤ c * i - w - H) (gnD : 0 ≤ 1 - 1 - rD A V i β H c Z w (x - p))
     (gDm : 0 ≤ rD A V i β H c Z w m) (gnbc : 0 ≤ 1 - 1 - rb x t A L V k H c Z p)
     (gbm : 0 ≤ rb x t A L V k H c Z (x - m)) (ghc : 0 ≤ H - c) (gb1x : 0 ≤ β - 1) (hwβ : w ≤ β) :
     0 ≤ rW x t A V k U B β H c Z w m p - ((x + Z) * H + w) * rb x t A L V k H c Z p := by
@@ -431,17 +431,17 @@ theorem Su7 {m H β c Z w δ p x B i U k V t A L D : ℝ}
      ghc gnD gb1x gnbc gDm gbm
 
 /-- Case `m6`. -/
-theorem Sm6 {m p H β c Z w x q B i U k V t A L D : ℝ}
-    (hm : 0 ≤ m) (hH : 0 ≤ H) (hβ : 0 ≤ β) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hp : 0 ≤ p)
-    (ex : x = m + p) (eq : q = 1 - 1)
+theorem Sm6 {m p H β c Z w x B i U k V t A L D : ℝ}
+    (hm : 0 ≤ m) (hH : 0 ≤ H) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hp : 0 ≤ p)
+    (ex : x = m + p) 
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
     (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) (gE : 0 ≤ 1 - (x - p))
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
-    (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gex : 0 ≤ 1 - x)
-    (gD : 0 ≤ rD A V i β H c Z w (x - p)) (gnDx : 0 ≤ 1 - 1 - rD A V i β H c Z w x)
-    (gbx : 0 ≤ rb x t A L V k H c Z q) (ghc : 0 ≤ H - c) (gb1x : 0 ≤ β - 1) (hwβ : w ≤ β) :
+    (glH : 0 ≤ c * i - w - H) 
+    
+    (ghc : 0 ≤ H - c) (gb1x : 0 ≤ β - 1) (hwβ : w ≤ β) :
     0 ≤ rW x t A V k U B β H c Z w m p := by
   have gm : 0 ≤ m := hm
   have gcb : 0 ≤ 1 - c * β := by linarith
@@ -454,15 +454,15 @@ theorem Sm6 {m p H β c Z w x q B i U k V t A L D : ℝ}
 
 /-- Case `m7`. -/
 theorem Sm7 {m p H β c Z w x q B i U k V t A L D : ℝ}
-    (hm : 0 ≤ m) (hH : 0 ≤ H) (hβ : 0 ≤ β) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hp : 0 ≤ p)
+    (hm : 0 ≤ m) (hH : 0 ≤ H) (hc : 0 ≤ c) (hZ : 0 ≤ Z) (hw : 0 ≤ w) (hcb : c * β ≤ 1) (hp : 0 ≤ p)
     (ex : x = m + p) (eq : q = 1 - 1)
     (eB : B = 1 + H) (ei : i = B + β) (eU : U = c * (1 + β)) (ek : k = H + U)
     (eV : V = Z + w) (et : t = x + V) (eA : A = x + t * H) (eL : L = 1 + V)
     (eD : D = x + (t + 1) * k)
     (gj : 0 ≤ 1 - c * t) (g3 : 0 ≤ 1 + β - t * U - m) (gd : 0 ≤ 1 - c) (gE : 0 ≤ 1 - (x - p))
     (geq : 0 ≤ L * (x - m - p) - Z * D + L * (p + t * H)) (gqe : 0 ≤ Z * D - L * (x - m - p) - L * (p + t * H))
-    (glH : 0 ≤ c * i - w - H) (gs : 0 ≤ i * Z - A * (w - β)) (gex : 0 ≤ 1 - x)
-    (gD : 0 ≤ rD A V i β H c Z w (x - p)) (gnDx : 0 ≤ 1 - 1 - rD A V i β H c Z w x)
+    (glH : 0 ≤ c * i - w - H) (gex : 0 ≤ 1 - x)
+    
     (gnbx : 0 ≤ 1 - 1 - rb x t A L V k H c Z q) (ghc : 0 ≤ H - c) (gb1x : 0 ≤ β - 1) (hwβ : w ≤ β) :
     0 ≤ rW x t A V k U B β H c Z w m p - ((x + Z) * H + w) * rb x t A L V k H c Z p := by
   have gm : 0 ≤ m := hm
