@@ -495,13 +495,15 @@ namespace MinimalityExtra
 
 open MinimalityExtra.TiePair MinimalityExtra.TwoRowStar
 
-private theorem tip_points (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) :
+/-- The seven points of the statements are the points `pt` of the numbers. -/
+theorem sevenPoints_eq_pt (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) :
     ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2] =
       fun i => (LinearEquiv.refl ℝ ℝ³) (pt ⟨a, b, u, v, p, q, c₁, c₂, c₃⟩ P i) := by
   funext i
   fin_cases i <;> simp [pt, vec, Nums.e]
 
-private theorem tip_case {a u b v p q c₁ c₂ c₃ : ℝ} (a1 : 1 ≤ a) (u1 : 1 ≤ u) (b1 : b < 1) (v1 : v < 1) (p1 : p < 1) (q1 : q < 1)
+/-- The hypotheses of the statements for the points give `SameRow`. -/
+theorem sameRow_of_numbers {a u b v p q c₁ c₂ c₃ : ℝ} (a1 : 1 ≤ a) (u1 : 1 ≤ u) (b1 : b < 1) (v1 : v < 1) (p1 : p < 1) (q1 : q < 1)
     (bv : 1 < b + v) (pq : 1 < p + q) (IYZ : a * v * (1 - p) + u * q * (1 - b) < v * q) (c10 : 0 < c₁) (c20 : 0 < c₂) (c30 : 0 < c₃)
     (csum : c₁ + c₂ + c₃ < 1) : SameRow ⟨a, b, u, v, p, q, c₁, c₂, c₃⟩ :=
   ⟨⟨zero_lt_one.trans_le a1, zero_lt_one.trans_le u1, show 0 < b by linarith, show 0 < v by linarith, show 0 < p by linarith,
@@ -547,9 +549,9 @@ theorem sixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert :
     have : 3 * (c₁ + c₂ + c₃) * p < 1 * p := by linarith
     have := lt_of_mul_lt_mul_right this p0.le
     linarith
-  rw [tip_points]
+  rw [sevenPoints_eq_pt]
   exact sameRow_low_tip (DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide))
-    (tip_case a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum) h1 h2 h5 h6 _
+    (sameRow_of_numbers a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum) h1 h2 h5 h6 _
 
 /-- **One pair of opposing rows at the tip, two large coefficients in one row.** Put `s = (1 - p) / q`, `t = (1 - b) / v`, `σ = (1 - q) / p`,
 `L = (a - 1) / u`, `r = c₃ / (1 - c₁ - c₂)`, `w = c₂ / (1 - c₁ - c₃)`, and define `z`, `x`, `y`, `λ`, `U`, `W` as in the statement. Suppose `λ ≥ 0`
@@ -595,9 +597,9 @@ theorem sixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert :
     have := p'.ne'
     field_simp
   subst hσ hL hU hW hP₀ hQ₀ hH₀
-  rw [tip_points]
+  rw [sevenPoints_eq_pt]
   exact sameRow_test_one (DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide))
-    (tip_case a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum) ⟨hr, hw, hz, hx, hy, hlam'⟩ lam0 zr' P0 Q0 H0 last' _
+    (sameRow_of_numbers a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum) ⟨hr, hw, hz, hx, hy, hlam'⟩ lam0 zr' P0 Q0 H0 last' _
 
 /-! ## Examples -/
 
@@ -606,18 +608,18 @@ variable {P : Fin 3 → ℝ³}
 /-- The hypotheses of `sameRow_low_tip` hold here, with `a = u = 1` and `c₂`, `c₃` much smaller than `c₁`. -/
 example (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (A : ℝ³ ≃ₗ[ℝ] ℝ³) :
     IsLocallyRupert (univ.image fun i => A (pt ⟨1, 2 / 3, 1, 3 / 4, 2 / 3, 3 / 4, 1 / 10, 1 / 1000, 1 / 2000⟩ P i)) := by
-  refine sameRow_low_tip hD (tip_case ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) ?_ ?_ ?_ ?_ A <;> norm_num
+  refine sameRow_low_tip hD (sameRow_of_numbers ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) ?_ ?_ ?_ ?_ A <;> norm_num
 
 /-- The hypotheses of `sameRow_test_one` hold here. -/
 example (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (A : ℝ³ ≃ₗ[ℝ] ℝ³) :
     IsLocallyRupert (univ.image fun i => A (pt ⟨1, 3 / 4, 39 / 20, 3 / 4, 19 / 20, 2 / 5, 1 / 4, 1 / 5, 1 / 20⟩ P i)) := by
-  refine sameRow_test_one hD (tip_case ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) (r := 1 / 11) (w := 2 / 7) (x := 12 / 19) (y := 12 / 19)
+  refine sameRow_test_one hD (sameRow_of_numbers ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) (r := 1 / 11) (w := 2 / 7) (x := 12 / 19) (y := 12 / 19)
     (z := 7 / 209) (lam := 236 / 195) ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ ?_ ?_ ?_ ?_ ?_ ?_ A <;> norm_num [coefP, coefQ, coefH]
 
 /-- The hypotheses of `sameRow_test_two` hold here, with the weight `1`. The last inequality has the margin `1 / 44544` in the form `P + Q - s H`. -/
 example (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (A : ℝ³ ≃ₗ[ℝ] ℝ³) :
     IsLocallyRupert (univ.image fun i => A (pt ⟨1, 2 / 3, 1, 3 / 4, 2 / 3, 3 / 4, 149 / 435, 26 / 145, 26 / 145⟩ P i)) := by
-  refine sameRow_test_two hD (tip_case ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) (r := 3 / 8) (w := 3 / 8) (x := 3 / 8) (y := 3 / 8)
+  refine sameRow_test_two hD (sameRow_of_numbers ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) (r := 3 / 8) (w := 3 / 8) (x := 3 / 8) (y := 3 / 8)
     (z := 15 / 64) (lam := 11 / 145) (x' := 3 / 8) (y' := 3 / 8) (z' := 15 / 64) (lam' := 11 / 145) (f := 1)
     ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ ?_ ?_ ?_ ?_ ?_ rfl rfl rfl ?_ ?_ ?_ ?_ A <;>
   norm_num [coefP, coefQ, coefH, mirror]

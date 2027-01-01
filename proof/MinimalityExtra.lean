@@ -19440,6 +19440,58 @@ def SixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert : Prop 
     IsLocallyRupert (Finset.univ.image
       ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
 
+/-- **Two large coefficients in one row: four rows with explicit multipliers.** The six points are `I, J, K = P 0, P 1, P 2`, linearly
+independent, and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`.
+The seventh point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. The coefficients `a, u` (of `X`) are
+at least `1`, the other four `b, v, p, q` are less than `1`, `b + v` and `p + q` are greater than `1`, and `a v (1 - p) + u q (1 - b) < v q` (the
+face `I Y Z`).
+
+Put `σ = (1 - q) / p`, `s = (1 - p) / q`, `M = (u - 1) / a`, `r = c₃ / (1 - c₁ - c₂)`, `N = p (1 + M)`, `t = 1 + (1 - c₁ - c₂ - c₃) / c₁`,
+`R = 1 + M q - p t`, `V = 1 + M q + M p t`, `α = (V + r (N - R)) / (σ u + r (a + 1 - 2 q) + u (1 - σ) / (1 - s))` and
+`β = N - R - α (a + 1 - 2 q)`. Suppose `σ ≤ c₂ / (1 - c₁ - c₃)`, `p t ≥ a + u - q`, `α ≥ 1 + M`, `β ≥ 0` and
+`N ≥ α ((a - q) (1 - σ) + 1 - q)`, where the inequalities `α ≥ 1 + M` and the last one are not both equalities. Then the solid is locally Rupert,
+for all lengths and angles. The hypotheses hold, for instance, at `a, u = 11/10, 1`, `b, v = 4/5, 1/2`, `p, q = 9/10, 3/5`,
+`c₁, c₂, c₃ = 3/10, 3/10, 1/10`, where `α = 513/481`.
+
+Why: Suppose that the solid is not locally Rupert for some lengths and angles. Then the inner product of the two vectors of each of four rows is
+not negative: `(I - J) · E` for a suitable vector `E`, `(J - r K) · (I - J)`, `(I - σ J) · (X - Z)` and `K · (s I - J)`. (The second row needs a
+further condition; if it fails, the solid is locally Rupert by two other rows.) Add them with the multipliers `1 / c₁`, `β`, `α` and
+`α u (1 - σ) / (1 - s)`. The products of different points cancel, as does the term with `K · K`, and the factors of `I · I` and `J · J` are not
+positive and not both `0`. So the sum is negative, a contradiction. The multipliers are found by solving for this cancellation, and the
+hypotheses say that they have the right signs. -/
+def SixVerticesWithATipAndFourRowsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P → 1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 →
+    1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q → 0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    let σ := (1 - q) / p
+    let s := (1 - p) / q
+    let M := (u - 1) / a
+    let r := c₃ / (1 - c₁ - c₂)
+    let Pn := p * (1 + M)
+    let t := 1 + (1 - c₁ - c₂ - c₃) / c₁
+    let R := 1 + M * q - p * t
+    let V := 1 + M * q + M * p * t
+    let α := (V + r * (Pn - R)) / (σ * u + r * (a + 1 - 2 * q) + u * (1 - σ) / (1 - s))
+    let β := Pn - R - α * (a + 1 - 2 * q)
+    σ ≤ c₂ / (1 - c₁ - c₃) → a + u - q ≤ p * t → 1 + M ≤ α → 0 ≤ β → α * ((a - q) * (1 - σ) + 1 - q) ≤ Pn →
+    1 + M < α ∨ α * ((a - q) * (1 - σ) + 1 - q) < Pn →
+    IsLocallyRupert (univ.image ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1,
+      c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+/-- **A tip that is low against one side.** The points are as in `SixVerticesWithATipAndFourRowsAreLocallyRupert`, with `a, u ≥ 1`, `b, p < 1`
+and `q < a`, but with no upper bound for `v`. The tip is *low* if `p t < a + u - q`, where `t = 1 + (1 - c₁ - c₂ - c₃) / c₁`: then its part
+`1 - c₁ - c₂ - c₃` below the plane `I J K` is small against `c₁`. If the tip is low and `(1 - v) / b ≤ (1 - q) / p`, then the solid is locally
+Rupert, for all lengths and angles. The hypotheses hold, for instance, at `a, u = 6/5, 1`, `b, v = 7/10, 9/10`, `p, q = 4/5, 7/10`,
+`c₁, c₂, c₃ = 3/10, 3/20, 2/5`.
+
+Why: The third statement of `ShapeRulesForATipAndTwoTriangles` compares the two other triangles `Y` and `Z` under conditions on the tip, which
+here are `q < a` and `p t < a + u - q`. Its conclusion for a solid that is not locally Rupert is `(1 - q) / p < (1 - v) / b`. -/
+def SixVerticesWithATipLowAgainstOneSideAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P → 1 ≤ a → 1 ≤ u → 0 < b → b < 1 → 0 < v → 0 < p → p < 1 →
+    0 < q → q < a → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q → 0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    (1 - v) / b ≤ (1 - q) / p → p * (1 + (1 - c₁ - c₂ - c₃) / c₁) < a + u - q →
+    IsLocallyRupert (univ.image ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1,
+      c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
 /-- **Two large coefficients in a chain, six views.** The six points are `I, J, K = P 0, P 1, P 2`, linearly independent, and `X = a J + u K`,
 `Y = b I + v K`, `Z = p I + q J`. The seventh point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and
 `c₁ + c₂ + c₃ < 1`. Here `a, v ≥ 1`, `u, b, p, q` are between `0` and `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`).

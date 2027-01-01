@@ -608,6 +608,7 @@ public import MinimalityExtra.TwoRowSameRowNeedle
 public import MinimalityExtra.HexagonParallelSides
 public import MinimalityExtra.ThreeLargeFiveConditions
 public import MinimalityExtra.TipPairTests
+public import MinimalityExtra.TipPairEightRows
 
 /-!
 # The definitions of `MinimalityExtra.lean` agree with the project's
@@ -6394,3 +6395,31 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.TwoRowStar.side_of_faces
+
+-- `SixVerticesWithATipAndFourRowsAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesWithATipAndFourRowsAreLocallyRupert :=
+  MinimalityExtra.sixVerticesWithATipAndFourRowsAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesWithATipAndFourRowsAreLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesWithATipAndFourRowsAreLocallyRupert
+
+-- `SixVerticesWithATipLowAgainstOneSideAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesWithATipLowAgainstOneSideAreLocallyRupert :=
+  MinimalityExtra.sixVerticesWithATipLowAgainstOneSideAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesWithATipLowAgainstOneSideAreLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesWithATipLowAgainstOneSideAreLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.eight_rows'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.TwoRowStar.eight_rows
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.eight_rows_mirror'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.TwoRowStar.eight_rows_mirror
