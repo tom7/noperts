@@ -17578,6 +17578,47 @@ def HexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert : Pr
     0 < test (l - W) l → 0 < test (l - W) W → 0 < test (W - m) W → 0 < test (W - m) m →
     IsLocallyRupert (univ.image x)
 
+/-- **Two parallel sides of a hexagon, and corners of the two arcs at different heights.** Take a finite solid and a hexagon `l M w L m W` of its
+vertices (the path `r` lists it as `m, L, w, M, l, W`). The opposite sides `wL` and `Wl` cut the hexagon into the arcs `l M w` and `L m W`. The
+view `u` is a view in which these two sides are parallel on the screen, reached from both sides: There are views `v` arbitrarily near `u` with
+this outline in which the turn from `wL` to `Wl`, the sign of `det3 v (w - L) (l - W)`, is positive, and others in which it is negative. (`u`
+itself need not have this outline.) The three conditions with products say that in `u` the other four sides turn as in a convex hexagon, and
+`cross u (l - W) ≠ 0` that `l` and `W` are not at the same point of the screen. If there is a height `τ` with `L`, `m`, `W` below it and `l`,
+`M`, `w` above it, then the solid is locally Rupert.
+
+Why: We turn the solid such that the two ends of the side `wL` move along this side. The remaining choice is a linear function of the height,
+which says how fast a vertex moves. We let it vanish at the height `τ` and make it steep, of the size of `1 / det3 v (w - L) (l - W)`. Then at
+the corners on the four other sides it dominates and has the right sign, because of the heights. At the side `Wl` this large factor cancels
+against the determinant, and what remains can be made positive. For this we need views on one side of the parallel position, and which side
+depends on the solid, hence both are assumed to exist. -/
+def HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u l M w L m W : ℝ³) (τ : ℝ), Function.Injective r →
+    (fun i => x (r i)) = ![m, L, w, M, l, W] →
+    (∀ ε > 0, ∃ v, ‖v - u‖ < ε ∧ HasOutline x v r ∧ 0 < det3 v (w - L) (l - W)) →
+    (∀ ε > 0, ∃ v, ‖v - u‖ < ε ∧ HasOutline x v r ∧ det3 v (w - L) (l - W) < 0) →
+    0 < det3 u (w - L) (w - M) * det3 u (w - L) (M - l) → det3 u (w - L) (w - M) * det3 u (w - L) (W - m) < 0 →
+    det3 u (w - L) (w - M) * det3 u (w - L) (m - L) < 0 → cross u (l - W) ≠ 0 →
+    ⟪u, L⟫ < τ → ⟪u, m⟫ < τ → ⟪u, W⟫ < τ → τ < ⟪u, l⟫ → τ < ⟪u, M⟫ → τ < ⟪u, w⟫ →
+    IsLocallyRupert (univ.image x)
+
+/-- **A farthest corner of a hexagon, at a height that separates the other corners.** With the notation of
+`HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert`, now the view `u` has the outline. The four conditions with
+products say that `W` is farther from the line `wL` on the screen than `l` and `m`, and `l` is farther than `M`. Suppose that `L` and `m` are
+lower than `W`, and that `l`, `M`, `w` are higher. The last condition says that the horizontal chord of the screen from `W` to the line `wL` is
+not perpendicular to `wL`. Then the solid is locally Rupert.
+
+Why: The motion is as above, with a linear function of the height that vanishes at the height of `W`. If it is steep enough, it dominates at all
+contacts away from `W`, with the right sign because of the heights. The two contacts at `W` do not depend on the steepness. The two other
+parameters of the motion make both of them positive, which is possible unless the chord is perpendicular to `wL`. -/
+def HexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u l M w L m W : ℝ³), Function.Injective r → HasOutline x u r →
+    (fun i => x (r i)) = ![m, L, w, M, l, W] →
+    0 < det3 u (w - L) (w - M) * det3 u (w - L) (M - l) → 0 < det3 u (w - L) (w - M) * det3 u (w - L) (l - W) →
+    det3 u (w - L) (w - M) * det3 u (w - L) (W - m) < 0 → det3 u (w - L) (w - M) * det3 u (w - L) (m - L) < 0 →
+    ⟪u, L⟫ < ⟪u, W⟫ → ⟪u, m⟫ < ⟪u, W⟫ → ⟪u, W⟫ < ⟪u, l⟫ → ⟪u, W⟫ < ⟪u, M⟫ → ⟪u, W⟫ < ⟪u, w⟫ →
+    ⟪u, w - L⟫ * ⟪w - L, W - L⟫ - ⟪u, W - L⟫ * ⟪w - L, w - L⟫ ≠ 0 →
+    IsLocallyRupert (univ.image x)
+
 /-- **A hexagonal outline near a view with three corners at one height.** In the view `u` the corners `m`, `M`, `W` of the outline `l M w L m W` have
 the same height, `L` is lower, `l` and `w` are higher. The three products of determinants fix the directions of the sides `lM`, `mW`, `Wl` relative
 to the side `wL` (either orientation of the outline is allowed). Then the solid is locally Rupert, unless the point of the line `Lw` at the height
@@ -19344,6 +19385,37 @@ def SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnle
         ≤ (1 - c₃ - c₂) * (b * (v * a * (1 - p) + q * (1 - b) * (u - 1)))) ∧
     (c₁ * (a + u - q) < p * (1 - c₂ - c₃) → (1 - c₁ - c₃) * (1 - q) < c₂ * p → c₂ * (b - p * (1 - v)) ≤ (1 - c₁ - c₃) * (q * (1 - v))) ∧
     (c₁ * (u + a - v) < b * (1 - c₃ - c₂) → (1 - c₁ - c₂) * (1 - v) < c₃ * b → c₃ * (p - b * (1 - q)) ≤ (1 - c₁ - c₂) * (v * (1 - q)))
+
+/-- **Two large coefficients in a chain: five conditions.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent,
+and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`. The seventh
+point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. The coefficients `a` (of `J` in `X`) and `v`
+(of `K` in `Y`) are at least `1`, the other four `u, b, p, q` are less than `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`). If
+the solid is not locally Rupert for some lengths and angles, then all of the following hold. Each line is the failure of one sufficient
+condition for being locally Rupert for all lengths and angles. With `l = p (a - 1) (v - 1)` and `r = u b (1 - q)`, and views given by their
+coordinates in the basis `I, J, K` or by a point or a difference of points:
+1. `a (1 - p) + u q < q`, by `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert`;
+2. the views `I` and `(0, -1, k)` for a suitable `k`;
+3. the views `K` and `J - i I` for a suitable `i`;
+4. three views, with the outlines `I J X Y`, `I Y X Z` and `I Y K J` (if `r < l`);
+5. a view in the plane `K X Y` and a view `I - k K`.
+
+The hypotheses on the numbers and the five conditions hold, for instance, at `a, u = 11/10, 2/5`, `b, v = 2/5, 13/10`, `p, q = 9/10, 9/10`,
+`c₁, c₂, c₃ = 2/5, 1/10, 1/10`. -/
+def SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
+    1 ≤ a → 1 ≤ v → 0 < u → u < 1 → 0 < b → b < 1 → 0 < p → p < 1 → 0 < q → q < 1 → a * v * (1 - p) + u * q * (1 - b) < v * q →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    ¬ IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2]) →
+    a * (1 - p) + u * q < q ∧
+    c₂ * (v - u * (1 - b)) ≤ a * (1 - b) * (1 - c₁ - c₃) ∧
+    c₁ * (a - q * (1 - u)) ≤ (1 - c₂ - c₃) * ((1 - u) * p) ∧
+    (p * (a - 1) * (v - 1) ≤ u * b * (1 - q) ∨
+      p * (a - 1) * (v - 1) * a * v * (1 - p) ≤ u * b * (1 - q) * ((1 - u) * q * (1 - b)) ∨
+      p * (a - 1) * (v - 1) * a * c₃ ≤ u * b * (1 - q) * ((1 - u) * (1 - c₁ - c₂))) ∧
+    (a * (b + v - p) ≤ q * (b + v - u) ∨
+      (u * b * (1 - q) ≤ p * (a - 1) * (v - 1) ∧ b * (u * (1 - c₂) + (a - 1) * c₃) < c₁ * ((a - 1) * (v - 1))) ∨
+      c₂ * (p * (a + u - 1) * (b + v - 1)) ≤ ((1 - c₁ - c₃) * a - (1 - u) * c₂) * (u * b * (1 - q) - p * (a - 1) * (v - 1)))
 
 end TipAndTwoViews
 

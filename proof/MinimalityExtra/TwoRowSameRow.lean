@@ -47,103 +47,22 @@ structure SameRow (N : Nums) : Prop extends Base N where
   q1 : N.q < 1
   IYZ : N.a * N.v * (1 - N.p) + N.u * N.q * (1 - N.b) < N.v * N.q
 
-/-- `two_views` with a tilt of the second view. -/
-private theorem two_views' (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (w u d d' : Fin 3 → ℝ) (hw : ∃ i, w i ≠ 0) (hu : ∃ i, u i ≠ 0) {k l : ℕ}
-    (c : Fin (k + 3) → Fin 7) (c' : Fin (l + 3) → Fin 7) (hc : Function.Injective c) (hc' : Function.Injective c')
-    (next : ∀ i, c (i + 2) ≠ c i ∧ c (i + 2) ≠ c (i + 1)) (next' : ∀ i, c' (i + 2) ≠ c' i ∧ c' (i + 2) ≠ c' (i + 1))
-    (side : ∀ i, Side N w d (c i) (c (i + 1))) (side' : ∀ i, Side N u d' (c' i) (c' (i + 1)))
-    (pos : ∀ i, 0 ≤ cdet (N.e (c i)) (N.e (c (i + 1))) (N.e (c (i + 2))) w)
-    (neg : ∀ i, cdet (N.e (c i)) (N.e (c (i + 1))) (N.e (c (i + 2))) u < 0)
-    (pos' : ∀ i, 0 ≤ cdet (N.e (c' i)) (N.e (c' (i + 1))) (N.e (c' (i + 2))) w)
-    (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (pt N P i)) := by
-  let B := fun (i : Fin (k + 3)) (z : Fin 3 → ℝ) => cdet (N.e (c i)) (N.e (c (i + 1))) (N.e (c (i + 2))) z
-  let lam := ∑ i, B i w / -B i u
-  have term : ∀ i, 0 ≤ B i w / -B i u := fun i => div_nonneg (pos i) (neg_nonneg.2 (neg i).le)
-  have lam0 : 0 ≤ lam := sum_nonneg fun i _ => term i
-  have opp : ∀ i, 0 ≤ B i (fun j => -(w j + lam * u j)) := by
-    intro i
-    have h : B i w / -B i u ≤ lam := single_le_sum (fun j _ => term j) (mem_univ i)
-    rw [div_le_iff₀ (neg_pos.2 (neg i))] at h
-    have e : B i (fun j => -(w j + lam * u j)) = lam * -B i u - B i w := by
-      simp only [B, cdet]; ring
-    rw [e]
-    exact sub_nonneg.2 h
-  have m : -(vec P w + lam • vec P u) = vec P (fun j => -(w j + lam * u j)) := by
-    simp only [vec]
-    module
-  exact locallyRupert_of_two_rows (pt N P) c c' (vec P w) (vec P u) lam hc hc' lam0 (vec_ne hD hw)
-    (m ▸ tilt_mem hD hw c next side _ opp) (tilt_mem (N := N) (P := P) (d := d') hD hu c' next' side' w pos') A
-
 /-! ## The first piece -/
-
-/-- A number just below `(v - u (1 - b)) / (a (1 - b))`. -/
-private theorem pick_k (S : SameRow N) (h : N.a * (1 - N.b) * (1 - N.c₁ - N.c₃) < N.c₂ * (N.v - N.u * (1 - N.b))) :
-    ∃ k, 1 - N.c₁ - N.c₃ < N.c₂ * k ∧ N.v * (1 - N.p) < k * N.q * (1 - N.b) ∧
-      N.b * N.u + N.p * N.v - N.p * N.u < k * (N.a * N.p + N.b * N.q - N.a * N.b) ∧ N.a * (1 - N.b) * k < N.v - N.u * (1 - N.b) := by
-  have b' := sub_pos.2 S.b1
-  have a0 := S.a
-  obtain ⟨K, hK⟩ : ∃ K, N.a * (1 - N.b) * K = N.v - N.u * (1 - N.b) :=
-    ⟨(N.v - N.u * (1 - N.b)) / (N.a * (1 - N.b)), mul_div_cancel₀ _ (mul_pos a0 b').ne'⟩
-  have A : 0 < N.c₂ * K - (1 - N.c₁ - N.c₃) := by
-    have : N.a * (1 - N.b) * (1 - N.c₁ - N.c₃) < N.a * (1 - N.b) * (N.c₂ * K) := by
-      linear_combination h - N.c₂ * hK
-    exact sub_pos.2 (lt_of_mul_lt_mul_left this (mul_pos a0 b').le)
-  have B : 0 < K * N.q * (1 - N.b) - N.v * (1 - N.p) := by
-    have : N.a * (N.v * (1 - N.p)) < N.a * (K * N.q * (1 - N.b)) := by
-      have e := congrArg (N.q * ·) hK
-      linarith [S.IYZ]
-    exact sub_pos.2 (lt_of_mul_lt_mul_left this a0.le)
-  have C : 0 < K * (N.a * N.p + N.b * N.q - N.a * N.b) - (N.b * N.u + N.p * N.v - N.p * N.u) := by
-    have : 0 < N.a * (1 - N.b) * (K * (N.a * N.p + N.b * N.q - N.a * N.b) - (N.b * N.u + N.p * N.v - N.p * N.u)) := by
-      have := mul_pos S.b (sub_pos.2 S.IYZ)
-      have e := congrArg ((N.a * N.p + N.b * N.q - N.a * N.b) * ·) hK
-      linarith
-    exact pos_of_mul_pos_right this (mul_pos a0 b').le
-  have H : ∀ᶠ τ : ℝ in 𝓝[>] 0, 0 < τ := self_mem_nhdsWithin
-  have e1 := Lex.ev (m₁ := -N.c₂) (Or.inl A)
-  have e2 := Lex.ev (m₁ := -(N.q * (1 - N.b))) (Or.inl B)
-  have e3 := Lex.ev (m₁ := -(N.a * N.p + N.b * N.q - N.a * N.b)) (Or.inl C)
-  obtain ⟨τ, τ0, e1, e2, e3⟩ := (H.and (e1.and (e2.and e3))).exists
-  have := mul_pos τ0 (mul_pos a0 b')
-  exact ⟨K - τ, by linarith, by linarith, by linarith, by linarith⟩
 
 /-- **The first piece.** If `a (1 - b) (1 - c₁ - c₃) < c₂ (v - u (1 - b))`, then the solid is locally Rupert, and so is every linear image of it.
 The two views are `(b (u - 1), a (1 - v), 0)`, with the outline `I`, `J`, `X`, `Y`, and `(0, -1, k)`, with the outline `I`, `Z`, `X`, `K`. -/
 theorem sameRow_one (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N)
     (h : N.a * (1 - N.b) * (1 - N.c₁ - N.c₃) < N.c₂ * (N.v - N.u * (1 - N.b)))
     (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (pt N P i)) := by
-  obtain ⟨k, hk1, hk2, hk3, hk4⟩ := pick_k S h
   have pq : 0 < N.p + N.q - 1 := sub_pos.2 S.pq
   have au : 0 < N.a + N.u - 1 := sub_pos.2 S.au
   have bv : 0 < N.b + N.v - 1 := sub_pos.2 S.bv
-  have b' := sub_pos.2 S.b1
   have v' := sub_pos.2 S.v1
   have p' := sub_pos.2 S.p1
   have q' := sub_pos.2 S.q1
   have u' : 0 ≤ N.u - 1 := sub_nonneg.2 S.u1
   have uv : 0 < N.u - N.v := by linarith [S.u1, S.v1]
-  have s0 : 0 < 1 - N.c₁ - N.c₂ - N.c₃ := by linarith [S.sum]
-  have c13 : 0 < 1 - N.c₁ - N.c₃ := by linarith [S.c₂]
-  have k0 : 0 < k := pos_of_mul_pos_right (c13.trans hk1) S.c₂.le
-  have k1 : 0 < k - 1 := by
-    have : N.c₂ * 1 < N.c₂ * k := by linarith
-    exact sub_pos.2 (lt_of_mul_lt_mul_left this S.c₂.le)
-  have kq : 0 < k * N.q + N.p - 1 := by
-    have : (1 - N.p) * (1 - N.b) < k * N.q * (1 - N.b) := by
-      have := mul_nonneg p'.le (sub_nonneg.2 (show 1 - N.b ≤ N.v by linarith))
-      linarith
-    have := lt_of_mul_lt_mul_right this b'.le
-    linarith
-  have ha : 0 < N.a * k - k + N.u := by
-    have := mul_nonneg k0.le (sub_nonneg.2 S.a1)
-    linarith [S.u]
-  have ha' : 0 < N.a * k + N.u - 1 := by
-    have := mul_pos S.a k0
-    linarith
-  have vk : 0 < N.v - k * (1 - N.b) := by
-    have := mul_nonneg (mul_nonneg k0.le b'.le) (sub_nonneg.2 S.a1)
-    have := mul_nonneg S.u.le b'.le
-    linarith
+  have c13 : 0 < 1 - N.c₁ - N.c₃ := by linarith [S.c₂, S.sum]
   have W : 0 < N.a * (1 - N.v) + N.b * (N.u - 1) := add_pos_of_pos_of_nonneg (mul_pos S.a v') (mul_nonneg S.b.le u')
   have bp : 0 < N.b - N.p * (1 - N.v) := by
     have := mul_nonneg p'.le v'.le
@@ -220,72 +139,6 @@ theorem sameRow_one (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N)
     intro i
     fin_cases i
     exacts [s01, s13, s34, s40]
-  have side' : ∀ i : Fin 4, Side N ![0, -1, k] ![1, 0, 0] (![0, 5, 3, 2] i) (![0, 5, 3, 2] (i + 1)) := by
-    have T06 : 0 < k * N.q * (1 - N.c₁) - (1 - N.p) * (N.c₂ * k + N.c₃) := by
-      have h1 := mul_lt_mul_of_pos_left (show N.c₂ + N.c₃ < 1 - N.c₁ by linarith [S.sum]) (mul_pos k0 S.q)
-      have h2 := mul_nonneg (mul_nonneg S.c₂.le k0.le) pq.le
-      have h3 := mul_pos S.c₃ kq
-      linarith
-    have X : 0 < N.a * k * N.p - N.a * k + k * N.q + N.p * N.u - N.u := by
-      have qa : 0 < N.q - N.a * (1 - N.p) := by
-        have : N.v * (N.a * (1 - N.p)) < N.v * N.q := by
-          have := mul_pos (mul_pos S.u S.q) b'
-          linarith [S.IYZ]
-        exact sub_pos.2 (lt_of_mul_lt_mul_left this S.v.le)
-      have : 0 < N.q * (1 - N.b) * (k * (N.q - N.a * (1 - N.p)) - N.u * (1 - N.p)) := by
-        have h1 := mul_lt_mul_of_pos_right hk2 qa
-        have h2 := mul_le_mul_of_nonneg_left S.IYZ.le p'.le
-        linarith
-      have := pos_of_mul_pos_right this (mul_pos S.q b').le
-      linarith
-    have s05 : Side N ![0, -1, k] ![1, 0, 0] 0 5 := by
-      intro j j1 j2
-      fin_cases j
-      · exact absurd rfl j1
-      · left_of (mul_pos k0 pq)
-      · left_of kq
-      · left_of X
-      · left_of (show 0 < k * N.q * (1 - N.b) - N.v * (1 - N.p) by linarith)
-      · exact absurd rfl j2
-      · left_of T06
-    have s53 : Side N ![0, -1, k] ![1, 0, 0] 5 3 := by
-      have Y : 0 < -(N.a * N.b * k) + N.a * k * N.p + N.b * k * N.q - N.b * N.u + N.p * N.u - N.p * N.v := by linarith
-      have T : 0 < (1 - N.c₁ - N.c₂ - N.c₃) * (N.a * k * N.p + N.p * N.u) + N.c₁ * (N.a * k * N.p - N.a * k + k * N.q + N.p * N.u - N.u) +
-          N.c₂ * (N.p * (N.a * k - k + N.u)) + N.c₃ * (N.p * (N.a * k + N.u - 1)) :=
-        add_pos (add_pos (add_pos (mul_pos s0 (add_pos (mul_pos (mul_pos S.a k0) S.p) (mul_pos S.p S.u))) (mul_pos S.c₁ X))
-          (mul_pos S.c₂ (mul_pos S.p ha))) (mul_pos S.c₃ (mul_pos S.p ha'))
-      intro j j1 j2
-      fin_cases j
-      · left_of X
-      · left_of (mul_pos S.p ha)
-      · left_of (mul_pos S.p ha')
-      · exact absurd rfl j2
-      · left_of Y
-      · exact absurd rfl j1
-      · left_of T
-    have s32 : Side N ![0, -1, k] ![1, 0, 0] 3 2 := by
-      intro j j1 j2
-      fin_cases j
-      · left_of ha'
-      · tilt_of au
-      · exact absurd rfl j2
-      · exact absurd rfl j1
-      · left_of (mul_pos S.b ha')
-      · left_of (mul_pos S.p ha')
-      · left_of (mul_pos S.c₁ ha')
-    have s20 : Side N ![0, -1, k] ![1, 0, 0] 2 0 := by
-      intro j j1 j2
-      fin_cases j
-      · exact absurd rfl j2
-      · left_of k1
-      · exact absurd rfl j1
-      · left_of ha'
-      · left_of bv
-      · left_of kq
-      · left_of (show 0 < N.c₁ + N.c₂ * k + N.c₃ - 1 by linarith)
-    intro i
-    fin_cases i
-    exacts [s05, s53, s32, s20]
   have pos : ∀ i : Fin 4, 0 ≤ cdet (N.e (![0, 1, 3, 4] i)) (N.e (![0, 1, 3, 4] (i + 1))) (N.e (![0, 1, 3, 4] (i + 2)))
       ![N.b * (N.u - 1), N.a * (1 - N.v), 0] := by
     intro i
@@ -294,13 +147,6 @@ theorem sameRow_one (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N)
     · refine le_of_le_of_eq (mul_pos (mul_pos S.b uv) au).le ?_; sidecalc
     · refine le_of_le_of_eq (mul_pos (mul_pos S.a uv) bv).le ?_; sidecalc
     · refine le_of_le_of_eq (mul_pos S.v W).le ?_; sidecalc
-  have neg : ∀ i : Fin 4, cdet (N.e (![0, 1, 3, 4] i)) (N.e (![0, 1, 3, 4] (i + 1))) (N.e (![0, 1, 3, 4] (i + 2))) ![0, -1, k] < 0 := by
-    intro i
-    fin_cases i
-    · refine lt_of_eq_of_lt ?_ (neg_neg_of_pos ha); sidecalc
-    · refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos S.b ha)); sidecalc
-    · refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (show 0 < N.v - N.u * (1 - N.b) - N.a * (1 - N.b) * k by linarith)); sidecalc
-    · refine lt_of_eq_of_lt ?_ (neg_neg_of_pos vk); sidecalc
   have pos' : ∀ i : Fin 4, 0 ≤ cdet (N.e (![0, 5, 3, 2] i)) (N.e (![0, 5, 3, 2] (i + 1))) (N.e (![0, 5, 3, 2] (i + 2)))
       ![N.b * (N.u - 1), N.a * (1 - N.v), 0] := by
     have Z : 0 < N.a * (1 - N.p) * (1 - N.v) + N.b * N.q * (N.u - 1) :=
@@ -312,8 +158,7 @@ theorem sameRow_one (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N)
     · refine le_of_le_of_eq (mul_nonneg (mul_nonneg S.a.le u') bv.le) ?_; sidecalc
     · refine le_of_le_of_eq Z.le ?_; sidecalc
   have neZ : ∃ i, (![N.b * (N.u - 1), N.a * (1 - N.v), 0] : Fin 3 → ℝ) i ≠ 0 := ⟨1, by simpa using (mul_pos S.a v').ne'⟩
-  exact two_views' hD _ ![0, -1, k] ![1, 0, -1] ![1, 0, 0] neZ ⟨1, by simp⟩ ![0, 1, 3, 4] ![0, 5, 3, 2] (by decide) (by decide)
-    (by decide) (by decide) side side' pos neg pos' A
+  exact second_IZXK hD S.toBase S.a1 S.b1 S.p1 S.IYZ h _ ![1, 0, -1] neZ side pos pos' A
 
 /-! ## The second piece -/
 
@@ -515,7 +360,7 @@ private theorem two_at (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N) (j : 
       · refine le_of_le_of_eq (mul_nonneg S.p.le u') ?_; sidecalc
       · refine le_of_le_of_eq (mul_pos S.p S.u).le ?_; sidecalc
       · refine le_of_le_of_eq S.p.le ?_; sidecalc
-    exact two_views' hD ![0, 1, 0] _ ![1, 0, -1] ![-1, 0, 0] ne neU ![0, 1, 3, 4] ![1, 2, 3, 5] (by decide) (by decide)
+    exact two_views_tilt hD ![0, 1, 0] _ ![1, 0, -1] ![-1, 0, 0] ne neU ![0, 1, 3, 4] ![1, 2, 3, 5] (by decide) (by decide)
       (by decide) (by decide) side side' pos neg pos' A
   · have E' : 0 ≤ -turnZ N j := neg_nonneg.2 E
     have side31 : Side N ![-(N.a * N.b), N.a * N.b * j, N.a * (1 - N.v) + N.b * (N.u - 1) * j] ![-1, 0, 0] 3 1 := by
@@ -551,7 +396,7 @@ private theorem two_at (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N) (j : 
       · refine le_of_eq ?_; sidecalc
       · refine le_of_eq ?_; sidecalc
       · refine le_of_eq ?_; sidecalc
-    exact two_views' hD ![0, 1, 0] _ ![1, 0, -1] ![-1, 0, 0] ne neU ![0, 1, 3, 4] ![1, 2, 3] (by decide) (by decide)
+    exact two_views_tilt hD ![0, 1, 0] _ ![1, 0, -1] ![-1, 0, 0] ne neU ![0, 1, 3, 4] ![1, 2, 3] (by decide) (by decide)
       (by decide) (by decide) side side' pos neg pos' A
 
 /-- **The second piece.** If `c₁ (a b v + a (1 - v) (b + v - 1) + b v (u - 1)) > (1 - c₂ - c₃) b (a v + (1 - b) (u - 1))`, then the solid is
@@ -1091,7 +936,7 @@ private theorem three_core (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N) (
   have ne : ∃ i, (![N.p * (N.q * N.u * (1 - N.b) + N.v * (1 - N.p) * (N.a - 1)), -((1 - N.q) * (N.q * N.u * (1 - N.b) + N.v * (1 - N.p) * (N.a -
       1)) + (N.a - 1) * (N.p + N.q - 1) * N.v), -((N.p + N.q - 1) * N.v * N.u)] : Fin 3 → ℝ) i ≠ 0 :=
     ⟨0, by simpa using And.intro S.p.ne' E0.ne'⟩
-  exact two_views' hD _ ![0, y, -1] ![-(1 - N.b), 0, 2 * N.v] ![1, 0, 0] ne ⟨2, by simp⟩ ![1, 5, 4, 2] ![0, 6, 1, 3, 5]
+  exact two_views_tilt hD _ ![0, y, -1] ![-(1 - N.b), 0, 2 * N.v] ![1, 0, 0] ne ⟨2, by simp⟩ ![1, 5, 4, 2] ![0, 6, 1, 3, 5]
     (by decide) (by decide) (by decide) (by decide) side side' pos neg pos' A
 
 /-- **The third piece.** Suppose `b < p`, `b (a + u - q) < p (a + u - v)`, and the inequality `h4` (the tip is beyond the side `J K`). Then the
@@ -1394,7 +1239,7 @@ theorem sameRow_four (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : SameRow N)
     · refine le_of_le_of_eq w ?_; sidecalc
     · refine le_of_le_of_eq w ?_; sidecalc
   have ne : ∃ j, (![-N.p, N.a - N.q, N.u] : Fin 3 → ℝ) j ≠ 0 := ⟨2, by simpa using S.u.ne'⟩
-  exact two_views' hD _ ![i, -1, 0] ![0, 1, 0] ![0, 0, 1] ne ⟨1, by simp⟩ ![1, 6, 2, 4, 5] ![0, 5, 3, 2]
+  exact two_views_tilt hD _ ![i, -1, 0] ![0, 1, 0] ![0, 0, 1] ne ⟨1, by simp⟩ ![1, 6, 2, 4, 5] ![0, 5, 3, 2]
     (by decide) (by decide) (by decide) (by decide) side side' pos neg pos' A
 
 /-- **The mirror image of the fourth piece.** -/

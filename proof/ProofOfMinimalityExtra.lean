@@ -602,6 +602,8 @@ public import MinimalityExtra.HexagonContactLine
 public import MinimalityExtra.TwoRowSameRow
 public import MinimalityExtra.TricappedSignsAlongAHubEdge
 public import MinimalityExtra.TrianglePassage
+public import MinimalityExtra.TwoRowChain
+public import MinimalityExtra.HexagonParallelSides
 
 /-!
 # The definitions of `MinimalityExtra.lean` agree with the project's
@@ -6243,3 +6245,45 @@ example : MinimalityExtra.TricappedWithATriangleLargerThanAViewIsRupert :=
 -- A theorem without a statement in `MinimalityExtra.lean`.
 /-- info: 'MinimalityExtra.TrianglePassage.Caps.isRupert_of_triangle_maps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrianglePassage.Caps.isRupert_of_triangle_maps
+
+-- `SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert
+
+-- `HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert`.
+example : MinimalityExtra.HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert :=
+  MinimalityExtra.hexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert
+/-- info: 'MinimalityExtra.hexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert
+
+-- `HexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert`.
+example : MinimalityExtra.HexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert :=
+  MinimalityExtra.hexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert
+/-- info: 'MinimalityExtra.hexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainFirstPieceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainFirstPieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainSecondPieceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainSecondPieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainThreeRowPieceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainThreeRowPieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainFourthPieceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainFourthPieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.SeparatedHeights.isLocallyRupert_of_parallel_sides_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeparatedHeights.isLocallyRupert_of_parallel_sides_cell
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.SeparatedHeights.isLocallyRupert_of_farthest_corner_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeparatedHeights.isLocallyRupert_of_farthest_corner_cell

@@ -16,6 +16,9 @@ Each theorem uses two views and `locallyRupert_of_two_rows`. A view is given by 
   faces `IYZ` and `JXZ`, with the outline `I`, `Z`, `J`, `T`.
 
 The main consequence is `SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert`, the case of `views_minusK`.
+
+At the end: `two_views_tilt`, where both views are tilted, and `second_IZXK`, a second view which `TwoRowSameRow.lean` and
+`TwoRowChain.lean` share.
 -/
 
 @[expose] public section
@@ -800,6 +803,187 @@ example (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (A : ℝ³ ≃ₗ[ℝ] ℝ³) :
   refine star_J hD ?_ ?_ ?_ ?_ ?_ rfl rfl rfl ?_ ?_ A
   · constructor <;> norm_num
   all_goals norm_num
+
+/-- A point on the line of a side, on the left after the tilt. -/
+local macro "tilt_of" h:term : tactic => `(tactic| (right; constructor; · sidecalc
+                                                    · refine lt_of_lt_of_eq $h ?_; sidecalc))
+
+/-- A negative turn: minus the given positive number. -/
+local macro "neg_of" h:term : tactic => `(tactic| (refine lt_of_eq_of_lt ?_ (neg_neg_of_pos $h); sidecalc))
+
+/-! ## Tilts of both views, and a common half for the two large coefficients -/
+
+/-- `two_views` with tilts of both views. -/
+theorem two_views_tilt (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (w u d d' : Fin 3 → ℝ) (hw : ∃ i, w i ≠ 0) (hu : ∃ i, u i ≠ 0) {k l : ℕ}
+    (c : Fin (k + 3) → Fin 7) (c' : Fin (l + 3) → Fin 7) (hc : Function.Injective c) (hc' : Function.Injective c')
+    (next : ∀ i, c (i + 2) ≠ c i ∧ c (i + 2) ≠ c (i + 1)) (next' : ∀ i, c' (i + 2) ≠ c' i ∧ c' (i + 2) ≠ c' (i + 1))
+    (side : ∀ i, Side N w d (c i) (c (i + 1))) (side' : ∀ i, Side N u d' (c' i) (c' (i + 1)))
+    (pos : ∀ i, 0 ≤ cdet (N.e (c i)) (N.e (c (i + 1))) (N.e (c (i + 2))) w)
+    (neg : ∀ i, cdet (N.e (c i)) (N.e (c (i + 1))) (N.e (c (i + 2))) u < 0)
+    (pos' : ∀ i, 0 ≤ cdet (N.e (c' i)) (N.e (c' (i + 1))) (N.e (c' (i + 2))) w)
+    (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (pt N P i)) := by
+  let B := fun (i : Fin (k + 3)) (z : Fin 3 → ℝ) => cdet (N.e (c i)) (N.e (c (i + 1))) (N.e (c (i + 2))) z
+  let lam := ∑ i, B i w / -B i u
+  have term : ∀ i, 0 ≤ B i w / -B i u := fun i => div_nonneg (pos i) (neg_nonneg.2 (neg i).le)
+  have lam0 : 0 ≤ lam := sum_nonneg fun i _ => term i
+  have opp : ∀ i, 0 ≤ B i (fun j => -(w j + lam * u j)) := by
+    intro i
+    have h : B i w / -B i u ≤ lam := single_le_sum (fun j _ => term j) (mem_univ i)
+    rw [div_le_iff₀ (neg_pos.2 (neg i))] at h
+    have e : B i (fun j => -(w j + lam * u j)) = lam * -B i u - B i w := by
+      simp only [B, cdet]; ring
+    rw [e]
+    exact sub_nonneg.2 h
+  have m : -(vec P w + lam • vec P u) = vec P (fun j => -(w j + lam * u j)) := by
+    simp only [vec]
+    module
+  exact locallyRupert_of_two_rows (pt N P) c c' (vec P w) (vec P u) lam hc hc' lam0 (vec_ne hD hw)
+    (m ▸ tilt_mem hD hw c next side _ opp) (tilt_mem (N := N) (P := P) (d := d') hD hu c' next' side' w pos') A
+
+/-- A number just below `(v - u (1 - b)) / (a (1 - b))`. -/
+theorem pick_k (S : Base N) (b1 : N.b < 1) (IYZ : N.a * N.v * (1 - N.p) + N.u * N.q * (1 - N.b) < N.v * N.q)
+    (h : N.a * (1 - N.b) * (1 - N.c₁ - N.c₃) < N.c₂ * (N.v - N.u * (1 - N.b))) :
+    ∃ k, 1 - N.c₁ - N.c₃ < N.c₂ * k ∧ N.v * (1 - N.p) < k * N.q * (1 - N.b) ∧
+      N.b * N.u + N.p * N.v - N.p * N.u < k * (N.a * N.p + N.b * N.q - N.a * N.b) ∧ N.a * (1 - N.b) * k < N.v - N.u * (1 - N.b) := by
+  have b' := sub_pos.2 b1
+  have a0 := S.a
+  obtain ⟨K, hK⟩ : ∃ K, N.a * (1 - N.b) * K = N.v - N.u * (1 - N.b) :=
+    ⟨(N.v - N.u * (1 - N.b)) / (N.a * (1 - N.b)), mul_div_cancel₀ _ (mul_pos a0 b').ne'⟩
+  have A : 0 < N.c₂ * K - (1 - N.c₁ - N.c₃) := by
+    have : N.a * (1 - N.b) * (1 - N.c₁ - N.c₃) < N.a * (1 - N.b) * (N.c₂ * K) := by
+      linear_combination h - N.c₂ * hK
+    exact sub_pos.2 (lt_of_mul_lt_mul_left this (mul_pos a0 b').le)
+  have B : 0 < K * N.q * (1 - N.b) - N.v * (1 - N.p) := by
+    have : N.a * (N.v * (1 - N.p)) < N.a * (K * N.q * (1 - N.b)) := by
+      have e := congrArg (N.q * ·) hK
+      linarith
+    exact sub_pos.2 (lt_of_mul_lt_mul_left this a0.le)
+  have C : 0 < K * (N.a * N.p + N.b * N.q - N.a * N.b) - (N.b * N.u + N.p * N.v - N.p * N.u) := by
+    have : 0 < N.a * (1 - N.b) * (K * (N.a * N.p + N.b * N.q - N.a * N.b) - (N.b * N.u + N.p * N.v - N.p * N.u)) := by
+      have := mul_pos S.b (sub_pos.2 IYZ)
+      have e := congrArg ((N.a * N.p + N.b * N.q - N.a * N.b) * ·) hK
+      linarith
+    exact pos_of_mul_pos_right this (mul_pos a0 b').le
+  have H : ∀ᶠ τ : ℝ in 𝓝[>] 0, 0 < τ := self_mem_nhdsWithin
+  have e1 := Lex.ev (m₁ := -N.c₂) (Or.inl A)
+  have e2 := Lex.ev (m₁ := -(N.q * (1 - N.b))) (Or.inl B)
+  have e3 := Lex.ev (m₁ := -(N.a * N.p + N.b * N.q - N.a * N.b)) (Or.inl C)
+  obtain ⟨τ, τ0, e1, e2, e3⟩ := (H.and (e1.and (e2.and e3))).exists
+  have := mul_pos τ0 (mul_pos a0 b')
+  exact ⟨K - τ, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- **A first view with the outline `I`, `J`, `X`, `Y`.** Suppose `a ≥ 1`, `b < 1`, the face `I Y Z`, and
+`a (1 - b) (1 - c₁ - c₃) < c₂ (v - u (1 - b))`. Let `w` be a view with the outline `I`, `J`, `X`, `Y`, or a limit of such views, at which no
+turn of `I`, `Z`, `X`, `K` is negative. Then the solid is locally Rupert. The second view is `(0, -1, k)` with the outline `I`, `Z`, `X`,
+`K`. This serves both `u ≥ 1 > v` (`TwoRowStar.sameRow_one`) and `u < 1 ≤ v` (`chainRow_b`). -/
+theorem second_IZXK (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (S : Base N) (a1 : 1 ≤ N.a) (b1 : N.b < 1) (p1 : N.p < 1)
+    (IYZ : N.a * N.v * (1 - N.p) + N.u * N.q * (1 - N.b) < N.v * N.q)
+    (h : N.a * (1 - N.b) * (1 - N.c₁ - N.c₃) < N.c₂ * (N.v - N.u * (1 - N.b)))
+    (w d : Fin 3 → ℝ) (hw : ∃ i, w i ≠ 0)
+    (side : ∀ i : Fin 4, Side N w d (![0, 1, 3, 4] i) (![0, 1, 3, 4] (i + 1)))
+    (pos : ∀ i : Fin 4, 0 ≤ cdet (N.e (![0, 1, 3, 4] i)) (N.e (![0, 1, 3, 4] (i + 1))) (N.e (![0, 1, 3, 4] (i + 2))) w)
+    (pos' : ∀ i : Fin 4, 0 ≤ cdet (N.e (![0, 5, 3, 2] i)) (N.e (![0, 5, 3, 2] (i + 1))) (N.e (![0, 5, 3, 2] (i + 2))) w)
+    (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => A (pt N P i)) := by
+  obtain ⟨k, hk1, hk2, hk3, hk4⟩ := pick_k S b1 IYZ h
+  have pq : 0 < N.p + N.q - 1 := sub_pos.2 S.pq
+  have au : 0 < N.a + N.u - 1 := sub_pos.2 S.au
+  have bv : 0 < N.b + N.v - 1 := sub_pos.2 S.bv
+  have b' := sub_pos.2 b1
+  have s0 : 0 < 1 - N.c₁ - N.c₂ - N.c₃ := by linarith [S.sum]
+  have c13 : 0 < 1 - N.c₁ - N.c₃ := by linarith [S.c₂]
+  have k0 : 0 < k := pos_of_mul_pos_right (c13.trans hk1) S.c₂.le
+  have k1 : 0 < k - 1 := by
+    have : N.c₂ * 1 < N.c₂ * k := by linarith [S.sum]
+    exact sub_pos.2 (lt_of_mul_lt_mul_left this S.c₂.le)
+  have kq : 0 < k * N.q + N.p - 1 := by
+    have := mul_pos (show 0 < k - 1 from k1) S.q
+    linarith
+  have ha : 0 < N.a * k - k + N.u := by
+    have := mul_nonneg k0.le (sub_nonneg.2 a1)
+    linarith [S.u]
+  have ha' : 0 < N.a * k + N.u - 1 := by
+    have := mul_nonneg k0.le (sub_nonneg.2 a1)
+    linarith [S.u]
+  have vk : 0 < N.v - k * (1 - N.b) := by
+    have := mul_nonneg (mul_nonneg k0.le b'.le) (sub_nonneg.2 a1)
+    have := mul_nonneg S.u.le b'.le
+    linarith
+  have side' : ∀ i : Fin 4, Side N ![0, -1, k] ![1, 0, 0] (![0, 5, 3, 2] i) (![0, 5, 3, 2] (i + 1)) := by
+    have T06 : 0 < k * N.q * (1 - N.c₁) - (1 - N.p) * (N.c₂ * k + N.c₃) := by
+      have h1 := mul_lt_mul_of_pos_left (show N.c₂ + N.c₃ < 1 - N.c₁ by linarith [S.sum]) (mul_pos k0 S.q)
+      have h2 := mul_nonneg (mul_nonneg S.c₂.le k0.le) pq.le
+      have h3 := mul_pos S.c₃ kq
+      linarith
+    have X : 0 < N.a * k * N.p - N.a * k + k * N.q + N.p * N.u - N.u := by
+      have qa : 0 < N.q - N.a * (1 - N.p) := by
+        have : N.v * (N.a * (1 - N.p)) < N.v * N.q := by
+          have := mul_pos (mul_pos S.u S.q) b'
+          linarith
+        exact sub_pos.2 (lt_of_mul_lt_mul_left this S.v.le)
+      have : 0 < N.q * (1 - N.b) * (k * (N.q - N.a * (1 - N.p)) - N.u * (1 - N.p)) := by
+        have p' : 0 ≤ 1 - N.p := (sub_pos.2 p1).le
+        have h1 := mul_lt_mul_of_pos_right hk2 qa
+        have h2 := mul_le_mul_of_nonneg_left IYZ.le p'
+        linarith
+      have := pos_of_mul_pos_right this (mul_pos S.q b').le
+      linarith
+    have s05 : Side N ![0, -1, k] ![1, 0, 0] 0 5 := by
+      intro j j1 j2
+      fin_cases j
+      · exact absurd rfl j1
+      · left_of (mul_pos k0 pq)
+      · left_of kq
+      · left_of X
+      · left_of (show 0 < k * N.q * (1 - N.b) - N.v * (1 - N.p) by linarith)
+      · exact absurd rfl j2
+      · left_of T06
+    have s53 : Side N ![0, -1, k] ![1, 0, 0] 5 3 := by
+      have Y : 0 < -(N.a * N.b * k) + N.a * k * N.p + N.b * k * N.q - N.b * N.u + N.p * N.u - N.p * N.v := by linarith
+      have T : 0 < (1 - N.c₁ - N.c₂ - N.c₃) * (N.a * k * N.p + N.p * N.u) + N.c₁ * (N.a * k * N.p - N.a * k + k * N.q + N.p * N.u - N.u) +
+          N.c₂ * (N.p * (N.a * k - k + N.u)) + N.c₃ * (N.p * (N.a * k + N.u - 1)) :=
+        add_pos (add_pos (add_pos (mul_pos s0 (add_pos (mul_pos (mul_pos S.a k0) S.p) (mul_pos S.p S.u))) (mul_pos S.c₁ X))
+          (mul_pos S.c₂ (mul_pos S.p ha))) (mul_pos S.c₃ (mul_pos S.p ha'))
+      intro j j1 j2
+      fin_cases j
+      · left_of X
+      · left_of (mul_pos S.p ha)
+      · left_of (mul_pos S.p ha')
+      · exact absurd rfl j2
+      · left_of Y
+      · exact absurd rfl j1
+      · left_of T
+    have s32 : Side N ![0, -1, k] ![1, 0, 0] 3 2 := by
+      intro j j1 j2
+      fin_cases j
+      · left_of ha'
+      · tilt_of au
+      · exact absurd rfl j2
+      · exact absurd rfl j1
+      · left_of (mul_pos S.b ha')
+      · left_of (mul_pos S.p ha')
+      · left_of (mul_pos S.c₁ ha')
+    have s20 : Side N ![0, -1, k] ![1, 0, 0] 2 0 := by
+      intro j j1 j2
+      fin_cases j
+      · exact absurd rfl j2
+      · left_of k1
+      · exact absurd rfl j1
+      · left_of ha'
+      · left_of bv
+      · left_of kq
+      · left_of (show 0 < N.c₁ + N.c₂ * k + N.c₃ - 1 by linarith)
+    intro i
+    fin_cases i
+    exacts [s05, s53, s32, s20]
+  have neg : ∀ i : Fin 4, cdet (N.e (![0, 1, 3, 4] i)) (N.e (![0, 1, 3, 4] (i + 1))) (N.e (![0, 1, 3, 4] (i + 2))) ![0, -1, k] < 0 := by
+    intro i
+    fin_cases i
+    · neg_of ha
+    · neg_of (mul_pos S.b ha)
+    · neg_of (show 0 < N.v - N.u * (1 - N.b) - N.a * (1 - N.b) * k by linarith)
+    · neg_of vk
+  exact two_views_tilt hD w ![0, -1, k] d ![1, 0, 0] hw ⟨1, by simp⟩ ![0, 1, 3, 4] ![0, 5, 3, 2] (by decide) (by decide)
+    (by decide) (by decide) side side' pos neg pos' A
 
 end MinimalityExtra.TwoRowStar
 
