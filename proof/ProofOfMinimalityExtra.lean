@@ -618,6 +618,9 @@ public import MinimalityExtra.FreePentagonQuadrilateral
 public import MinimalityExtra.CappedOctahedron.Statements9
 public import MinimalityExtra.OverItsBase
 public import MinimalityExtra.LongSide
+public import MinimalityExtra.CappedOctahedron.Statements10
+public import MinimalityExtra.SimpleShapeConditions
+public import MinimalityExtra.ThreeVerticesAtOneHeight
 public import MinimalityExtra.TipArcRow
 public import MinimalityExtra.TwistedSymmetricFamily
 public import MinimalityExtra.ThreeLargeFiveConditions
@@ -6509,6 +6512,66 @@ example : MinimalityExtra.CappedOctahedronWithALongSideOfTheBase :=
   MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
 /-- info: 'MinimalityExtra.cappedOctahedronWithALongSideOfTheBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
+
+-- `LocallyForBaseNormalSumAboveOne`.
+example : MinimalityExtra.LocallyForBaseNormalSumAboveOne :=
+  MinimalityExtra.locallyForBaseNormalSumAboveOne
+/-- info: 'MinimalityExtra.locallyForBaseNormalSumAboveOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForBaseNormalSumAboveOne
+
+-- `LocallyForPairBelowOneAndSecondRow`.
+example : MinimalityExtra.LocallyForPairBelowOneAndSecondRow :=
+  MinimalityExtra.locallyForPairBelowOneAndSecondRow
+/-- info: 'MinimalityExtra.locallyForPairBelowOneAndSecondRow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForPairBelowOneAndSecondRow
+
+-- `LocallyForPairBelowOneAndLargerPiercingNumber`.
+example : MinimalityExtra.LocallyForPairBelowOneAndLargerPiercingNumber :=
+  MinimalityExtra.locallyForPairBelowOneAndLargerPiercingNumber
+/-- info: 'MinimalityExtra.locallyForPairBelowOneAndLargerPiercingNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForPairBelowOneAndLargerPiercingNumber
+
+-- `BaseCornerBoundForEdgesNotAcute`.
+example : MinimalityExtra.BaseCornerBoundForEdgesNotAcute :=
+  MinimalityExtra.baseCornerBoundForEdgesNotAcute
+/-- info: 'MinimalityExtra.baseCornerBoundForEdgesNotAcute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseCornerBoundForEdgesNotAcute
+
+-- `BaseCornerBoundForPiercingSumOne`.
+example : MinimalityExtra.BaseCornerBoundForPiercingSumOne :=
+  MinimalityExtra.baseCornerBoundForPiercingSumOne
+/-- info: 'MinimalityExtra.baseCornerBoundForPiercingSumOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseCornerBoundForPiercingSumOne
+
+-- `LocallyForPiercingSumOneAndAltitudeInAFace`.
+example : MinimalityExtra.LocallyForPiercingSumOneAndAltitudeInAFace :=
+  MinimalityExtra.locallyForPiercingSumOneAndAltitudeInAFace
+/-- info: 'MinimalityExtra.locallyForPiercingSumOneAndAltitudeInAFace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForPiercingSumOneAndAltitudeInAFace
+
+-- `LocallyForPiercingSumOneAndLongBaseAltitude`.
+example : MinimalityExtra.LocallyForPiercingSumOneAndLongBaseAltitude :=
+  MinimalityExtra.locallyForPiercingSumOneAndLongBaseAltitude
+/-- info: 'MinimalityExtra.locallyForPiercingSumOneAndLongBaseAltitude' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForPiercingSumOneAndLongBaseAltitude
+
+-- `LocallyForThreeVerticesAtOneHeight`.
+example : MinimalityExtra.LocallyForThreeVerticesAtOneHeight :=
+  MinimalityExtra.locallyForThreeVerticesAtOneHeight
+/-- info: 'MinimalityExtra.locallyForThreeVerticesAtOneHeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForThreeVerticesAtOneHeight
+
+-- `LocallyForThreeVerticesAtOneHeightOverTheFoot`.
+example : MinimalityExtra.LocallyForThreeVerticesAtOneHeightOverTheFoot :=
+  MinimalityExtra.locallyForThreeVerticesAtOneHeightOverTheFoot
+/-- info: 'MinimalityExtra.locallyForThreeVerticesAtOneHeightOverTheFoot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForThreeVerticesAtOneHeightOverTheFoot
+
+-- `LocallyForTwoCoordinatesAndTwoProducts`.
+example : MinimalityExtra.LocallyForTwoCoordinatesAndTwoProducts :=
+  MinimalityExtra.locallyForTwoCoordinatesAndTwoProducts
+/-- info: 'MinimalityExtra.locallyForTwoCoordinatesAndTwoProducts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForTwoCoordinatesAndTwoProducts
 
 -- `TwoQuadRowsProductAndAltitudeLocally`.
 example : MinimalityExtra.TwoQuadRowsProductAndAltitudeLocally :=
