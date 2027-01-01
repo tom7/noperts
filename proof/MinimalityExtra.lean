@@ -5035,7 +5035,8 @@ def IsCappedOctahedron (vs : Finset ℝ³) : Prop :=
 /-- **A Nopert with seven vertices has one of three types.** A solid spanned by at most seven points
 that is not Rupert is a tetrahedron with three caps, a bipyramid over a pentagon, or an octahedron
 with one cap. This strengthens `AnySevenVertexNopertIsSimplicial`. The Septopert is an example of
-the third type. There is none of the second type (`PentagonalBipyramidIsRupert`). We do not know if there are Noperts of the first type. -/
+the third type. There is none of the second type (`PentagonalBipyramidIsRupert`) and none of the first type
+(`TricappedTetrahedronIsLocallyRupert`), so such a solid has the third type (`SevenVertexNopertIsACappedOctahedron`). -/
 def SevenVertexNopertTypes : Prop :=
   ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
     ¬ IsRupert vs →
@@ -17963,7 +17964,7 @@ def BipyramidWithNumbersOutsideOneRegionIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
 /-- **Every bipyramid over a pentagon is Rupert.** The pentagon does not have to be flat, and all lengths and angles are allowed. So a Nopert with seven vertices
-is a tetrahedron with three caps or an octahedron with one cap (`SevenVertexNopertHasOneOfTwoTypes`).
+is an octahedron with one cap (`SevenVertexNopertIsACappedOctahedron`).
 
 Why: If no numbering gives numbers as in `HasBipyramidNumbers`, there is a passage near the trivial position. Otherwise some such numbering also has a view with the
 outline `3 5 0 6`, and `BipyramidWithNumbersOutsideOneRegionIsLocallyRupert` applies outside of one region. In this region, outside of some parts with a passage near the
@@ -17974,7 +17975,7 @@ def PentagonalBipyramidIsRupert : Prop :=
   ∀ W : Finset ℝ³, IsPentagonalBipyramid W → IsRupert W
 
 /-- **A Nopert with seven vertices has one of two types.** A solid spanned by at most seven points that is not Rupert is a tetrahedron with three caps or an
-octahedron with one cap, the type of the Septopert. We do not know if there are Noperts of the first type.
+octahedron with one cap, the type of the Septopert. There are no Noperts of the first type (`SevenVertexNopertIsACappedOctahedron` strengthens this).
 
 Why: `SevenVertexNopertTypes` leaves three types, and `PentagonalBipyramidIsRupert` excludes the bipyramid over a pentagon. -/
 def SevenVertexNopertHasOneOfTwoTypes : Prop :=
@@ -19592,5 +19593,74 @@ def SixVerticesAndATipWithThreeLargeCoefficientsSatisfyFiveConditionsUnlessLocal
     c₁ * (a + u - 1) * (b + v - 1) ≤ (b * (1 - c₂ - c₃) + (v - 1) * c₁) * (a * v + (1 - b) * (u - 1))
 
 end TipAndTwoViews
+
+section EveryTricappedTetrahedronIsLocallyRupert
+
+/-- **Every tetrahedron with three caps is locally Rupert.** These are the solids of `IsTricappedTetrahedron`: A tetrahedron with a cap on three of its
+four faces. All lengths and angles are allowed. So the solid can be passed through a copy of itself after an arbitrarily small turn and shift.
+
+Example: The tetrahedron with the corners `0`, `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)` and the caps `(3/5, 1/2, -1/5)`, `(-11/16, 5/8, 7/16)`, `(14/19,
+-11/19, 6/19)`.
+
+Why: The hub is the corner at which the three capped faces meet, and `w` is an edge at the hub. The cases come from the shapes of the caps. In the
+main case one looks at the corner view `M + y w`, where `M` is the direction from the hub to a cap and `y > 0` is chosen such that two sides of the
+shadow are parallel. Then the solid is locally Rupert if a cap or a corner is higher in this view than another one. If the solid is not locally
+Rupert, then other views give linear inequalities for the four numbers through which the metric enters. So lengths and angles disappear, and what is
+left are inequalities between 6 to 9 numbers of the shape. Most of them are proved by covers of boxes with certificates that the kernel checks. -/
+def TricappedTetrahedronIsLocallyRupert : Prop :=
+  ∀ W : Finset ℝ³, IsTricappedTetrahedron W → IsLocallyRupert W
+
+/-- **A Nopert with seven vertices is an octahedron with one cap.** This is the type of the Septopert. A solid spanned by at most seven points that is not
+Rupert has this type.
+
+Example: The Septopert.
+
+Why: `SevenVertexNopertHasOneOfTwoTypes` leaves two types, and `TricappedTetrahedronIsLocallyRupert` excludes the tetrahedron with three caps. -/
+def SevenVertexNopertIsACappedOctahedron : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty → ¬ IsRupert vs → IsCappedOctahedron vs
+
+end EveryTricappedTetrahedronIsLocallyRupert
+
+section SolidsWithASkewSymmetry
+
+/-- **A solid with a skew symmetry is Rupert.** An affine map `T` takes the solid onto itself. It changes the scalar product of two edge vectors `x` and
+`y` by `⟪L x, L y⟫ - ⟪x, y⟫`, where `L` is the linear part of `T`. Suppose that no `x ≠ 0` has the change `0` with all `y`. Then the solid is Rupert.
+The number of vertices and the order of `T` are arbitrary, and `T` may be a reflection.
+
+The picture: The solid has a combinatorial symmetry that is realized by an affine map, but this map is not a motion. In suitable directions it
+stretches, in others it shrinks. If all three of these directions change their length, then `T` or its inverse makes all segments in some plane
+longer.
+
+Why: The change of the squared length `‖L x‖² - ‖x‖²` is a quadratic form with three nonzero signs, so two of them are equal. If two are positive,
+then `T` makes all segments parallel to a plane longer, and `AffineSelfMapIsRupert` applies. If two are negative, then the inverse of `T` does this on
+the image of the plane.
+
+Example: Take a tip at `0`, the three points `(1, 0, 0)`, `(0, 2, 0)`, `(0, 0, 3)` and three more points that are permuted with them, as in
+`tipAndTwoTriangles`. The linear map that permutes the three axis points changes their squared lengths by `3`, `5` and `-8`.
+
+The Septopert has a third of a turn, but this is a motion: The change is `0` for all `x` and `y`, so the hypothesis fails. The same holds for each
+true symmetry. -/
+def SolidWithASkewSymmetryIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (T : ℝ³ →ᵃ[ℝ] ℝ³),
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → T '' convexHull ℝ (V : Set ℝ³) = convexHull ℝ (V : Set ℝ³) →
+    (∀ x : ℝ³, x ≠ 0 → ∃ y : ℝ³, ⟪T.linear x, T.linear y⟫ ≠ ⟪x, y⟫) →
+    IsRupert V
+
+/-- **A tip and two triangles with a skew third of a turn is Rupert.** The solid `tipAndTwoTriangles p q` has the tip `0`, the corners `p i`, and the
+points with the coefficients `q i j`. Suppose that the coefficients are cyclic: `q (i+1) (j+1) = q i j`. Then the linear map with `p i ↦ p (i+1)`
+takes the solid onto itself. It changes the scalar products of the `p i` by the matrix `⟪p (i+1), p (j+1)⟫ - ⟪p i, p j⟫`. If its determinant is not
+`0`, then the solid is Rupert. No order of the coefficients and no sign is needed.
+
+Why: `SolidWithASkewSymmetryIsRupert`.
+
+Example: `p = (1, 0, 0), (0, 2, 0), (0, 0, 3)`. The matrix is diagonal with the entries `3`, `5`, `-8`.
+
+For the Septopert the three edges at the tip have the same length and the same angles, so the matrix is `0`. -/
+def TipAndTwoTrianglesWithASkewTurnIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ), LinearIndependent ℝ p → (∀ i j, q (i + 1) (j + 1) = q i j) →
+    (Matrix.of fun i j : Fin 3 => ⟪p (i + 1), p (j + 1)⟫ - ⟪p i, p j⟫).det ≠ 0 →
+    IsRupert (tipAndTwoTriangles p q)
+
+end SolidsWithASkewSymmetry
 
 end MinimalityExtra

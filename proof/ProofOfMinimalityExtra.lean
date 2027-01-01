@@ -609,6 +609,8 @@ public import MinimalityExtra.HexagonParallelSides
 public import MinimalityExtra.ThreeLargeFiveConditions
 public import MinimalityExtra.TipPairTests
 public import MinimalityExtra.TipPairEightRows
+public import MinimalityExtra.TricappedInequalities.Theorem
+public import MinimalityExtra.SkewSymmetry
 
 /-!
 # The definitions of `MinimalityExtra.lean` agree with the project's
@@ -6423,3 +6425,31 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.TwoRowStar.eight_rows_mirror
+
+-- `TricappedTetrahedronIsLocallyRupert`.
+example : MinimalityExtra.TricappedTetrahedronIsLocallyRupert :=
+  MinimalityExtra.tricappedTetrahedronIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedTetrahedronIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.tricappedTetrahedronIsLocallyRupert
+
+-- `SevenVertexNopertIsACappedOctahedron`.
+example : MinimalityExtra.SevenVertexNopertIsACappedOctahedron :=
+  MinimalityExtra.sevenVertexNopertIsACappedOctahedron
+/-- info: 'MinimalityExtra.sevenVertexNopertIsACappedOctahedron' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sevenVertexNopertIsACappedOctahedron
+
+-- `SolidWithASkewSymmetryIsRupert`.
+example : MinimalityExtra.SolidWithASkewSymmetryIsRupert :=
+  MinimalityExtra.solidWithASkewSymmetryIsRupert
+/-- info: 'MinimalityExtra.solidWithASkewSymmetryIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.solidWithASkewSymmetryIsRupert
+
+-- `TipAndTwoTrianglesWithASkewTurnIsRupert`.
+example : MinimalityExtra.TipAndTwoTrianglesWithASkewTurnIsRupert :=
+  MinimalityExtra.tipAndTwoTrianglesWithASkewTurnIsRupert
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesWithASkewTurnIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.tipAndTwoTrianglesWithASkewTurnIsRupert
