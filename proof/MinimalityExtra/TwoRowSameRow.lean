@@ -11,8 +11,8 @@ numbered `I, J, K, X, Y, Z, T` from `0` to `6`. Here `a ≥ 1`, `u ≥ 1` and `b
 
 Each of the pieces uses two views and `locallyRupert_of_two_rows`: four theorems `sameRow_one` to `sameRow_four` and their mirror images
 (`J ↔ K`, `Y ↔ Z`). The theorems about the points are at the end of the file. The statement
-`SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert`, which collects
-the eight of them, is in `MinimalityExtra.lean`.
+`SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert`, which collects
+the eight of them and two more, is in `MinimalityExtra.lean`; it is proved in `MinimalityExtra/TwoRowSameRowNeedle.lean`.
 -/
 
 @[expose] public section
@@ -1442,26 +1442,6 @@ theorem sixVerticesAndATipWithTwoLargeInARowMirroredFourthPieceIsLocallyRupert :
   exact sameRow_four' (DistortedTriangle.det3_ne_zero_of_distinct hP (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide))
     (sameRow_of a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum) h1 h2 h3 _
 
-theorem sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert :
-    SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert := by
-  intro P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum hL
-  exact ⟨le_of_not_gt fun h => hL (sixVerticesAndATipWithTwoLargeInARowFirstPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv pq
-      IYZ c10 c20 c30 csum h),
-    le_of_not_gt fun h => hL (sixVerticesAndATipWithTwoLargeInARowMirroredFirstPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv
-        pq IYZ c10 c20 c30 csum h),
-    le_of_not_gt fun h => hL (sixVerticesAndATipWithTwoLargeInARowSecondPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv pq IYZ
-        c10 c20 c30 csum h),
-    le_of_not_gt fun h => hL (sixVerticesAndATipWithTwoLargeInARowMirroredSecondPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1 q1 bv
-        pq IYZ c10 c20 c30 csum h),
-    fun bp h3 => le_of_not_gt fun h4 => hL (sixVerticesAndATipWithTwoLargeInARowThirdPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1
-        q1 bv pq IYZ c10 c20 c30 csum bp h3 h4),
-    fun bp h3 => le_of_not_gt fun h4 => hL (sixVerticesAndATipWithTwoLargeInARowMirroredThirdPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1
-        b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum bp h3 h4),
-    fun h1 h2 => le_of_not_gt fun h3 => hL (sixVerticesAndATipWithTwoLargeInARowFourthPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1 b1 v1 p1
-        q1 bv pq IYZ c10 c20 c30 csum h1 h2 h3),
-    fun h1 h2 => le_of_not_gt fun h3 => hL (sixVerticesAndATipWithTwoLargeInARowMirroredFourthPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 u1
-        b1 v1 p1 q1 bv pq IYZ c10 c20 c30 csum h1 h2 h3)⟩
-
 /-! ## The examples of the statements -/
 
 example (P : Fin 3 → ℝ³) (hP : LinearIndependent ℝ P) :=
@@ -1503,28 +1483,5 @@ example (P : Fin 3 → ℝ³) (hP : LinearIndependent ℝ P) :=
   sixVerticesAndATipWithTwoLargeInARowMirroredFourthPieceIsLocallyRupert P (3/2) (8/5) (4/5) (9/10) (7/10) (4/5) (1/10) (1/10) (1/2) hP
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
         norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-
-/-- The conclusion of the last statement holds at its example. -/
-example : (((1/10:ℝ)) * (((9/10:ℝ)) - ((19/10:ℝ)) * (1 - ((4/5:ℝ)))) ≤ ((17/10:ℝ)) * (1 - ((4/5:ℝ))) * (1 - ((3/10:ℝ)) - ((1/5:ℝ)))) ∧
-    (((1/5:ℝ)) * (((3/5:ℝ)) - ((17/10:ℝ)) * (1 - ((4/5:ℝ)))) ≤ ((19/10:ℝ)) * (1 - ((4/5:ℝ))) * (1 - ((3/10:ℝ)) - ((1/10:ℝ)))) ∧
-    (((3/10:ℝ)) * (((17/10:ℝ)) * ((4/5:ℝ)) * ((9/10:ℝ)) + ((17/10:ℝ)) * (1 - ((9/10:ℝ))) * (((4/5:ℝ)) + ((9/10:ℝ)) - 1) + ((4/5:ℝ)) * ((9/10:ℝ)) *
-        (((19/10:ℝ)) - 1)) ≤ (1 - ((1/10:ℝ)) - ((1/5:ℝ))) * (((4/5:ℝ)) * (((17/10:ℝ)) * ((9/10:ℝ)) + (1 - ((4/5:ℝ))) * (((19/10:ℝ)) - 1)))) ∧
-    (((3/10:ℝ)) * (((19/10:ℝ)) * ((4/5:ℝ)) * ((3/5:ℝ)) + ((19/10:ℝ)) * (1 - ((3/5:ℝ))) * (((4/5:ℝ)) + ((3/5:ℝ)) - 1) + ((4/5:ℝ)) * ((3/5:ℝ)) *
-        (((17/10:ℝ)) - 1)) ≤ (1 - ((1/5:ℝ)) - ((1/10:ℝ))) * (((4/5:ℝ)) * (((19/10:ℝ)) * ((3/5:ℝ)) + (1 - ((4/5:ℝ))) * (((17/10:ℝ)) - 1)))) ∧
-    (((4/5:ℝ)) < ((4/5:ℝ)) → ((4/5:ℝ)) * (((17/10:ℝ)) + ((19/10:ℝ)) - ((3/5:ℝ))) < ((4/5:ℝ)) * (((17/10:ℝ)) + ((19/10:ℝ)) - ((9/10:ℝ))) →
-        ((3/10:ℝ)) * (((4/5:ℝ)) * ((3/5:ℝ)) * ((19/10:ℝ)) * ((9/10:ℝ)) + (((17/10:ℝ)) - 1) * ((4/5:ℝ)) * ((3/5:ℝ)) * ((9/10:ℝ)) - (1 - ((4/5:ℝ))) *
-        (1 - ((3/5:ℝ))) * ((19/10:ℝ)) * ((9/10:ℝ)) + (1 - ((4/5:ℝ))) * (1 - ((3/5:ℝ))) * ((3/5:ℝ)) * ((19/10:ℝ))) ≤ (1 - ((1/10:ℝ)) - ((1/5:ℝ))) *
-        (((4/5:ℝ)) * (((3/5:ℝ)) * ((19/10:ℝ)) * (1 - ((4/5:ℝ))) + ((9/10:ℝ)) * (1 - ((4/5:ℝ))) * (((17/10:ℝ)) - 1)))) ∧
-    (((4/5:ℝ)) < ((4/5:ℝ)) → ((4/5:ℝ)) * (((19/10:ℝ)) + ((17/10:ℝ)) - ((9/10:ℝ))) < ((4/5:ℝ)) * (((19/10:ℝ)) + ((17/10:ℝ)) - ((3/5:ℝ))) →
-        ((3/10:ℝ)) * (((4/5:ℝ)) * ((9/10:ℝ)) * ((17/10:ℝ)) * ((3/5:ℝ)) + (((19/10:ℝ)) - 1) * ((4/5:ℝ)) * ((9/10:ℝ)) * ((3/5:ℝ)) - (1 - ((4/5:ℝ))) *
-        (1 - ((9/10:ℝ))) * ((17/10:ℝ)) * ((3/5:ℝ)) + (1 - ((4/5:ℝ))) * (1 - ((9/10:ℝ))) * ((9/10:ℝ)) * ((17/10:ℝ))) ≤ (1 - ((1/5:ℝ)) - ((1/10:ℝ)))
-        * (((4/5:ℝ)) * (((9/10:ℝ)) * ((17/10:ℝ)) * (1 - ((4/5:ℝ))) + ((3/5:ℝ)) * (1 - ((4/5:ℝ))) * (((19/10:ℝ)) - 1)))) ∧
-    (((3/10:ℝ)) * (((17/10:ℝ)) + ((19/10:ℝ)) - ((3/5:ℝ))) < ((4/5:ℝ)) * (1 - ((1/10:ℝ)) - ((1/5:ℝ))) → (1 - ((3/10:ℝ)) - ((1/5:ℝ))) * (1 -
-        ((3/5:ℝ))) < ((1/10:ℝ)) * ((4/5:ℝ)) → ((1/10:ℝ)) * (((4/5:ℝ)) - ((4/5:ℝ)) * (1 - ((9/10:ℝ)))) ≤ (1 - ((3/10:ℝ)) - ((1/5:ℝ))) * (((3/5:ℝ)) *
-        (1 - ((9/10:ℝ))))) ∧
-    (((3/10:ℝ)) * (((19/10:ℝ)) + ((17/10:ℝ)) - ((9/10:ℝ))) < ((4/5:ℝ)) * (1 - ((1/5:ℝ)) - ((1/10:ℝ))) → (1 - ((3/10:ℝ)) - ((1/10:ℝ))) * (1 -
-        ((9/10:ℝ))) < ((1/5:ℝ)) * ((4/5:ℝ)) → ((1/5:ℝ)) * (((4/5:ℝ)) - ((4/5:ℝ)) * (1 - ((3/5:ℝ)))) ≤ (1 - ((3/10:ℝ)) - ((1/10:ℝ))) * (((9/10:ℝ)) *
-        (1 - ((3/5:ℝ))))) := by
-  norm_num
 
 end MinimalityExtra

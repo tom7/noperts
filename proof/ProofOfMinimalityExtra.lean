@@ -603,6 +603,8 @@ public import MinimalityExtra.TwoRowSameRow
 public import MinimalityExtra.TricappedSignsAlongAHubEdge
 public import MinimalityExtra.TrianglePassage
 public import MinimalityExtra.TwoRowChain
+public import MinimalityExtra.TwoRowChainSixRows
+public import MinimalityExtra.TwoRowSameRowNeedle
 public import MinimalityExtra.HexagonParallelSides
 
 /-!
@@ -6152,13 +6154,13 @@ example : MinimalityExtra.HexagonalOutlinesWithContactsAtOneSideAndTwoMoreCorner
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert
 
--- `SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert`.
-example : MinimalityExtra.SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert :=
-  MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert
-/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert'
+-- `SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert'
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert
 
 -- A theorem without a statement in `MinimalityExtra.lean`.
 /-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowFirstPieceIsLocallyRupert'
@@ -6246,11 +6248,21 @@ example : MinimalityExtra.TricappedWithATriangleLargerThanAViewIsRupert :=
 /-- info: 'MinimalityExtra.TrianglePassage.Caps.isRupert_of_triangle_maps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrianglePassage.Caps.isRupert_of_triangle_maps
 
--- `SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert`.
-example : MinimalityExtra.SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert :=
-  MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert
-/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert
+-- `SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert
+
+-- `SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert
 
 -- `HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert`.
 example : MinimalityExtra.HexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocallyRupert :=
@@ -6287,3 +6299,27 @@ example : MinimalityExtra.HexagonalOutlinesWithAFarthestCornerAtASeparatingHeigh
 -- A theorem without a statement in `MinimalityExtra.lean`.
 /-- info: 'MinimalityExtra.SeparatedHeights.isLocallyRupert_of_farthest_corner_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeparatedHeights.isLocallyRupert_of_farthest_corner_cell
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainCommonLinePieceIsLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainCommonLinePieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainLowTipPieceIsLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInAChainLowTipPieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowNeedlePieceIsLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowNeedlePieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowMirroredNeedlePieceIsLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowMirroredNeedlePieceIsLocallyRupert

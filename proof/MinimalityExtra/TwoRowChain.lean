@@ -12,8 +12,8 @@ The notation is that of `MinimalityExtra/TwoRowFaces.lean`: `I, J, K = P 0, P 1,
 `u, b, p, q < 1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`). If `q ≤ a (1 - p) + u q`, then
 `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert` applies. The four pieces here are `chainRow_b`, `chainRow_a`, `chainRow_T` and
 `chainRow_c`. The statements about the points are at the end of the file. The statement
-`SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert`, which collects them, is in
-`MinimalityExtra.lean`.
+`SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert`, which collects them and three more, is in
+`MinimalityExtra.lean`; it is proved in `MinimalityExtra/TwoRowChainSixRows.lean`.
 -/
 
 @[expose] public section
@@ -1182,7 +1182,7 @@ private theorem seven_eq (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ
   fin_cases i <;> simp [pt, vec, Nums.e]
 
 /-- The theorem on chains of large coefficients, in the present notation. -/
-private theorem chain_U (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) (hP : LinearIndependent ℝ P) :
+theorem chain_U (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ) (hP : LinearIndependent ℝ P) :
     1 ≤ a → 1 ≤ v → 0 < u → u < 1 → 0 < b → b < 1 → 0 < p → p < 1 → 0 < q → q < 1 → a * v * (1 - p) + u * q * (1 - b) < v * q →
     0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
     q ≤ a * (1 - p) + u * q →
@@ -1326,56 +1326,5 @@ example (P : Fin 3 → ℝ³) (hP : LinearIndependent ℝ P) :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (fun _ => by norm_num) (by norm_num)
-
-theorem sixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert :
-    SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert := by
-  intro P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum hN
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · refine lt_of_not_ge fun U => hN ?_
-    exact chain_U P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum U
-  · exact le_of_not_gt fun h => hN (sixVerticesAndATipWithTwoLargeInAChainFirstPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 v1 u0
-    b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum h)
-  · exact le_of_not_gt fun h => hN (sixVerticesAndATipWithTwoLargeInAChainSecondPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1
-    b0 b1 p0 p1 q0 q1 IYZ c10 c20 c30 csum h)
-  · by_contra h
-    simp only [not_or, not_le] at h
-    exact hN (sixVerticesAndATipWithTwoLargeInAChainThreeRowPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1
-      IYZ c10 c20 c30 csum h.1 h.2.1 h.2.2)
-  · by_contra h
-    simp only [not_or, not_and, not_le, not_lt] at h
-    exact hN (sixVerticesAndATipWithTwoLargeInAChainFourthPieceIsLocallyRupert P a u b v p q c₁ c₂ c₃ hP a1 v1 u0 u1 b0 b1 p0 p1 q0 q1 IYZ
-      c10 c20 c30 csum h.1 h.2.1 h.2.2)
-
-/-- The hypotheses and the five conditions are jointly satisfiable. -/
-example :
-    (1 ≤ (11/10 : ℝ)) ∧
-    (1 ≤ (13/10 : ℝ)) ∧
-    (0 < (2/5 : ℝ)) ∧
-    ((2/5 : ℝ) < 1) ∧
-    (0 < (2/5 : ℝ)) ∧
-    ((2/5 : ℝ) < 1) ∧
-    (0 < (9/10 : ℝ)) ∧
-    ((9/10 : ℝ) < 1) ∧
-    (0 < (9/10 : ℝ)) ∧
-    ((9/10 : ℝ) < 1) ∧
-    ((11/10 : ℝ) * (13/10 : ℝ) * (1 - (9/10 : ℝ)) + (2/5 : ℝ) * (9/10 : ℝ) * (1 - (2/5 : ℝ)) < (13/10 : ℝ) * (9/10 : ℝ)) ∧
-    (0 < (2/5 : ℝ)) ∧
-    (0 < (1/10 : ℝ)) ∧
-    (0 < (1/10 : ℝ)) ∧
-    ((2/5 : ℝ) + (1/10 : ℝ) + (1/10 : ℝ) < 1) ∧
-    (    (11/10 : ℝ) * (1 - (9/10 : ℝ)) + (2/5 : ℝ) * (9/10 : ℝ) < (9/10 : ℝ) ∧
-    (1/10 : ℝ) * ((13/10 : ℝ) - (2/5 : ℝ) * (1 - (2/5 : ℝ))) ≤ (11/10 : ℝ) * (1 - (2/5 : ℝ)) * (1 - (2/5 : ℝ) - (1/10 : ℝ)) ∧
-    (2/5 : ℝ) * ((11/10 : ℝ) - (9/10 : ℝ) * (1 - (2/5 : ℝ))) ≤ (1 - (1/10 : ℝ) - (1/10 : ℝ)) * ((1 - (2/5 : ℝ)) * (9/10 : ℝ)) ∧
-    ((9/10 : ℝ) * ((11/10 : ℝ) - 1) * ((13/10 : ℝ) - 1) ≤ (2/5 : ℝ) * (2/5 : ℝ) * (1 - (9/10 : ℝ)) ∨
-      (9/10 : ℝ) * ((11/10 : ℝ) - 1) * ((13/10 : ℝ) - 1) * (11/10 : ℝ) * (13/10 : ℝ) * (1 - (9/10 : ℝ)) ≤ (2/5 : ℝ) * (2/5 : ℝ) * (1 -
-        (9/10 : ℝ)) * ((1 - (2/5 : ℝ)) * (9/10 : ℝ) * (1 - (2/5 : ℝ))) ∨
-      (9/10 : ℝ) * ((11/10 : ℝ) - 1) * ((13/10 : ℝ) - 1) * (11/10 : ℝ) * (1/10 : ℝ) ≤ (2/5 : ℝ) * (2/5 : ℝ) * (1 - (9/10 : ℝ)) * ((1 - (2/5
-        : ℝ)) * (1 - (2/5 : ℝ) - (1/10 : ℝ)))) ∧
-    ((11/10 : ℝ) * ((2/5 : ℝ) + (13/10 : ℝ) - (9/10 : ℝ)) ≤ (9/10 : ℝ) * ((2/5 : ℝ) + (13/10 : ℝ) - (2/5 : ℝ)) ∨
-      ((2/5 : ℝ) * (2/5 : ℝ) * (1 - (9/10 : ℝ)) ≤ (9/10 : ℝ) * ((11/10 : ℝ) - 1) * ((13/10 : ℝ) - 1) ∧
-        (2/5 : ℝ) * ((2/5 : ℝ) * (1 - (1/10 : ℝ)) + ((11/10 : ℝ) - 1) * (1/10 : ℝ)) < (2/5 : ℝ) * (((11/10 : ℝ) - 1) * ((13/10 : ℝ) - 1))) ∨
-      (1/10 : ℝ) * ((9/10 : ℝ) * ((11/10 : ℝ) + (2/5 : ℝ) - 1) * ((2/5 : ℝ) + (13/10 : ℝ) - 1)) ≤ ((1 - (2/5 : ℝ) - (1/10 : ℝ)) * (11/10 :
-        ℝ) - (1 - (2/5 : ℝ)) * (1/10 : ℝ)) * ((2/5 : ℝ) * (2/5 : ℝ) * (1 - (9/10 : ℝ)) - (9/10 : ℝ) * ((11/10 : ℝ) - 1) * ((13/10 : ℝ) -
-        1)))) := by norm_num
 
 end MinimalityExtra

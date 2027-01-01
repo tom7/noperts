@@ -19349,7 +19349,7 @@ def SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRuper
     IsLocallyRupert (Finset.univ.image
       ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
 
-/-- **Two large coefficients in one row: eight inequalities.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent,
+/-- **Two large coefficients in one row: ten conditions.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent,
 and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`. The seventh
 point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. The coefficients `a` and `u` of `X` are at least
 `1`, the other four `b, v, p, q` are less than `1`, `b + v` and `p + q` are greater than `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face
@@ -19366,10 +19366,13 @@ sufficient condition for being locally Rupert for all lengths and angles; it use
 7. if `c₁ (a + u - q) < p (1 - c₂ - c₃)` (the tip is beyond the side `J K`) and `(1 - c₁ - c₃) (1 - q) < c₂ p`: the view `X - Z` and a view
    `(i, -1, 0)` for a suitable `i`;
 8. under the mirrored two conditions of 7: the mirror images of the views in 7.
+9. if `u p c₂ < u (1 - q) (1 - c₁) + p (a - 1) c₃` and `a b c₃ < a (1 - v) (1 - c₁) + b (u - 1) c₂`: three rows that hold for every tip
+   and a row at the view `T - I`, where the outline is `J`, `T`, `K`, `X`;
+10. under the two conditions of 9: the mirror images of the rows in 9.
 
-The hypotheses on the numbers and the eight inequalities hold, for instance, at `a, u = 17/10, 19/10`, `b, v = 4/5, 9/10`,
-`p, q = 4/5, 3/5`, `c₁, c₂, c₃ = 3/10, 1/10, 1/5`. -/
-def SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert : Prop :=
+The hypotheses on the numbers and the ten conditions hold, for instance, at `a, u = 3/2, 13/10`, `b, v = 4/5, 1/2`, `p, q = 4/5, 4/5`,
+`c₁, c₂, c₃ = 1/10, 3/5, 1/10`. -/
+def SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLocallyRupert : Prop :=
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
     1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q →
     0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
@@ -19384,9 +19387,36 @@ def SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnle
     (p < b → p * (u + a - v) < b * (u + a - q) → c₁ * (b * v * a * q + (u - 1) * b * v * q - (1 - b) * (1 - v) * a * q + (1 - p) * (1 - v) * v * a)
         ≤ (1 - c₃ - c₂) * (b * (v * a * (1 - p) + q * (1 - b) * (u - 1)))) ∧
     (c₁ * (a + u - q) < p * (1 - c₂ - c₃) → (1 - c₁ - c₃) * (1 - q) < c₂ * p → c₂ * (b - p * (1 - v)) ≤ (1 - c₁ - c₃) * (q * (1 - v))) ∧
-    (c₁ * (u + a - v) < b * (1 - c₃ - c₂) → (1 - c₁ - c₂) * (1 - v) < c₃ * b → c₃ * (p - b * (1 - q)) ≤ (1 - c₁ - c₂) * (v * (1 - q)))
+    (c₁ * (u + a - v) < b * (1 - c₃ - c₂) → (1 - c₁ - c₂) * (1 - v) < c₃ * b → c₃ * (p - b * (1 - q)) ≤ (1 - c₁ - c₂) * (v * (1 - q))) ∧
+    (u * p * c₂ < u * (1 - q) * (1 - c₁) + p * (a - 1) * c₃ → a * b * c₃ < a * (1 - v) * (1 - c₁) + b * (u - 1) * c₂ →
+      (a - 1) * p * (1 - b) * (1 - c₁ - c₂ / 2 - 2 * c₃) ≤ ((a - 1) * p * v + (1 - q) * u * (b + v - 1)) * (c₁ + 3 / 2 * c₂)) ∧
+    (u * p * c₂ < u * (1 - q) * (1 - c₁) + p * (a - 1) * c₃ → a * b * c₃ < a * (1 - v) * (1 - c₁) + b * (u - 1) * c₂ →
+      (u - 1) * b * (1 - p) * (1 - c₁ - c₃ / 2 - 2 * c₂) ≤ ((u - 1) * b * q + (1 - v) * a * (p + q - 1)) * (c₁ + 3 / 2 * c₃))
 
-/-- **Two large coefficients in a chain: five conditions.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent,
+/-- **Two large coefficients in a chain, six views.** The six points are `I, J, K = P 0, P 1, P 2`, linearly independent, and `X = a J + u K`,
+`Y = b I + v K`, `Z = p I + q J`. The seventh point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and
+`c₁ + c₂ + c₃ < 1`. Here `a, v ≥ 1`, `u, b, p, q` are between `0` and `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`).
+Let `α ≥ 0` and `β > 0` with `α (v - 1) ≤ β b` and `α u (1 - q) ≤ β p (a - 1)`. If
+`β (1 - b) ((1 - u) a p v - (v - u (1 - b)) (a - (1 - u) q)) < α u (b + v - 1) a v`, then the solid is locally Rupert, for all lengths and
+angles. The condition does not contain the tip. With `r = β / α` the conditions are `r ≥ (v - 1) / b`, `r ≥ u (1 - q) / (p (a - 1))` and one
+inequality that is linear in `r`; `α = 0`, `β = 1` covers `a = 1`. The hypotheses hold, for instance, at `α, β = 1, 2`, `a, u = 6/5, 1/2`,
+`b, v = 3/5, 13/10`, `p, q = 9/10, 1/2`, `c₁, c₂, c₃ = 3/10, 3/10, 3/10`.
+
+Why: If `q ≤ a (1 - p) + u q`, this is `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert`. Else take six rows, two at the view
+`-K`, one at `J`, two at `-I` and one at `-(α I + β K)`, and suppose that all their inner products are not negative for the lengths and
+angles. The two rows at `-K` show `I · K ≥ 0`. The rows at `J` and at `-(α I + β K)`, with one of the rows at `-K`, bound `I · J` from above
+by a multiple of `I · K`. With one row at `-I` this bounds `I · I` from above by a multiple of `I · K`. The other row at `-I` bounds `I · K`
+from above by `(1 - b) / v` times `I · I`. The last condition says that these two bounds contradict each other, as `I · I > 0`. -/
+def SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ α β : ℝ), LinearIndependent ℝ P →
+    1 ≤ a → 1 ≤ v → 0 < u → u < 1 → 0 < b → b < 1 → 0 < p → p < 1 → 0 < q → q < 1 → a * v * (1 - p) + u * q * (1 - b) < v * q →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    0 ≤ α → 0 < β → α * (v - 1) ≤ β * b → α * u * (1 - q) ≤ β * p * (a - 1) →
+    β * (1 - b) * ((1 - u) * a * p * v - (v - u * (1 - b)) * (a - (1 - u) * q)) < α * u * (b + v - 1) * a * v →
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+/-- **Two large coefficients in a chain: eight conditions.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent,
 and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`. The seventh
 point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. The coefficients `a` (of `J` in `X`) and `v`
 (of `K` in `Y`) are at least `1`, the other four `u, b, p, q` are less than `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`). If
@@ -19398,10 +19428,14 @@ coordinates in the basis `I, J, K` or by a point or a difference of points:
 3. the views `K` and `J - i I` for a suitable `i`;
 4. three views, with the outlines `I J X Y`, `I Y X Z` and `I Y K J` (if `r < l`);
 5. a view in the plane `K X Y` and a view `I - k K`.
+6. the views `T - J` and a view in the plane `T I K`, which asks for a low tip;
+7. six views, by `SixVerticesAndATipWithTwoLargeInAChainSixRowPieceIsLocallyRupert`, for every `α` and `β` that this statement allows;
+8. the view `-K` and the common line `(X, -Y, Z)` of the faces `I Y Z` and `K X Y`, where `X = b ((1 - p) a v - (1 - b) (1 - u) q)`,
+   `Y = a q (b + v - 1)` and `Z = v ((1 - u) q b + (1 - p) a (v - 1))`, if `X > 0` and the tip is low enough. Here `d = 1 - c₁ - c₂ - c₃`.
 
-The hypotheses on the numbers and the five conditions hold, for instance, at `a, u = 11/10, 2/5`, `b, v = 2/5, 13/10`, `p, q = 9/10, 9/10`,
-`c₁, c₂, c₃ = 2/5, 1/10, 1/10`. -/
-def SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnlessLocallyRupert : Prop :=
+The hypotheses on the numbers and the eight conditions hold, for instance, at `a, u = 11/10, 1/10`, `b, v = 1/2, 13/10`, `p, q = 9/10, 3/5`,
+`c₁, c₂, c₃ = 1/10, 3/10, 1/10`. -/
+def SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyEightConditionsUnlessLocallyRupert : Prop :=
   ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
     1 ≤ a → 1 ≤ v → 0 < u → u < 1 → 0 < b → b < 1 → 0 < p → p < 1 → 0 < q → q < 1 → a * v * (1 - p) + u * q * (1 - b) < v * q →
     0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
@@ -19415,7 +19449,13 @@ def SixVerticesAndATipWithTwoLargeCoefficientsInAChainSatisfyFiveConditionsUnles
       p * (a - 1) * (v - 1) * a * c₃ ≤ u * b * (1 - q) * ((1 - u) * (1 - c₁ - c₂))) ∧
     (a * (b + v - p) ≤ q * (b + v - u) ∨
       (u * b * (1 - q) ≤ p * (a - 1) * (v - 1) ∧ b * (u * (1 - c₂) + (a - 1) * c₃) < c₁ * ((a - 1) * (v - 1))) ∨
-      c₂ * (p * (a + u - 1) * (b + v - 1)) ≤ ((1 - c₁ - c₃) * a - (1 - u) * c₂) * (u * b * (1 - q) - p * (a - 1) * (v - 1)))
+      c₂ * (p * (a + u - 1) * (b + v - 1)) ≤ ((1 - c₁ - c₃) * a - (1 - u) * c₂) * (u * b * (1 - q) - p * (a - 1) * (v - 1))) ∧
+    u * (1 - p) * (1 - c₂) ≤ q * u * c₁ + (q - a * (1 - p)) * c₃ ∧
+    (∀ α β : ℝ, 0 ≤ α → 0 < β → α * (v - 1) ≤ β * b → α * u * (1 - q) ≤ β * p * (a - 1) →
+      α * u * (b + v - 1) * a * v ≤ β * (1 - b) * ((1 - u) * a * p * v - (v - u * (1 - b)) * (a - (1 - u) * q))) ∧
+    (∀ X Y Z d : ℝ, X = b * ((1 - p) * a * v - (1 - b) * (1 - u) * q) → Y = a * q * (b + v - 1) →
+      Z = v * ((1 - u) * q * b + (1 - p) * a * (v - 1)) → d = 1 - c₁ - c₂ - c₃ →
+      0 < X → c₂ * (X + Z - Y) < d * Y → 0 < d * X + c₁ * (X + Z - Y) → d * Z + c₃ * (X + Z - Y) ≤ 0)
 
 end TipAndTwoViews
 
