@@ -624,6 +624,13 @@ public import MinimalityExtra.ThreeVerticesAtOneHeight
 public import MinimalityExtra.CappedOctahedron.Statements11
 public import MinimalityExtra.TriangleHoldsShadow
 public import MinimalityExtra.SideOfBase
+public import MinimalityExtra.CappedOctahedron.Statements12
+public import MinimalityExtra.PiercingSumOne.WrongSign
+public import MinimalityExtra.PiercingSumOne.Examples
+public import MinimalityExtra.CappedOctahedron.Statements13
+public import MinimalityExtra.FacePlaneViews
+public import MinimalityExtra.CappedOctahedron.Statements14
+public import MinimalityExtra.AlongASide
 public import MinimalityExtra.TipArcRow
 public import MinimalityExtra.TwistedSymmetricFamily
 public import MinimalityExtra.ThreeLargeFiveConditions
@@ -6545,6 +6552,60 @@ example : MinimalityExtra.PiercingNumberBoundForPiercingSumOne :=
   MinimalityExtra.piercingNumberBoundForPiercingSumOne
 /-- info: 'MinimalityExtra.piercingNumberBoundForPiercingSumOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumberBoundForPiercingSumOne
+
+-- `LocallyForPiercingSumOneAndWrongSign`.
+example : MinimalityExtra.LocallyForPiercingSumOneAndWrongSign :=
+  MinimalityExtra.locallyForPiercingSumOneAndWrongSign
+/-- info: 'MinimalityExtra.locallyForPiercingSumOneAndWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForPiercingSumOneAndWrongSign
+
+-- `TriangleHoldsTwoWidthsOfShadowIsRupert`.
+example : MinimalityExtra.TriangleHoldsTwoWidthsOfShadowIsRupert :=
+  MinimalityExtra.triangleHoldsTwoWidthsOfShadowIsRupert
+/-- info: 'MinimalityExtra.triangleHoldsTwoWidthsOfShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.triangleHoldsTwoWidthsOfShadowIsRupert
+
+-- `CappedOctahedronGoesThroughItsBaseAlongASide`.
+example : MinimalityExtra.CappedOctahedronGoesThroughItsBaseAlongASide :=
+  MinimalityExtra.cappedOctahedronGoesThroughItsBaseAlongASide
+/-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseAlongASide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseAlongASide
+
+-- `CappedOctahedronViewAlongTwoFacesLocally`.
+example : MinimalityExtra.CappedOctahedronViewAlongTwoFacesLocally :=
+  MinimalityExtra.cappedOctahedronViewAlongTwoFacesLocally
+/-- info: 'MinimalityExtra.cappedOctahedronViewAlongTwoFacesLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronViewAlongTwoFacesLocally
+
+-- `CappedOctahedronHeightsAtTheViewAlongTwoFaces`.
+example : MinimalityExtra.CappedOctahedronHeightsAtTheViewAlongTwoFaces :=
+  MinimalityExtra.cappedOctahedronHeightsAtTheViewAlongTwoFaces
+/-- info: 'MinimalityExtra.cappedOctahedronHeightsAtTheViewAlongTwoFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronHeightsAtTheViewAlongTwoFaces
+
+-- `CappedOctahedronViewAlongTheOppositeFaceLocally`.
+example : MinimalityExtra.CappedOctahedronViewAlongTheOppositeFaceLocally :=
+  MinimalityExtra.cappedOctahedronViewAlongTheOppositeFaceLocally
+/-- info: 'MinimalityExtra.cappedOctahedronViewAlongTheOppositeFaceLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronViewAlongTheOppositeFaceLocally
+
+-- `CappedOctahedronViewWithParallelSidesLocally`.
+example : MinimalityExtra.CappedOctahedronViewWithParallelSidesLocally :=
+  MinimalityExtra.cappedOctahedronViewWithParallelSidesLocally
+/-- info: 'MinimalityExtra.cappedOctahedronViewWithParallelSidesLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronViewWithParallelSidesLocally
+
+-- `CappedOctahedronHeightsAtTheViewWithParallelSides`.
+example : MinimalityExtra.CappedOctahedronHeightsAtTheViewWithParallelSides :=
+  MinimalityExtra.cappedOctahedronHeightsAtTheViewWithParallelSides
+/-- info: 'MinimalityExtra.cappedOctahedronHeightsAtTheViewWithParallelSides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronHeightsAtTheViewWithParallelSides
+
+-- `CappedOctahedronPentagonViewAlongASideFaceLocally`.
+example : MinimalityExtra.CappedOctahedronPentagonViewAlongASideFaceLocally :=
+  MinimalityExtra.cappedOctahedronPentagonViewAlongASideFaceLocally
+/-- info: 'MinimalityExtra.cappedOctahedronPentagonViewAlongASideFaceLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronPentagonViewAlongASideFaceLocally
 
 -- `LocallyForBaseNormalSumAboveOne`.
 example : MinimalityExtra.LocallyForBaseNormalSumAboveOne :=

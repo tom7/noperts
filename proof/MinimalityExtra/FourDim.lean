@@ -7,7 +7,10 @@ public import Mathlib.Analysis.Convex.StrictConvexBetween
 public import Mathlib.Analysis.InnerProductSpace.Convex
 
 /-!
-# Rupert in four dimensions, and as a condition on distances
+# Rupert by way of a fourth dimension, and as a condition on distances
+
+These theorems are about ordinary solids in three dimensions. The fourth dimension is only a tool: it holds one more number for each vertex. They are not about
+solids in `ℝ⁴` ("Nyperts"); for those see `Nopert4D` and `NopertND`. Only the projection `NopertND.proj` is taken from there.
 
 Proofs of `RupertIffSomeLiftMovesInside`, `RupertIffInteriorPointsMatchDistances` and `AffineMapWithTwoSquaresIsRupert`.
 
