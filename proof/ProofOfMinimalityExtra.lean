@@ -607,6 +607,7 @@ public import MinimalityExtra.TwoRowChainSixRows
 public import MinimalityExtra.TwoRowSameRowNeedle
 public import MinimalityExtra.HexagonParallelSides
 public import MinimalityExtra.ThreeLargeFiveConditions
+public import MinimalityExtra.TipPairTests
 
 /-!
 # The definitions of `MinimalityExtra.lean` agree with the project's
@@ -6353,3 +6354,43 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowMirroredNeedlePieceIsLocallyRupert
+
+-- `SixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert :=
+  MinimalityExtra.sixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert
+
+-- `SixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.sameRow_low_tip'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.TwoRowStar.sameRow_low_tip
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.twoLarge_test'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.TwoRowStar.twoLarge_test
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.sameRow_test_two'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.TwoRowStar.sameRow_test_two
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.side_of_faces'
+depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.TwoRowStar.side_of_faces

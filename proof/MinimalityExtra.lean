@@ -19394,6 +19394,52 @@ def SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyTenConditionsUnlessLo
     (u * p * c₂ < u * (1 - q) * (1 - c₁) + p * (a - 1) * c₃ → a * b * c₃ < a * (1 - v) * (1 - c₁) + b * (u - 1) * c₂ →
       (u - 1) * b * (1 - p) * (1 - c₁ - c₃ / 2 - 2 * c₂) ≤ ((u - 1) * b * q + (1 - v) * a * (p + q - 1)) * (c₁ + 3 / 2 * c₃))
 
+/-- **A low tip, two large coefficients in one row.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent, and
+`X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`. The seventh point,
+the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃`. The coefficients `a` and `u` of `X` are at least `1`, the other four
+`b, v, p, q` are less than `1`, `b + v` and `p + q` are greater than `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`).
+
+The tip is *low* if `c₁ + c₂ + c₃` is at most a third of each of `(1 - q) / p`, `(1 - v) / b`, `(1 - a (1 - p) / q) / u` and
+`(1 - u (1 - b) / v) / a`: then it is near the common point of the three planes, measured against the shape of the other six points. A solid with a
+low tip is locally Rupert, for all lengths and angles. The ratios of `c₁`, `c₂`, `c₃` are free, and `a = u = 1` is allowed, for instance
+`a, u = 1, 1`, `b, v = 2/3, 3/4`, `p, q = 2/3, 3/4`, `c₁, c₂, c₃ = 1/10, 1/1000, 1/2000`.
+
+Why: Suppose that the solid is not locally Rupert for some lengths and angles. Take two opposing rows at the tip: one at the view `I - σ J`, where
+`σ = (1 - q) / p`, against `K - T - λ J`, and one at a view `I - σ J - z K` against `T - K`. In their sum the large terms, those with `I · I`,
+cancel, and what is left bounds `J · J` by a small multiple of `K · K` and `J · K`. The mirror image (`J` and `K` exchanged) bounds `K · K` by a
+small multiple of `J · J` and `J · K`. So `|J|²` and `|K|²` are compared in both directions, and the two bounds contradict each other. -/
+def SixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
+    1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q →
+    0 < c₁ → 0 < c₂ → 0 < c₃ →
+    c₁ + c₂ + c₃ ≤ min (min ((1 - q) / p) ((1 - v) / b)) (min ((1 - a * ((1 - p) / q)) / u) ((1 - u * ((1 - b) / v)) / a)) / 3 →
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+/-- **Two large coefficients in one row: a test with one pair of opposing rows at the tip.** The points are as in
+`SixVerticesAndALowTipWithTwoLargeInARowAreLocallyRupert`, with `c₁ + c₂ + c₃ < 1`. Put `s = (1 - p) / q`, `t = (1 - b) / v`, `σ = (1 - q) / p`,
+`L = (a - 1) / u`, `r = c₃ / (1 - c₁ - c₂)`, `w = c₂ / (1 - c₁ - c₃)`, and define `z`, `x`, `y`, `λ`, `U`, `W`, `P₀`, `Q₀`, `H₀` as in the
+statement. Suppose `λ ≥ 0` and `z < (1 - v) / b + (u - 1) x / a`, so that the two views `I - y J` and `I - x J - z K` exist. If `P₀, Q₀ > 0` and
+`0 ≤ H₀ < P₀ / t + Q₀ / s`, then the solid is locally Rupert, for all lengths and angles. The hypotheses hold, for instance, at
+`a, u = 1, 39/20`, `b, v = 3/4, 3/4`, `p, q = 19/20, 2/5`, `c₁, c₂, c₃ = 1/4, 1/5, 1/20`.
+
+Why: Suppose that the solid is not locally Rupert for some lengths and angles. Then `J · K ≤ t (I · J)` and `J · K ≤ s (I · K)`. Add the two
+opposing rows at the tip, at the views `I - y J` and `I - x J - z K`, and multiples of one row at the view `J - r K` and one at `K - w J`. The
+terms with `I · I` cancel, and the sum says `0 ≤ -P₀ (I · J) - Q₀ (I · K) + H₀ (J · K)`. The last inequality of the statement excludes this. -/
+def SixVerticesAndATipWithTwoLargeInARowOpposingRowsPieceIsLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ s t σ L r w x y z lam U W P₀ Q₀ H₀ : ℝ), LinearIndependent ℝ P →
+    1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    s = (1 - p) / q → t = (1 - b) / v → σ = (1 - q) / p → L = (a - 1) / u → r = c₃ / (1 - c₁ - c₂) → w = c₂ / (1 - c₁ - c₃) →
+    z = max (r * (1 - σ) / (1 + L * r)) ((w - σ) / (w + L)) → x = σ + L * z → y = max w x →
+    lam = ((1 - a * s) / u * (1 - c₃) - c₁) / s - c₂ →
+    U = lam * y + (y - x) * c₂ → W = z * (1 - c₃) →
+    P₀ = lam * (1 - y) - (y - x) * (c₁ + c₂) + w * W → Q₀ = r * U - z * (1 - c₁ - c₃) →
+    H₀ = r * U + w * W - z * c₂ - (y - x) * (1 - c₃) →
+    0 ≤ lam → z < (1 - v) / b + (u - 1) / a * x → 0 < P₀ → 0 < Q₀ → 0 ≤ H₀ → H₀ < P₀ / t + Q₀ / s →
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
 /-- **Two large coefficients in a chain, six views.** The six points are `I, J, K = P 0, P 1, P 2`, linearly independent, and `X = a J + u K`,
 `Y = b I + v K`, `Z = p I + q J`. The seventh point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and
 `c₁ + c₂ + c₃ < 1`. Here `a, v ≥ 1`, `u, b, p, q` are between `0` and `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face `I Y Z`).
