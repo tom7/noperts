@@ -157,4 +157,30 @@ theorem center_bounds_necessary {a b r₀ r₁ r₂ : ℝ}
   have hk := hcut k
   linarith
 
+/-- **Exact equivalence of the Septopert center-polytope inequalities (Task 18):**
+The deletion-half-space form `-a * S + (b + 3a) * r_k ≤ 1` is equivalent to
+the normalized center-polytope form `(b + 3a) * r_k ≤ 1 + a * S`, retaining
+equality on every boundary face. -/
+theorem center_bounds_iff_deletion {a b r₀ r₁ r₂ : ℝ} :
+    let S := r₀ + r₁ + r₂
+    (0 ≤ r₀ ∧ 0 ≤ r₁ ∧ 0 ≤ r₂ ∧ S ≤ 1 ∧
+      ∀ k : Fin 3, -a * S + (b + 3 * a) * ![r₀, r₁, r₂] k ≤ 1) ↔
+    (0 ≤ r₀ ∧ 0 ≤ r₁ ∧ 0 ≤ r₂ ∧ S ≤ 1 ∧
+      ∀ k : Fin 3, (b + 3 * a) * ![r₀, r₁, r₂] k ≤ 1 + a * S) := by
+  dsimp only
+  constructor
+  · rintro ⟨h0, h1, h2, hS, hc⟩
+    exact ⟨h0, h1, h2, hS, fun k => by linarith [hc k]⟩
+  · rintro ⟨h0, h1, h2, hS, hc⟩
+    exact ⟨h0, h1, h2, hS, fun k => by linarith [hc k]⟩
+
+/-- **Strict interior separation of a cut-corner bound (Task 18):**
+For `1 + a > 0`, strict slack `(b + 3a) * r_k < 1 + a * S` is equivalent to
+strict positivity of the rescaled polar depth against the cut corner `s_k = b - 2`. -/
+theorem cut_corner_strict_iff {a b S rk : ℝ} (ha : 0 < 1 + a) :
+    (b + 3 * a) * rk < 1 + a * S ↔
+      0 < (1 + a * S - (b + 3 * a) * rk) / (1 + a) := by
+  rw [div_pos_iff_of_pos_right ha]
+  constructor <;> intro h <;> linarith
+
 end Nopert7F.ProjectiveDomain

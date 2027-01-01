@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.SlidingSides
+public import Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
 
@@ -250,5 +251,38 @@ theorem freeAt_on_Ioo_of_outline_leading_pos
     exact hpos (m, false) t ht0 ht1'
   · rw [horient t m, quadratic_expand]
     exact hpos (m, true) t ht0 ht1'
+
+/-- **Neighborhood persistence of leading-positive interval tests (Task 35):**
+Given a parameter space `P` with topology, a finite family of contact rows
+whose quadratic coefficients `(f₀ i p, f₁ i p, f₂ i p)` depend continuously on
+`p` at `p₀`, and a subset `forced : ι → Prop` on which `f₀ i p = 0` holds
+identically near `p₀`: if every non-forced row satisfies `0 < f₀ i p₀` and every
+forced row satisfies `0 < f₁ i p₀`, then there is a neighborhood `U ∈ nhds p₀`
+such that for **every** `p ∈ U`, there exists `δ > 0` making all rows strictly
+positive throughout `(0, δ)`. -/
+theorem exists_common_interval_persist {P ι : Type*} [TopologicalSpace P] [Fintype ι]
+    (forced : ι → Prop)
+    (f₀ f₁ f₂ : ι → P → ℝ)
+    (p₀ : P)
+    (hf₀_zero : ∀ i, forced i → ∀ᶠ p in nhds p₀, f₀ i p = 0)
+    (hf₀_cont : ∀ i, ¬ forced i → ContinuousAt (f₀ i) p₀)
+    (hf₁_cont : ∀ i, forced i → ContinuousAt (f₁ i) p₀)
+    (hf₀_pos : ∀ i, ¬ forced i → 0 < f₀ i p₀)
+    (hf₁_pos : ∀ i, forced i → 0 < f₁ i p₀) :
+    ∀ᶠ p in nhds p₀, ∃ δ : ℝ, 0 < δ ∧
+      ∀ (i : ι) (t : ℝ), 0 < t → t < δ →
+        0 < f₀ i p + t * f₁ i p + t ^ 2 * f₂ i p := by
+  have hev : ∀ᶠ p in nhds p₀, ∀ i : ι, 0 < f₀ i p ∨ (f₀ i p = 0 ∧ 0 < f₁ i p) := by
+    rw [Filter.eventually_all]
+    intro i
+    by_cases hf : forced i
+    · filter_upwards [hf₀_zero i hf, (hf₁_cont i hf).eventually (lt_mem_nhds (hf₁_pos i hf))]
+        with p hz h1
+      exact Or.inr ⟨hz, h1⟩
+    · filter_upwards [(hf₀_cont i hf).eventually (lt_mem_nhds (hf₀_pos i hf))] with p h0
+      exact Or.inl h0
+  filter_upwards [hev] with p hp
+  exact exists_common_interval_of_leading_pos (fun i => f₀ i p) (fun i => f₁ i p)
+    (fun i => f₂ i p) hp
 
 end MinimalityExtra.TriangleInterval

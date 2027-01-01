@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.FreeCorners
+public import MinimalityExtra.TranslationElimPhysical
 public import MinimalityLibrary.Farkas
 
 @[expose] public section
@@ -23,10 +24,14 @@ torque vector `T = ∑ λᵢ • cross xᵢ mᵢ`.
    groups (`∑ λ_{g,i} • mᵢ = 0`, `∑_g α_g • T_g = 0`, `α_g ≥ 0`, `∑ α_g = 1`)
    yields global contact weights with nonnegativity, nonzero total, zero net
    force, and zero net torque.
+4. `raw_contacts_blocked_iff_four_torques`: **Full iff** combining
+   `TranslationElimPhysical.exists_translation3_iff_pairs_and_triples` and
+   Carathéodory's theorem on `AdmissibleGroup u m` (only admissible opposite
+   pairs and surrounding triples — no dummy zero torques).
 -/
 
 open scoped RealInnerProductSpace
-open Minimality MinimalityLibrary.Farkas
+open Minimality MinimalityLibrary.Farkas MinimalityExtra.TranslationElimPhysical
 
 namespace MinimalityExtra.FourTorques
 
@@ -238,5 +243,88 @@ theorem raw_contacts_blocked_of_four_torques {G ι : Type*} [Fintype G] [Fintype
     exact lt_of_lt_of_le (mul_pos hi0 (hpos i0))
       (Finset.single_le_sum (fun i _ => mul_nonneg (hlam0 g i) (hpos i).le) (Finset.mem_univ i0))
   exact (blocked_iff_exists_card_le_four_zero_mem_convexHull _).mpr hfour ⟨ω, hspin⟩
+
+/-- Admissible opposite pair of contact indices `(i, j)` (Task 29). -/
+def IsOppPair {ι : Type*} (u : ℝ³) (m : ι → ℝ³) (p : ι × ι) : Prop :=
+  ⟪u, cross (m p.1) (m p.2)⟫ = 0 ∧ ⟪m p.1, m p.2⟫ < 0
+
+/-- Admissible surrounding triple of contact indices `(i, j, k)` (Task 29). -/
+def IsSurrTriple {ι : Type*} (u : ℝ³) (m : ι → ℝ³) (t : ι × ι × ι) : Prop :=
+  let di := ⟪u, cross (m t.2.1) (m t.2.2)⟫
+  let dj := ⟪u, cross (m t.2.2) (m t.1)⟫
+  let dk := ⟪u, cross (m t.1) (m t.2.1)⟫
+  (0 < di ∧ 0 < dj ∧ 0 < dk) ∨ (di < 0 ∧ dj < 0 ∧ dk < 0)
+
+/-- Index type of **only** admissible opposite pairs and surrounding triples.
+No dummy zero torques are included for inadmissible subsets. -/
+abbrev AdmissibleGroup {ι : Type*} (u : ℝ³) (m : ι → ℝ³) :=
+  {p : ι × ι // IsOppPair u m p} ⊕ {t : ι × ι × ι // IsSurrTriple u m t}
+
+/-- Torque vector `T_g = ∑ λ_{g,i} • (x_i × m_i)` for an admissible group,
+using the exact balancing weights from `TranslationElimPhysical`. -/
+noncomputable def groupTorque {ι : Type*} (u : ℝ³) (m x : ι → ℝ³)
+    (g : AdmissibleGroup u m) : ℝ³ :=
+  match g with
+  | Sum.inl ⟨(i, j), _⟩ =>
+      (-⟪m i, m j⟫) • cross (x i) (m i) + ⟪m i, m i⟫ • cross (x j) (m j)
+  | Sum.inr ⟨(i, j, k), _⟩ =>
+      |⟪u, cross (m j) (m k)⟫| • cross (x i) (m i) +
+      |⟪u, cross (m k) (m i)⟫| • cross (x j) (m j) +
+      |⟪u, cross (m i) (m j)⟫| • cross (x k) (m k)
+
+/-- **Full iff characterization of blocked raw contacts by at most four
+admissible torques (Task 29):**
+For any nonzero view `u`, any finite index type `ι` (including empty `ι` and
+genuine zero torques), any nonzero normals `m i` perpendicular to `u`, and any
+contact positions `x i`, there is no rigid motion `(ω, τ)` with
+`0 < ⟪m i, cross ω (x i) + τ⟫` for all `i` **if and only if** `0` lies in the
+convex hull of at most **four** torque vectors from `AdmissibleGroup u m`. -/
+theorem raw_contacts_blocked_iff_four_torques {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {u : ℝ³} (hu : u ≠ 0) (m x : ι → ℝ³)
+    (hm_ne : ∀ i, m i ≠ 0) (hm_orth : ∀ i, ⟪u, m i⟫ = 0) :
+    (¬ ∃ ω τ : ℝ³, ∀ i : ι, 0 < ⟪m i, cross ω (x i) + τ⟫) ↔
+      ∃ S : Finset ℝ³,
+        (S : Set ℝ³) ⊆ Set.range (groupTorque u m x) ∧
+        S.card ≤ 4 ∧ (0 : ℝ³) ∈ convexHull ℝ (S : Set ℝ³) := by
+  classical
+  obtain ⟨e₁, e₂, e₃, c, hc, huc, hbasis, he11, he22, he33, he12, he13, he23, hcross12⟩ :=
+    exists_right_handed_frame hu
+  have hm_orth3 : ∀ i, ⟪e₃, m i⟫ = 0 := fun i => by
+    have h := hm_orth i
+    rw [huc, real_inner_smul_left] at h
+    exact (mul_eq_zero.mp h).resolve_left hc.ne'
+  -- For any spin ω, translation feasibility ↔ strict positivity on every admissible torque.
+  have hspin_iff : ∀ ω : ℝ³,
+      (∃ τ : ℝ³, ∀ i : ι, 0 < ⟪m i, cross ω (x i) + τ⟫) ↔
+      (∀ g : AdmissibleGroup u m, 0 < ⟪ω, groupTorque u m x g⟫) := by
+    intro ω
+    have hrew : (∃ τ : ℝ³, ∀ i : ι, 0 < ⟪m i, cross ω (x i) + τ⟫) ↔
+        (∃ τ : ℝ³, ∀ i : ι, 0 < ⟪m i, cross ω (x i)⟫ + ⟪m i, τ⟫) := by
+      simp only [inner_add_right]
+    rw [hrew, show u = c • e₃ from huc,
+      exists_translation3_iff_pairs_and_triples hc hbasis he11 he22 he33 he12 he13 he23
+        hcross12 m (fun i => ⟪m i, cross ω (x i)⟫) hm_ne hm_orth3]
+    constructor
+    · rintro ⟨hpair, htri⟩ g
+      rcases g with ⟨⟨i, j⟩, h1, h2⟩ | ⟨⟨i, j, k⟩, hs⟩
+      · have hp := hpair i j h1 h2
+        simpa only [groupTorque, inner_add_right, real_inner_smul_right,
+          inner_cross_eq_torque] using hp
+      · have ht := htri i j k hs
+        simpa only [groupTorque, inner_add_right, real_inner_smul_right,
+          inner_cross_eq_torque] using ht
+    · intro h
+      refine ⟨fun i j h1 h2 => ?_, fun i j k hs => ?_⟩
+      · have hp := h (Sum.inl ⟨(i, j), h1, h2⟩)
+        simpa only [groupTorque, inner_add_right, real_inner_smul_right,
+          inner_cross_eq_torque] using hp
+      · have ht := h (Sum.inr ⟨(i, j, k), hs⟩)
+        simpa only [groupTorque, inner_add_right, real_inner_smul_right,
+          inner_cross_eq_torque] using ht
+  have heq : (∃ ω τ : ℝ³, ∀ i : ι, 0 < ⟪m i, cross ω (x i) + τ⟫) ↔
+      (∃ ω : ℝ³, ∀ g : AdmissibleGroup u m, 0 < ⟪ω, groupTorque u m x g⟫) :=
+    exists_congr hspin_iff
+  rw [heq]
+  exact blocked_iff_exists_card_le_four_zero_mem_convexHull (groupTorque u m x)
 
 end MinimalityExtra.FourTorques

@@ -200,4 +200,47 @@ theorem halfturn_circle_blocked (ω τ : ℝ × ℝ × ℝ)
   · exact halfturn_exc2_top_edge_blocked heq h
   · exact halfturn_exc3_pentagon_blocked har hE hl hr h
 
+/-- **Exact depth-zero identity for Exception 1 (`SPECIAL.md` §1):** -/
+theorem halfturn_exc1_depth_zero {a c d r z₂ : ℝ}
+    (heq : c * d * (z₂ - r) = (1 + c ^ 2) * a * z₂) :
+    (-a * z₂) + c * (-c * a * z₂ + d * (z₂ - r)) = 0 := by
+  linarith
+
+/-- **Exact depth-zero identity for Exception 2 (`SPECIAL.md` §1):** -/
+theorem halfturn_exc2_depth_zero {a g z₁ E₁ : ℝ}
+    (heq : (1 + g ^ 2) * a * z₁ + g * E₁ = 0) :
+    a * z₁ + g * (g * a * z₁ + E₁) = 0 := by
+  linarith
+
+/-- **All-horizontal-views blocking theorem (Task 19):**
+If for every horizontal angle `θ : ℝ`, every candidate rigid motion `(ω, τ)`
+falls into one of the four contact regimes of `halfturn_circle_blocked`, then
+no horizontal view admits a strictly inward rigid motion. -/
+theorem halfturn_all_views_blocked
+    (regimeAt : ℝ → (ℝ × ℝ × ℝ) → (ℝ × ℝ × ℝ) → Prop)
+    (hsub : ∀ θ ω τ, regimeAt θ ω τ →
+      (∃ pTop pBot : ℝ × ℝ × ℝ,
+        (vel ω τ pTop).2.2 < 0 ∧ (vel ω τ (halfTurn pTop)).2.2 < 0 ∧
+        0 < (vel ω τ pBot).2.2 ∧ 0 < (vel ω τ (halfTurn pBot)).2.2) ∨
+      (∃ (pTop : ℝ × ℝ × ℝ) (a c d r z₂ : ℝ),
+        0 < d ∧ c * d * (z₂ - r) = (1 + c ^ 2) * a * z₂ ∧
+        let p : ℝ × ℝ × ℝ := (-a * z₂, -c * a * z₂ + d * (z₂ - r), z₂)
+        let vs := (vel ω τ p).2.1 - c * (vel ω τ p).1
+        let vs' := (vel ω τ (halfTurn p)).2.1 - c * (vel ω τ (halfTurn p)).1
+        0 < -vs + d * (vel ω τ p).2.2 ∧ 0 < vs' + d * (vel ω τ (halfTurn p)).2.2 ∧
+        (vel ω τ pTop).2.2 < 0 ∧ (vel ω τ (halfTurn pTop)).2.2 < 0) ∨
+      (∃ (a g z₁ E₁ : ℝ),
+        (1 + g ^ 2) * a * z₁ + g * E₁ = 0 ∧
+        let p : ℝ × ℝ × ℝ := (a * z₁, g * a * z₁ + E₁, z₁)
+        (vel ω τ p).2.1 - g * (vel ω τ p).1 < 0 ∧
+        0 < (vel ω τ (halfTurn p)).2.1 - g * (vel ω τ (halfTurn p)).1) ∨
+      (∃ (a c g r E₁ zTop zBot m q : ℝ),
+        0 < a * r ∧ E₁ ≤ (c - g) * a * r ∧
+        |m * (-a * r) + q| ≤ E₁ ∧ |m * (a * r) + q| ≤ E₁ ∧
+        ∀ x : ℝ, -a * r ≤ x → x ≤ a * r →
+          0 < (vel ω τ (x, c * x, zBot)).2.2 ∧
+          (vel ω τ (x, (g + m) * x + q, zTop)).2.2 < 0)) :
+    ∀ θ : ℝ, ¬ ∃ ω τ : ℝ × ℝ × ℝ, regimeAt θ ω τ :=
+  fun θ ⟨ω, τ, h⟩ => halfturn_circle_blocked ω τ (hsub θ ω τ h)
+
 end Nopert7F.HalfTurnCircle

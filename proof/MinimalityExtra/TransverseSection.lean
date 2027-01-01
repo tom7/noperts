@@ -199,4 +199,34 @@ theorem transverse_section_affine_invariant {E : Type*} [AddCommGroup E] [Module
     A (x + t • u) = A x + t • A u ∧ lo < t ∧ t < hi :=
   ⟨by rw [map_add, map_smul], hlo, hhi⟩
 
+/-- **General finite-polygon generic section height choice (Task 31):**
+Given finitely many corners at screen coordinates `p : ι → ℝ × ℝ`, each with
+a positive common fiber slack `0 < slack i` around a transverse section plane,
+and a finite set `D : Finset (ℝ × ℝ)` of nonzero forbidden directions
+(covering all vertex depth ties `p i - p j` and all horizontal double normals),
+there exists a small slope `g : ℝ × ℝ` such that:
+1. Every lifted point `h i = g.1 * (p i).1 + g.2 * (p i).2` lies strictly
+   within its corner fiber slack (`|h i| < slack i`).
+2. `dot2 g d ≠ 0` for every forbidden direction `d ∈ D` (in particular, all
+   corner heights at distinct positions are strictly distinct and all
+   horizontal double normals are avoided). -/
+theorem exists_generic_section_heights {ι : Type*} [Fintype ι]
+    (p : ι → ℝ × ℝ) (slack : ι → ℝ) (hslack : ∀ i, 0 < slack i)
+    (D : Finset (ℝ × ℝ)) (hD : ∀ d ∈ D, d ≠ 0) :
+    ∃ g : ℝ × ℝ,
+      (∀ i : ι, |g.1 * (p i).1 + g.2 * (p i).2| < slack i) ∧
+      (∀ d ∈ D, dot2 g d ≠ 0) := by
+  let c : ι ⊕ ι → ℝ := Sum.elim slack slack
+  let a₁ : ι ⊕ ι → ℝ := Sum.elim (fun i => (p i).1) (fun i => -(p i).1)
+  let a₂ : ι ⊕ ι → ℝ := Sum.elim (fun i => (p i).2) (fun i => -(p i).2)
+  have hc : ∀ k, 0 < c k := fun k => by cases k with | inl i => exact hslack i | inr i => exact hslack i
+  obtain ⟨g, _, _, hgen, hpos⟩ :=
+    exists_small_generic_slope_preserving D hD c a₁ a₂ hc one_pos
+  refine ⟨g, fun i => ?_, hgen⟩
+  have h1 := hpos (Sum.inl i)
+  have h2 := hpos (Sum.inr i)
+  simp only [c, a₁, a₂, Sum.elim_inl, Sum.elim_inr] at h1 h2
+  rw [abs_lt]
+  constructor <;> linarith
+
 end MinimalityExtra.TransverseSection
