@@ -2,7 +2,9 @@ module
 
 public import MinimalityExtra.TenOpenCases.RightAngledPoint
 public import MinimalityExtra.PiercingSumOne.WrongSign
+public import MinimalityExtra.ShortConditions
 public import MinimalityExtra.NearSide.NearSideLocally
+public import MinimalityExtra.LongEdges.FlatOverTheBase
 
 /-!
 # The facts that the open cases may use
@@ -127,18 +129,47 @@ theorem Chart.tip_angle (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoT
 theorem Chart.base_angle (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hq : ∀ i l, i ≠ l → q i l < 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : 0 < ⟪p j - p i, p k - p i⟫ := by
   simpa only [base_eq] using (baseIsAcuteForCoordinatesBelowOne _ q S.ten S.coords hq (not_locally hL) i j k hij hjk hik).2
 
+theorem Chart.normal_add_piercing_le (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hq : ∀ i l, i ≠ l → q i l < 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    n i j + n i k + c i ≤ 1 := by
+  by_contra! h
+  obtain ⟨G, hG, GN⟩ := S.normals
+  refine not_locally hL (locallyForBaseNormalSumAbovePiercingComplement _ q c S.ten S.coords hq S.piercing i j k hij hjk hik (G i) (GN i) ?_)
+  simp only [edge_eq, hG, S.shape.one]
+  linarith
+
+theorem Chart.normal_mul_le (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hq : ∀ i l, i ≠ l → q i l < 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    n i j * n i k ≤ c j * c k := by
+  by_contra! h
+  obtain ⟨G, hG, GN⟩ := S.normals
+  refine not_locally hL (locallyForBaseNormalProductAbovePiercingProduct _ q c S.ten S.coords hq S.piercing i j k hij hjk hik (G i) (GN i) ?_)
+  simp only [edge_eq, hG, S.shape.one]
+  linarith
+
+theorem Chart.tip_square (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hq : ∀ i l, i ≠ l → q i l < 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    0 ≤ ‖p j‖ ^ 2 + ⟪p i, p k⟫ := by
+  by_contra! h
+  exact not_locally hL (locallyForSquareTipEdgeBelowTipProduct _ q S.ten S.coords hq i j k hij hjk hik (by simpa only [edge_eq] using h))
+
 theorem Chart.below_one (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hq : ∀ i l, i ≠ l → q i l < 1) : FactsBelowOne p q n c :=
-  ⟨fun _ _ => S.tip_angle hL hq, fun _ _ _ => S.base_angle hL hq, fun _ _ _ => S.normal_add_le hL hq, fun _ _ _ => S.pair_le hL hq, fun _ _ _ => S.two_pairs hL hq, fun _ _ _ => S.arc_le hL hq⟩
+  ⟨diagonalCoordinatesBelowOne _ q S.outer_normals S.coords hq (by simpa only [← S.piercing] using S.sum_le hL), fun _ _ => S.tip_angle hL hq, fun _ _ _ => S.base_angle hL hq, fun _ _ _ => S.normal_add_le hL hq, fun _ _ _ => S.normal_add_piercing_le hL hq, fun _ _ _ => S.normal_mul_le hL hq, fun _ _ _ => S.tip_square hL hq, fun _ _ _ => S.pair_le hL hq, fun _ _ _ => S.two_pairs hL hq, fun _ _ _ => S.arc_le hL hq⟩
 
 theorem Chart.common_point (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hs : ∑ l, c l < 1) (small : ∀ i l, i ≠ l → entry q c i l < 1) {i l : Fin 3} (hil : i ≠ l) :
     0 < ⟪fromCommonPoint p c i, fromCommonPoint p c l⟫ ∧ ⟪fromCommonPoint p c i, fromCommonPoint p c l⟫ ≤ ‖fromCommonPoint p c i‖ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq]
   exact SixVertices.acute S.independent S.shape (fun h => hL h.self) hs rfl (fun _ => rfl) small hil
 
+/-- The bounds for the lengths, if the solid is not Rupert. -/
+theorem Chart.comparable (S : Chart p q n c) (hR : ¬ IsRupert (tipAndTwoTriangles p q)) (hq : ∀ i l, i ≠ l → q i l < 1) : ComparableLengths p := by
+  have N : ¬ IsRupert (univ.image (pts p q)) := by rwa [image_pts]
+  refine ⟨fun a b => ?_, fun a b c d hab => ?_, fun a b => ?_⟩ <;> by_contra! h
+  · exact N (cappedOctahedronWithATipEdgeFiveTimesAnother _ q S.ten S.coords hq a b (by simpa only [edge_eq] using h))
+  · exact N (cappedOctahedronWithABaseSideFourTimesAnother _ q S.ten S.coords hq a b c d hab (by simpa only [base_eq] using h))
+  · exact N (cappedOctahedronWithAFlatAngleAtTheTip _ q S.ten S.coords hq a b (by simpa only [edge_eq] using h))
+
 /-- **What every case may use**, for a solid that is not locally Rupert, not in the family and not near it. -/
 theorem Chart.remaining (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hV : IsCappedOctahedron (tipAndTwoTriangles p q)) (hF : ¬ IsSimilarToAThreefoldSolid (tipAndTwoTriangles p q))
-    (hN : ¬ IsNearTheSeptopertFamily (tipAndTwoTriangles p q)) : RemainingSolid p q n c :=
-  ⟨S.independent, S.faces, hL, hF, hN, threefold_of_symmetries hV hL hF, S.sum_le hL, S.below_one hL, fun hs h _ _ => S.common_point hL hs h⟩
+    (hN : ¬ IsNearTheSeptopertFamily (tipAndTwoTriangles p q)) (hC : (∀ i l, i ≠ l → q i l < 1) → ComparableLengths p) : RemainingSolid p q n c :=
+  ⟨S.independent, S.faces, hL, hF, hN, threefold_of_symmetries hV hL hF, S.sum_le hL, S.below_one hL, hC, fun hs h _ _ => S.common_point hL hs h⟩
 
 /-! ## No wrong sign -/
 

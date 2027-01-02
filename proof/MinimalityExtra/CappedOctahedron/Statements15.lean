@@ -36,18 +36,33 @@ section TenOpenCases
 
 /-- **Short facts for `q i l < 1`.** Here `i ≠ l`. If such a solid is not locally Rupert, then the following holds for all orders of the indices. -/
 structure FactsBelowOne (p : Fin 3 → ℝ³) (q n : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) : Prop where
+  /-- The numbers `q i i` are less than `1`, too. -/
+  diagonal : ∀ i, q i i < 1
   /-- No angle at the tip is acute. -/
   tip_angle : ∀ i j, i ≠ j → ⟪p i, p j⟫ ≤ 0
   /-- The triangle of the three neighbors of the tip is acute. -/
   base_angle : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 < ⟪p j - p i, p k - p i⟫
   /-- The normal of a face does not lean far to the other two neighbors. -/
   normal_sum : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → n i j + n i k ≤ 1
+  /-- The same with one piercing number. -/
+  normal_sum_piercing : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → n i j + n i k + c i ≤ 1
+  /-- The product of these two numbers is at most the product of two piercing numbers. -/
+  normal_product : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → n i j * n i k ≤ c j * c k
+  /-- The square of an edge at the tip is at least minus the product of the other two edges. -/
+  tip_square : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 ≤ ‖p j‖ ^ 2 + ⟪p i, p k⟫
   /-- A bound for a pair of coordinates, by the order of the piercing numbers. -/
   pair : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → c j ≤ c k → 1 ≤ q i i + q i k
   /-- Two such pairs are not both small. -/
   two_pairs : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 1 ≤ q i i + q i k ∨ 1 ≤ q j j + q j k
   /-- The edges at the tip, compared with a normal. -/
   arc : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 < n i j → ⟪p k, p j⟫ ≤ n i j * ⟪p k, p i⟫
+
+/-- **The lengths are comparable.** If `q i l < 1` for `i ≠ l` and the solid is not Rupert, then no edge at the tip is `5` times as long as another one, no side of the
+base is `17 / 4` times as long as another one, and no angle at the tip is almost flat. These facts come from large motions. -/
+structure ComparableLengths (p : Fin 3 → ℝ³) : Prop where
+  edge : ∀ a b, ‖p a‖ < 5 * ‖p b‖
+  side : ∀ a b c d, a ≠ b → ‖p c - p d‖ < 17 / 4 * ‖p a - p b‖
+  angle : ∀ a b, -(997 / 1000) * (‖p a‖ * ‖p b‖) < ⟪p a, p b⟫
 
 /-- The coordinate `l` of `A i` from the common point of the three planes `p j`, `p k`, `A i`, if the sum of the piercing numbers is less than `1`. It is called an *entry*. An entry is less
 than the coordinate `q i l` from the tip. -/
@@ -78,6 +93,7 @@ structure RemainingSolid (p : Fin 3 → ℝ³) (q n : Fin 3 → Fin 3 → ℝ) (
   mirror : HasAtMostOneMirror (tipAndTwoTriangles p q)
   sum_le : ∑ l, c l ≤ 1
   below_one : (∀ i l, i ≠ l → q i l < 1) → FactsBelowOne p q n c
+  lengths : (∀ i l, i ≠ l → q i l < 1) → ComparableLengths p
   /-- Suppose that all entries are less than `1`. From the common point of the three planes, all angles between the neighbors of the tip are acute. In the triangle of this point and two neighbors,
   the angles at the neighbors are not obtuse. -/
   common_point : ∑ l, c l < 1 → (∀ i l, i ≠ l → entry q c i l < 1) → ∀ i l, i ≠ l →

@@ -90,7 +90,7 @@ theorem rupert_or_threefold (O : TenOpenCases) : ∀ W : Finset ℝ³, IsCappedO
   have hV := isCappedOctahedron_translate v hW
   have hR' : ¬ IsRupert (tipAndTwoTriangles p q) := fun h => hR (Noperts.isRupert_image_add v _ h)
   have hF' : ¬ IsSimilarToAThreefoldSolid (tipAndTwoTriangles p q) := fun h => hF (threefold_translate v h)
-  have T := S.remaining (fun h => hR' (locallyRupertIsRupert _ h)) hV hF' fun h => (rupert_or_threefold_of_near hV h).elim hR' hF'
+  have T := S.remaining (fun h => hR' (locallyRupertIsRupert _ h)) hV hF' (fun h => (rupert_or_threefold_of_near hV h).elim hR' hF') (S.comparable hR')
   by_cases hn : Positive n
   · exact hR' (global_case O T hn)
   · exact hR' (local_case O T hn)

@@ -263,6 +263,27 @@ theorem sept_positive : Positive septN := by
   intro i l h
   fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [septN, Matrix.cons_val]
 
+theorem sept_edge (l : Fin 3) : 14 / 10 ≤ ‖septP l‖ ^ 2 ∧ ‖septP l‖ ^ 2 ≤ 15 / 10 := by
+  rw [EuclideanSpace.norm_sq_eq]
+  fin_cases l <;> norm_num [septP, Fin.sum_univ_three, Matrix.cons_val]
+
+theorem sept_side (a b : Fin 3) : (a ≠ b → 28 / 10 ≤ ‖septP a - septP b‖ ^ 2) ∧ ‖septP a - septP b‖ ^ 2 ≤ 30 / 10 := by
+  rw [EuclideanSpace.norm_sq_eq]
+  fin_cases a <;> fin_cases b <;> norm_num [septP, Fin.sum_univ_three, Matrix.cons_val]
+
+/-- The lengths of the solid are comparable. -/
+theorem sept_comparable : ComparableLengths septP := by
+  refine ⟨fun a b => ?_, fun a b c d h => ?_, fun a b => ?_⟩
+  · refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
+    rw [mul_pow]; linarith [(sept_edge a).2, (sept_edge b).1]
+  · refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
+    rw [mul_pow]; linarith [(sept_side c d).2, (sept_side a b).1 h]
+  · have h := norm_sub_sq_real (septP a) (septP b)
+    have n : 1 ≤ ‖septP a‖ * ‖septP b‖ := by
+      refine le_of_sq_le_sq ?_ (by positivity)
+      rw [mul_pow]; nlinarith [(sept_edge a).1, (sept_edge b).1]
+    linarith [(sept_side a b).2, (sept_edge a).1, (sept_edge b).1]
+
 /-- The solid `sept` has only global passages. -/
 theorem septV_facts : IsCappedOctahedron septV ∧ ¬ IsSimilarToAThreefoldSolid septV ∧ IsRupert septV ∧ ¬ IsLocallyRupert septV := by
   obtain ⟨ε, hε, h⟩ := onlyGlobalCappedOctahedraNotThreefold
@@ -283,7 +304,7 @@ theorem _root_.MinimalityExtra.lowTipNeedsGlobalPassages : LowTipNeedsGlobalPass
   have B : ∀ l, 12 / 10 ≤ ‖P l‖ ∧ ‖P l‖ ≤ 122 / 100 := all_three (nb 0 _ W0 (by norm_num) (by norm_num)) (nb 1 _ W1 (by norm_num) (by norm_num)) (nb 2 _ W2 (by norm_num) (by norm_num))
   have r0 := Real.sqrt_nonneg 2
   have r1 : √2 ≤ 3 / 2 := Real.sqrt_le_iff.2 (by norm_num)
-  refine ⟨septP, septQ, septN, septC, P, t, LengthsOfANopert.remaining sept_chart (sept_chart.remaining V4 V1 V2 (not_near copy_septV)) sept_positive H ⟨fun i j k _ _ _ _ => ⟨fun _ => ?_, fun _ _ => ?_, fun _ h => absurd h (t0 i).not_ge⟩, fun _ => sept_no_exchange H, fun _ h1 h2 _ _ => ?_⟩,
+  refine ⟨septP, septQ, septN, septC, P, t, LengthsOfANopert.remaining sept_chart (sept_chart.remaining V4 V1 V2 (not_near copy_septV) fun _ => sept_comparable) sept_positive H ⟨fun i j k _ _ _ _ => ⟨fun _ => ?_, fun _ _ => ?_, fun _ h => absurd h (t0 i).not_ge⟩, fun _ => sept_no_exchange H, fun _ h1 h2 _ _ => ?_⟩,
     fun l => (t0 l).le, fun h => (t0 0).ne' (congrFun h 0), V3, V4⟩
   · have := (B j).1.trans (le_max_left _ ‖P k‖)
     nlinarith [(B i).2, mul_nonneg r0 (by linarith : 0 ≤ max ‖P j‖ ‖P k‖)]

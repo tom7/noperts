@@ -2,6 +2,8 @@ module
 
 public import MinimalityExtra
 public import MainTheorem
+public import MinimalityExtra.LongEdges.LongTipEdge
+public import MinimalityExtra.ShortConditions
 public import MinimalityExtra.AcuteAngle
 public import MinimalityExtra.AcuteBase
 public import MinimalityExtra.AllAltitudes
@@ -1935,6 +1937,150 @@ example : MinimalityExtra.OneWrongSignOnNearSideLocally :=
 
 /-- info: 'MinimalityExtra.oneWrongSignOnNearSideLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignOnNearSideLocally
+
+-- `DiagonalCoordinatesBelowOne`.
+example : MinimalityExtra.DiagonalCoordinatesBelowOne :=
+  MinimalityExtra.diagonalCoordinatesBelowOne
+/-- info: 'MinimalityExtra.diagonalCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.diagonalCoordinatesBelowOne
+
+-- `SolidInParallelepipedWithAnEdgeFiveTimesAnother`.
+example : MinimalityExtra.SolidInParallelepipedWithAnEdgeFiveTimesAnother :=
+  MinimalityExtra.solidInParallelepipedWithAnEdgeFiveTimesAnother
+/-- info: 'MinimalityExtra.solidInParallelepipedWithAnEdgeFiveTimesAnother' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidInParallelepipedWithAnEdgeFiveTimesAnother
+
+-- `CappedOctahedronWithATipEdgeFiveTimesAnother`.
+example : MinimalityExtra.CappedOctahedronWithATipEdgeFiveTimesAnother :=
+  MinimalityExtra.cappedOctahedronWithATipEdgeFiveTimesAnother
+/-- info: 'MinimalityExtra.cappedOctahedronWithATipEdgeFiveTimesAnother' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithATipEdgeFiveTimesAnother
+
+-- `CappedOctahedronWithABaseSideFourTimesAnother`.
+example : MinimalityExtra.CappedOctahedronWithABaseSideFourTimesAnother :=
+  MinimalityExtra.cappedOctahedronWithABaseSideFourTimesAnother
+/-- info: 'MinimalityExtra.cappedOctahedronWithABaseSideFourTimesAnother' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithABaseSideFourTimesAnother
+
+-- `FootCoordinateAndCoordinates`.
+example : MinimalityExtra.FootCoordinateAndCoordinates :=
+  MinimalityExtra.footCoordinateAndCoordinates
+/-- info: 'MinimalityExtra.footCoordinateAndCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.footCoordinateAndCoordinates
+
+-- `CappedOctahedronWithASideOfFiftyHeights`.
+example : MinimalityExtra.CappedOctahedronWithASideOfFiftyHeights :=
+  MinimalityExtra.cappedOctahedronWithASideOfFiftyHeights
+/-- info: 'MinimalityExtra.cappedOctahedronWithASideOfFiftyHeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithASideOfFiftyHeights
+
+-- `CappedOctahedronWithAFlatAngleAtTheTip`.
+example : MinimalityExtra.CappedOctahedronWithAFlatAngleAtTheTip :=
+  MinimalityExtra.cappedOctahedronWithAFlatAngleAtTheTip
+/-- info: 'MinimalityExtra.cappedOctahedronWithAFlatAngleAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithAFlatAngleAtTheTip
+
+-- `TwoGroupsOfVerticesFarApart`.
+example : MinimalityExtra.TwoGroupsOfVerticesFarApart :=
+  MinimalityExtra.twoGroupsOfVerticesFarApart
+/-- info: 'MinimalityExtra.twoGroupsOfVerticesFarApart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoGroupsOfVerticesFarApart
+
+-- `SolidInPrismAlongAnEdgeThirtyTimesTwoOthers`.
+example : MinimalityExtra.SolidInPrismAlongAnEdgeThirtyTimesTwoOthers :=
+  MinimalityExtra.solidInPrismAlongAnEdgeThirtyTimesTwoOthers
+/-- info: 'MinimalityExtra.solidInPrismAlongAnEdgeThirtyTimesTwoOthers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidInPrismAlongAnEdgeThirtyTimesTwoOthers
+
+-- `CappedOctahedronWithATipEdgeThirtyTimesTheOthers`.
+example : MinimalityExtra.CappedOctahedronWithATipEdgeThirtyTimesTheOthers :=
+  MinimalityExtra.cappedOctahedronWithATipEdgeThirtyTimesTheOthers
+/-- info: 'MinimalityExtra.cappedOctahedronWithATipEdgeThirtyTimesTheOthers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithATipEdgeThirtyTimesTheOthers
+
+-- `LocallyForSquareTipEdgeBelowTipProduct`.
+example : MinimalityExtra.LocallyForSquareTipEdgeBelowTipProduct :=
+  MinimalityExtra.locallyForSquareTipEdgeBelowTipProduct
+
+/-- info: 'MinimalityExtra.locallyForSquareTipEdgeBelowTipProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForSquareTipEdgeBelowTipProduct
+
+-- `LocallyForTipProductsAboveSquare`.
+example : MinimalityExtra.LocallyForTipProductsAboveSquare :=
+  MinimalityExtra.locallyForTipProductsAboveSquare
+
+/-- info: 'MinimalityExtra.locallyForTipProductsAboveSquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForTipProductsAboveSquare
+
+-- `LocallyForTipProductsAboveBaseProduct`.
+example : MinimalityExtra.LocallyForTipProductsAboveBaseProduct :=
+  MinimalityExtra.locallyForTipProductsAboveBaseProduct
+
+/-- info: 'MinimalityExtra.locallyForTipProductsAboveBaseProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForTipProductsAboveBaseProduct
+
+-- `LocallyForObtuseBetweenTwoPointsOfBaseSides`.
+example : MinimalityExtra.LocallyForObtuseBetweenTwoPointsOfBaseSides :=
+  MinimalityExtra.locallyForObtuseBetweenTwoPointsOfBaseSides
+
+/-- info: 'MinimalityExtra.locallyForObtuseBetweenTwoPointsOfBaseSides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForObtuseBetweenTwoPointsOfBaseSides
+
+-- `LocallyForTipProductAboveBaseProduct`.
+example : MinimalityExtra.LocallyForTipProductAboveBaseProduct :=
+  MinimalityExtra.locallyForTipProductAboveBaseProduct
+
+/-- info: 'MinimalityExtra.locallyForTipProductAboveBaseProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForTipProductAboveBaseProduct
+
+-- `LocallyForTipProductAboveSquare`.
+example : MinimalityExtra.LocallyForTipProductAboveSquare :=
+  MinimalityExtra.locallyForTipProductAboveSquare
+
+/-- info: 'MinimalityExtra.locallyForTipProductAboveSquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForTipProductAboveSquare
+
+-- `LocallyForTipProductAboveSquareByCoordinates`.
+example : MinimalityExtra.LocallyForTipProductAboveSquareByCoordinates :=
+  MinimalityExtra.locallyForTipProductAboveSquareByCoordinates
+
+/-- info: 'MinimalityExtra.locallyForTipProductAboveSquareByCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForTipProductAboveSquareByCoordinates
+
+-- `LocallyForObtuseBetweenTwoBaseMidpoints`.
+example : MinimalityExtra.LocallyForObtuseBetweenTwoBaseMidpoints :=
+  MinimalityExtra.locallyForObtuseBetweenTwoBaseMidpoints
+
+/-- info: 'MinimalityExtra.locallyForObtuseBetweenTwoBaseMidpoints' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForObtuseBetweenTwoBaseMidpoints
+
+-- `LocallyForBaseNormalLeaningByPiercingNumber`.
+example : MinimalityExtra.LocallyForBaseNormalLeaningByPiercingNumber :=
+  MinimalityExtra.locallyForBaseNormalLeaningByPiercingNumber
+
+/-- info: 'MinimalityExtra.locallyForBaseNormalLeaningByPiercingNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForBaseNormalLeaningByPiercingNumber
+
+-- `LocallyForBaseNormalProductAbovePiercingProduct`.
+example : MinimalityExtra.LocallyForBaseNormalProductAbovePiercingProduct :=
+  MinimalityExtra.locallyForBaseNormalProductAbovePiercingProduct
+
+/-- info: 'MinimalityExtra.locallyForBaseNormalProductAbovePiercingProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForBaseNormalProductAbovePiercingProduct
+
+-- `LocallyForBaseNormalSumAbovePiercingSum`.
+example : MinimalityExtra.LocallyForBaseNormalSumAbovePiercingSum :=
+  MinimalityExtra.locallyForBaseNormalSumAbovePiercingSum
+
+/-- info: 'MinimalityExtra.locallyForBaseNormalSumAbovePiercingSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForBaseNormalSumAbovePiercingSum
+
+-- `LocallyForBaseNormalSumAbovePiercingComplement`.
+example : MinimalityExtra.LocallyForBaseNormalSumAbovePiercingComplement :=
+  MinimalityExtra.locallyForBaseNormalSumAbovePiercingComplement
+
+/-- info: 'MinimalityExtra.locallyForBaseNormalSumAbovePiercingComplement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyForBaseNormalSumAbovePiercingComplement
 
 -- `LocallyForBaseNormalSumAboveOne`.
 example : MinimalityExtra.LocallyForBaseNormalSumAboveOne :=
