@@ -58,7 +58,7 @@ globs = ["Nopert7F.+"]
 
 [[lean_lib]]
 name = "ProofOfMinimalityExtra"
-globs = ["ProofOfMinimalityExtra"]
+globs = ["ProofOfMinimalityExtra", "ProofOfMinimalityExtra.+"]
 
 [[lean_lib]]
 name = "NopertND"
